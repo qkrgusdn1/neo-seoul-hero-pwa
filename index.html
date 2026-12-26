@@ -3602,7 +3602,7 @@ body.dlg-open #v4-tip, body.dlg-open #toast, body.dlg-open #v4-cards, body.dlg-o
  * 단일 HTML/CSS/JS · Canvas 2D · 고정 스텝 루프 · 청크 월드 · v8 세이브
  * ========================================================================== */
 
-const VERSION = '5.6.6';   // v5.6.6: 💬 리얼 3~4턴 핑퐁 동료 대화(V566_CONVO · 66세트 · 타이핑 ··· · 20세트 중복 방지 · 말풍선 겹침 0) + 🧙 떠돌이 상인 순간이동 0 · 잡히는 종종걸음 도망(플레이어 속도 58.5%) · 잡히면 20초 거래 고정 · 대련장 방/컷씬/보스전 등장 금지 + 🎬 7막 영화급 오프닝 컷씬(V566_INTRO · SKIP ▸ · 설정 다시 보기) + 🃏 고대 제단 3열 대칭 다크 옵시디언 유물 카드(커스텀 SVG) + ✨ 신규 고유 동료 500명(ex_ally_001~500) · 신규 고유 적 500종(ex_enemy_001~500)   // v5.6.5: x   // v5.6.5: 🔒 조이스틱 위로 이동 시 브라우저 메뉴/시트·오버스크롤 차단(터치 전파 preventDefault + 조이스틱 활성 중 UI 잠금 + rot90 조이스틱 실제 가장자리 안전 여백)   // v5.6.4: ⚔️ 대련장 실시간 1:1 비살상 대련 + 전용 대형 대련장 방(즉시 XP 버튼(spar_now) 폐지 · 링 위에서 실제로 싸운 시간만큼만 XP·유대 적립 · 엄격한 1:1 단일 매치(대련 중 새 시작 차단) · calcSparPower 전투력 비율 XP 배율 · 전투력 상한 감쇠(역전 방지) · 소요시간 12+combatLv×4 · 비살상 HP 바닥 10% · 대강당에서 분리된 1320×900 대련장 방(페이드 입장/복귀 · 백그라운드 타이머)) // v5.6.3: ⚔️ 친선 대련 🔥 초극한 단일 고정(난이도 선택 버튼 UI·패널 완전 제거 · 기존 세이브의 어떤 duelDiff 값이 남아 있어도 항상 'super'로 동작 · tt 20·dmgPct 22.5%·sp 284·cd 0.66·tele 0.84·guardCd 0.68·dodge 1.28·chain 0.62) // v5.6.2: 🏰 기지 간지 리디자인(오픈월드 시타델 성채 외곽+광장+성문 아치 · 실내 대강당: 석조 타일·장미 창·빛줄기·긴 식탁·시설 4곳 아트 전면 교체 · 정적 아트 오프스크린 캐시) + 겹침 정리(기지 Lv 배지→성문 아치 상단 / 퀘스트 토스트→상단 안전 칩 / 출입문 안내→문 앞에서만) + 전 모달 선택지 잘림 0·화자/초상화 매핑(떠돌이 상인 등)·딤 보강 + 출전/대기 동료 분리 + NPC 간격 120px·최근접 우선 + ⚔️ 친선 대련 4단계 복원·리밸런스 // v5.6.1: 🔧 터치 고스트 클릭 완치(상호작용 [F] 알약 click 기반 통일 + 전역 모달 열림 400ms 가드 + 백드롭 pointerdown·click 이중 조건) + 컷인 서브 텍스트 사선 띠 안 정렬·이모지 SVG + 보스 타이틀 컷 중앙 딤 + v5.6: 🏰 거대 성(시타델 요새) 기지 확장 + 살아있는 동료단(수다·장난·식탁·모닥불·꿈 말풍선) + [A] 모모 + 단짝(호칭·선물·복수 출격·원수·유품·추모) + DAY N·HH:MM 고정 시계·아르케 간섭 + 컷인 사선 배너 글자 회전·정중앙 정렬 수정 + 파티 호흡 피버 + 보스 카운터 그로기 + 빈사 호위 + 7% 극적 각성(✦ 각성 배지) + 보스 50% 변신/부위 파괴/쌍둥이(10%)/0.8초 타이틀 컷/유물/바이옴 정화 + 미믹 + 무리 진형/빈사 도망/밤 흉포화 + 무기 3단계 진화 + 랜덤 날씨 + 떠돌이 상인 + 부탁 게시판 + 비밀 지하실 + 낚시/채집 + 우편함/기념 벽 + v5.5: 🖋 카툰 먹선 다크 매트 버튼·스킬·기본공격 아이콘 리디자인(전용 인라인 SVG · 기본 이모지 0 · #161a24/#1e2433 플랫 슬레이트 · #111 먹선 · 하단 입체 림) + 기본공격 먹선 스미어·칼날 잔상·히트스톱 강화 + 모바일/터치 [F] PC 키 표기 제거 + 중복 영입 NPC '요정 루미나' 제거(길잡이 요정 1명만) + 파이널 엔딩 3 「네오 서울의 새벽」 직전 대사 잔상 제거 + 합동 공격 14s→40s · 구출 16s→100s+동료별 쿨 · v5.4: 🏠 독립 기지 구역(허브) ↔ 오픈월드 전환(정문 포털·출구) + 시설 4곳(⚔️ 대련장·🏥 의무실·🔨 장비 제작소·🎯 훈련장) + 동료 집단 시스템 9종(자율 대련/훈련/휴식/산책 · 전투 Lv · 전우애 💞 · 라이벌 · 합동 공격 · 구출 · 탐험 · 승리 세리머니 · 성격 변화) · saved.v54 기본값 병합(기존 v8 필드 무손상) · v5.3: 🏰 독립 보스 성채/아레나 바이옴(오픈월드 거대 성채 파사드 + 독립 관문 아치 → 페이드·성문 연출 → 전용 성채 아레나 입장, 테마별 바닥·성벽·기둥·왕좌 배경, 보스 강림 → 격파/퇴각/패배 시 관문 앞 귀환) · 보스전 상단 HUD 세로 여백 분리(보스명/PHASE/체력바/전술 안내문) · 설정 화면 방향 토글 '가로 고정/자동 회전' 최상단 · 타이틀 버튼 글자 확대·안내문 12px · 5인 동료 체력바 가장자리 클램핑·보스 HUD 회피 · 요정 눈깜빡임 · v5.2: 🏰 타이틀 리디자인(배경 일러스트 + 우측 사선 금테 4버튼 · 처음부터 확인 모달) · 🔄 설정 탭 가로 모드 토글(html.nsh-rot90 ↔ 일반 화면, 별도 키 nsh_force_landscape) · 🏯 RANK N 보스 컨셉 전용 랜드마크 성소 바이옴(관문 아치 통과 진입 시 보스 등장 · 격파 시 RANK N+1 성소 활성화 · 미니맵 방향 마커) · 🖋 몬스터/보스 먹선 SD 마감 + 크기 위계(일반<정예<미니보스<보스) · ⏳ 자이로 크로노스 전용 시계 태엽 후광 · v5.1: 💚 동료 체력바 선명화(먹선 40×6px · 3px 간격 · 피격 잔상) · 한국어 받침 자동 조사(v501Josa) · 영입 대화창/7탭 카툰 먹선 UI 전면 개편 · 동료 전원 4모션 + 2차 물리 + 전용 무기 스미어 · 친선 대련 초극한 단일 고정 + HP 0 항복 승리 · v5.0.1/v5.0:  🎨 카툰 먹선 마스터 리빌드 — 주인공 전용 벡터 SD 치비(은발·붉은 머플러·시안 눈매·위상검·금빛 점선 등급 링) · 동료·NPC 전원 벡터 먹선 치비 통일([S] 검희 세레나 기준선) · 2단 셀 음영·림 하이라이트·입체 접촉 그림자·표정(깜빡임/공격/피격) · 바이옴 안개·빛줄기·빛먼지·랜턴 빛 웅덩이 · 히트스톱 33~50ms·카메라 셰이크·먹선 히트 스파크·crisp 크리티컬 팝업 · 길잡이 말풍선 캐릭터 겹침 제거 (세이브/밸런스 보존) · v4.8.6: 🔄 강제 가로모드(90° 회전 · html.nsh-rot90 · 세로 고정 WebView 대응) · v4.8.5: 실제 이동 변위 기반 전 캐릭터 좌우 반전(facing) 통일(데드존 20px/s·예고/조준 중 타깃 우선·이름표 정방향 유지) + 주인공·동료·몬스터 stride 주파수 실이동 속도 비례 칼동기화(체감 2배 이상 경쾌) · v4.7.0: 🔮 봉인 해제·🆘 포위 구출 리밸런스(DPS 비례 수정 HP · 수호자 파동 · 반동 파동 · 재생 · 다중 웨이브 · 포박 압박 게이지 · 20초 재도전 쿨타임) + 소환 쿨타임(보스 재도전·제단·구출 재소환 무한 방지 · 45초 저장 쿨타임) · v4.6.0: ⚔️ 친선 대련 리밸런스 — 난이도 3단계(보통·격전·극한) · 플레이어 화력 비례 스케일 · 전술 대응(선회·거리 좁히기·간파 가드→반격·후딜 간파 찬스·연격) · 45% 이하 2페이즈(집념) · 승리 보상 · v4.5.5: 대화창 액션 버튼 반폭(50%)·우측 배치('나중에'는 항상 우측 절반 — 좌하단 [F] 알약과 좌/우 완전 분리, [F]는 원위치 유지) + 주인공(플레이어) 필드 치비 v4.5.4 파이프라인 1:1 업그레이드(키아트 — 라벤더 롱헤어·골드 고글·골드 별핀·네이비 재킷 아크 블루 네온 파이핑·아크 코어·발광 블래스터) + 전역 버튼 쫀득 클릭 애니(눌림 scale 0.94·글로우 플래시·140ms 탄성 복귀·리플 링) · v4.5.4: 필드 2등신 치비 ↔ 대화창 바스트업 일러스트 1:1 싱크(v450Profile 단일 진실 원천 — 머리색·헤어·안경·의상 색·악세서리·아크 코어 파생 · 카이 박사 긴 청록 머리 + 사각 안경 + 흰 연구 가운 + 아크 블루 코어) · v4.5.3: '나중에' ↔ [F] 대화 관통 완치(body.dlg-open · [F] 알약 숨김 · 전체 화면 터치 차단막 #dlg-backdrop · 닫기 직후 350ms 고스트 탭 가드 · 하단 안전 여백 max(18px, 12px+safe) · 헤더 기어↔제목 알약 분리) · v4.5.2: #toast 초슬림 핫픽스(폭 ≤244px · 높이 ≤40px · 우측 일시정지·나침반·미니맵·위험 배너와 겹침 0) + 동료 영입/대화창 액션 버튼 겹침 100% 완치(세로 분리 gap 10 · 챔퍼드 clip-path 제거 · 본문만 스크롤·하단 버튼 잘림 0) · v4.5.1: 아레나 v4.3.2 Foley 3종 이식(dash·UI 차임·boss 처치) + 실기기 UI 완치 · v4.5.0: 바스트업 초상화 · 유기적 해안선 바이옴 경계 · 타이틀 키아트 · 3카드 레벨업 · 매트 다크 UI
+const VERSION = '5.6.7';   // v5.6.7: 📖 메인 스토리 《네가 없는 세상에서, 다시 너와》 — 프롤로그(아크 초원 첫 만남) · RANK 1~5 · ACT 3~5 전환 컷씬 + RANK 100 ACT 6 진실 공개 · ACT 7 남은 생명(공명 핵 결속) + ACT 8 생존 4인 지원 버프 / 전사자 유품 1회성 약화 지원 분기 + 루미나 빛 희미화 + ACT 9 소멸 + EPILOGUE TRUE END 《네가 없는 세상에서, 다시 너와》 + 스토리 컷씬 갤러리(설정) + 진엔딩 영구 기록 · 보스 직전 자유 탐험 복귀 + 7막 2049 컷씬은 '오프닝 티저'로 보존   // v5.6.6: 💬 리얼 3~4턴 핑퐁 동료 대화(V566_CONVO · 66세트 · 타이핑 ··· · 20세트 중복 방지 · 말풍선 겹침 0) + 🧙 떠돌이 상인 순간이동 0 · 잡히는 종종걸음 도망(플레이어 속도 58.5%) · 잡히면 20초 거래 고정 · 대련장 방/컷씬/보스전 등장 금지 + 🎬 7막 영화급 오프닝 컷씬(V566_INTRO · SKIP ▸ · 설정 다시 보기) + 🃏 고대 제단 3열 대칭 다크 옵시디언 유물 카드(커스텀 SVG) + ✨ 신규 고유 동료 500명(ex_ally_001~500) · 신규 고유 적 500종(ex_enemy_001~500)   // v5.6.5: x   // v5.6.5: 🔒 조이스틱 위로 이동 시 브라우저 메뉴/시트·오버스크롤 차단(터치 전파 preventDefault + 조이스틱 활성 중 UI 잠금 + rot90 조이스틱 실제 가장자리 안전 여백)   // v5.6.4: ⚔️ 대련장 실시간 1:1 비살상 대련 + 전용 대형 대련장 방(즉시 XP 버튼(spar_now) 폐지 · 링 위에서 실제로 싸운 시간만큼만 XP·유대 적립 · 엄격한 1:1 단일 매치(대련 중 새 시작 차단) · calcSparPower 전투력 비율 XP 배율 · 전투력 상한 감쇠(역전 방지) · 소요시간 12+combatLv×4 · 비살상 HP 바닥 10% · 대강당에서 분리된 1320×900 대련장 방(페이드 입장/복귀 · 백그라운드 타이머)) // v5.6.3: ⚔️ 친선 대련 🔥 초극한 단일 고정(난이도 선택 버튼 UI·패널 완전 제거 · 기존 세이브의 어떤 duelDiff 값이 남아 있어도 항상 'super'로 동작 · tt 20·dmgPct 22.5%·sp 284·cd 0.66·tele 0.84·guardCd 0.68·dodge 1.28·chain 0.62) // v5.6.2: 🏰 기지 간지 리디자인(오픈월드 시타델 성채 외곽+광장+성문 아치 · 실내 대강당: 석조 타일·장미 창·빛줄기·긴 식탁·시설 4곳 아트 전면 교체 · 정적 아트 오프스크린 캐시) + 겹침 정리(기지 Lv 배지→성문 아치 상단 / 퀘스트 토스트→상단 안전 칩 / 출입문 안내→문 앞에서만) + 전 모달 선택지 잘림 0·화자/초상화 매핑(떠돌이 상인 등)·딤 보강 + 출전/대기 동료 분리 + NPC 간격 120px·최근접 우선 + ⚔️ 친선 대련 4단계 복원·리밸런스 // v5.6.1: 🔧 터치 고스트 클릭 완치(상호작용 [F] 알약 click 기반 통일 + 전역 모달 열림 400ms 가드 + 백드롭 pointerdown·click 이중 조건) + 컷인 서브 텍스트 사선 띠 안 정렬·이모지 SVG + 보스 타이틀 컷 중앙 딤 + v5.6: 🏰 거대 성(시타델 요새) 기지 확장 + 살아있는 동료단(수다·장난·식탁·모닥불·꿈 말풍선) + [A] 모모 + 단짝(호칭·선물·복수 출격·원수·유품·추모) + DAY N·HH:MM 고정 시계·아르케 간섭 + 컷인 사선 배너 글자 회전·정중앙 정렬 수정 + 파티 호흡 피버 + 보스 카운터 그로기 + 빈사 호위 + 7% 극적 각성(✦ 각성 배지) + 보스 50% 변신/부위 파괴/쌍둥이(10%)/0.8초 타이틀 컷/유물/바이옴 정화 + 미믹 + 무리 진형/빈사 도망/밤 흉포화 + 무기 3단계 진화 + 랜덤 날씨 + 떠돌이 상인 + 부탁 게시판 + 비밀 지하실 + 낚시/채집 + 우편함/기념 벽 + v5.5: 🖋 카툰 먹선 다크 매트 버튼·스킬·기본공격 아이콘 리디자인(전용 인라인 SVG · 기본 이모지 0 · #161a24/#1e2433 플랫 슬레이트 · #111 먹선 · 하단 입체 림) + 기본공격 먹선 스미어·칼날 잔상·히트스톱 강화 + 모바일/터치 [F] PC 키 표기 제거 + 중복 영입 NPC '요정 루미나' 제거(길잡이 요정 1명만) + 파이널 엔딩 3 「네오 서울의 새벽」 직전 대사 잔상 제거 + 합동 공격 14s→40s · 구출 16s→100s+동료별 쿨 · v5.4: 🏠 독립 기지 구역(허브) ↔ 오픈월드 전환(정문 포털·출구) + 시설 4곳(⚔️ 대련장·🏥 의무실·🔨 장비 제작소·🎯 훈련장) + 동료 집단 시스템 9종(자율 대련/훈련/휴식/산책 · 전투 Lv · 전우애 💞 · 라이벌 · 합동 공격 · 구출 · 탐험 · 승리 세리머니 · 성격 변화) · saved.v54 기본값 병합(기존 v8 필드 무손상) · v5.3: 🏰 독립 보스 성채/아레나 바이옴(오픈월드 거대 성채 파사드 + 독립 관문 아치 → 페이드·성문 연출 → 전용 성채 아레나 입장, 테마별 바닥·성벽·기둥·왕좌 배경, 보스 강림 → 격파/퇴각/패배 시 관문 앞 귀환) · 보스전 상단 HUD 세로 여백 분리(보스명/PHASE/체력바/전술 안내문) · 설정 화면 방향 토글 '가로 고정/자동 회전' 최상단 · 타이틀 버튼 글자 확대·안내문 12px · 5인 동료 체력바 가장자리 클램핑·보스 HUD 회피 · 요정 눈깜빡임 · v5.2: 🏰 타이틀 리디자인(배경 일러스트 + 우측 사선 금테 4버튼 · 처음부터 확인 모달) · 🔄 설정 탭 가로 모드 토글(html.nsh-rot90 ↔ 일반 화면, 별도 키 nsh_force_landscape) · 🏯 RANK N 보스 컨셉 전용 랜드마크 성소 바이옴(관문 아치 통과 진입 시 보스 등장 · 격파 시 RANK N+1 성소 활성화 · 미니맵 방향 마커) · 🖋 몬스터/보스 먹선 SD 마감 + 크기 위계(일반<정예<미니보스<보스) · ⏳ 자이로 크로노스 전용 시계 태엽 후광 · v5.1: 💚 동료 체력바 선명화(먹선 40×6px · 3px 간격 · 피격 잔상) · 한국어 받침 자동 조사(v501Josa) · 영입 대화창/7탭 카툰 먹선 UI 전면 개편 · 동료 전원 4모션 + 2차 물리 + 전용 무기 스미어 · 친선 대련 초극한 단일 고정 + HP 0 항복 승리 · v5.0.1/v5.0:  🎨 카툰 먹선 마스터 리빌드 — 주인공 전용 벡터 SD 치비(은발·붉은 머플러·시안 눈매·위상검·금빛 점선 등급 링) · 동료·NPC 전원 벡터 먹선 치비 통일([S] 검희 세레나 기준선) · 2단 셀 음영·림 하이라이트·입체 접촉 그림자·표정(깜빡임/공격/피격) · 바이옴 안개·빛줄기·빛먼지·랜턴 빛 웅덩이 · 히트스톱 33~50ms·카메라 셰이크·먹선 히트 스파크·crisp 크리티컬 팝업 · 길잡이 말풍선 캐릭터 겹침 제거 (세이브/밸런스 보존) · v4.8.6: 🔄 강제 가로모드(90° 회전 · html.nsh-rot90 · 세로 고정 WebView 대응) · v4.8.5: 실제 이동 변위 기반 전 캐릭터 좌우 반전(facing) 통일(데드존 20px/s·예고/조준 중 타깃 우선·이름표 정방향 유지) + 주인공·동료·몬스터 stride 주파수 실이동 속도 비례 칼동기화(체감 2배 이상 경쾌) · v4.7.0: 🔮 봉인 해제·🆘 포위 구출 리밸런스(DPS 비례 수정 HP · 수호자 파동 · 반동 파동 · 재생 · 다중 웨이브 · 포박 압박 게이지 · 20초 재도전 쿨타임) + 소환 쿨타임(보스 재도전·제단·구출 재소환 무한 방지 · 45초 저장 쿨타임) · v4.6.0: ⚔️ 친선 대련 리밸런스 — 난이도 3단계(보통·격전·극한) · 플레이어 화력 비례 스케일 · 전술 대응(선회·거리 좁히기·간파 가드→반격·후딜 간파 찬스·연격) · 45% 이하 2페이즈(집념) · 승리 보상 · v4.5.5: 대화창 액션 버튼 반폭(50%)·우측 배치('나중에'는 항상 우측 절반 — 좌하단 [F] 알약과 좌/우 완전 분리, [F]는 원위치 유지) + 주인공(플레이어) 필드 치비 v4.5.4 파이프라인 1:1 업그레이드(키아트 — 라벤더 롱헤어·골드 고글·골드 별핀·네이비 재킷 아크 블루 네온 파이핑·아크 코어·발광 블래스터) + 전역 버튼 쫀득 클릭 애니(눌림 scale 0.94·글로우 플래시·140ms 탄성 복귀·리플 링) · v4.5.4: 필드 2등신 치비 ↔ 대화창 바스트업 일러스트 1:1 싱크(v450Profile 단일 진실 원천 — 머리색·헤어·안경·의상 색·악세서리·아크 코어 파생 · 카이 박사 긴 청록 머리 + 사각 안경 + 흰 연구 가운 + 아크 블루 코어) · v4.5.3: '나중에' ↔ [F] 대화 관통 완치(body.dlg-open · [F] 알약 숨김 · 전체 화면 터치 차단막 #dlg-backdrop · 닫기 직후 350ms 고스트 탭 가드 · 하단 안전 여백 max(18px, 12px+safe) · 헤더 기어↔제목 알약 분리) · v4.5.2: #toast 초슬림 핫픽스(폭 ≤244px · 높이 ≤40px · 우측 일시정지·나침반·미니맵·위험 배너와 겹침 0) + 동료 영입/대화창 액션 버튼 겹침 100% 완치(세로 분리 gap 10 · 챔퍼드 clip-path 제거 · 본문만 스크롤·하단 버튼 잘림 0) · v4.5.1: 아레나 v4.3.2 Foley 3종 이식(dash·UI 차임·boss 처치) + 실기기 UI 완치 · v4.5.0: 바스트업 초상화 · 유기적 해안선 바이옴 경계 · 타이틀 키아트 · 3카드 레벨업 · 매트 다크 UI
 const SAVE_KEY_V8 = 'neo_seoul_openworld_v8';
 const SAVE_KEY_V7 = 'neo_seoul_openworld_v7';
 const SAVE_KEY_V8_BACKUP = 'neo_seoul_openworld_v8_backup';
@@ -5881,6 +5881,7 @@ function defaultSave() {
     synergies: [],
     visitedBiomes: ['arc'], zoneBossDone: ['arc'], visitedChunks: visited, openedChests: [], claimedEvents: [], continents: [],
     openingShown: false, npcBond: {}, allies: [], deadAllies: [], dynamicNpcs: [], customAllies: {}, dynamicBosses: {}, pendingBoss: null,
+    v567: { seen: {}, truth: false, trueEnd: false, trueEndAt: 0, legacy: {}, supporters: {}, legacyUsed: {}, act8: {} },
     bossRespawnAtKill: 0,
     lastPos: null,
     checkpoints: [{ id: 'arc', name: '🌿 아크 푸른 초원', x: 1200, y: 1200 }],
@@ -6030,6 +6031,7 @@ function normalizeV8(raw) {
   d.version = 9;
   d.v3 = normalizeV3(r.v3);
   d.v54 = _obj(r.v54);   /* v5.5: saved.v54(기지·동료·연계기 sparPairs/comboSeen) 리로드 시에도 보존 — 기본값은 v54Data()가 병합, v8 필드 무손상 */
+  d.v567 = _obj(r.v567);   /* v5.6.7: 메인 스토리 진행·컷씬 감상 기록 */
   /* v8 → v9 마이그레이션: 기존 보유 동료를 필드 파티에 반영 (v5.1: 최초 1회만 — 사용자가 뺀 파티를 다시 채우지 않는다) */
   if (!d.v3._partyInit) {
     if ((!d.v3.party || !d.v3.party.length) && d.allies.length) d.v3.party = d.allies.slice(0, d.v3.partyLimit || 4);
@@ -39846,6 +39848,2266 @@ window.__V566 = {
 
 })();
 /* ═══ V566-ADDON-END ═══ */
+
+/* ═══ V567-ADDON-START ═══ */
+(function () {
+'use strict';
+/* ══════════════════════════════════════════════════════════════════
+ * v5.6.7 — 📖 메인 스토리 《네가 없는 세상에서, 다시 너와》 (V567)
+ *   A. 스토리 상태 · 컷씬 엔진(V567_CUT) · 갤러리
+ *   · 스포일러 가드: RANK 100 이전에는 루미나의 정체/시한부를 절대 암시하지 않는다.
+ *   · 모든 컷씬은 SKIP ▸ · 타자기 자막(최대 2줄) · 2.39:1 레터박스 · WebAudio 피아노/드론/심장박동(음소거 존중)
+ * ══════════════════════════════════════════════════════════════════ */
+var V567_VERSION = '5.6.7';
+var V567_SCENE_IDS = ['prologue', 'rank1_chrono', 'rank2_seraph', 'rank3_nocturne', 'rank4_spider', 'rank5_reddragon',
+  'act3_records', 'act4_defense', 'act5_final_record', 'act5_sanctuary', 'act6_truth', 'act7_remaining',
+  'act8_final_phase', 'act8_finale', 'act9_farewell', 'epilogue'];
+var V567_CORE = ['kai', 'serena', 'verna', 'pico'];
+var V567_CORE_KO = { kai: '카이', serena: '세레나', verna: '베르나', pico: '피코' };
+
+/* 갤러리 메타 — seen 이전에는 제목/내용을 절대 노출하지 않는다(잠긴 장면 = '???') */
+var V567_META = {
+  prologue:        { chapter: 'PROLOGUE', title: '프롤로그 · 아크 초원에서', sub: '첫 만남' },
+  rank1_chrono:    { chapter: 'RANK 1',   title: 'RANK 1 · 자이로 크로노스', sub: '침식의 시작' },
+  rank2_seraph:    { chapter: 'RANK 2',   title: 'RANK 2 · 만화경 세라프 0호', sub: '공간 침식' },
+  rank3_nocturne:  { chapter: 'RANK 3',   title: 'RANK 3 · 공허 지휘자 녹턴', sub: '생명 에너지의 정체' },
+  rank4_spider:    { chapter: 'RANK 4',   title: 'RANK 4 · 거미', sub: '조금 큰 거미' },
+  rank5_reddragon: { chapter: 'RANK 5',   title: 'RANK 5 · 레드 드래곤', sub: '둘의 호흡' },
+  act3_records:    { chapter: 'ACT 3',    title: 'ACT 3 · 고대 문명의 기록', sub: '봉인의 흔적' },
+  act4_defense:    { chapter: 'ACT 4',    title: 'ACT 4 · 성역 방어전', sub: '번지는 균열' },
+  act5_final_record:{ chapter: 'ACT 5',   title: 'ACT 5 · 과거의 봉인', sub: '마지막 기록' },
+  act5_sanctuary:  { chapter: 'ACT 5',    title: 'ACT 5 · 최종 진입 전, 성역', sub: '평범한 대화' },
+  act6_truth:      { chapter: 'ACT 6',    title: 'ACT 6 · 진실의 공개', sub: '아르케 보이드의 핵' },
+  act7_remaining:  { chapter: 'ACT 7',    title: 'ACT 7 · 남은 생명', sub: '공명 핵 결속' },
+  act8_final_phase:{ chapter: 'ACT 8',    title: 'ACT 8 · 마지막 페이즈', sub: '마지막 공격' },
+  act8_finale:     { chapter: 'ACT 8',    title: 'ACT 8 · 핵 파괴', sub: '세계의 구원' },
+  act9_farewell:   { chapter: 'ACT 9',    title: 'ACT 9 · 다시 혼자가 된 사람', sub: '그리고 처음으로 우는' },
+  epilogue:        { chapter: 'EPILOGUE', title: 'EPILOGUE · 모험은 계속된다', sub: 'TRUE END' }
+};
+
+var V567_CAST = {
+  narr:   { name: '', img: '', col: '#e7e5e4' },
+  hero:   { name: '주인공', img: 'assets/portrait_hero.png', col: '#a5d8ff' },
+  lumina: { name: '루미나', img: 'assets/portrait_lumina.webp', col: '#fde68a' },
+  kai:    { name: '카이', img: 'assets/portrait_kai.webp', col: '#38bdf8' },
+  serena: { name: '세레나', img: 'assets/portrait_serena.webp', col: '#c084fc' },
+  verna:  { name: '베르나', img: 'assets/portrait_verna.webp', col: '#fbbf24' },
+  pico:   { name: '피코', img: 'assets/portrait_pico.webp', col: '#34d399' },
+  mika:   { name: '미카', img: '', col: '#f9a8d4' }
+};
+
+/* 공명 핵 결속 — 전사한 핵심 4인이 남긴 유품(기록물)과 1회성 약화 지원 */
+var V567_LEGACY = {
+  kai:    { item: '카이의 연구 노트', icon: '📓', short: '방어막 약화', desc: '핵의 방어막을 걷어 내는 분석 기록 — 1회성 방어막 약화' },
+  serena: { item: '세레나의 남겨진 검', icon: '🗡️', short: '외부 군단 차단', desc: '남겨진 검이 마지막으로 울린다 — 1회성 외부 군단 차단' },
+  verna:  { item: '베르나의 해독본', icon: '📜', short: '패턴 분석 안내', desc: '해독본의 여백에 적힌 마지막 분석 — 1회성 패턴 안내' },
+  pico:   { item: '피코의 미완성 시약', icon: '🧪', short: '회복 지원', desc: '완성 직전 멈춘 시약 — 1회성 회복 지원' }
+};
+
+/* ── 상태 헬퍼 (saved.v567) ────────────────────────────────────────── */
+function v567S() {
+  if (typeof saved === 'undefined' || !saved) return null;
+  if (!saved.v567 || typeof saved.v567 !== 'object') saved.v567 = {};
+  var s = saved.v567;
+  if (!s.seen || typeof s.seen !== 'object') s.seen = {};
+  if (!s.legacy || typeof s.legacy !== 'object') s.legacy = {};
+  if (!s.supporters || typeof s.supporters !== 'object') s.supporters = {};
+  if (!s.legacyUsed || typeof s.legacyUsed !== 'object') s.legacyUsed = {};
+  if (typeof s.truth !== 'boolean') s.truth = false;
+  if (typeof s.trueEnd !== 'boolean') s.trueEnd = false;
+  if (typeof s.trueEndAt !== 'number') s.trueEndAt = 0;
+  return s;
+}
+function v567Seen(id) { var s = v567S(); return !!(s && s.seen[id]); }
+function v567MarkSeen(id) {
+  var s = v567S(); if (!s) return;
+  if (!s.seen[id]) { s.seen[id] = Date.now(); try { markDirty(); } catch (e) {} }
+}
+function v567Core(id) {
+  if (typeof saved === 'undefined' || !saved) return 'absent';
+  if (Array.isArray(saved.allies) && saved.allies.indexOf(id) >= 0) return 'alive';
+  try {
+    if (Array.isArray(saved.deadAllies) && saved.deadAllies.indexOf(id) >= 0) return 'fallen';
+    var v = (typeof v56D === 'function') ? v56D() : null;
+    if (v && v.flags && v.flags.fallen && v.flags.fallen[id] && v.flags.fallen[id].dead) return 'fallen';
+  } catch (e) {}
+  return 'absent';
+}
+function v567AliveList() { var o = []; for (var i = 0; i < V567_CORE.length; i++) if (v567Core(V567_CORE[i]) === 'alive') o.push(V567_CORE[i]); return o; }
+function v567FallenList() { var o = []; for (var i = 0; i < V567_CORE.length; i++) if (v567Core(V567_CORE[i]) === 'fallen') o.push(V567_CORE[i]); return o; }
+function v567SeenCount() { var s = v567S(), n = 0; if (!s) return 0; for (var i = 0; i < V567_SCENE_IDS.length; i++) if (s.seen[V567_SCENE_IDS[i]]) n++; return n; }
+
+/* ══════════════════════════════════════════════════════════════════
+ * 컷씬 엔진 V567_CUT
+ * ══════════════════════════════════════════════════════════════════ */
+var V567_CUT = {
+  active: false, t: 0, dur: 0, sceneId: '', plan: null, idx: -99, typeSkip: -1,
+  raf: 0, lastNow: 0, audio: null, img: {}, el: null, cv: null, g: null, dpr: 1, w: 0, h: 0, bar: 0,
+  onEnd: null, from: 'story', replay: false, skipped: false,
+  stats: { plays: 0, skipped: 0, finished: 0 }, history: []
+};
+window.__V567_CUT = V567_CUT;
+var V567_SEQ = { ids: [], i: 0, onEnd: null, from: 'story', replay: false, busy: false };
+var V567_PENDING = [];
+var V567_FINAL = { pending: false, finalizing: false };
+var V567 = { _v54EndSuppress: false, act8: null, lastToast: '' };
+
+/* ── 타임라인 준비 ─────────────────────────────────────────────────── */
+function v567LineDur(txt) { return Math.max(2.0, Math.min(6.2, 1.3 + String(txt).length * 0.088)); }
+function v567Prepare(id) {
+  var def = (typeof V567_SCENES !== 'undefined') ? V567_SCENES[id] : null;
+  if (!def) return null;
+  var beats = [], lines = [], cursor = 0;
+  for (var bi = 0; bi < def.beats.length; bi++) {
+    var b = def.beats[bi] || {};
+    var bt0 = cursor, ls = [];
+    var arr = b.lines || [];
+    for (var li = 0; li < arr.length; li++) {
+      var ln = arr[li]; if (!ln) continue;
+      var who = ln[0], txt = ln[1];
+      if (typeof txt === 'function') { try { txt = txt(); } catch (e) { txt = ''; } }
+      if (txt === null || txt === undefined || txt === '') continue;
+      txt = String(txt);
+      var dur = v567LineDur(txt);
+      var item = { who: who, text: txt, t0: cursor, t1: cursor + dur, bi: bi, i: lines.length };
+      ls.push(item); lines.push(item);
+      cursor += dur + 0.28;
+    }
+    var hold = Number(b.hold) || 0;
+    if (hold > 0) cursor += hold;
+    var minDur = (b.min !== undefined) ? Number(b.min) : 2.2;
+    if (cursor - bt0 < minDur) cursor = bt0 + minDur;
+    cursor += 0.3;
+    beats.push({ i: bi, bg: b.bg || 'black', opt: b.opt || '', t0: bt0, t1: cursor, lines: ls });
+  }
+  var dur = cursor + 0.85;
+  return { id: id, def: def, beats: beats, lines: lines, dur: dur };
+}
+function v567LineAt(plan, t) {
+  var L = plan.lines;
+  for (var i = 0; i < L.length; i++) if (t >= L[i].t0 && t < L[i].t1) return i;
+  return -1;
+}
+function v567BeatIdxAt(plan, t) {
+  var B = plan.beats;
+  for (var i = 0; i < B.length; i++) if (t >= B[i].t0 && t < B[i].t1) return i;
+  return B.length - 1;
+}
+
+/* ── CSS ───────────────────────────────────────────────────────────── */
+function v567EnsureCss() {
+  if (document.getElementById('v567-css')) return;
+  try {
+    var st = document.createElement('style'); st.id = 'v567-css';
+    st.textContent = ''
+      + '#v567-cut{position:fixed;inset:0;z-index:97;display:none;background:#02040a;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;cursor:pointer;font-family:Pretendard,Jua,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--v567w:1280px;--bar:0px}'
+      + '#v567-cut.on{display:block}'
+      + '#v567-cut canvas{position:absolute;inset:0;width:100%;height:100%;display:block}'
+      + '#v567-cut .v567-bar{position:absolute;left:0;right:0;height:var(--bar,0px);background:#000;pointer-events:none;z-index:3;transition:height .7s cubic-bezier(.2,.8,.2,1)}'
+      + '#v567-cut .v567-bar.top{top:0;border-bottom:1px solid rgba(253,224,71,.09)}'
+      + '#v567-cut .v567-bar.bot{bottom:0;border-top:1px solid rgba(253,224,71,.09)}'
+      + '#v567-cut.v567-open .v567-bar{height:0}'
+      + '#v567-cut .v567-vig{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 46%, rgba(0,0,0,.56) 100%)}'
+      + '#v567-cut .v567-act{position:absolute;left:calc(env(safe-area-inset-left,0px) + 18px);top:calc(env(safe-area-inset-top,0px) + 12px);z-index:6;font-family:Jua,Pretendard,sans-serif;font-weight:900;font-size:calc(var(--v567w) * .0118);letter-spacing:2.6px;color:rgba(253,224,71,.80);text-shadow:0 1px 4px #000;pointer-events:none;white-space:nowrap}'
+      + '#v567-cut .v567-skip{position:absolute;top:calc(env(safe-area-inset-top,0px) + 9px);right:calc(env(safe-area-inset-right,0px) + 14px);z-index:8;padding:6px 13px 6px 15px;border-radius:999px;border:1px solid rgba(253,224,71,.55);background:rgba(8,10,18,.62);color:#fde68a;font-family:Jua,Pretendard,sans-serif;font-weight:900;font-size:calc(var(--v567w) * .0106);letter-spacing:1.4px;cursor:pointer;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(3px);transition:background .15s,transform .12s;min-height:30px;line-height:1.1}'
+      + '#v567-cut .v567-skip:active{transform:scale(.94);background:rgba(253,224,71,.22)}'
+      + '#v567-cut .v567-dlg{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--bar) * .42 + var(--v567w) * .013);width:88%;display:flex;flex-direction:column;align-items:center;gap:calc(var(--v567w) * .0045);z-index:5;pointer-events:none;opacity:0;transition:opacity .28s ease}'
+      + '#v567-cut .v567-dlg.on{opacity:1}'
+      + '#v567-cut .v567-spk{font-family:Jua,Pretendard,sans-serif;font-weight:900;font-size:calc(var(--v567w) * .0122);letter-spacing:1.8px;text-shadow:0 1px 6px rgba(0,0,0,.95);opacity:.96;line-height:1.1;min-height:.1em}'
+      + '#v567-cut .v567-dlg.narr .v567-spk{display:none}'
+      + '#v567-cut .v567-sub{width:100%;text-align:center;font-weight:800;color:#f6f1e4;letter-spacing:-.1px;line-height:1.38;'
+      + 'font-size:clamp(12px, calc(var(--v567w) * .0158), 30px);text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.98);'
+      + 'word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}'
+      + '#v567-cut .v567-dlg.narr .v567-sub{color:#efe9dc;font-weight:700}'
+      + '#v567-cut .v567-sub .v567-cur{display:inline-block;width:.42em;height:.95em;margin-left:2px;background:#fde68a;opacity:0;vertical-align:-2px}'
+      + '#v567-cut .v567-sub.typing .v567-cur{opacity:.9;animation:v567blink .5s steps(2) infinite}'
+      + '@keyframes v567blink{50%{opacity:0}}'
+      + '#v567-cut .v567-por{position:absolute;right:calc(env(safe-area-inset-right,0px) + var(--v567w) * .03);top:50%;transform:translateY(-66%);width:calc(var(--v567w) * .076);height:calc(var(--v567w) * .076);max-width:110px;max-height:110px;min-width:44px;min-height:44px;border-radius:50%;overflow:hidden;border:2px solid rgba(253,224,71,.50);background:rgba(10,14,26,.82);box-shadow:0 0 22px rgba(0,0,0,.72), inset 0 0 12px rgba(0,0,0,.6);z-index:5;opacity:0;transition:opacity .28s ease;pointer-events:none}'
+      + '#v567-cut .v567-por.on{opacity:1}'
+      + '#v567-cut .v567-por img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}'
+      + '#v567-cut .v567-fade{position:absolute;inset:0;z-index:7;background:#02040a;opacity:0;pointer-events:none;transition:opacity .6s ease}'
+      + '#v567-cut.v567-out .v567-fade{opacity:1}'
+      + 'body.v567-cut-on #toast,body.v567-cut-on #toast *,body.v567-cut-on #dbox,body.v567-cut-on #v566-intro{display:none!important}'
+      /* 갤러리 */
+      + '#v567-gal{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;background:rgba(4,6,12,.88);backdrop-filter:blur(3px);font-family:Pretendard,Jua,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--gw:min(920px,92vw);--gh:min(600px,88vh)}'
+      + '#v567-gal.on{display:flex}'
+      + '#v567-gal .v567g-box{width:var(--gw);max-height:var(--gh);display:flex;flex-direction:column;border-radius:14px;border:1px solid rgba(253,224,71,.32);background:linear-gradient(170deg,#111624 0%,#0a0e18 70%,#070a12 100%);box-shadow:0 18px 50px rgba(0,0,0,.7);overflow:hidden}'
+      + '#v567-gal .v567g-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid rgba(253,224,71,.16)}'
+      + '#v567-gal .v567g-title{font-family:Jua,Pretendard,sans-serif;font-weight:900;font-size:clamp(14px,2.6vh,21px);color:#fde68a;letter-spacing:.4px}'
+      + '#v567-gal .v567g-title small{font-family:Pretendard,sans-serif;font-weight:700;font-size:.62em;color:#94a3b8;margin-left:6px;letter-spacing:.2px}'
+      + '#v567-gal .v567g-close{min-height:32px;padding:5px 13px;border-radius:999px;border:1px solid rgba(253,224,71,.5);background:rgba(15,20,32,.8);color:#fde68a;font-weight:900;font-size:12px;cursor:pointer}'
+      + '#v567-gal .v567g-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:10px 12px 12px;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch}'
+      + '#v567-gal .v567g-item{display:flex;align-items:center;gap:8px;min-width:0;padding:7px 9px;border-radius:9px;border:1px solid rgba(148,163,184,.20);background:rgba(18,24,38,.66);text-align:left;color:#e2e8f0;font-weight:800;font-size:clamp(10.5px,1.9vh,13px);cursor:pointer;line-height:1.25}'
+      + '#v567-gal .v567g-item.seen{border-color:rgba(253,224,71,.34);background:rgba(30,28,20,.6)}'
+      + '#v567-gal .v567g-item.locked{opacity:.55;cursor:default;color:#94a3b8}'
+      + '#v567-gal .v567g-ch{flex:0 0 auto;font-family:Jua,Pretendard,sans-serif;font-size:.86em;color:#fde68a;letter-spacing:.6px;opacity:.9;min-width:4.2em}'
+      + '#v567-gal .v567g-item.locked .v567g-ch{color:#64748b}'
+      + '#v567-gal .v567g-nm{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+      + '#v567-gal .v567g-go{flex:0 0 auto;color:#fde68a;font-size:.86em}'
+      + '#v567-gal .v567g-foot{padding:6px 14px 9px;font-size:11px;color:#7c8aa0;font-weight:700;border-top:1px solid rgba(148,163,184,.12)}';
+    (document.head || document.documentElement).appendChild(st);
+  } catch (e) {}
+}
+
+/* ── 이미지 · 오디오 ───────────────────────────────────────────────── */
+function v567LoadImg(key, src) {
+  try {
+    if (V567_CUT.img[key]) return V567_CUT.img[key];
+    var im = new Image(); im.onload = function () { im._ok = true; }; im.onerror = function () { im._ok = false; };
+    im.src = src; V567_CUT.img[key] = im; return im;
+  } catch (e) { return null; }
+}
+var V567_SCALES = {
+  bright: [261.63, 329.63, 392.0, 440.0, 523.25, 659.25, 783.99],
+  calm:   [220.0, 261.63, 329.63, 392.0, 440.0, 523.25],
+  somber: [174.61, 207.65, 233.08, 261.63, 311.13, 349.23],
+  tragic: [146.83, 174.61, 220.0, 261.63, 293.66, 329.63],
+  warm:   [196.0, 220.0, 246.94, 293.66, 392.0, 493.88]
+};
+function v567Make(t, freq, vol, dur, type) {
+  try {
+    var a = V567_CUT.audio; if (!a) return;
+    var ac = a.ac;
+    var o = ac.createOscillator(); o.type = type || 'triangle'; o.frequency.setValueAtTime(freq, t);
+    var g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(a.out); o.start(t); o.stop(t + dur + 0.05);
+  } catch (e) {}
+}
+function v567AudioStart(mood) {
+  try {
+    if (typeof saved !== 'undefined' && saved && saved.settings && saved.settings.bgm === false) return null;
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+    var ac = new AC();
+    if (ac.state === 'suspended') { try { ac.resume(); } catch (e0) {} }
+    var out = ac.createGain(); out.gain.value = 0.0; out.connect(ac.destination);
+    try { out.gain.linearRampToValueAtTime(0.5, ac.currentTime + 1.8); } catch (e1) {}
+    /* 저역 드론 (트라직은 낮게) */
+    var base = (mood === 'tragic') ? 45 : (mood === 'somber' ? 50 : (mood === 'bright' || mood === 'warm' ? 58 : 52));
+    var o1 = ac.createOscillator(); o1.type = 'sine'; o1.frequency.value = base;
+    var o2 = ac.createOscillator(); o2.type = 'triangle'; o2.frequency.value = base * 1.5;
+    var dg = ac.createGain(); dg.gain.value = (mood === 'tragic' ? 0.085 : 0.06); o1.connect(dg); o2.connect(dg); dg.connect(out);
+    var lfo = ac.createOscillator(); lfo.frequency.value = 0.11; var lg = ac.createGain(); lg.gain.value = 0.025; lfo.connect(lg); lg.connect(dg.gain);
+    o1.start(); o2.start(); lfo.start();
+    var nodes = [o1, o2, lfo];
+    /* 바람 (부드러운 노이즈) */
+    try {
+      var len = Math.floor(ac.sampleRate * 2); var buf = ac.createBuffer(1, len, ac.sampleRate); var dat = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) dat[i] = Math.random() * 2 - 1;
+      var ns = ac.createBufferSource(); ns.buffer = buf; ns.loop = true;
+      var nf = ac.createBiquadFilter(); nf.type = 'lowpass'; nf.frequency.value = 380; nf.Q.value = 0.6;
+      var ng = ac.createGain(); ng.gain.value = 0.03; ns.connect(nf); nf.connect(ng); ng.connect(out); ns.start(); nodes.push(ns);
+    } catch (e2) {}
+    return { ac: ac, out: out, nodes: nodes, mood: mood || 'calm', scale: V567_SCALES[mood] || V567_SCALES.calm, nextNote: 0.5, noteI: 0, nextBeat: 0.8, beatI: 0 };
+  } catch (e) { return null; }
+}
+function v567AudioStop() {
+  try {
+    var a = V567_CUT.audio; if (!a) { V567_CUT.audio = null; return; }
+    var ac = a.ac;
+    try { a.out.gain.cancelScheduledValues(ac.currentTime); a.out.gain.setTargetAtTime(0.0, ac.currentTime, 0.12); } catch (e) {}
+    var nodes = a.nodes;
+    setTimeout(function () { for (var i = 0; i < nodes.length; i++) { try { nodes[i].stop(); } catch (e1) {} } try { ac.close(); } catch (e2) {} }, 480);
+  } catch (e) {}
+  V567_CUT.audio = null;
+}
+function v567AudioTick(t) {
+  var a = V567_CUT.audio; if (!a) return;
+  try {
+    var ac = a.ac; var now = ac.currentTime; var gap = 0.3;
+    while (a.nextNote <= t + gap) {
+      var sc = a.scale; var idx = (a.noteI * 3 + Math.floor(a.noteI / 4)) % sc.length;
+      var f = sc[idx] * (a.noteI % 7 === 5 ? 2 : 1);
+      var when = now + Math.max(0.02, (a.nextNote - t));
+      var vol = (a.mood === 'tragic') ? 0.075 : 0.065;
+      v567Make(when, f, vol, 2.4, 'triangle');
+      v567Make(when, f * 2, vol * 0.28, 1.3, 'sine');
+      a.noteI++;
+      a.nextNote += (a.mood === 'tragic' ? 1.5 : 1.1) + ((a.noteI % 4 === 3) ? 0.5 : 0);
+    }
+    if (a.mood === 'tragic' || a.mood === 'somber') {
+      while (a.nextBeat <= t + gap) {
+        var wb = now + Math.max(0.02, (a.nextBeat - t));
+        v567Make(wb, 74, 0.16, 0.2, 'sine'); v567Make(wb, 48, 0.11, 0.24, 'sine');
+        v567Make(wb + 0.17, 64, 0.11, 0.18, 'sine'); v567Make(wb + 0.17, 42, 0.07, 0.2, 'sine');
+        a.beatI++; a.nextBeat += (a.mood === 'tragic' ? 1.15 : 1.4);
+      }
+    }
+  } catch (e) {}
+}
+
+/* ── DOM ───────────────────────────────────────────────────────────── */
+function v567EnsureEl() {
+  v567EnsureCss();
+  var c = V567_CUT;
+  var el = document.getElementById('v567-cut');
+  if (el) { c.el = el; c.cv = el.querySelector('canvas'); c.g = c.cv.getContext('2d'); return el; }
+  el = document.createElement('div'); el.id = 'v567-cut';
+  el.innerHTML = '<canvas></canvas>'
+    + '<div class="v567-vig"></div>'
+    + '<div class="v567-bar top"></div><div class="v567-bar bot"></div>'
+    + '<div class="v567-act" id="v567-act"></div>'
+    + '<div class="v567-por" id="v567-por"><img id="v567-porimg" alt=""></div>'
+    + '<div class="v567-dlg" id="v567-dlg"><div class="v567-spk" id="v567-spk"></div><div class="v567-sub" id="v567-sub"><span class="v567-tx"></span><span class="v567-cur"></span></div></div>'
+    + '<button class="v567-skip" id="v567-skip" type="button">SKIP ▸</button>'
+    + '<div class="v567-fade"></div>';
+  document.body.appendChild(el);
+  c.el = el; c.cv = el.querySelector('canvas'); c.g = c.cv.getContext('2d');
+  var sk = el.querySelector('#v567-skip');
+  sk.addEventListener('click', function (ev) {
+    try { ev.stopPropagation(); ev.preventDefault(); } catch (e) {}
+    v567Finish(true);
+  });
+  el.addEventListener('pointerdown', function (ev) {
+    if (!V567_CUT.active) return;
+    try { if (ev.target && ev.target.closest && ev.target.closest('#v567-skip')) return; } catch (e) {}
+    v567TapNext();
+  });
+  return el;
+}
+function v567Resize() {
+  var c = V567_CUT; if (!c.cv || !c.el) return;
+  var w = c.cv.clientWidth || c.el.clientWidth || 800;
+  var h = c.cv.clientHeight || c.el.clientHeight || 450;
+  var dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+  if (c.w !== w || c.h !== h || c.dpr !== dpr) {
+    c.w = w; c.h = h; c.dpr = dpr;
+    c.cv.width = Math.round(w * dpr); c.cv.height = Math.round(h * dpr);
+  }
+  var bar = Math.max(0, (h - w / 2.39) / 2);
+  c.bar = bar;
+  try { c.el.style.setProperty('--v567w', w + 'px'); c.el.style.setProperty('--bar', bar.toFixed(1) + 'px'); } catch (e) {}
+}
+
+/* ── 재생 ──────────────────────────────────────────────────────────── */
+function v567Play(id, opt) {
+  opt = opt || {};
+  var c = V567_CUT;
+  if (c.active) return false;
+  if (!(typeof V567_SCENES !== 'undefined' && V567_SCENES[id])) return false;
+  try { v567EnsureEl(); } catch (e) { return false; }
+  var plan = v567Prepare(id); if (!plan) return false;
+  c.sceneId = id; c.plan = plan; c.dur = plan.dur; c.t = 0; c.idx = -99; c.typeSkip = -1; c.lastNow = 0;
+  c.onEnd = opt.onEnd || null; c.from = opt.from || 'story'; c.replay = !!opt.replay;
+  c.skipped = false; c.active = true; c.stats.plays++;
+  c.history.push({ id: id, at: Date.now(), from: c.from, replay: c.replay });
+  if (c.history.length > 60) c.history.shift();
+  v567MarkSeen(id);
+  c.el.classList.remove('v567-open', 'v567-out');
+  c.el.classList.add('on');
+  try { document.body.classList.add('v567-cut-on'); } catch (e) {}
+  try { c.el.querySelector('#v567-act').textContent = (V567_META[id] && V567_META[id].chapter) || ''; } catch (e2) {}
+  try {
+    var dlg = c.el.querySelector('#v567-dlg'); dlg.classList.remove('on', 'typing', 'narr');
+    var spk = c.el.querySelector('#v567-spk'); spk.textContent = '';
+    var sub = c.el.querySelector('#v567-sub'); sub.querySelector('.v567-tx').textContent = ''; sub.classList.remove('typing');
+    var por = c.el.querySelector('#v567-por'); if (por) por.classList.remove('on');
+  } catch (e3) {}
+  /* 게임 일시정지 (V566_INTRO 와 동일한 방식) */
+  try { if (typeof dialogOpen !== 'undefined') { dialogOpen = true; currentDialog = { title: '📖 스토리 컷씬', required: false, v567: true }; } } catch (e4) {}
+  try { if (document.body && document.body.classList) document.body.classList.remove('dlg-open'); } catch (e5) {}
+  for (var k in V567_CAST) { if (V567_CAST[k] && V567_CAST[k].img) v567LoadImg(k, V567_CAST[k].img); }
+  v567Resize();
+  c.audio = v567AudioStart((plan.def && plan.def.mood) || 'calm');
+  c.raf = requestAnimationFrame(v567Frame);
+  return true;
+}
+function v567Finish(skipped) {
+  var c = V567_CUT; if (!c.active) return;
+  c.active = false;
+  try { cancelAnimationFrame(c.raf); } catch (e) {}
+  v567AudioStop();
+  if (skipped) c.stats.skipped++; else c.stats.finished++;
+  c.skipped = !!skipped;
+  try { c.el.classList.remove('on', 'v567-open', 'v567-out'); } catch (e1) {}
+  try { document.body.classList.remove('v567-cut-on'); } catch (e2) {}
+  try { if (typeof dialogOpen !== 'undefined') { dialogOpen = false; currentDialog = null; } } catch (e3) {}
+  try { if (document.body && document.body.classList) document.body.classList.remove('dlg-open'); } catch (e4) {}
+  try { window.__dlgClosedAt = performance.now(); } catch (e5) {}
+  var cb = c.onEnd; c.onEnd = null;
+  if (cb) { try { cb(c.skipped); } catch (e6) {} }
+  if (!V567_SEQ.busy) { try { if (typeof pumpDialogQueue === 'function') pumpDialogQueue(); } catch (e7) {} }
+}
+function v567TapNext() {
+  var c = V567_CUT; if (!c.active || !c.plan) return;
+  var li = c.idx;
+  if (li >= 0 && c.plan.lines[li]) {
+    var ln = c.plan.lines[li];
+    var shown = c.t - ln.t0;
+    var typeDur = Math.min(1.7, ln.text.length / 24);
+    if (shown < typeDur) { c.typeSkip = li; return; }
+    var next = ln.t1 + 0.3;
+    if (next < c.dur) { c.t = next; c.typeSkip = -1; return; }
+  }
+  v567Finish(false);
+}
+function v567Frame(now) {
+  var c = V567_CUT; if (!c.active) return;
+  if (!c.lastNow) c.lastNow = now;
+  var rdt = Math.min(0.05, Math.max(0, (now - c.lastNow) / 1000)); c.lastNow = now;
+  c.t += rdt;
+  if (c.t >= c.dur) { v567Finish(false); return; }
+  v567Resize();
+  var plan = c.plan;
+  var bi = v567BeatIdxAt(plan, c.t);
+  var beat = plan.beats[bi];
+  var ta = c.t - beat.t0, bd = Math.max(0.001, beat.t1 - beat.t0), ap = Math.max(0, Math.min(1, ta / bd));
+  /* 같은 배경이 연속된 구간(런) 계산 — 페이드 없이 이어지게 */
+  var ri = bi; while (ri > 0 && plan.beats[ri - 1].bg === beat.bg && plan.beats[ri - 1].opt === beat.opt) ri--;
+  var rj = bi; while (rj < plan.beats.length - 1 && plan.beats[rj + 1].bg === beat.bg && plan.beats[rj + 1].opt === beat.opt) rj++;
+  var runT0 = plan.beats[ri].t0, runT1 = plan.beats[rj].t1;
+  var runT = c.t - runT0, runDur = Math.max(0.001, runT1 - runT0), runAp = Math.max(0, Math.min(1, runT / runDur));
+  /* 자막 */
+  var li = v567LineAt(plan, c.t);
+  var dlg = c.el.querySelector('#v567-dlg');
+  var sub = c.el.querySelector('#v567-sub');
+  var spk = c.el.querySelector('#v567-spk');
+  var por = c.el.querySelector('#v567-por');
+  var porImg = c.el.querySelector('#v567-porimg');
+  if (li !== c.idx) {
+    c.idx = li;
+    if (li >= 0) {
+      var ln = plan.lines[li]; var cast = V567_CAST[ln.who] || V567_CAST.narr;
+      dlg.classList.toggle('narr', ln.who === 'narr');
+      spk.textContent = cast.name || '';
+      spk.style.color = cast.col || '#fde68a';
+      sub.querySelector('.v567-tx').textContent = '';
+      sub.classList.remove('typing');
+      dlg.classList.add('on');
+      try { por.classList.remove('on'); } catch (e0) {}
+      if (cast.img) {
+        var im = V567_CUT.img[ln.who] || v567LoadImg(ln.who, cast.img);
+        if (im) { try { porImg.src = im.src; } catch (e1) {} }
+        try { por.style.borderColor = cast.col; por.classList.add('on'); } catch (e2) {}
+      }
+    } else {
+      dlg.classList.remove('on', 'typing');
+      try { por.classList.remove('on'); } catch (e3) {}
+    }
+  }
+  if (li >= 0) {
+    var ln2 = plan.lines[li];
+    var shownT = c.t - ln2.t0;
+    var n = Math.floor(shownT * 24);
+    var typeDur2 = Math.min(1.7, ln2.text.length / 24);
+    if (c.typeSkip === li) n = ln2.text.length;
+    var txEl = sub.querySelector('.v567-tx');
+    var txt = ln2.text.slice(0, Math.max(0, Math.min(ln2.text.length, n)));
+    if (txEl && txEl.textContent !== txt) txEl.textContent = txt;
+    if (shownT < typeDur2 && c.typeSkip !== li) sub.classList.add('typing'); else sub.classList.remove('typing');
+  }
+  /* 레터박스 열림 · 페이드아웃 */
+  if (c.t >= c.dur - 1.15) c.el.classList.add('v567-open');
+  if (c.t >= c.dur - 0.6) c.el.classList.add('v567-out');
+  /* 오디오 */
+  try { v567AudioTick(c.t); } catch (eA) {}
+  /* 그리기 */
+  try { v567Draw(c.g, c.w, c.h, c.t, bi, beat, ta, bd, ap, runT, runDur, runAp, plan); } catch (eD) {}
+  c.raf = requestAnimationFrame(v567Frame);
+}
+
+/* ── 시퀀스 재생 ───────────────────────────────────────────────────── */
+function v567PlaySeq(ids, opt) {
+  opt = opt || {};
+  V567_SEQ = { ids: ids.slice(), i: 0, onEnd: opt.onEnd || null, from: opt.from || 'story', replay: !!opt.replay, busy: true };
+  v567NextInSeq();
+}
+function v567NextInSeq() {
+  var q = V567_SEQ;
+  if (!q.busy) return;
+  if (q.i >= q.ids.length) {
+    q.busy = false;
+    var cb = q.onEnd; q.onEnd = null;
+    if (cb) { try { cb(); } catch (e) {} }
+    try { if (typeof pumpDialogQueue === 'function') pumpDialogQueue(); } catch (e2) {}
+    return;
+  }
+  var id = q.ids[q.i++];
+  var ok = v567Play(id, { from: q.from, replay: q.replay, onEnd: function () { setTimeout(v567NextInSeq, 70); } });
+  if (!ok) setTimeout(v567NextInSeq, 70);
+}
+
+/* ── 대기열 펌프 (pumpDialogQueue 래퍼가 호출) ─────────────────────── */
+function v567Pump() {
+  try {
+    if (typeof dialogOpen !== 'undefined' && dialogOpen) return true;
+    if (V567_CUT.active || V567_SEQ.busy) return true;
+    if (typeof dialogQueue !== 'undefined' && dialogQueue && dialogQueue.length) return false;
+    if (typeof v41PendingEnding !== 'undefined' && v41PendingEnding) { v41PendingEnding = false; v567StartFinalSequence(); return true; }
+    if (V567_FINAL.pending && !V567_FINAL.finalizing) { v567StartFinalSequence(); return true; }
+    if (V567_PENDING.length) {
+      var id = V567_PENDING.shift();
+      if (!V567_SCENES[id]) return v567Pump();
+      v567Play(id, { from: 'story' });
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+function v567QueueScene(id) {
+  if (!id || !V567_SCENES[id]) return;
+  if (v567Seen(id)) return;
+  if (V567_PENDING.indexOf(id) >= 0) return;
+  V567_PENDING.push(id);
+}
+
+/* ── 스토리 갤러리 ─────────────────────────────────────────────────── */
+function v567GalleryEl() {
+  v567EnsureCss();
+  var el = document.getElementById('v567-gal');
+  if (el) return el;
+  el = document.createElement('div'); el.id = 'v567-gal';
+  document.body.appendChild(el);
+  return el;
+}
+function v567OpenGallery() {
+  var el = v567GalleryEl();
+  var seenN = v567SeenCount(), tot = V567_SCENE_IDS.length;
+  var h = '<div class="v567g-box"><div class="v567g-head"><div class="v567g-title">📖 스토리 컷씬 다시 보기 <small>' + seenN + ' / ' + tot + ' 감상</small></div>'
+    + '<button type="button" class="v567g-close" id="v567g-close">닫기</button></div><div class="v567g-grid" id="v567g-grid">';
+  for (var i = 0; i < V567_SCENE_IDS.length; i++) {
+    var id = V567_SCENE_IDS[i]; var m = V567_META[id] || { chapter: '?', title: id }; var seen = v567Seen(id);
+    if (seen) {
+      h += '<button type="button" class="v567g-item seen" data-v567g="' + id + '"><span class="v567g-ch">' + esc(m.chapter) + '</span><span class="v567g-nm">' + esc(m.title) + '</span><span class="v567g-go">▶</span></button>';
+    } else {
+      h += '<div class="v567g-item locked"><span class="v567g-ch">' + esc(m.chapter) + '</span><span class="v567g-nm">??? — 아직 보지 못한 장면</span></div>';
+    }
+  }
+  h += '</div><div class="v567g-foot">감상한 장면은 언제든 다시 볼 수 있습니다 · SKIP ▸ 로 바로 닫을 수 있어요</div></div>';
+  el.innerHTML = h;
+  el.classList.add('on');
+  try { document.body.classList.add('dlg-open'); } catch (e0) {}
+  var cl = el.querySelector('#v567g-close'); if (cl) cl.onclick = function (ev) { try { ev.stopPropagation(); } catch (e) {} v567CloseGallery(); };
+  var items = el.querySelectorAll('[data-v567g]');
+  for (var k = 0; k < items.length; k++) {
+    items[k].onclick = function (ev) {
+      try { ev.stopPropagation(); } catch (e) {}
+      var sid = this.getAttribute('data-v567g');
+      v567CloseGallery(false);
+      v567Play(sid, { from: 'gallery', replay: true, onEnd: function () {
+        try { if (typeof titleOpen !== 'undefined' && titleOpen) v41TitleRender('settings'); } catch (e) {}
+      } });
+    };
+  }
+  var gr = el.querySelector('#v567g-grid');
+  if (gr) gr.addEventListener('wheel', function (ev) { try { gr.scrollTop += ev.deltaY; } catch (e) {} }, { passive: true });
+}
+function v567CloseGallery(restoreFocus) {
+  var el = document.getElementById('v567-gal'); if (!el) return;
+  el.classList.remove('on');
+  try { if (typeof dialogOpen !== 'undefined' && !V567_CUT.active) { dialogOpen = false; currentDialog = null; } } catch (e) {}
+  try { document.body.classList.remove('dlg-open'); } catch (e2) {}
+  try { window.__dlgClosedAt = performance.now(); } catch (e3) {}
+}
+function v567State() {
+  var c = V567_CUT;
+  var line = (c.active && c.plan && c.idx >= 0) ? c.plan.lines[c.idx] : null;
+  var subEl = c.el ? c.el.querySelector('#v567-sub .v567-tx') : null;
+  return {
+    active: c.active, id: c.sceneId, t: Math.round(c.t * 100) / 100, dur: Math.round(c.dur * 100) / 100,
+    line: c.idx, speaker: line ? line.who : '', text: line ? line.text : '', shown: subEl ? subEl.textContent : '',
+    w: c.w, h: c.h, bar: Math.round(c.bar * 10) / 10, stats: JSON.parse(JSON.stringify(c.stats)),
+    seqBusy: V567_SEQ.busy, pending: V567_PENDING.slice(), finalPending: V567_FINAL.pending
+  };
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+ * B. 컷씬 비주얼 — 절차 드로잉 (시네마 2.39:1 · 매트 시네마틱)
+ * ══════════════════════════════════════════════════════════════════ */
+function v567Lin(g, x0, y0, x1, y1, stops) {
+  var gr = g.createLinearGradient(x0, y0, x1, y1);
+  for (var i = 0; i < stops.length; i++) gr.addColorStop(stops[i][0], stops[i][1]);
+  return gr;
+}
+function v567Pseudo(i) { var x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); }
+function v567Ridge(g, w, h, baseY, amp, color, freq, sd) {
+  g.beginPath(); g.moveTo(0, h);
+  for (var x = 0; x <= w; x += w / 20) { var y = baseY - Math.abs(Math.sin(x / w * freq * 3.1 + sd)) * amp - Math.sin(x / w * 11 + sd) * amp * 0.25; g.lineTo(x, y); }
+  g.lineTo(w, h); g.closePath(); g.fillStyle = color; g.fill();
+}
+function v567Hill(g, w, h, baseY, amp, freq, color, ph) {
+  g.beginPath(); g.moveTo(0, h);
+  for (var x = 0; x <= w; x += w / 26) { var y = baseY + Math.sin(x / w * 6.28 * freq + ph) * amp + Math.sin(x / w * 13.1 + ph) * amp * 0.3; g.lineTo(x, y); }
+  g.lineTo(w, h); g.closePath(); g.fillStyle = color; g.fill();
+}
+function v567Gear(g, cx, cy, r, teeth, ang, fill, stroke, lw) {
+  g.save(); g.translate(cx, cy); g.rotate(ang); g.beginPath();
+  for (var i = 0; i < teeth * 2; i++) { var a = i * Math.PI / teeth, rr = (i % 2 === 0) ? r : r * 0.86; var x = Math.cos(a) * rr, y = Math.sin(a) * rr; if (i === 0) g.moveTo(x, y); else g.lineTo(x, y); }
+  g.closePath(); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw || 2; g.stroke(); }
+  g.fillStyle = 'rgba(5,8,18,.85)'; g.beginPath(); g.arc(0, 0, r * 0.5, 0, TAU); g.fill();
+  if (stroke) { g.strokeStyle = stroke; g.lineWidth = (lw || 2) * 0.8; g.stroke(); }
+  g.restore();
+}
+
+function v567SilHero(g, x, yFoot, S, t, face, reaching) {
+  g.save(); g.translate(x, yFoot); g.scale(face, 1);
+  g.fillStyle = '#5e1218';
+  g.beginPath(); g.moveTo(-S * 0.02, -S * 0.62); g.quadraticCurveTo(-S * 0.22 - Math.sin(t * 3.4) * S * 0.04, -S * 0.36, -S * 0.16, -S * 0.02); g.lineTo(S * 0.02, -S * 0.06); g.closePath(); g.fill();
+  g.fillStyle = '#070a10';
+  g.beginPath(); g.moveTo(-S * 0.07, 0); g.lineTo(-S * 0.06, -S * 0.36); g.quadraticCurveTo(-S * 0.05, -S * 0.5, 0, -S * 0.52); g.quadraticCurveTo(S * 0.06, -S * 0.5, S * 0.06, -S * 0.36); g.lineTo(S * 0.07, 0); g.closePath(); g.fill();
+  g.beginPath(); g.arc(0.01 * S, -S * 0.575, S * 0.052, 0, TAU); g.fill();
+  g.fillStyle = '#cbd5e1';
+  g.beginPath(); g.arc(0.005 * S, -S * 0.585, S * 0.056, Math.PI * 0.95, Math.PI * 2.05); g.lineTo(S * 0.06, -S * 0.46); g.lineTo(S * 0.02, -S * 0.55); g.lineTo(-S * 0.015, -S * 0.47); g.lineTo(-S * 0.06, -S * 0.53); g.closePath(); g.fill();
+  g.strokeStyle = '#070a10'; g.lineWidth = S * 0.036; g.lineCap = 'round';
+  if (reaching) {
+    g.beginPath(); g.moveTo(S * 0.03, -S * 0.42); g.lineTo(S * 0.16, -S * 0.5); g.stroke();
+    g.beginPath(); g.moveTo(S * 0.16, -S * 0.5); g.lineTo(S * 0.20, -S * 0.52); g.stroke();
+    g.fillStyle = '#0a0c12'; g.beginPath(); g.arc(S * 0.20, -S * 0.52, S * 0.022, 0, TAU); g.fill();
+  } else {
+    g.beginPath(); g.moveTo(S * 0.04, -S * 0.42); g.lineTo(S * 0.14, -S * 0.30); g.stroke();
+    g.save(); g.strokeStyle = 'rgba(125,211,252,' + (0.75 + 0.2 * Math.sin(t * 6)).toFixed(3) + ')'; g.lineWidth = 2.2;
+    g.beginPath(); g.moveTo(S * 0.14, -S * 0.30); g.lineTo(S * 0.26, -S * 0.64); g.stroke(); g.restore();
+  }
+  g.restore();
+}
+function v567SilMika(g, x, yFoot, S, t, alpha) {
+  g.save(); g.translate(x, yFoot); g.globalAlpha = alpha || 1;
+  g.save(); g.globalCompositeOperation = 'lighter';
+  var rg = g.createRadialGradient(0, -S * 0.45, 4, 0, -S * 0.45, S * 0.5);
+  rg.addColorStop(0, 'rgba(253,224,171,.20)'); rg.addColorStop(1, 'rgba(253,224,171,0)');
+  g.fillStyle = rg; g.beginPath(); g.arc(0, -S * 0.45, S * 0.5, 0, TAU); g.fill(); g.restore();
+  g.fillStyle = '#0a0710';
+  g.beginPath(); g.moveTo(-S * 0.11, 0); g.quadraticCurveTo(-S * 0.08, -S * 0.28, -S * 0.045, -S * 0.44); g.quadraticCurveTo(0, -S * 0.52, S * 0.045, -S * 0.44); g.quadraticCurveTo(S * 0.08, -S * 0.28, S * 0.11, 0); g.closePath(); g.fill();
+  g.beginPath(); g.arc(0, -S * 0.55, S * 0.048, 0, TAU); g.fill();
+  g.fillStyle = 'rgba(226,232,240,.88)';
+  g.beginPath(); g.moveTo(0, -S * 0.60); g.quadraticCurveTo(S * 0.07, -S * 0.58, S * 0.06, -S * 0.44);
+  g.quadraticCurveTo(S * 0.075 + Math.sin(t * 3) * S * 0.012, -S * 0.30, S * 0.05, -S * 0.20);
+  g.lineTo(S * 0.02, -S * 0.40); g.lineTo(-S * 0.04, -S * 0.22);
+  g.quadraticCurveTo(-S * 0.085 - Math.sin(t * 3) * S * 0.012, -S * 0.36, -S * 0.06, -S * 0.47);
+  g.quadraticCurveTo(-S * 0.05, -S * 0.58, 0, -S * 0.60); g.closePath(); g.fill();
+  g.strokeStyle = '#0a0710'; g.lineWidth = S * 0.03; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(S * 0.04, -S * 0.42); g.lineTo(S * 0.15, -S * 0.48); g.stroke();
+  g.restore();
+}
+
+/* ── 1. 아크 초원 ──────────────────────────────────────────────────── */
+function v567FairyGlow(g, x, y, s, t) {
+  g.save(); g.translate(x, y + Math.sin(t * 5.2) * s * 0.06);
+  g.save(); g.globalCompositeOperation = 'lighter';
+  var rg = g.createRadialGradient(0, 0, 1, 0, 0, s * 0.9);
+  rg.addColorStop(0, 'rgba(255,246,200,.95)'); rg.addColorStop(0.28, 'rgba(253,224,120,.45)'); rg.addColorStop(1, 'rgba(253,224,120,0)');
+  g.fillStyle = rg; g.beginPath(); g.arc(0, 0, s * 0.9, 0, TAU); g.fill();
+  /* 날개 (좌우 2쌍) */
+  var flap = 0.55 + 0.45 * Math.abs(Math.sin(t * 9));
+  g.fillStyle = 'rgba(224,242,254,.55)';
+  for (var sd = -1; sd <= 1; sd += 2) {
+    g.save(); g.scale(sd, 1);
+    g.beginPath(); g.ellipse(s * 0.5, -s * 0.28, s * 0.52 * flap, s * 0.24, -0.55, 0, TAU); g.fill();
+    g.beginPath(); g.ellipse(s * 0.42, s * 0.12, s * 0.36 * flap, s * 0.17, 0.45, 0, TAU); g.fill();
+    g.restore();
+  }
+  g.restore();
+  /* 몸통 (작은 빛구슬) + 트윈테일 */
+  g.fillStyle = '#fff7cc'; g.beginPath(); g.arc(0, 0, s * 0.3, 0, TAU); g.fill();
+  g.fillStyle = '#fde68a'; g.beginPath(); g.ellipse(-s * 0.3, s * 0.34, s * 0.13, s * 0.36, 0.28, 0, TAU); g.fill(); g.beginPath(); g.ellipse(s * 0.3, s * 0.34, s * 0.13, s * 0.36, -0.28, 0, TAU); g.fill();
+  g.fillStyle = '#3b2a16'; g.beginPath(); g.arc(-s * 0.1, -s * 0.02, s * 0.045, 0, TAU); g.arc(s * 0.1, -s * 0.02, s * 0.045, 0, TAU); g.fill();
+  /* 별가루 */
+  for (var k = 0; k < 6; k++) { var ph = ((t * 0.6 + k / 6) % 1); g.fillStyle = 'rgba(255,236,150,' + (0.8 * (1 - ph)).toFixed(3) + ')'; g.beginPath(); g.arc(Math.sin(k * 2.1 + t) * s * (0.5 + ph * 0.9), s * 0.5 - ph * s * 1.2, Math.max(1, s * 0.07 * (1 - ph)), 0, TAU); g.fill(); }
+  g.restore();
+}
+function v567BgMeadow(g, w, h, t, ap, ta, bd, opt) {
+  var o = opt || 'dawn';
+  var dusk = o.indexOf('sunset') >= 0, day = o.indexOf('day') >= 0, deep = o.indexOf('dusk') >= 0;
+  var withHero = o.indexOf('hero') >= 0, withFairy = o.indexOf('fairy') >= 0, withTwo = o.indexOf('two') >= 0;
+  var skyStops = day ? [[0, '#2e5d8f'], [0.55, '#8cb8d9'], [0.82, '#f3e3bf']]
+    : (dusk ? [[0, '#1b1436'], [0.45, '#7a3450'], [0.78, '#f0a04b']]
+      : (deep ? [[0, '#070d20'], [0.5, '#1c3054'], [0.82, '#c97a4a']]
+        : [[0, '#0c1730'], [0.5, '#27406b'], [0.82, '#e3a05e']]));
+  g.fillStyle = v567Lin(g, 0, 0, 0, h, skyStops); g.fillRect(0, 0, w, h);
+  var sx = w * 0.66, sy = h * 0.72;
+  g.save(); g.globalCompositeOperation = 'lighter';
+  var sg = g.createRadialGradient(sx, sy, 4, sx, sy, Math.min(w, h) * 0.62);
+  sg.addColorStop(0, dusk ? 'rgba(255,190,120,.65)' : 'rgba(255,214,150,.55)'); sg.addColorStop(0.3, 'rgba(255,170,100,.18)'); sg.addColorStop(1, 'rgba(255,170,100,0)');
+  g.fillStyle = sg; g.fillRect(0, 0, w, h); g.restore();
+  if (!day) {
+    for (var i = 0; i < 70; i++) {
+      var x = v567Pseudo(i) * w, y = v567Pseudo(i + 100) * h * 0.40; var tw = 0.35 + 0.5 * Math.sin(t * 1.8 + i);
+      g.fillStyle = 'rgba(226,232,240,' + (0.16 + 0.45 * Math.max(0, tw) * (1 - y / (h * 0.45))).toFixed(3) + ')'; g.fillRect(x, y, 1.6, 1.6);
+    }
+  }
+  v567Ridge(g, w, h, h * 0.64, h * 0.10, deep ? '#0b1526' : '#1d2c4a', 1.2, 0.4);
+  v567Ridge(g, w, h, h * 0.70, h * 0.07, '#131e30', 2.3, 1.9);
+  /* 먼 폐허 기둥 + 아치 */
+  g.fillStyle = 'rgba(8,12,22,.88)';
+  for (var p = 0; p < 4; p++) {
+    var px = w * (0.10 + p * 0.065), ph = h * (0.10 + (p % 2) * 0.035);
+    g.fillRect(px, h * 0.72 - ph, w * 0.018, ph + h * 0.08); g.fillRect(px - w * 0.006, h * 0.72 - ph - 6, w * 0.03, 6);
+  }
+  g.beginPath(); g.arc(w * 0.10, h * 0.69, w * 0.05, Math.PI, 0); g.lineTo(w * 0.15, h * 0.69); g.lineTo(w * 0.132, h * 0.69); g.arc(w * 0.10, h * 0.69, w * 0.032, 0, Math.PI, true); g.lineTo(w * 0.068, h * 0.69); g.closePath(); g.fill();
+  v567Hill(g, w, h, h * 0.74, h * 0.028, 0.0, deep ? '#0a1a12' : '#14301f', 0);
+  v567Hill(g, w, h, h * 0.82, h * 0.04, 1.7, deep ? '#0d2418' : '#1b3d26', 0);
+  v567Hill(g, w, h, h * 0.90, h * 0.05, 3.4, '#0d1f14', 0);
+  for (var b2 = 0; b2 < 150; b2++) {
+    var bx = v567Pseudo(b2 * 3 + 7) * w, by = h * (0.76 + v567Pseudo(b2 + 55) * 0.24);
+    var sway = Math.sin(t * 1.6 + bx * 0.012 + b2) * (4 + (by - h * 0.74) * 0.05);
+    g.strokeStyle = (b2 % 3 === 0) ? 'rgba(134,190,120,.30)' : 'rgba(70,120,80,.32)'; g.lineWidth = 1.4;
+    g.beginPath(); g.moveTo(bx, by); g.quadraticCurveTo(bx + sway * 0.4, by - 8, bx + sway, by - 14 - v567Pseudo(b2) * 8); g.stroke();
+  }
+  for (var m = 0; m < 44; m++) {
+    var mx = ((v567Pseudo(m) * w + t * (6 + v567Pseudo(m + 9) * 10)) % w);
+    var my = (v567Pseudo(m + 30) * h * 0.7 + Math.sin(t * 0.9 + m) * 12 + h * 0.18);
+    g.fillStyle = 'rgba(255,236,170,' + (0.25 + 0.4 * Math.abs(Math.sin(t * 1.3 + m * 1.7))).toFixed(3) + ')';
+    g.beginPath(); g.arc(mx, my, 1.4 + (m % 3), 0, TAU); g.fill();
+  }
+  /* 인물 실루엣 (선택 토큰) */
+  if (withHero || withTwo) {
+    var S = Math.min(w, h) * 0.46;
+    if (withTwo) v567SilMika(g, w * 0.40, h * 0.90, S * 0.86, t, 0.92);
+    v567SilHero(g, w * (withTwo ? 0.60 : 0.32), h * 0.90, S, t, 1, false);
+  }
+  if (withFairy) {
+    var fx = withHero ? w * 0.32 + Math.min(w, h) * 0.34 : w * 0.56, fy = withHero ? h * 0.52 : h * 0.46;
+    v567FairyGlow(g, fx, fy, Math.min(w, h) * 0.085, t);
+  }
+}
+
+/* ── 2. 자이로 크로노스 (태엽·시계) ────────────────────────────────── */
+function v567BgClockwork(g, w, h, t, ap, ta, bd, opt) {
+  g.fillStyle = v567Lin(g, 0, 0, 0, h, [[0, '#0a1226'], [0.55, '#10203c'], [1, '#050812']]); g.fillRect(0, 0, w, h);
+  g.save(); g.globalCompositeOperation = 'lighter';
+  var rg = g.createRadialGradient(w * 0.5, h * 0.46, 10, w * 0.5, h * 0.46, Math.min(w, h) * 0.7);
+  rg.addColorStop(0, 'rgba(56,189,248,.30)'); rg.addColorStop(0.5, 'rgba(56,189,248,.08)'); rg.addColorStop(1, 'rgba(56,189,248,0)');
+  g.fillStyle = rg; g.fillRect(0, 0, w, h); g.restore();
+  var cx = w * 0.5, cy = h * 0.46, R = Math.min(w, h) * 0.36;
+  v567Gear(g, cx, cy, R, 22, t * 0.25, 'rgba(148,197,235,.14)', 'rgba(125,211,252,.55)', 3);
+  v567Gear(g, cx, cy, R * 0.62, 16, -t * 0.42, 'rgba(148,197,235,.10)', 'rgba(253,224,71,.5)', 2.4);
+  v567Gear(g, cx + R * 1.15, cy - R * 0.75, R * 0.42, 14, t * 0.6, 'rgba(148,197,235,.10)', 'rgba(125,211,252,.4)', 2.2);
+  v567Gear(g, cx - R * 1.2, cy + R * 0.7, R * 0.5, 16, -t * 0.5, 'rgba(148,197,235,.10)', 'rgba(253,224,71,.4)', 2.2);
+  g.save(); g.translate(cx, cy); g.rotate(t * 0.08);
+  for (var i = 0; i < 60; i++) {
+    var a = i / 60 * TAU; var r1 = R * (i % 5 === 0 ? 0.80 : 0.84), r2 = R * 0.88;
+    g.strokeStyle = i % 5 === 0 ? 'rgba(253,224,71,.65)' : 'rgba(186,230,253,.35)'; g.lineWidth = i % 5 === 0 ? 3 : 1.4;
+    g.beginPath(); g.moveTo(Math.cos(a) * r1, Math.sin(a) * r1); g.lineTo(Math.cos(a) * r2, Math.sin(a) * r2); g.stroke();
+  }
+  g.strokeStyle = 'rgba(253,224,71,.85)'; g.lineCap = 'round'; g.lineWidth = 5;
+  g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(-0.9 + t * 1.5) * R * 0.62, Math.sin(-0.9 + t * 1.5) * R * 0.62); g.stroke();
+  g.lineWidth = 3.4; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(2.4 + t * 0.12) * R * 0.8, Math.sin(2.4 + t * 0.12) * R * 0.8); g.stroke();
+  g.fillStyle = 'rgba(253,224,71,.9)'; g.beginPath(); g.arc(0, 0, R * 0.045, 0, TAU); g.fill(); g.restore();
+  for (var k = 0; k < 24; k++) {
+    var sx2 = v567Pseudo(k) * w, sy2 = v567Pseudo(k + 40) * h;
+    g.fillStyle = 'rgba(186,230,253,' + (0.2 + 0.3 * Math.abs(Math.sin(t * 2 + k))).toFixed(3) + ')';
+    g.beginPath(); g.arc(sx2, sy2, 1.5 + (k % 3), 0, TAU); g.fill();
+  }
+}
+
+/* ── 3. 만화경 세라프 0호 (프리즘) ─────────────────────────────────── */
+function v567BgPrism(g, w, h, t, ap, ta, bd, opt) {
+  g.fillStyle = v567Lin(g, 0, 0, 0, h, [[0, '#081226'], [0.5, '#122742'], [1, '#050814']]); g.fillRect(0, 0, w, h);
+  var cx = w * 0.5, cy = h * 0.46;
+  g.save(); g.globalCompositeOperation = 'lighter'; g.translate(cx, cy);
+  for (var i = 0; i < 18; i++) {
+    var a = i / 18 * TAU + t * 0.12 * (i % 2 ? 1 : -1); g.save(); g.rotate(a);
+    var grd = g.createLinearGradient(0, 0, Math.min(w, h) * 0.75, 0); grd.addColorStop(0, 'rgba(255,255,255,.16)'); grd.addColorStop(1, 'rgba(125,211,252,0)');
+    g.fillStyle = grd; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.min(w, h) * 0.8, -10); g.lineTo(Math.min(w, h) * 0.8, 10); g.closePath(); g.fill(); g.restore();
+  }
+  for (var k = 0; k < 12; k++) {
+    var ang = k / 12 * TAU + Math.sin(t * 0.3 + k) * 0.25; g.save(); g.rotate(ang);
+    var rad = Math.min(w, h) * (0.26 + 0.08 * Math.sin(t * 0.5 + k));
+    var col = ['rgba(125,211,252,.20)', 'rgba(244,114,182,.18)', 'rgba(255,255,255,.16)', 'rgba(253,224,71,.14)'][k % 4];
+    g.fillStyle = col; g.beginPath(); g.moveTo(rad * 0.35, 0); g.lineTo(rad * 1.15, -rad * 0.16); g.lineTo(rad * 0.95, rad * 0.2); g.closePath(); g.fill(); g.restore();
+  }
+  for (var q = 0; q < 3; q++) {
+    g.save(); g.rotate(t * 0.1 * (q % 2 ? 1 : -1) + q); var rr = Math.min(w, h) * (0.2 + q * 0.1);
+    g.strokeStyle = 'rgba(191,219,254,' + (0.35 - q * 0.08) + ')'; g.lineWidth = 1.6; g.beginPath();
+    for (var s = 0; s < 6; s++) { var aa = s / 6 * TAU; if (s === 0) g.moveTo(Math.cos(aa) * rr, Math.sin(aa) * rr); else g.lineTo(Math.cos(aa) * rr, Math.sin(aa) * rr); }
+    g.closePath(); g.stroke(); g.restore();
+  }
+  g.restore();
+  for (var m = 0; m < 26; m++) {
+    var x = (v567Pseudo(m) * w + Math.sin(t * 0.6 + m) * 20), y = v567Pseudo(m + 13) * h * 0.8 + h * 0.08;
+    g.save(); g.translate(x, y); g.rotate(t * 0.4 * (m % 2 ? 1 : -1) + m);
+    g.fillStyle = 'rgba(224,242,254,' + (0.18 + 0.25 * Math.abs(Math.sin(t * 1.1 + m))).toFixed(3) + ')';
+    g.beginPath(); g.moveTo(0, -7); g.lineTo(4, 0); g.lineTo(0, 7); g.lineTo(-4, 0); g.closePath(); g.fill(); g.restore();
+  }
+  g.save(); g.globalCompositeOperation = 'lighter';
+  var rg = g.createRadialGradient(cx, cy, 4, cx, cy, Math.min(w, h) * 0.3);
+  rg.addColorStop(0, 'rgba(255,255,255,.35)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(0, 0, w, h); g.restore();
+}
+
+/* ── 4. 공허 지휘자 녹턴 ───────────────────────────────────────────── */
+function v567BgVoidchoir(g, w, h, t, ap, ta, bd, opt) {
+  g.fillStyle = v567Lin(g, 0, 0, 0, h, [[0, '#07061a'], [0.55, '#0d0b26'], [1, '#020208']]); g.fillRect(0, 0, w, h);
+  var cx = w * 0.5, cy = h * 0.44;
+  for (var i = 0; i < 6; i++) {
+    var ph = ((t * 0.34 + i / 6) % 1); g.save(); g.globalAlpha = (1 - ph) * 0.5;
+    g.strokeStyle = 'rgba(192,132,252,.75)'; g.lineWidth = 2.2;
+    g.beginPath(); g.ellipse(cx, cy, 30 + ph * w * 0.42, (30 + ph * w * 0.42) * 0.5, 0, 0, TAU); g.stroke(); g.restore();
+  }
+  g.save(); g.translate(cx, cy + h * 0.12); var S = Math.min(w, h) * 0.5;
+  g.fillStyle = '#05040e';
+  g.beginPath(); g.moveTo(-S * 0.17, S * 0.25); g.quadraticCurveTo(-S * 0.22, -S * 0.14, 0, -S * 0.28); g.quadraticCurveTo(S * 0.22, -S * 0.14, S * 0.17, S * 0.25); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(-S * 0.11, -S * 0.14); g.quadraticCurveTo(-S * 0.1, -S * 0.36, 0, -S * 0.42); g.quadraticCurveTo(S * 0.1, -S * 0.36, S * 0.11, -S * 0.14); g.closePath(); g.fill();
+  g.fillStyle = 'rgba(216,180,254,.85)'; g.beginPath(); g.arc(-S * 0.035, -S * 0.23, S * 0.012, 0, TAU); g.arc(S * 0.035, -S * 0.23, S * 0.012, 0, TAU); g.fill();
+  g.strokeStyle = '#05040e'; g.lineWidth = S * 0.045; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(S * 0.1, -S * 0.1); g.lineTo(S * 0.28, -S * 0.22 + Math.sin(t * 2.2) * S * 0.03); g.stroke();
+  g.strokeStyle = 'rgba(253,224,71,.85)'; g.lineWidth = 2.4;
+  g.beginPath(); g.moveTo(S * 0.28, -S * 0.22 + Math.sin(t * 2.2) * S * 0.03); g.lineTo(S * 0.42, -S * 0.34 + Math.sin(t * 2.2) * S * 0.03); g.stroke();
+  g.restore();
+  for (var k = 0; k < 26; k++) {
+    var x = (v567Pseudo(k) * w + Math.sin(t * 0.8 + k) * 18), y = (v567Pseudo(k + 33) * h * 0.6 + h * 0.1 + Math.cos(t * 0.6 + k) * 10);
+    g.fillStyle = 'rgba(216,180,254,' + (0.15 + 0.35 * Math.abs(Math.sin(t * 1.4 + k))).toFixed(3) + ')';
+    g.beginPath(); g.arc(x, y, 2 + (k % 3), 0, TAU); g.fill();
+  }
+}
+
+/* ── 5. 거미 ───────────────────────────────────────────────────────── */
+function v567BgWeb(g, w, h, t, ap, ta, bd, opt) {
+  g.fillStyle = v567Lin(g, 0, 0, 0, h, [[0, '#07110e'], [0.6, '#0d1d16'], [1, '#03070a']]); g.fillRect(0, 0, w, h);
+  var cx = w * 0.52, cy = h * 0.40;
+  g.strokeStyle = 'rgba(203,213,225,.28)'; g.lineWidth = 1.3;
+  for (var i = 0; i < 14; i++) { var a = i / 14 * TAU + 0.2; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * w * 0.7, cy + Math.sin(a) * h * 0.8); g.stroke(); }
+  for (var r = 1; r <= 6; r++) {
+    var rr = Math.min(w, h) * r * 0.095; g.beginPath();
+    for (var s = 0; s <= 14; s++) { var a2 = s / 14 * TAU + 0.2; var px = cx + Math.cos(a2) * rr, py = cy + Math.sin(a2) * rr * 0.86; if (s === 0) g.moveTo(px, py); else g.lineTo(px, py); }
+    g.stroke();
+  }
+  g.save(); g.translate(cx, cy + Math.sin(t * 1.2) * 6); var S = Math.min(w, h) * 0.30;
+  g.strokeStyle = '#03060a'; g.lineCap = 'round';
+  for (var l = 0; l < 8; l++) {
+    var side = l < 4 ? -1 : 1, k2 = l % 4; g.lineWidth = 4.2;
+    g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(side * S * 0.55, -S * 0.25 + k2 * S * 0.16, side * S * 0.95, -S * 0.1 + k2 * S * 0.30 + Math.sin(t * 3 + l) * 4); g.stroke();
+  }
+  g.fillStyle = '#03060a'; g.beginPath(); g.ellipse(0, S * 0.22, S * 0.34, S * 0.42, 0, 0, TAU); g.fill();
+  g.beginPath(); g.ellipse(0, -S * 0.08, S * 0.2, S * 0.18, 0, 0, TAU); g.fill();
+  g.fillStyle = 'rgba(248,113,113,' + (0.75 + 0.25 * Math.sin(t * 4)).toFixed(3) + ')';
+  g.beginPath(); g.arc(-S * 0.07, -S * 0.11, S * 0.022, 0, TAU); g.arc(S * 0.07, -S * 0.11, S * 0.022, 0, TAU); g.arc(-S * 0.11, -S * 0.06, S * 0.014, 0, TAU); g.arc(S * 0.11, -S * 0.06, S * 0.014, 0, TAU); g.fill();
+  g.restore();
+  /* 무서워하는 작은 루미나 불빛 */
+  var lx = w * 0.12 + Math.sin(t * 22) * 2.2, ly = h * 0.72;
+  for (var q = 0; q < 3; q++) { g.strokeStyle = 'rgba(253,224,71,' + (0.5 - q * 0.14) + ')'; g.lineWidth = 1.6; g.beginPath(); g.arc(lx, ly, 16 + q * 9, 0, TAU); g.stroke(); }
+  g.fillStyle = 'rgba(253,224,71,.85)'; g.beginPath(); g.arc(lx, ly, 6, 0, TAU); g.fill();
+  for (var k = 0; k < 20; k++) { var x = v567Pseudo(k) * w, y = v567Pseudo(k + 7) * h; g.fillStyle = 'rgba(203,213,225,' + (0.08 + 0.14 * Math.abs(Math.sin(t + k))) + ')'; g.beginPath(); g.arc(x, y, 1.4, 0, TAU); g.fill(); }
+}
+
+/* ── 6. 레드 드래곤 ────────────────────────────────────────────────── */
+function v567BgDragon(g, w, h, t, ap, ta, bd, opt) {
+  g.fillStyle = v567Lin(g, 0, 0, 0, h, [[0, '#2a0a10'], [0.5, '#6b1a14'], [0.8, '#e0691c'], [1, '#1a0806']]); g.fillRect(0, 0, w, h);
+  g.fillStyle = '#120608'; g.beginPath(); g.moveTo(w * 0.08, h); g.lineTo(w * 0.34, h * 0.42); g.lineTo(w * 0.42, h * 0.42); g.lineTo(w * 0.72, h); g.closePath(); g.fill();
+  g.fillStyle = 'rgba(255,140,50,.55)'; g.beginPath(); g.ellipse(w * 0.38, h * 0.42, w * 0.035, h * 0.012, 0, 0, TAU); g.fill();
+  g.save(); g.globalCompositeOperation = 'lighter';
+  var rg = g.createRadialGradient(w * 0.38, h * 0.42, 4, w * 0.38, h * 0.42, Math.min(w, h) * 0.75);
+  rg.addColorStop(0, 'rgba(255,170,70,.42)'); rg.addColorStop(1, 'rgba(255,120,40,0)'); g.fillStyle = rg; g.fillRect(0, 0, w, h); g.restore();
+  g.save(); g.translate(w * 0.64, h * 0.32 + Math.sin(t * 0.9) * 10); var S = Math.min(w, h) * 0.5; g.fillStyle = '#0a0408';
+  g.beginPath(); g.moveTo(-S * 0.9, -S * 0.05); g.quadraticCurveTo(-S * 0.4, -S * 0.34, -S * 0.05, -S * 0.2); g.quadraticCurveTo(S * 0.15, -S * 0.28, S * 0.22, -S * 0.48); g.quadraticCurveTo(S * 0.36, -S * 0.30, S * 0.5, -S * 0.2); g.quadraticCurveTo(S * 0.36, -S * 0.06, S * 0.28, S * 0.02); g.quadraticCurveTo(S * 0.2, S * 0.22, S * 0.0, S * 0.3); g.quadraticCurveTo(-S * 0.3, S * 0.2, -S * 0.9, -S * 0.05); g.closePath(); g.fill();
+  g.fillStyle = 'rgba(255,200,80,' + (0.7 + 0.3 * Math.sin(t * 5)).toFixed(3) + ')'; g.beginPath(); g.ellipse(S * 0.18, -S * 0.34, S * 0.028, S * 0.012, 0.3, 0, TAU); g.fill();
+  g.restore();
+  for (var k = 0; k < 70; k++) {
+    var ex = v567Pseudo(k) * w, ey = (h - ((t * (30 + v567Pseudo(k + 9) * 70) + v567Pseudo(k + 20) * h) % h)); var sz = 1.2 + v567Pseudo(k + 3) * 2.4;
+    g.fillStyle = (k % 3 === 0) ? 'rgba(255,200,120,' + (0.35 + 0.45 * Math.abs(Math.sin(t * 3 + k))) + ')' : 'rgba(255,110,60,' + (0.3 + 0.4 * Math.abs(Math.sin(t * 2.4 + k))) + ')';
+    g.beginPath(); g.arc(ex, ey, sz, 0, TAU); g.fill();
+  }
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (var b = 0; b < 5; b++) { g.fillStyle = 'rgba(255,150,70,.045)'; g.beginPath(); var yy = h * (0.62 + b * 0.06); g.ellipse(w * 0.5 + Math.sin(t * 1.2 + b) * 30, yy, w * 0.55, h * 0.016, 0, 0, TAU); g.fill(); }
+  g.restore();
+}
+
+/* ── 7. 성역 대강당 ────────────────────────────────────────────────── */
+function v567BgSanctuary(g, w, h, t, ap, ta, bd, opt) {
+  var peace = opt.indexOf('peace') >= 0, night = opt.indexOf('night') >= 0 || opt.indexOf('dusk') >= 0;
+  var top = peace ? '#2a2238' : (night ? '#0d1425' : '#171326');
+  var mid = peace ? '#5a4232' : (night ? '#1b2438' : '#3a2a22');
+  g.fillStyle = v567Lin(g, 0, 0, 0, h, [[0, top], [0.55, mid], [1, '#0c090f']]); g.fillRect(0, 0, w, h);
+  var cx = w * 0.5, wy = h * 0.34;
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (var i = 0; i < 5; i++) {
+    var bx = cx + (i - 2) * w * 0.09;
+    var bg = v567Lin(g, 0, wy, 0, h, [[0, peace ? 'rgba(255,226,170,.20)' : 'rgba(255,210,150,.13)'], [1, 'rgba(255,210,150,0)']]);
+    g.fillStyle = bg; g.beginPath(); g.moveTo(bx - w * 0.018, wy); g.lineTo(bx + w * 0.018, wy); g.lineTo(bx + (i - 2) * w * 0.08 + w * 0.16, h * 0.82); g.lineTo(bx + (i - 2) * w * 0.08 - w * 0.16, h * 0.82); g.closePath(); g.fill();
+  }
+  g.restore();
+  var R = Math.min(w, h) * 0.17;
+  g.save(); g.translate(cx, wy);
+  g.fillStyle = 'rgba(10,14,26,.85)'; g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill();
+  var cols = ['rgba(253,224,71,.55)', 'rgba(125,211,252,.5)', 'rgba(244,114,182,.45)', 'rgba(134,239,172,.45)', 'rgba(251,191,36,.5)'];
+  for (var k = 0; k < 12; k++) { var a0 = k / 12 * TAU + 0.05, a1 = (k + 1) / 12 * TAU + 0.05; g.fillStyle = cols[k % 5]; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R * 0.86, a0, a1); g.closePath(); g.fill(); }
+  g.fillStyle = 'rgba(10,14,26,.9)'; g.beginPath(); g.arc(0, 0, R * 0.26, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(20,16,28,.95)'; g.lineWidth = R * 0.055;
+  g.beginPath(); g.arc(0, 0, R, 0, TAU); g.stroke(); g.beginPath(); g.arc(0, 0, R * 0.52, 0, TAU); g.stroke();
+  for (var s = 0; s < 12; s++) { var a = s / 12 * TAU + 0.05; g.beginPath(); g.moveTo(Math.cos(a) * R * 0.26, Math.sin(a) * R * 0.26); g.lineTo(Math.cos(a) * R * 0.86, Math.sin(a) * R * 0.86); g.stroke(); }
+  g.restore();
+  g.fillStyle = 'rgba(12,10,18,.9)';
+  for (var p = 0; p < 2; p++) { var px = p === 0 ? w * 0.07 : w * 0.88; g.fillRect(px, h * 0.06, w * 0.045, h * 0.9); g.fillRect(px - w * 0.012, h * 0.06, w * 0.07, h * 0.03); }
+  g.fillStyle = 'rgba(8,7,12,.92)'; g.fillRect(w * 0.2, h * 0.80, w * 0.6, h * 0.05); g.fillRect(w * 0.23, h * 0.85, w * 0.025, h * 0.12); g.fillRect(w * 0.745, h * 0.85, w * 0.025, h * 0.12);
+  for (var cd = 0; cd < 7; cd++) {
+    var cx2 = w * (0.27 + cd * 0.077), cy2 = h * 0.795;
+    g.fillStyle = 'rgba(240,230,210,.75)'; g.fillRect(cx2 - 2, cy2 - 14, 4, 14);
+    g.save(); g.globalCompositeOperation = 'lighter';
+    var fg = g.createRadialGradient(cx2, cy2 - 19, 1, cx2, cy2 - 19, 16);
+    fg.addColorStop(0, 'rgba(255,214,130,' + (0.85 + 0.15 * Math.sin(t * 7 + cd)).toFixed(3) + ')'); fg.addColorStop(1, 'rgba(255,170,60,0)');
+    g.fillStyle = fg; g.beginPath(); g.arc(cx2, cy2 - 19, 16, 0, TAU); g.fill(); g.restore();
+  }
+  for (var m = 0; m < 40; m++) {
+    var mx = v567Pseudo(m) * w, my = h * 0.2 + v567Pseudo(m + 17) * h * 0.55 + Math.sin(t * 0.7 + m) * 6;
+    g.fillStyle = 'rgba(255,235,190,' + (0.12 + 0.22 * Math.abs(Math.sin(t * 1.2 + m))) + ')'; g.beginPath(); g.arc(mx, my, 1.2 + (m % 2), 0, TAU); g.fill();
+  }
+  if (peace) {
+    for (var q = 0; q < 18; q++) {
+      var px3 = (v567Pseudo(q + 70) * w + t * 14) % w, py3 = (v567Pseudo(q + 90) * h * 0.7 + t * 22) % (h * 0.8);
+      g.fillStyle = 'rgba(253,200,220,.35)'; g.save(); g.translate(px3, py3); g.rotate(t + q); g.beginPath(); g.ellipse(0, 0, 5, 2.4, 0, 0, TAU); g.fill(); g.restore();
+    }
+  }
+}
+
+/* ── 8. 고대 폐허 · 봉인 기록 ─────────────────────────────────────── */
+function v567BgRuins(g, w, h, t, ap, ta, bd, opt) {
+  var deep = opt.indexOf('deep') >= 0;
+  g.fillStyle = v567Lin(g, 0, 0, 0, h, [[0, deep ? '#06121a' : '#0a1a22'], [0.6, deep ? '#0d222c' : '#113240'], [1, '#04080c']]); g.fillRect(0, 0, w, h);
+  g.fillStyle = 'rgba(20,32,40,.9)'; g.strokeStyle = 'rgba(125,211,252,.16)'; g.lineWidth = 1.5;
+  for (var i = 0; i < 5; i++) {
+    var x = w * (0.05 + i * 0.2), ww = w * 0.16, y = h * (0.12 + (i % 2) * 0.08), hh = h * 0.6;
+    g.beginPath(); g.moveTo(x, y + hh * 0.1); g.lineTo(x + ww * 0.08, y); g.lineTo(x + ww, y + hh * 0.04); g.lineTo(x + ww * 0.94, y + hh); g.lineTo(x, y + hh * 0.96); g.closePath(); g.fill(); g.stroke();
+  }
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (var r = 0; r < 34; r++) {
+    var rx = w * (0.08 + (r % 5) * 0.2) + v567Pseudo(r) * w * 0.1, ry = h * (0.2 + v567Pseudo(r + 9) * 0.36);
+    g.strokeStyle = 'rgba(125,211,252,' + (0.18 + 0.3 * Math.abs(Math.sin(t * 1.3 + r))) + ')'; g.lineWidth = 1.4;
+    g.beginPath(); g.moveTo(rx, ry); g.lineTo(rx + 6 + v567Pseudo(r + 2) * 10, ry + (r % 2 ? 6 : -6)); g.lineTo(rx + 14 + v567Pseudo(r + 4) * 8, ry); g.stroke();
+  }
+  g.restore();
+  var cx = w * 0.5, cy = h * 0.48, R = Math.min(w, h) * 0.24;
+  g.save(); g.translate(cx, cy); g.rotate(t * 0.05);
+  g.strokeStyle = 'rgba(253,224,71,.55)'; g.lineWidth = 2.6; g.beginPath(); g.arc(0, 0, R, 0, TAU); g.stroke();
+  g.strokeStyle = 'rgba(125,211,252,.5)'; g.lineWidth = 1.8; g.beginPath(); g.arc(0, 0, R * 0.72, 0, TAU); g.stroke();
+  for (var k = 0; k < 6; k++) {
+    var a = k / 6 * TAU; g.fillStyle = 'rgba(253,224,71,.7)'; g.beginPath(); g.arc(Math.cos(a) * R * 0.86, Math.sin(a) * R * 0.86, R * 0.045, 0, TAU); g.fill();
+    g.strokeStyle = 'rgba(253,224,71,.35)'; g.beginPath(); g.moveTo(Math.cos(a) * R * 0.1, Math.sin(a) * R * 0.1); g.lineTo(Math.cos(a) * R * 0.86, Math.sin(a) * R * 0.86); g.stroke();
+  }
+  g.restore();
+  g.save(); g.globalCompositeOperation = 'lighter';
+  var rg = g.createRadialGradient(cx, cy, 4, cx, cy, R * 2.2);
+  rg.addColorStop(0, 'rgba(125,211,252,.25)'); rg.addColorStop(1, 'rgba(125,211,252,0)'); g.fillStyle = rg; g.fillRect(0, 0, w, h); g.restore();
+  for (var m = 0; m < 30; m++) { var mx = v567Pseudo(m) * w, my = v567Pseudo(m + 3) * h; g.fillStyle = 'rgba(186,230,253,' + (0.10 + 0.22 * Math.abs(Math.sin(t * 1.1 + m))) + ')'; g.beginPath(); g.arc(mx, my, 1.3, 0, TAU); g.fill(); }
+}
+
+/* ── 9. 성역 방어전 ────────────────────────────────────────────────── */
+function v567BgDefense(g, w, h, t, ap, ta, bd, opt) {
+  g.fillStyle = v567Lin(g, 0, 0, 0, h, [[0, '#140a1e'], [0.45, '#3a1426'], [0.72, '#7a2a22'], [1, '#0b070c']]); g.fillRect(0, 0, w, h);
+  g.save(); g.globalCompositeOperation = 'lighter';
+  g.strokeStyle = 'rgba(251,113,133,' + (0.4 + 0.3 * Math.sin(t * 3)).toFixed(3) + ')'; g.lineWidth = 2;
+  for (var c = 0; c < 4; c++) { g.beginPath(); var x0 = w * (0.15 + c * 0.24), y0 = 0; g.moveTo(x0, y0); for (var s = 1; s <= 5; s++) g.lineTo(x0 + Math.sin(s * 2.7 + c * 1.3 + Math.floor(t * 2)) * w * 0.03, y0 + s * h * 0.085); g.stroke(); }
+  g.restore();
+  g.fillStyle = '#0c0a10'; g.fillRect(0, h * 0.66, w, h * 0.34);
+  for (var b = 0; b < 16; b++) g.fillRect(b * w * 0.065, h * 0.63, w * 0.036, h * 0.035);
+  g.fillStyle = 'rgba(148,163,184,.10)'; g.fillRect(0, h * 0.66, w, 3);
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (var a = 0; a < 3; a++) { g.strokeStyle = 'rgba(125,211,252,' + (0.30 - a * 0.08).toFixed(3) + ')'; g.lineWidth = 3.4 - a * 0.8; g.beginPath(); g.ellipse(w * 0.5, h * 0.70, w * (0.30 + a * 0.12), h * (0.28 + a * 0.08), 0, Math.PI, 0); g.stroke(); }
+  g.restore();
+  for (var k = 0; k < 7; k++) {
+    var ph = ((t * 0.45 + k * 0.17) % 1); var sx = w * (0.12 + k * 0.13) + ph * w * 0.1, sy = h * 0.05 + ph * h * 0.5;
+    g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = 'rgba(251,113,133,' + (0.7 * (1 - ph)).toFixed(3) + ')'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(sx, sy); g.lineTo(sx - w * 0.06, sy - h * 0.12); g.stroke();
+    g.fillStyle = 'rgba(255,220,200,' + (0.9 * (1 - ph)).toFixed(3) + ')'; g.beginPath(); g.arc(sx, sy, 3, 0, TAU); g.fill(); g.restore();
+  }
+  var xs = [0.2, 0.34, 0.5, 0.64, 0.78];
+  for (var d = 0; d < 5; d++) {
+    var dx = w * xs[d], dy = h * 0.615; g.fillStyle = '#05050a';
+    g.beginPath(); g.arc(dx, dy - 22, 6, 0, TAU); g.fill(); g.fillRect(dx - 5, dy - 16, 10, 18);
+    if (d === 0) { g.strokeStyle = 'rgba(216,180,254,.85)'; g.lineWidth = 2; g.beginPath(); g.moveTo(dx + 6, dy - 12); g.lineTo(dx + 18, dy - 34); g.stroke(); }
+    if (d === 2) { g.strokeStyle = 'rgba(125,211,252,.85)'; g.lineWidth = 2; g.beginPath(); g.moveTo(dx + 6, dy - 10); g.lineTo(dx + 10, dy - 30); g.stroke(); g.fillStyle = 'rgba(125,211,252,.8)'; g.beginPath(); g.arc(dx + 10, dy - 32, 3, 0, TAU); g.fill(); }
+  }
+  for (var im = 0; im < 4; im++) {
+    var pt = ((t * 0.9 + im * 0.31) % 1);
+    if (pt < 0.5) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgba(255,180,120,' + (0.5 * (1 - pt * 2)).toFixed(3) + ')'; g.beginPath(); g.arc(w * (0.24 + im * 0.17), h * 0.63, 8 + pt * 30, 0, TAU); g.fill(); g.restore(); }
+  }
+}
+
+/* ── 10. 과거 봉인 기록 영상 ───────────────────────────────────────── */
+function v567BgRecord(g, w, h, t, ap, ta, bd, opt) {
+  g.fillStyle = '#01020a'; g.fillRect(0, 0, w, h);
+  var mx = w * 0.065, my = h * 0.115, fw = w - mx * 2, fh = h - my * 2 + h * 0.02;
+  var jx = Math.sin(t * 33) * 1.2, jy = Math.cos(t * 29) * 0.9;
+  g.save(); g.beginPath(); g.rect(mx, my, fw, fh); g.clip(); g.translate(jx, jy);
+  g.fillStyle = v567Lin(g, 0, 0, 0, h, [[0, '#0b1418'], [0.5, '#14262a'], [0.78, '#3a3a2a'], [1, '#0a0d0e']]); g.fillRect(mx - 4, my - 4, fw + 8, fh + 8);
+  var cx = mx + fw * 0.58, cy = my + fh * 0.50;
+  g.save(); g.globalCompositeOperation = 'lighter';
+  var cg = g.createRadialGradient(cx, cy, 6, cx, cy, Math.min(w, h) * 0.34);
+  cg.addColorStop(0, 'rgba(255,210,140,.80)'); cg.addColorStop(0.35, 'rgba(253,170,80,.28)'); cg.addColorStop(1, 'rgba(253,170,80,0)');
+  g.fillStyle = cg; g.fillRect(mx, my, fw, fh); g.restore();
+  g.save(); g.translate(cx, cy); g.rotate(t * 0.4); g.strokeStyle = 'rgba(255,230,190,.55)'; g.lineWidth = 2.4;
+  for (var r = 0; r < 3; r++) { g.beginPath(); g.ellipse(0, 0, Math.min(w, h) * (0.10 + r * 0.055), Math.min(w, h) * (0.035 + r * 0.02), r * 0.9, 0, TAU); g.stroke(); }
+  g.restore();
+  var S = Math.min(w, h) * 0.62, p = ap;
+  if (p < 0.34) {
+    var k = p / 0.34;
+    v567SilHero(g, mx + fw * (0.16 + 0.06 * k), my + fh * 0.72, S * 0.62, t, 1, false);
+    v567SilMika(g, mx + fw * (0.36 + 0.05 * k), my + fh * 0.72, S * 0.58, t, 0.95);
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for (var s = 0; s < 5; s++) { var ph = ((t * 1.7 + s * 0.2) % 1); g.fillStyle = 'rgba(255,220,170,' + (0.55 * (1 - ph)).toFixed(3) + ')'; g.beginPath(); g.arc(cx - Math.min(w, h) * 0.05 + Math.sin(s * 7 + t * 3) * 30, cy + Math.sin(s * 3) * 30, 2 + ph * 8, 0, TAU); g.fill(); }
+    g.restore();
+  } else if (p < 0.58) {
+    var k2 = (p - 0.34) / 0.24;
+    v567SilHero(g, mx + fw * (0.30 - 0.20 * k2), my + fh * 0.74, S * 0.62, t, 1, true);
+    v567SilMika(g, mx + fw * (0.40 + 0.12 * k2), my + fh * 0.74, S * 0.58, t, 1);
+    g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgba(255,235,200,' + (0.30 * (1 - k2)).toFixed(3) + ')';
+    g.beginPath(); g.arc(mx + fw * 0.30, my + fh * 0.56, 20 + 60 * k2, 0, TAU); g.fill(); g.restore();
+  } else if (p < 0.80) {
+    var k3 = (p - 0.58) / 0.22;
+    v567SilHero(g, mx + fw * 0.15, my + fh * 0.76, S * 0.60, t, 1, true);
+    var wx4 = mx + fw * 0.58, wy4 = my + fh * 0.74;
+    v567SilMika(g, wx4, wy4, S * 0.58, t, 1);
+    g.save(); g.globalCompositeOperation = 'lighter';
+    var lg = g.createRadialGradient(cx, cy, 4, cx, cy, Math.min(w, h) * (0.16 + 0.5 * k3));
+    lg.addColorStop(0, 'rgba(255,250,230,' + (0.9 * k3).toFixed(3) + ')'); lg.addColorStop(1, 'rgba(255,220,150,0)');
+    g.fillStyle = lg; g.beginPath(); g.arc(cx, cy, Math.min(w, h) * (0.16 + 0.5 * k3), 0, TAU); g.fill(); g.restore();
+    g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = 'rgba(255,236,190,' + (0.7 * k3).toFixed(3) + ')'; g.lineWidth = 2.4;
+    for (var th = 0; th < 5; th++) { g.beginPath(); g.moveTo(wx4, wy4 - S * 0.32 + th * 6); g.quadraticCurveTo((wx4 + cx) / 2, wy4 - S * 0.4 + th * 10 + Math.sin(t * 4 + th) * 8, cx, cy - 6 + th * 4); g.stroke(); }
+    g.restore();
+  } else {
+    var k4 = (p - 0.80) / 0.20;
+    var wx5 = mx + fw * 0.58, wy5 = my + fh * 0.72;
+    v567SilMika(g, wx5, wy5, S * 0.62, t, 1);
+    g.save(); g.strokeStyle = 'rgba(40,24,16,.85)'; g.lineWidth = 1.8; g.beginPath(); g.arc(wx5 + 2, wy5 - S * 0.345, 5, 0.15, Math.PI - 0.15); g.stroke(); g.restore();
+    g.save(); g.globalCompositeOperation = 'lighter';
+    var bg2 = g.createRadialGradient(wx5, wy5 - S * 0.3, 4, wx5, wy5 - S * 0.3, Math.min(w, h) * (0.25 + 0.7 * k4));
+    bg2.addColorStop(0, 'rgba(255,250,235,' + (0.55 + 0.45 * k4).toFixed(3) + ')'); bg2.addColorStop(1, 'rgba(255,230,170,0)');
+    g.fillStyle = bg2; g.beginPath(); g.arc(wx5, wy5 - S * 0.3, Math.min(w, h) * (0.25 + 0.7 * k4), 0, TAU); g.fill(); g.restore();
+  }
+  /* 필름 질감 */
+  g.fillStyle = 'rgba(0,0,0,.16)'; for (var sl = 0; sl < fh; sl += 3) g.fillRect(mx, my + sl, fw, 1);
+  var fr = Math.floor(t * 24);
+  for (var gr2 = 0; gr2 < 70; gr2++) { var gx = mx + v567Pseudo(gr2 + fr) * fw, gy = my + v567Pseudo(gr2 * 3 + fr) * fh; g.fillStyle = 'rgba(255,255,255,' + (0.05 + 0.10 * v567Pseudo(gr2 + 7)) + ')'; g.fillRect(gx, gy, 2, 2); }
+  for (var sc = 0; sc < 3; sc++) { var scx = mx + (v567Pseudo(sc + Math.floor(t * 7)) * fw); g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(scx, my, 1.4, fh); }
+  g.fillStyle = 'rgba(255,240,210,' + (0.04 + 0.04 * Math.sin(t * 31)).toFixed(3) + ')'; g.fillRect(mx, my, fw, fh);
+  g.restore();
+  g.strokeStyle = 'rgba(226,232,240,.22)'; g.lineWidth = 2; g.strokeRect(mx, my, fw, fh);
+  var fs = Math.max(9, Math.round(Math.min(w, h) * 0.020));
+  g.font = '700 ' + fs + 'px Pretendard, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  g.fillStyle = 'rgba(253,224,71,.7)'; g.fillText('● 고대 봉인 기록 영상 — 복원', mx + fw * 0.015, my - fs * 0.35);
+  g.textAlign = 'right'; g.fillText('REC ' + String(Math.floor(t * 3)).padStart(2, '0'), mx + fw * 0.985, my - fs * 0.35);
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+}
+
+/* ── 11. 아르케 보이드 핵 ──────────────────────────────────────────── */
+function v567BgCore(g, w, h, t, ap, ta, bd, opt) {
+  g.fillStyle = v567Lin(g, 0, 0, 0, h, [[0, '#0c0310'], [0.55, '#1e0714'], [1, '#040208']]); g.fillRect(0, 0, w, h);
+  var cx = w * 0.56, cy = h * 0.44, R = Math.min(w, h) * 0.24;
+  g.save(); g.globalCompositeOperation = 'lighter';
+  var rg = g.createRadialGradient(cx, cy, R * 0.4, cx, cy, Math.min(w, h) * 0.8);
+  rg.addColorStop(0, 'rgba(251,113,133,.30)'); rg.addColorStop(0.5, 'rgba(120,24,48,.12)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(0, 0, w, h); g.restore();
+  g.save(); g.translate(cx, cy); g.rotate(t * 0.12);
+  g.fillStyle = '#020106'; g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(254,205,130,.85)'; g.lineWidth = 3.4; g.beginPath(); g.arc(0, 0, R, 0, TAU); g.stroke();
+  g.strokeStyle = 'rgba(251,113,133,.55)'; g.lineWidth = 2; g.beginPath(); g.arc(0, 0, R * 1.14, 0.3, 2.2); g.stroke();
+  g.beginPath(); g.arc(0, 0, R * 1.30, 3.5, 5.1); g.stroke();
+  g.restore();
+  for (var i = 0; i < 5; i++) {
+    var ph = ((t * 0.22 + i / 5) % 1); g.save(); g.globalAlpha = (1 - ph) * 0.5; g.strokeStyle = 'rgba(192,132,252,.55)'; g.lineWidth = 2.2;
+    g.beginPath(); g.ellipse(cx, cy, R * (1.05 + ph * 0.7), R * (0.32 + ph * 0.2), 0.35 + i * 0.5, 0, TAU); g.stroke(); g.restore();
+  }
+  g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = 'rgba(251,113,133,' + (0.30 + 0.15 * Math.sin(t * 2)).toFixed(3) + ')'; g.lineWidth = 1.6;
+  for (var v = 0; v < 10; v++) {
+    var a = v / 10 * TAU + 0.2; g.beginPath(); g.moveTo(cx + Math.cos(a) * R * 1.05, cy + Math.sin(a) * R * 1.05);
+    for (var s = 1; s <= 4; s++) g.lineTo(cx + Math.cos(a + Math.sin(s + v) * 0.1) * R * (1.05 + s * 0.22), cy + Math.sin(a + Math.sin(s + v) * 0.1) * R * (0.7 + s * 0.16));
+    g.stroke();
+  }
+  g.restore();
+  for (var k = 0; k < 24; k++) { var a2 = k / 24 * TAU + t * 0.05; var rr = R * (1.4 + v567Pseudo(k) * 0.9); var x = cx + Math.cos(a2) * rr * 1.35, y = cy + Math.sin(a2) * rr * 0.75; g.fillStyle = 'rgba(148,163,184,.28)'; g.beginPath(); g.arc(x, y, 1.5 + (k % 3), 0, TAU); g.fill(); }
+  g.save(); g.globalAlpha = 0.9; v567SilHero(g, w * 0.17, h * 0.92, Math.min(w, h) * 0.30, t, 1, false); g.restore();
+}
+
+/* ── 12. 핵 파괴 → 새벽 ────────────────────────────────────────────── */
+function v567BgCorebreak(g, w, h, t, ap, ta, bd, opt) {
+  if (ap < 0.34) {
+    v567BgCore(g, w, h, t, ap / 0.34, ta, bd, '');
+    var k = ap / 0.34, cx = w * 0.56, cy = h * 0.44, R = Math.min(w, h) * 0.24;
+    g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = 'rgba(255,244,214,' + (0.5 + 0.5 * k).toFixed(3) + ')'; g.lineWidth = 2.6 + 2 * k;
+    for (var i = 0; i < 7; i++) {
+      var a = i / 7 * TAU + 0.4; g.beginPath(); g.moveTo(cx, cy);
+      for (var s = 1; s <= 4; s++) { var rr = R * s / 4; g.lineTo(cx + Math.cos(a + Math.sin(s * 3 + i) * 0.22) * rr, cy + Math.sin(a + Math.sin(s * 3 + i) * 0.22) * rr * 0.8); }
+      g.stroke();
+    }
+    g.restore();
+    g.save(); g.globalCompositeOperation = 'lighter';
+    var wg = g.createRadialGradient(cx, cy, 2, cx, cy, Math.min(w, h) * (0.1 + k * 0.9));
+    wg.addColorStop(0, 'rgba(255,252,240,' + (0.3 + 0.65 * k).toFixed(3) + ')'); wg.addColorStop(1, 'rgba(255,240,210,0)');
+    g.fillStyle = wg; g.beginPath(); g.arc(cx, cy, Math.min(w, h) * (0.1 + k * 0.9), 0, TAU); g.fill(); g.restore();
+  } else if (ap < 0.44) {
+    var f = (ap - 0.34) / 0.10; g.fillStyle = 'rgba(255,250,236,' + (0.75 + 0.25 * Math.sin(f * Math.PI)).toFixed(3) + ')'; g.fillRect(0, 0, w, h);
+  } else {
+    var k2 = (ap - 0.44) / 0.56;
+    g.fillStyle = v567Lin(g, 0, 0, 0, h, [[0, '#1b2a4a'], [0.5, '#6f86a8'], [0.82, '#f2cf9c'], [1, '#1d2a24']]); g.fillRect(0, 0, w, h);
+    g.save(); g.globalCompositeOperation = 'lighter';
+    var sg = g.createRadialGradient(w * 0.5, h * 0.62, 6, w * 0.5, h * 0.62, Math.min(w, h) * (0.35 + 0.4 * k2));
+    sg.addColorStop(0, 'rgba(255,240,200,.65)'); sg.addColorStop(0.4, 'rgba(255,200,130,.22)'); sg.addColorStop(1, 'rgba(255,200,130,0)'); g.fillStyle = sg; g.fillRect(0, 0, w, h);
+    g.strokeStyle = 'rgba(255,236,190,.18)'; g.lineWidth = 2;
+    for (var r = 0; r < 16; r++) { var ra = r / 16 * TAU + t * 0.05; g.beginPath(); g.moveTo(w * 0.5, h * 0.62); g.lineTo(w * 0.5 + Math.cos(ra) * w, h * 0.62 + Math.sin(ra) * w * 0.7); g.stroke(); }
+    g.restore();
+    v567Hill(g, w, h, h * 0.78, h * 0.03, 0.9, 'rgba(20,38,30,.85)', 0);
+    v567Hill(g, w, h, h * 0.88, h * 0.04, 2.2, 'rgba(12,24,20,.95)', 0);
+    for (var m = 0; m < 46; m++) {
+      var ph = ((t * 0.24 + v567Pseudo(m)) % 1); var mx = w * (0.2 + v567Pseudo(m + 5) * 0.6) + Math.sin(t + m) * 14, my = h * (0.86 - ph * 0.7);
+      g.fillStyle = 'rgba(255,236,190,' + (0.6 * (1 - ph)).toFixed(3) + ')'; g.beginPath(); g.arc(mx, my, 1.6 + (m % 3), 0, TAU); g.fill();
+    }
+  }
+}
+
+/* ── 13. ACT 9 — 손 위의 빛이 흩어지며 ─────────────────────────────── */
+function v567BgFarewell(g, w, h, t, ap, ta, bd, opt) {
+  g.fillStyle = v567Lin(g, 0, 0, 0, h, [[0, '#0a1026'], [0.45, '#282c56'], [0.72, '#a0667a'], [0.84, '#e2a07a'], [1, '#120c14']]); g.fillRect(0, 0, w, h);
+  for (var i = 0; i < 64; i++) {
+    var x = v567Pseudo(i) * w, y = v567Pseudo(i + 80) * h * 0.5; var tw = 0.3 + 0.5 * Math.sin(t * 1.4 + i);
+    g.fillStyle = 'rgba(226,232,240,' + (0.14 + 0.5 * Math.max(0, tw) * (1 - y / (h * 0.55))).toFixed(3) + ')'; g.fillRect(x, y, 1.5, 1.5);
+  }
+  v567Hill(g, w, h, h * 0.82, h * 0.025, 1.1, 'rgba(16,16,30,.92)', 0.6);
+  g.fillStyle = '#0a0912'; g.fillRect(0, h * 0.88, w, h * 0.12);
+  var S = Math.min(w, h) * 0.94;
+  var hx = w * 0.60, hy = h * 0.985;
+  var headDrop = Math.min(1, ap * 1.6);
+  g.save(); g.translate(hx, hy);
+  g.fillStyle = '#5e1218';
+  g.beginPath(); g.moveTo(S * 0.05, -S * 0.66); g.quadraticCurveTo(S * 0.26 + Math.sin(t * 2.6) * S * 0.04, -S * 0.36, S * 0.22, -S * 0.02); g.lineTo(0, -S * 0.10); g.closePath(); g.fill();
+  g.fillStyle = '#06070d';
+  g.beginPath(); g.moveTo(-S * 0.085, 0); g.lineTo(-S * 0.075, -S * 0.40); g.quadraticCurveTo(-S * 0.06, -S * 0.57, 0, -S * 0.60); g.quadraticCurveTo(S * 0.07, -S * 0.56, S * 0.08, -S * 0.40); g.lineTo(S * 0.09, 0); g.closePath(); g.fill();
+  var headY = -S * 0.655 + headDrop * S * 0.035, headX = -S * 0.012 * headDrop;
+  g.beginPath(); g.arc(headX, headY, S * 0.062, 0, TAU); g.fill();
+  g.fillStyle = '#cbd5e1';
+  g.beginPath(); g.arc(headX, headY - S * 0.008, S * 0.066, Math.PI * 0.95, Math.PI * 2.05); g.lineTo(headX + S * 0.06, headY + S * 0.11); g.lineTo(headX + S * 0.02, headY - S * 0.02); g.lineTo(headX - S * 0.02, headY + S * 0.10); g.lineTo(headX - S * 0.065, headY + S * 0.05); g.closePath(); g.fill();
+  if (ap > 0.72) {
+    var tk = Math.min(1, (ap - 0.72) / 0.18);
+    g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgba(186,230,253,' + (0.85 * tk).toFixed(3) + ')';
+    g.beginPath(); g.arc(headX - S * 0.03, headY + S * 0.04 + tk * S * 0.05, 2.6, 0, TAU); g.fill(); g.restore();
+  }
+  g.strokeStyle = '#06070d'; g.lineWidth = S * 0.045; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(-S * 0.04, -S * 0.46); g.quadraticCurveTo(-S * 0.16, -S * 0.42, -S * 0.235, -S * 0.36); g.stroke();
+  g.fillStyle = '#06070d'; g.beginPath(); g.ellipse(-S * 0.255, -S * 0.352, S * 0.045, S * 0.02, -0.25, 0, TAU); g.fill();
+  g.restore();
+  var ox = hx - S * 0.255, oy = hy - S * 0.372;
+  var k = Math.min(1, ap / 0.85);
+  var orbR = Math.max(0, S * 0.034 * (1 - k * 0.85));
+  g.save(); g.globalCompositeOperation = 'lighter';
+  var gr = Math.max(8, S * 0.07 + S * 0.12 * k);
+  var og = g.createRadialGradient(ox, oy, 1, ox, oy, gr);
+  og.addColorStop(0, 'rgba(255,245,200,' + (0.95 * (1 - k * 0.85)).toFixed(3) + ')'); og.addColorStop(0.4, 'rgba(253,224,120,' + (0.5 * (1 - k)).toFixed(3) + ')'); og.addColorStop(1, 'rgba(253,224,120,0)');
+  g.fillStyle = og; g.beginPath(); g.arc(ox, oy, gr, 0, TAU); g.fill();
+  if (orbR > 0.5) { g.fillStyle = 'rgba(255,250,225,' + (0.95 * (1 - k * 0.6)).toFixed(3) + ')'; g.beginPath(); g.arc(ox, oy, orbR, 0, TAU); g.fill(); }
+  if (orbR > 1.2) {
+    g.strokeStyle = 'rgba(255,240,180,' + (0.7 * (1 - k)).toFixed(3) + ')'; g.lineWidth = 1.6;
+    g.beginPath(); g.ellipse(ox + orbR * 1.5, oy - orbR * 0.4, orbR * 0.9, orbR * 0.5, -0.5 + Math.sin(t * 9) * 0.2, 0, TAU); g.stroke();
+    g.beginPath(); g.ellipse(ox - orbR * 1.5, oy - orbR * 0.4, orbR * 0.9, orbR * 0.5, 0.5 - Math.sin(t * 9) * 0.2, 0, TAU); g.stroke();
+  }
+  for (var q = 0; q < 46; q++) {
+    var ph2 = (k * 1.15 + v567Pseudo(q) * 0.3) % 1;
+    var ang = -Math.PI / 2 + (v567Pseudo(q + 11) - 0.5) * 1.6;
+    var dist = ph2 * (S * 0.16 + v567Pseudo(q + 3) * S * 0.14);
+    var px = ox + Math.cos(ang) * dist + Math.sin(t * 1.3 + q) * 4, py = oy + Math.sin(ang) * dist - ph2 * S * 0.12;
+    var a = (1 - ph2) * Math.min(1, k * 2.2);
+    if (a > 0.02) { g.fillStyle = 'rgba(255,238,180,' + (0.85 * a).toFixed(3) + ')'; g.beginPath(); g.arc(px, py, 1.4 + (q % 3), 0, TAU); g.fill(); }
+  }
+  g.restore();
+  g.fillStyle = 'rgba(4,5,10,' + (0.10 + 0.32 * ap).toFixed(3) + ')'; g.fillRect(0, 0, w, h);
+}
+
+/* ── 14. TRUE END 크레딧 ───────────────────────────────────────────── */
+function v567BgCredits(g, w, h, t, ap, ta, bd, opt) {
+  g.fillStyle = '#02030a'; g.fillRect(0, 0, w, h);
+  for (var i = 0; i < 80; i++) { var x = v567Pseudo(i) * w, y = v567Pseudo(i + 50) * h; g.fillStyle = 'rgba(226,232,240,' + (0.08 + 0.35 * Math.abs(Math.sin(t * 1.1 + i * 1.3))).toFixed(3) + ')'; g.fillRect(x, y, 1.5, 1.5); }
+  for (var q = 0; q < 18; q++) {
+    var px = (v567Pseudo(q + 70) * w + t * 16) % w, py = (v567Pseudo(q + 90) * h * 0.5 + t * 26) % h;
+    g.fillStyle = 'rgba(253,210,225,.22)'; g.save(); g.translate(px, py); g.rotate(t * 0.8 + q); g.beginPath(); g.ellipse(0, 0, 5, 2.2, 0, 0, TAU); g.fill(); g.restore();
+  }
+  var cx = w * 0.5;
+  var tIn = Math.min(1, Math.max(0, ta / 1.4));
+  g.save(); g.globalAlpha = tIn; g.textAlign = 'center'; g.textBaseline = 'middle';
+  var fs = Math.round(Math.min(w * 0.058, h * 0.105));
+  g.font = '900 ' + fs + 'px Jua, Pretendard, sans-serif';
+  g.shadowColor = 'rgba(253,224,71,.55)'; g.shadowBlur = 24;
+  var gold = g.createLinearGradient(0, h * 0.24 - fs * 0.5, 0, h * 0.24 + fs * 0.5);
+  gold.addColorStop(0, '#fff7d6'); gold.addColorStop(0.5, '#fde68a'); gold.addColorStop(1, '#d97706');
+  g.fillStyle = gold; g.fillText('TRUE END', cx, h * 0.24);
+  g.shadowBlur = 0;
+  var fs2 = Math.round(Math.min(w * 0.028, h * 0.05));
+  g.font = '800 ' + fs2 + 'px Pretendard, Jua, sans-serif'; g.fillStyle = '#f6f1e4';
+  g.fillText('《네가 없는 세상에서, 다시 너와》', cx, h * 0.375);
+  g.strokeStyle = 'rgba(253,224,71,.45)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(cx - w * 0.16, h * 0.44); g.lineTo(cx + w * 0.16, h * 0.44); g.stroke();
+  g.restore();
+  var lines = [
+    ['네오 서울 히어로 2D', 'big'], ['', ''],
+    ['기획 · 개발 · 아트 · UI', 'k'], ['영웅', 'v'],
+    ['음악', 'k'], ['영웅', 'v'],
+    ['메인 스토리 《네가 없는 세상에서, 다시 너와》', 'k'], ['', ''],
+    ['길잡이 요정', 'k'], ['루미나 — 그리고 미카', 'v'], ['', ''],
+    ['함께 싸운 동료들', 'k'], ['카이 박사 · 피코 · 베르나 · 세레나', 'v'], ['', ''],
+    ['끝까지 모험을 지켜본 모든 영웅에게', 'k'], ['', ''],
+    ['TRUE END', 'big']
+  ];
+  var cy = h * 0.98 - (ta - 0.8) * h * 0.052;
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (var l = 0; l < lines.length; l++) {
+    var item = lines[l]; var yy = cy + l * h * 0.072;
+    if (yy < -h * 0.1 || yy > h * 1.1) continue;
+    if (!item[0]) continue;
+    var alpha = Math.min(1, Math.max(0, (h * 0.95 - yy) / (h * 0.2)));
+    g.save(); g.globalAlpha = alpha;
+    if (item[1] === 'big') { g.font = '900 ' + Math.round(Math.min(w * 0.032, h * 0.056)) + 'px Jua, Pretendard, sans-serif'; g.fillStyle = '#fde68a'; }
+    else if (item[1] === 'k') { g.font = '700 ' + Math.round(Math.min(w * 0.017, h * 0.028)) + 'px Pretendard, sans-serif'; g.fillStyle = '#9aa8bd'; }
+    else { g.font = '800 ' + Math.round(Math.min(w * 0.022, h * 0.038)) + 'px Pretendard, Jua, sans-serif'; g.fillStyle = '#f1ece0'; }
+    g.fillText(item[0], cx, yy); g.restore();
+  }
+  if (ap > 0.94) { g.fillStyle = 'rgba(2,3,10,' + Math.min(1, (ap - 0.94) / 0.06).toFixed(3) + ')'; g.fillRect(0, 0, w, h); }
+}
+
+function v567BgBlack(g, w, h, t, ap, ta, bd, opt) { g.fillStyle = '#02040a'; g.fillRect(0, 0, w, h); }
+
+var V567_BG = {
+  black: v567BgBlack, meadow: v567BgMeadow, clockwork: v567BgClockwork, prism: v567BgPrism, voidchoir: v567BgVoidchoir,
+  web: v567BgWeb, dragon: v567BgDragon, sanctuary: v567BgSanctuary, ruins: v567BgRuins, defense: v567BgDefense,
+  record: v567BgRecord, core: v567BgCore, corebreak: v567BgCorebreak, farewell: v567BgFarewell, credits: v567BgCredits
+};
+
+function v567Draw(g, w, h, t, bi, beat, ta, bd, ap, runT, runDur, runAp, plan) {
+  var c = V567_CUT;
+  g.setTransform(c.dpr, 0, 0, c.dpr, 0, 0);
+  g.clearRect(0, 0, w, h);
+  g.fillStyle = '#02040a'; g.fillRect(0, 0, w, h);
+  var bg = String(beat.bg || 'black'), opt = String(beat.opt || '');
+  var colon = bg.indexOf(':'); if (colon >= 0) { opt = bg.slice(colon + 1); bg = bg.slice(0, colon); }
+  var fn = V567_BG[bg] || V567_BG.black;
+  g.save();
+  try { fn(g, w, h, t, ap, ta, bd, opt, runT, runDur, runAp, beat, plan); } catch (e) {}
+  g.restore();
+  /* 배경이 바뀌는 경계에서만 짧은 페이드 */
+  var A = 1;
+  if (runT < 0.55) A = Math.min(A, runT / 0.55);
+  if (runDur - runT < 0.45) A = Math.min(A, (runDur - runT) / 0.45);
+  if (A < 1) { g.fillStyle = 'rgba(2,4,10,' + (1 - Math.max(0, A)).toFixed(3) + ')'; g.fillRect(0, 0, w, h); }
+  var fa = Math.min(1, t / 0.6, (plan.dur - t) / 0.55);
+  if (fa < 1) { g.fillStyle = 'rgba(2,4,10,' + (1 - Math.max(0, fa)).toFixed(3) + ')'; g.fillRect(0, 0, w, h); }
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+ * C. 메인 스토리 《네가 없는 세상에서, 다시 너와》 — 컷씬 대본 (v5.6.7)
+ *    · 원문(사용자 확정 공식 메인 스토리)의 대사·내레이션을 그대로 살린다.
+ *    · 핵심 4인(카이·세레나·베르나·피코) 생존 → 본인 대사 / 전사 → 유품으로 대신 진행.
+ *    · ACT 6 이전에는 루미나의 정체·시한부를 절대 암시하지 않는다.
+ * ══════════════════════════════════════════════════════════════════ */
+var V567_N = 'narr', V567_H = 'hero', V567_L = 'lumina', V567_K = 'kai', V567_S = 'serena', V567_V = 'verna', V567_P = 'pico';
+
+/* 생존 → 본인 대사 / 전사 → 유품 기록 대체 대사 / 부재 → null(생략) */
+function v567CoreLine(id, aliveText, legacyText) {
+  var st = v567Core(id);
+  if (st === 'alive') return [id, aliveText];
+  if (st === 'fallen') return ['narr', legacyText || (V567_LEGACY[id].icon + ' 《' + V567_LEGACY[id].item + '》에 적힌 마지막 기록 — “' + aliveText + '”')];
+  return null;
+}
+function v567AliveOr(ids, aliveText, fallbackText) {
+  var a = v567AliveList();
+  for (var i = 0; i < ids.length; i++) if (a.indexOf(ids[i]) >= 0) return aliveText;
+  return fallbackText || null;
+}
+
+/* ── 동적 내레이션(생존/전사 분기) ─────────────────────────────────── */
+function v567DefenseNarr() {
+  var a = v567AliveList();
+  var p = [];
+  if (a.indexOf('serena') >= 0) p.push('세레나는 전방에서 검을 휘두른다.');
+  if (a.indexOf('kai') >= 0) p.push('카이는 방어 장치를 가동한다.');
+  if (a.indexOf('pico') >= 0) p.push('피코는 연금술 지원 물자를 만든다.');
+  if (a.indexOf('verna') >= 0) p.push('베르나는 대피 경로를 관리한다.');
+  var f = v567FallenList();
+  var s = p.join(' ');
+  if (f.length) {
+    var nm = []; for (var i = 0; i < f.length; i++) nm.push(V567_CORE_KO[f[i]]);
+    s += (s ? ' ' : '') + '예전처럼 다 함께는 아니다. ' + nm.join('·') + '의 빈자리는 남은 이들이 나눠 메웠다.';
+  }
+  return s || null;
+}
+function v567PrepNarr() {
+  var a = v567AliveList();
+  var p = [];
+  if (a.indexOf('serena') >= 0) p.push('세레나는 검을 정비한다.');
+  if (a.indexOf('pico') >= 0) p.push('피코는 회복 물자를 준비한다.');
+  if (a.indexOf('kai') >= 0) p.push('카이는 핵에 접근할 장치를 완성한다.');
+  if (a.indexOf('verna') >= 0) p.push('베르나는 지금까지 조사한 기록을 정리한다.');
+  var f = v567FallenList();
+  var s = p.join(' ');
+  if (f.length) {
+    var items = []; for (var i = 0; i < f.length; i++) items.push('《' + V567_LEGACY[f[i]].item + '》');
+    s += (s ? ' ' : '') + '대강당 구석, 빈자리에는 먼저 떠난 이들의 유품 — ' + items.join(', ') + ' — 이 조용히 놓여 있다.';
+  }
+  return s || null;
+}
+function v567Act8SupportNarr() {
+  var a = v567AliveList(), f = v567FallenList();
+  var p = [];
+  if (a.indexOf('kai') >= 0) p.push('카이의 장치가 핵의 방어막을 걷어 냈다.');
+  if (a.indexOf('serena') >= 0) p.push('세레나의 검이 외부의 군단을 막아 섰다.');
+  if (a.indexOf('pico') >= 0) p.push('피코의 시약이 마지막까지 상처를 메웠다.');
+  if (a.indexOf('verna') >= 0) p.push('베르나의 기록이 핵의 약점을 짚어 주었다.');
+  var s = p.join(' ');
+  if (f.length) {
+    var items = []; for (var i = 0; i < f.length; i++) items.push('《' + V567_LEGACY[f[i]].item + '》');
+    s += (s ? ' ' : '') + '먼저 떠난 이들의 유품 — ' + items.join(', ') + ' — 도 이 마지막 길을 함께 지켰다.';
+  }
+  if (!s) s = '이 마지막 길을 지켜본 것은, 오직 루미나와 영웅뿐이었다.';
+  return s;
+}
+function v567EpilogueAliveNarr() {
+  var a = v567AliveList();
+  var p = [];
+  if (a.indexOf('kai') >= 0) p.push('카이 박사는 연구를 계속한다.');
+  if (a.indexOf('pico') >= 0) p.push('피코는 연금술 작업을 한다.');
+  if (a.indexOf('verna') >= 0) p.push('베르나는 기록을 정리한다.');
+  if (a.indexOf('serena') >= 0) p.push('세레나는 대련장에서 검을 휘두른다.');
+  return p.length ? p.join(' ') : null;
+}
+function v567EpilogueFallenLine(id) {
+  if (v567Core(id) !== 'fallen') return null;
+  if (id === 'kai') return '카이 박사가 앉던 연구실 책상에는 《카이의 연구 노트》가 조용히 놓여 있다.';
+  if (id === 'serena') return '대련장의 검 거치대 한쪽에는 《세레나의 남겨진 검》이 걸려 있다.';
+  if (id === 'verna') return '서고의 정리대 위에는 《베르나의 해독본》이 펼쳐진 채 남아 있다.';
+  if (id === 'pico') return '연금대 위에는 《피코의 미완성 시약》이 뚜껑도 닫히지 않은 채 놓여 있다.';
+  return null;
+}
+function v567Act9MemorialNarr() {
+  var f = v567FallenList();
+  if (!f.length) return null;
+  var items = []; for (var i = 0; i < f.length; i++) items.push('《' + V567_LEGACY[f[i]].item + '》');
+  return '먼저 떠난 이들의 유품 — ' + items.join(', ') + ' — 도 이 순간을 조용히 지켜보고 있었다.';
+}
+
+var V567_SCENES = {
+
+  /* ══ PROLOGUE — 아크 초원 첫 만남 ═══════════════════════════════════ */
+  prologue: {
+    id: 'prologue', mood: 'bright',
+    beats: [
+      { bg: 'meadow:dawn:hero', lines: [
+        [V567_N, '네오 서울의 아크 초원. 은발에 붉은 망토를 두른 영웅이 잠시 주변을 둘러본다.'],
+        [V567_N, '광활한 초원과 폐허. 멀리 몬스터의 흔적이 보인다. 익숙한 듯, 그러나 어딘가 조용한 발걸음.']
+      ] },
+      { bg: 'meadow:dawn:hero:fairy', lines: [
+        [V567_N, '그때, 작은 빛 한 점이 영웅의 눈앞에 내려앉는다.'],
+        [V567_N, '작은 요정 하나가 고개를 갸웃하며 빙글 돌았다.'],
+        [V567_L, '드디어 만났네요! 제가 얼마나 찾았는지 알아요?'],
+        [V567_H, '나를?'],
+        [V567_L, '네! 앞으로 당신의 모험을 도와줄 길잡이 요정이에요!'],
+        [V567_H, '길잡이?'],
+        [V567_L, '네. 길도 알려주고, 위험한 곳도 알려주고, 전투도 도와주고! 그러니까 저 없으면 안 된다구요!'],
+        [V567_H, '그럼 잘 부탁해.'],
+        [V567_L, '흥, 맡겨만 주세요!']
+      ] },
+      { bg: 'meadow:sunset:hero:fairy', lines: [
+        [V567_N, '이렇게 모험이 시작된다.'],
+        [V567_N, '귀엽고, 조금은 시끄러운 길잡이 요정. 루미나.'],
+        [V567_N, '영웅은 계속 웃고, 농담하고, 모험한다. 둘은 처음 만난 동료처럼 지내기 시작한다.'],
+        [V567_L, '가요! 첫 번째 보스는 이쪽이래요. 제가 길 알려줄게요, 잘 따라오세요!']
+      ] }
+    ]
+  },
+
+  /* ══ RANK 1 — 자이로 크로노스 ═══════════════════════════════════════ */
+  rank1_chrono: {
+    id: 'rank1_chrono', mood: 'bright',
+    beats: [
+      { bg: 'clockwork', lines: [
+        [V567_N, '거대한 시계 태엽이 멈추고, 자이로 크로노스의 몸이 서서히 무너진다.'],
+        [V567_N, '주변을 뒤틀던 균열 에너지가 조금씩 가라앉는다.'],
+        [V567_L, '해냈어요! 역시 제가 옆에서 잘 알려줬잖아요?'],
+        [V567_H, '덕분이야.'],
+        [V567_L, '헤헤, 더 칭찬해 주셔도 돼요!']
+      ] },
+      { bg: 'sanctuary', lines: [
+        v567CoreLine(V567_K, '이 에너지는 단순한 몬스터의 힘이 아니야. 세계 곳곳에 퍼진 거대한 침식 현상과 연결되어 있지.', '《카이의 연구 노트》 첫 장 — “균열 에너지는 단일하지 않다. 세계적 침식 현상과 연결되어 있다.”'),
+        [V567_H, '침식 현상…?'],
+        v567CoreLine(V567_K, '균열이 안정된 건 좋은 신호야. 하지만 이건 시작일 뿐이야.', '균열은 안정됐다. 하지만 이건 시작일 뿐이라고, 노트는 적고 있었다.'),
+        [V567_L, '침식이요? 그럼 다음에 만날 녀석은 더 세다는 거네요?'],
+        [V567_H, '그렇겠지. 루미나, 길잡이는 계속 잘 부탁해.'],
+        [V567_L, '맡겨만 주세요!']
+      ] }
+    ]
+  },
+
+  /* ══ RANK 2 — 만화경 세라프 0호 ═════════════════════════════════════ */
+  rank2_seraph: {
+    id: 'rank2_seraph', mood: 'bright',
+    beats: [
+      { bg: 'prism', lines: [
+        [V567_N, '수많은 가짜 공간이 유리처럼 갈라지며, 만화경 세라프 0호가 산산조각 난다.'],
+        [V567_N, '빛의 파편이 흩어지고, 진짜 하늘이 드러난다.'],
+        [V567_N, '마지막 공격이 빗발치던 순간 — 루미나의 외침이 귓가에 아직 남아 있다.'],
+        [V567_L, '왼쪽이에요! 아니, 오른쪽! 잠깐, 둘 다 가짜예요!'],
+        [V567_H, '네가 길잡이 맞아?'],
+        [V567_L, '지금 그게 중요해요?!']
+      ] },
+      { bg: 'prism', lines: [
+        [V567_N, '빛이 갈라진 그 순간, 영웅의 검이 진짜 세라프에 닿았다.'],
+        [V567_L, '흥… 다음부터는 거울은 다 세고 알려드릴 거예요. 진짜로요.'],
+        [V567_H, '그래. 믿고 있을게.'],
+        [V567_N, '이 침식은 생명체뿐 아니라 — 공간과 현실 자체에도 영향을 미친다.']
+      ] }
+    ]
+  },
+
+  /* ══ RANK 3 — 공허 지휘자 녹턴 ══════════════════════════════════════ */
+  rank3_nocturne: {
+    id: 'rank3_nocturne', mood: 'calm',
+    beats: [
+      { bg: 'voidchoir', lines: [
+        [V567_N, '공허의 지휘봉이 떨어지고, 불협화음의 파동이 끝을 맺는다.'],
+        [V567_N, '녹턴이 빨아들이던 주변의 생명 에너지가 스르르 풀려난다.'],
+        v567CoreLine(V567_K, '…녹턴이 흡수한 건 단순한 힘이 아니었어. 생명 에너지야.', '《카이의 연구 노트》 — “녹턴이 흡수한 것은 힘이 아닌 생명 에너지.”'),
+        [V567_H, '생명 에너지를 흡수한다고?'],
+        v567CoreLine(V567_K, '아르케 보이드는 세계를 파괴하는 괴물이 아니야. 생명 에너지를 빨아들여 자기 영역을 넓히고 있어.', '아르케 보이드는 파괴하는 괴물이 아니다. 생명 에너지를 빨아들여 영역을 넓히고 있다.'),
+        [V567_L, '그렇다는 건… 녀석이 더 커지기 전에 막아야 한다는 거네요!'],
+        [V567_H, '그래. 다음이 있을 거야.']
+      ] }
+    ]
+  },
+
+  /* ══ RANK 4 — 거미 ═════════════════════════════════════════════════ */
+  rank4_spider: {
+    id: 'rank4_spider', mood: 'calm',
+    beats: [
+      { bg: 'web', lines: [
+        [V567_N, '거대한 그림자가 거미줄과 함께 무너져 내린다.'],
+        [V567_N, '루미나는 거미가 쓰러진 자리에서도 한참 동안 그 뒤에 숨어 있었다.'],
+        [V567_L, '저, 저건 그냥 조금 큰 거미잖아요.'],
+        [V567_H, '무서워?'],
+        [V567_L, '전혀요! 다만 생물학적으로 굉장히 불쾌할 뿐이에요!'],
+        [V567_N, '영웅이 웃는다. 루미나는 투덜거리면서도 끝까지 전투를 도왔다.'],
+        [V567_L, '…다음엔 절대 혼자 두지 마세요! 아니, 다음엔 제가 더 잘 도와줄게요!'],
+        [V567_H, '그래. 잘 부탁해, 길잡이.']
+      ] }
+    ]
+  },
+
+  /* ══ RANK 5 — 레드 드래곤 ══════════════════════════════════════════ */
+  rank5_reddragon: {
+    id: 'rank5_reddragon', mood: 'warm',
+    beats: [
+      { bg: 'dragon', lines: [
+        [V567_N, '레드 드래곤의 거대한 날개가 힘없이 접히고, 불꽃의 산이 조용해진다.'],
+        [V567_N, '지친 주인공의 어깨에, 루미나가 살며시 내려앉는다.'],
+        [V567_L, '오늘은 꽤 멋졌어요.'],
+        [V567_H, '오늘만?'],
+        [V567_L, '아, 그런 뜻이 아니잖아요!']
+      ] },
+      { bg: 'meadow:sunset:hero:fairy', lines: [
+        [V567_N, '두 사람은 함께 웃는다.'],
+        [V567_N, '거창한 운명 같은 건 없다. 그냥 — 둘이 꽤 잘 맞는다는 느낌.'],
+        [V567_L, '다음에 만날 녀석은 더 세겠죠? 그래도… 우리 꽤 잘 맞잖아요, 그죠?'],
+        [V567_H, '그러네. 가자.']
+      ] }
+    ]
+  },
+
+  /* ══ ACT 3 — 고대 문명의 기록 ══════════════════════════════════════ */
+  act3_records: {
+    id: 'act3_records', mood: 'somber',
+    beats: [
+      { bg: 'ruins', lines: [
+        [V567_N, '세계 곳곳의 고대 문명 흔적을 조사하던 일행. 베르나가 흙먼지를 털어 낸 석판을 펼친다.'],
+        [V567_N, '오래전 세계도 거대한 침식에 노출되었다. 당시 문명은 생명 에너지로 봉인 시스템을 만들었다.'],
+        [V567_N, '하지만 봉인을 유지하려면, 외부에서 계속 생명 에너지를 공급해야 했다.'],
+        [V567_N, '그리고 마지막 봉인 실험은 — 실패한 것으로 기록되어 있었다.'],
+        v567CoreLine(V567_V, '이 기록만으로는 누가 봉인에 참여했는지 알 수 없습니다.', '《베르나의 해독본》 — “이 기록만으로는 누가 봉인에 참여했는지 알 수 없습니다.”'),
+        v567CoreLine(V567_K, '중요한 건 봉인이 완전히 끝난 게 아니라는 사실이군.', '《카이의 연구 노트》 — “중요한 것은 봉인이 완전히 끝나지 않았다는 사실이다.”'),
+        [V567_H, '그럼… 아직 이어지고 있다는 건가.'],
+        [V567_L, '복잡하네요…! 그래도 기록은 더 찾아보면 되잖아요. 저도 도와드릴게요!']
+      ] }
+    ]
+  },
+
+  /* ══ ACT 4 — 성역 방어전 ═══════════════════════════════════════════ */
+  act4_defense: {
+    id: 'act4_defense', mood: 'somber',
+    beats: [
+      { bg: 'defense', lines: [
+        [V567_N, '아르케 보이드의 침식이 급격히 번졌다. 이전까지 외곽에만 있던 균열이 성역 주변까지 번지고, 몬스터들이 성역을 공격한다.'],
+        [V567_N, function () { return v567DefenseNarr(); }],
+        [V567_N, '주인공은 직접 전장에 나선다. 루미나는 그 곁에서 전투를 지원한다.'],
+        [V567_N, '그리고 방어전이 끝나던 순간 — 카이 박사가 분석 화면을 멈췄다.']
+      ] },
+      { bg: 'sanctuary:night', lines: [
+        v567CoreLine(V567_K, '루미나. 네 생명 에너지가 보통 요정과 달라. 외부의 거대한 에너지 공급원과 연결되어 있어.', '《카이의 연구 노트》 — “루미나의 생명 에너지는 보통 요정과 다르다. 외부의 거대한 에너지 공급원과 연결되어 있다.”'),
+        v567CoreLine(V567_K, '그러나 정확한 원인은 밝혀내지 못했어.', '그러나 정확한 원인은 밝혀내지 못했다고 적혀 있다.'),
+        [V567_L, '저는 원래 특별한 요정이니까요!'],
+        v567CoreLine(V567_K, '그런 식으로 넘어갈 문제가 아니야.', '“그런 식으로 넘어갈 문제가 아니다.” — 노트 구석에 그렇게 적혀 있었다.'),
+        [V567_L, '박사님은 너무 걱정이 많으시다니까요.'],
+        [V567_N, '그녀는 웃으며 주인공 곁으로 돌아간다.']
+      ] }
+    ]
+  },
+
+  /* ══ ACT 5 — 과거의 봉인 ═══════════════════════════════════════════ */
+  act5_final_record: {
+    id: 'act5_final_record', mood: 'somber',
+    beats: [
+      { bg: 'ruins:deep', lines: [
+        [V567_N, '봉인 장치들이 하나둘 복구되고, 고대 문명의 마지막 기록이 모습을 드러낸다.'],
+        v567CoreLine(V567_V, '찾았습니다. 과거의 봉인은… 한 명의 인간이 자신의 생명 에너지를 핵에 연결하는 방식이었습니다.', '《베르나의 해독본》 마지막 장 — “과거의 봉인은 한 명의 인간이 자신의 생명 에너지를 핵에 연결하는 방식이었다.”'),
+        v567CoreLine(V567_V, '그 사람은 봉인이 완성된 직후 사망했습니다. 기록에 이름과 신원은 남아 있지 않습니다.', '그 사람은 봉인이 완성된 직후 사망했다. 이름과 신원은 남아 있지 않다.'),
+        v567CoreLine(V567_K, '이 봉인은 단순한 방어 장치가 아니야. 누군가의 생명을 이용해 재앙을 억누르고 있었던 거지.', '《카이의 연구 노트》 — “이 봉인은 단순한 방어 장치가 아니다. 누군가의 생명으로 재앙을 억누르고 있었다.”'),
+        [V567_H, '그럼 지금도 누군가가 희생되고 있다는 건가?'],
+        v567CoreLine(V567_K, '아직은 알 수 없어.', '“아직은 알 수 없다.”'),
+        [V567_N, '주인공은 잠시 침묵하지만, 다시 앞으로 나아간다.']
+      ] },
+      { bg: 'sanctuary:night', lines: [
+        [V567_N, '그 시기에도 루미나는 평소와 다르지 않다. 새로운 길을 찾으면 먼저 날아가고, 돌아오면 동료들과 어울린다.'],
+        [V567_L, '주인공! 저쪽에서 새로운 길이 보여요! 제가 먼저 가 볼게요!'],
+        [V567_H, '천천히 가.'],
+        [V567_L, '에헤헤, 모험은 언제나 신나니까요!']
+      ] }
+    ]
+  },
+
+  /* ══ ACT 5 — 최종 진입 전, 성역 ════════════════════════════════════ */
+  act5_sanctuary: {
+    id: 'act5_sanctuary', mood: 'calm',
+    beats: [
+      { bg: 'sanctuary:night', lines: [
+        [V567_N, '최종 진입을 앞둔 밤. 성역 대강당에서 모두가 마지막 장비를 점검한다.'],
+        [V567_N, function () { return v567PrepNarr(); }],
+        [V567_N, '루미나는 주인공 주변을 빙글빙글 날아다닌다.'],
+        [V567_L, '이번에도 무사히 돌아오는 거예요.'],
+        [V567_H, '당연하지.'],
+        [V567_L, '당연한 게 어디 있어요. 세상에는 위험한 일이 얼마나 많은데!'],
+        [V567_H, '그럼 네가 잘 지켜줘.'],
+        [V567_L, '흥. 처음부터 그럴 생각이었거든요!'],
+        [V567_N, '평범한 대화다. 웃음이 섞인, 아주 작고 다정한 대화.']
+      ] }
+    ]
+  },
+
+  /* ══ ACT 6 — 진실의 공개 (RANK 100 · 최종 보스 직전) ═══════════════ */
+  act6_truth: {
+    id: 'act6_truth', mood: 'tragic',
+    beats: [
+      { bg: 'core', lines: [
+        [V567_N, '아르케 보이드의 핵. 거대한 생명 에너지를 흡수하며, 세계 전체로 침식을 뻗어 나가는 심장이다.'],
+        [V567_N, '주인공과 루미나는 마침내 이곳에 도착했다.'],
+        v567CoreLine(V567_K, '분석 장치를 작동시킬게. 잠깐 — 과거 봉인 기록이 복원되기 시작했어.', '《카이의 연구 노트》의 분석 장치가 스스로 깨어난다. 과거 봉인 기록이 복원되기 시작한다.'),
+        [V567_N, '화면에 오래전의 기록 영상이 떠오른다.']
+      ] },
+      { bg: 'record', lines: [
+        [V567_N, '한 남자와 한 여자가 함께 싸우고 있다.'],
+        [V567_N, '남자는 지금의 영웅과 같은 은발의 영웅. 붉은 망토가 빛에 흔들린다.'],
+        [V567_N, '여자는 길게 늘어진 머리칼을 휘날리며, 손끝에 별빛을 모으고 있다.'],
+        [V567_N, '그들은 연인이었고, 함께 아르케 보이드에 맞서 싸웠다.'],
+        [V567_N, '마지막 순간 — 여자가 남자를 힘껏 밀어낸다.'],
+        [V567_N, '그리고 봉인의 핵에, 자신의 생명을 연결한다.'],
+        [V567_N, '남자는 그녀를 붙잡으려 했지만, 닿지 못한다.'],
+        [V567_N, '여자는 마지막으로, 웃는다.'],
+        [V567_N, '그리고 기록이 끝난다.']
+      ] },
+      { bg: 'core', lines: [
+        [V567_N, '그 순간, 루미나는 더 이상 아무 말도 하지 않는다.'],
+        [V567_N, '루미나의 몸이 희미하게 빛난다. 오랫동안 유지해 온 요정의 육체가 흔들리고, 핵과 연결된 생명 에너지가 반응한다.'],
+        [V567_N, '기억이 기록과 맞물린다. 자신이 누구인지. 왜 이 곁으로 돌아왔는지. 그리고 — 얼마 남지 않은 시간.'],
+        [V567_H, '잠깐만…….'],
+        [V567_H, '너…… 미카야?'],
+        [V567_N, '루미나는 대답하지 못한다.'],
+        [V567_H, '그럴 리가 없잖아.'],
+        [V567_H, '미카는…… 그때 분명히…….'],
+        [V567_L, '……미안해요.'],
+        [V567_N, '영웅은 그제야 이해한다. 처음 만났다고 생각했던 요정은 — 오래전에 잃어버린 연인이었다.']
+      ] }
+    ]
+  },
+
+  /* ══ ACT 7 — 남은 생명 (공명 핵 결속) ══════════════════════════════ */
+  act7_remaining: {
+    id: 'act7_remaining', mood: 'tragic',
+    beats: [
+      { bg: 'core', lines: [
+        [V567_N, '미카의 인간 육체는 과거 봉인 당시 완전히 소멸했다. 그녀는 생명 에너지를 담을 작은 요정의 육체를 만들어, 이 곁으로 돌아왔던 것이다.'],
+        [V567_N, '그 과정에서 인간의 얼굴도, 목소리도, 신체 비율도 남지 않았다. 루미나는 과거의 기억을 모두 가졌지만, 먼저 자신이 미카라고 밝히지 않았다.'],
+        [V567_N, '진실이 밝혀진 뒤 — 생명 구조가 분석된다. 결과는 잔인하다.'],
+        v567CoreLine(V567_K, '루미나의 생명은 아르케 보이드의 핵과 직접 연결되어 있어. 핵에서 공급되는 에너지 덕분에 지금까지 살아 있는 거야.', '《카이의 연구 노트》 마지막 페이지 — “루미나의 생명은 핵과 직접 연결되어 있다. 핵의 에너지로 살아 있다.”'),
+        v567CoreLine(V567_K, '핵을 파괴하면 — 그 공급도 끊겨. 루미나의 육체는 유지될 수 없어.', '“핵을 파괴하면 공급이 끊긴다. 요정의 육체는 유지될 수 없다.”'),
+        [V567_H, '이번에는 안 돼.'],
+        [V567_H, '다른 방법을 찾을 거야. 분명히 있을 거야.'],
+        [V567_L, '주인공.'],
+        [V567_H, '조금만 기다려. 이번에는 내가 반드시……'],
+        [V567_L, '저, 이미 충분히 행복했어요.'],
+        [V567_N, '영웅은 아무 말도 하지 못한다.']
+      ] },
+      { bg: 'core', lines: [
+        [V567_N, '생명 에너지를 다른 곳으로 옮기면 육체가 붕괴한다. 핵을 지키면 세계가 침식된다.'],
+        [V567_N, '봉인을 다시 만들면 또 다른 생명을 대가로 요구한다. 미카의 인간 육체를 되돌릴 방법은 없다.'],
+        [V567_N, '다른 사람을 희생시키는 선택을, 애초에 주인공도 미카도 원하지 않는다.'],
+        [V567_N, '미카는 숨기고 있었다. 영웅이 남은 시간을 전부 자신을 구하는 데 쓰지 않기를.'],
+        [V567_N, '자신이 돌아왔다면, 영웅은 함께 살아가는 대신 죽음을 피해 싸우는 사람이 되어 버릴 테니까.'],
+        [V567_L, '저 사실…… 당신이랑 다시 모험할 수 있어서 정말 좋았어요.'],
+        [V567_L, '처음 만났을 때부터 지금까지요. 매일매일 즐거웠어요.'],
+        [V567_H, '그만해.'],
+        [V567_L, '이번에는 제가 옆에 있을 수 있었잖아요.'],
+        [V567_H, '그만하라고.'],
+        [V567_L, '그러니까…… 저, 후회하지 않아요.'],
+        [V567_N, '영웅은 고개를 숙인다. 계속 웃으며 살아왔던 사람이, 처음으로 웃지 못한다.']
+      ] }
+    ]
+  },
+
+  /* ══ ACT 8 — 마지막 페이즈 (보스 HP 15% 이하) ═══════════════════════ */
+  act8_final_phase: {
+    id: 'act8_final_phase', mood: 'tragic',
+    beats: [
+      { bg: 'core', lines: [
+        [V567_N, '아르케 보이드의 핵이 완전히 드러난다. 주인공은 마지막 공격을 준비한다.'],
+        [V567_L, '오른쪽이에요! 공격이 옵니다!'],
+        [V567_H, '알았어!'],
+        [V567_L, '이번 공격만 넘기면 돼요!'],
+        [V567_H, '너도 괜찮은 거야?'],
+        [V567_L, '저는 괜찮아요! 지금은 앞을 봐요!'],
+        [V567_N, '루미나는 주인공의 옆에 떠 있다. 빛이 조금씩 흐려졌지만, 끝까지 곁을 지킨다.'],
+        [V567_L, '주인공.'],
+        [V567_H, '응.'],
+        [V567_L, '저, 정말 즐거웠어요.'],
+        [V567_N, '주인공은 대답하지 않는다.'],
+        [V567_L, '당신이랑 함께한 모험들…… 하나도 빠짐없이요.'],
+        [V567_H, '나도 그랬어.'],
+        [V567_L, '그럼 됐어요.'],
+        [V567_N, '주인공은 검을 들어 올린다.']
+      ] }
+    ]
+  },
+
+  /* ══ ACT 8 — 핵 파괴 ═══════════════════════════════════════════════ */
+  act8_finale: {
+    id: 'act8_finale', mood: 'tragic',
+    beats: [
+      { bg: 'corebreak', lines: [
+        [V567_N, '검은 빛을 가르고, 아르케 보이드의 핵에 닿았다.'],
+        [V567_N, '핵이 산산이 부서진다. 세계의 침식이 멈춘다.'],
+        [V567_N, '공허의 군단이 사라지고, 무너져 가던 공간이 안정된다. 세계는 구원받았다.']
+      ] },
+      { bg: 'corebreak', lines: [
+        [V567_N, function () { return v567Act8SupportNarr(); }],
+        [V567_N, '하지만 — 핵과 연결되어 있던 루미나의 생명 에너지도 끊어진다.'],
+        [V567_N, '주인공은 천천히 고개를 돌린다. 루미나가 그 옆에 떠 있다. 몸이… 점점 투명해지고 있다.']
+      ] }
+    ]
+  },
+
+  /* ══ ACT 9 — 다시 혼자가 된 사람 ═══════════════════════════════════ */
+  act9_farewell: {
+    id: 'act9_farewell', mood: 'tragic',
+    beats: [
+      { bg: 'farewell', lines: [
+        [V567_N, '전투가 끝난다. 주인공은 루미나를 바라본다. 루미나의 몸은 점점 투명해지고 있다.'],
+        [V567_H, '루미나.'],
+        [V567_L, '네?'],
+        [V567_H, '조금만 더 있어 줘.'],
+        [V567_L, '…….'],
+        [V567_H, '이번에는 조금만 더 같이 있자.'],
+        [V567_N, '루미나는 평소처럼 웃으려고 한다. 하지만 이번에는, 웃는 얼굴이 조금씩 무너진다.'],
+        [V567_L, '주인공은…… 참 욕심쟁이네요.'],
+        [V567_H, '알아.'],
+        [V567_L, '전에도 그랬어요.'],
+        [V567_H, '……미카.'],
+        [V567_N, '루미나는 자신의 진짜 이름을 듣는다. 그리고 아주 작게 웃는다.'],
+        [V567_L, '오랜만에 듣네요. 그 이름.']
+      ] },
+      { bg: 'farewell', lines: [
+        [V567_N, '주인공은 루미나를 손에 올려놓는다.'],
+        [V567_H, '미안해.'],
+        [V567_L, '왜요?'],
+        [V567_H, '널 또 잃어서.'],
+        [V567_N, '루미나는 고개를 젓는다.'],
+        [V567_L, '이번에는 잃어버린 게 아니에요.'],
+        [V567_L, '다시 만났잖아요. 함께 웃기도 했고, 싸우기도 했고, 모험도 했고.'],
+        [V567_L, '저는 그걸로 충분해요.'],
+        [V567_H, '난 충분하지 않아.'],
+        [V567_L, '알아요.'],
+        [V567_N, '루미나는 주인공의 손에 얼굴을 기댄다.'],
+        [V567_L, '그러니까…… 조금만 더 기억해 주세요.'],
+        [V567_H, '뭘?'],
+        [V567_L, '저랑 함께했던 시간들요.']
+      ] },
+      { bg: 'farewell', lines: [
+        [V567_N, '주인공은 대답하지 못한다. 루미나의 빛이 점점 희미해진다.'],
+        [V567_L, '그리고…….'],
+        [V567_H, '응.'],
+        [V567_L, '앞으로도 웃으면서 모험해요.'],
+        [V567_N, '루미나는 마지막으로 웃는다.'],
+        [V567_L, '그게 당신답잖아요.'],
+        [V567_N, '빛이 사라진다. 주인공의 손에는 아무것도 남지 않는다.'],
+        [V567_N, '루미나는 완전히 소멸한다. 이번에는 돌아올 수 없다.'],
+        [V567_N, function () { return v567Act9MemorialNarr(); }],
+        [V567_N, '주인공은 한참 동안 손을 내려다본다. 그리고 처음으로, 소리 내어 운다.']
+      ] }
+    ]
+  },
+
+  /* ══ EPILOGUE — TRUE END 《네가 없는 세상에서, 다시 너와》 ══════════ */
+  epilogue: {
+    id: 'epilogue', mood: 'warm',
+    beats: [
+      { bg: 'sanctuary:peace', lines: [
+        [V567_N, '세계는 구원받았다. 성역은 다시 평화를 되찾는다.'],
+        [V567_N, function () { return v567EpilogueAliveNarr(); }],
+        [V567_N, function () { return v567EpilogueFallenLine('kai'); }],
+        [V567_N, function () { return v567EpilogueFallenLine('pico'); }],
+        [V567_N, function () { return v567EpilogueFallenLine('verna'); }],
+        [V567_N, function () { return v567EpilogueFallenLine('serena'); }],
+        [V567_N, '성역은 이전과 같은 일상을 되찾는다. 하지만 — 주인공 곁에는 루미나가 없다.'],
+        [V567_N, '처음에는 주인공도 성역에서 잘 웃지 않는다. 동료들이 말을 걸면 대답은 하지만, 예전처럼 장난을 치지는 않는다.']
+      ] },
+      { bg: 'meadow:dawn:hero', lines: [
+        [V567_N, '그러던 어느 날, 주인공은 성역을 나와 아크 초원으로 향한다. 게임이 처음 시작했던 바로 그 장소다.'],
+        [V567_N, '바람이 불고 풀이 흔들린다. 주인공은 잠시 멈춰 선다. 그리고 — 아무도 없는 옆을 바라본다.'],
+        [V567_H, '오늘은 어디로 가볼까.'],
+        [V567_N, '대답은 없다.'],
+        [V567_N, '잠시 침묵한 뒤, 주인공은 아주 작게 웃는다.'],
+        [V567_H, '……그래. 가보자.'],
+        [V567_N, '카메라는 천천히 멀어진다. 은발과 붉은 망토의 영웅이 다시 모험을 시작한다.']
+      ] },
+      { bg: 'credits', hold: 15.5, min: 16, lines: [] }
+    ]
+  }
+};
+
+
+/* ══════════════════════════════════════════════════════════════════
+ * D. ACT 8 — 생존 핵심 4인 지원 버프 / 전사자 유품 1회성 약화 지원 / 루미나 빛 희미화
+ *    · RANK 100 최종 보스 전투(phase === 'combat') 시작 시 1회 셋업
+ * ══════════════════════════════════════════════════════════════════ */
+var V567_PRE = { pending: false };
+var V567_ACT8_SUPPORT_KO = {
+  kai: { alive: '방어막 약화', icon: '🔬' }, serena: { alive: '외부 군단 차단', icon: '⚔️' },
+  pico: { alive: '회복 지원', icon: '🧪' }, verna: { alive: '패턴 분석 안내', icon: '📜' }
+};
+var V567_PAT_KO = null;
+
+function v567LegacyApply(id) {
+  var st = V567.act8; if (!st) return;
+  var b = st.boss || (typeof findActiveBoss === 'function' ? findActiveBoss() : null);
+  var L = V567_LEGACY[id]; if (!L) return;
+  st.legacyUsed[id] = true;
+  var s = v567S(); if (s) s.legacyUsed[id] = (s.legacyUsed[id] || 0) + 1;
+  try {
+    if (id === 'kai' && b) { b.shieldT = 0; b.vulnT = Math.max(b.vulnT || 0, 14); }
+    else if (id === 'serena') {
+      for (var i = 0; i < enemies.length; i++) { var e = enemies[i]; if (e && !e.isBoss && !e.removeMe) e.hp = 0; }
+    } else if (id === 'pico') {
+      if (typeof player !== 'undefined' && player) { player.hp = Math.min(player.maxHp, player.hp + player.maxHp * 0.25); player.invT = Math.max(player.invT || 0, 1.5); }
+      for (var a = 0; a < allyEntities.length; a++) { var al = allyEntities[a]; if (al && al.hp > 0) al.hp = Math.min(al.maxHp, al.hp + al.maxHp * 0.20); }
+    } else if (id === 'verna') {
+      st.lastPat = (b && b.pat && b.pat.id) || '';
+      st.hints++;
+      if (typeof player !== 'undefined' && player) player.invT = Math.max(player.invT || 0, 2.0);
+    }
+  } catch (e) {}
+  try { addPop(player.x, player.y - 66, L.icon + ' ' + L.item + ' — ' + L.short + ' (1회성)', '#fde68a', 13); } catch (e2) {}
+  try { showToast('🕯 ' + L.icon + ' ' + L.item + ' — ' + L.short + ' (1회성 약화 지원 발동)'); } catch (e3) {}
+}
+function v567Act8Begin(b) {
+  var s = v567S(); if (!s || !b) return;
+  var st = {
+    active: true, boss: b, t: 0, supporters: {}, alive: [], legacy: [], legacyUsed: {},
+    pulses: { kai: 0, serena: 0, pico: 0, verna: 0 }, hints: 0, lastPat: (b.pat && b.pat.id) || '', dim: 0,
+    dimShown: {}, phaseSceneQueued: false, next: { kai: 4, serena: 8, pico: 5, verna: 1 }, startedAt: Date.now()
+  };
+  for (var i = 0; i < V567_CORE.length; i++) {
+    var id = V567_CORE[i]; var cs = v567Core(id);
+    if (cs === 'alive') { st.supporters[id] = 'alive'; st.alive.push(id); s.supporters[id] = 'alive'; }
+    else if (cs === 'fallen') { st.supporters[id] = 'legacy'; st.legacy.push(id); s.supporters[id] = 'legacy'; s.legacy[id] = true; }
+    else st.supporters[id] = 'none';
+  }
+  s.act8 = { startedAt: Date.now(), supporters: JSON.parse(JSON.stringify(st.supporters)), alive: st.alive.slice(), legacy: st.legacy.slice() };
+  V567.act8 = st;
+  for (var l = 0; l < st.legacy.length; l++) { try { v567LegacyApply(st.legacy[l]); } catch (e0) {} }
+  try {
+    var al = [];
+    for (var k = 0; k < st.alive.length; k++) { var sup = V567_ACT8_SUPPORT_KO[st.alive[k]]; if (sup) al.push(sup.icon + ' ' + V567_CORE_KO[st.alive[k]] + ' — ' + sup.alive); }
+    if (al.length) showToast('🛡 ACT 8 지원 활성 — ' + al.join(' · '));
+    else if (st.legacy.length) showToast('🕯 ACT 8 — 남겨진 유품의 1회성 지원이 발동했습니다');
+  } catch (e1) {}
+  try { markDirty(); } catch (e2) {}
+}
+function v567PatKo(b) {
+  try {
+    if (!V567_PAT_KO) V567_PAT_KO = (typeof V41_BOSS_PAT_KO !== 'undefined') ? V41_BOSS_PAT_KO : {};
+    var pid = b && b.pat && b.pat.id;
+    if (!pid) return '';
+    if (pid === 'ai') return '반격 패턴';
+    if (pid === 'strat') return '전술 기습';
+    return V567_PAT_KO[pid] || String(pid);
+  } catch (e) { return ''; }
+}
+function v567Act8Tick(dt) {
+  var st = V567.act8; if (!st || !st.active) return;
+  var b = (typeof findActiveBoss === 'function') ? findActiveBoss() : null;
+  if (!b || b.removeMe || b.rank !== 100) { st.active = false; V567.act8Last = st; return; }
+  st.boss = b; st.t += (dt || 0.016);
+  var hpFrac = Math.max(0, Math.min(1, b.hp / b.maxHp));
+  st.dim = Math.max(0, Math.min(1, (1 - hpFrac) * 1.15));
+  /* 루미나의 빛이 서서히 희미해지는 연출 (HP 75/50/25% 고지) */
+  var thrs = [0.75, 0.5, 0.25];
+  for (var ti = 0; ti < thrs.length; ti++) {
+    var thr = thrs[ti];
+    if (hpFrac <= thr && !st.dimShown[thr]) {
+      st.dimShown[thr] = true;
+      try { addPop(player.x, player.y - 70, '✦ 루미나의 빛이 조금씩 희미해진다…', '#fde68a', 13); } catch (e0) {}
+      try { showToast('✦ 루미나의 빛이 서서히 희미해지고 있습니다… (보스 ' + Math.round(hpFrac * 100) + '%)'); } catch (e1) {}
+    }
+  }
+  /* 카이 — 방어막 약화 (생존) */
+  try {
+    if (st.supporters.kai === 'alive' && st.t >= st.next.kai) {
+      st.next.kai = st.t + 9;
+      b.shieldT = 0; b.vulnT = Math.max(b.vulnT || 0, 2.6);
+      st.pulses.kai++;
+      addPop(b.x, b.y - b.r - 30, '🔬 카이 — 방어막 약화!', '#38bdf8', 12);
+    }
+  } catch (e2) {}
+  /* 세레나 — 외부 군단 차단 (생존) */
+  try {
+    if (st.supporters.serena === 'alive' && st.t >= st.next.serena) {
+      st.next.serena = st.t + 12;
+      var n = 0;
+      for (var i = 0; i < enemies.length; i++) { var e = enemies[i]; if (e && !e.isBoss && !e.isClone && !e.removeMe && e.hp > 0) { e.hp = 0; n++; } }
+      st.pulses.serena++;
+      addPop(player.x, player.y - 78, '⚔️ 세레나 — 외부 군단 차단!' + (n ? ' (' + n + ')' : ''), '#c084fc', 12);
+    }
+  } catch (e3) {}
+  /* 피코 — 회복 지원 (생존) */
+  try {
+    if (st.supporters.pico === 'alive' && st.t >= st.next.pico) {
+      st.next.pico = st.t + 8;
+      var hp = Math.round(player.maxHp * 0.06);
+      if (player.hp > 0) player.hp = Math.min(player.maxHp, player.hp + hp);
+      for (var a = 0; a < allyEntities.length; a++) { var al = allyEntities[a]; if (al && al.hp > 0) al.hp = Math.min(al.maxHp, al.hp + al.maxHp * 0.06); }
+      st.pulses.pico++;
+      addPop(player.x, player.y - 30, '🧪 피코 — 회복 지원 +' + hp, '#34d399', 11);
+    }
+  } catch (e4) {}
+  /* 베르나 — 패턴 분석 안내 (생존) */
+  try {
+    if (st.supporters.verna === 'alive') {
+      var pid = (b.pat && b.pat.id) || '';
+      if (pid && pid !== st.lastPat) {
+        st.lastPat = pid; st.hints++;
+        var nm = v567PatKo(b);
+        if (nm) { addPop(b.x, b.y - b.r - 46, '📜 베르나 — 다음 패턴: ' + nm, '#fbbf24', 11); }
+      }
+    }
+  } catch (e5) {}
+  /* HP 15% 이하 — ACT 8 '마지막 페이즈' 컷씬 1회 */
+  try {
+    if (hpFrac <= 0.15 && !st.phaseSceneQueued && !v567Seen('act8_final_phase') && !V567_CUT.active && !V567_SEQ.busy) {
+      st.phaseSceneQueued = true;
+      V567_PENDING.unshift('act8_final_phase');
+      setTimeout(function () { try { v567Pump(); } catch (e) {} }, 40);
+    }
+  } catch (e6) {}
+}
+function v567Act8DmgMul(e) {
+  var st = V567.act8; if (!st || !st.active) return 1;
+  if (!e || !e.isBoss || e.rank !== 100) return 1;
+  var m = 1;
+  if (st.supporters.kai === 'alive') m += 0.06;
+  if (st.supporters.serena === 'alive') m += 0.04;
+  if (st.supporters.pico === 'alive') m += 0.03;
+  if (st.supporters.verna === 'alive') m += 0.03;
+  return m;
+}
+/* 루미나 빛 희미화 — 길잡이 요정 드로잉 직후(전역 ctx, 원점=요정 중심) */
+function v567FairyDimOverlay(t) {
+  var st = V567.act8; if (!st || !st.active) return;
+  var k = st.dim; if (!(k > 0.02)) return;
+  try {
+    if (typeof ctx === 'undefined' || !ctx) return;
+    var fl = 0.86 + 0.14 * Math.sin(t * 7.3);
+    ctx.save();
+    var g = ctx.createRadialGradient(0, -4, 2, 0, -4, 30);
+    g.addColorStop(0, 'rgba(6,8,16,' + (0.58 * k * fl).toFixed(3) + ')');
+    g.addColorStop(0.62, 'rgba(6,8,16,' + (0.44 * k * fl).toFixed(3) + ')');
+    g.addColorStop(1, 'rgba(6,8,16,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, -4, 30, 0, TAU); ctx.fill();
+    ctx.strokeStyle = 'rgba(253,224,120,' + (0.25 * k * fl).toFixed(3) + ')'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(0, -4, 20 + Math.sin(t * 3) * 2, 0, TAU); ctx.stroke();
+    ctx.restore();
+  } catch (e) {}
+}
+
+/* ── 최종 진입 직전 — ACT 6 → ACT 7 (RANK 100 등장 시 1회) ─────────── */
+function v567StartPreFinal() {
+  var s = v567S(); if (!s || s.truth) return false;
+  if (V567_CUT.active || V567_SEQ.busy) return false;
+  if (typeof dialogOpen !== 'undefined' && dialogOpen) return false;
+  if (typeof dialogQueue !== 'undefined' && dialogQueue && dialogQueue.length) return false;
+  V567_PRE.pending = false;
+  v567PlaySeq(['act6_truth', 'act7_remaining'], { from: 'story', onEnd: function () {
+    var s2 = v567S(); if (s2) { s2.truth = true; s2.truthAt = Date.now(); try { markDirty(); saveNow(false); } catch (e) {} }
+    try { showToast('📖 진실이 밝혀졌습니다 — 아르케 보이드의 핵'); } catch (e) {}
+  } });
+  return true;
+}
+
+/* ── RANK 100 격파 → ACT 8 핵 파괴 → ACT 9 → EPILOGUE TRUE END ───────── */
+function v567OnRank100Defeated(b) {
+  var s = v567S(); if (!s) return;
+  V567_FINAL.pending = true;
+  /* '최종 보스 직전의 자유 탐험 상태'로 복귀하기 위해 도전 순번(RANK 100)은 유지 */
+  try { saved.bossRank = 100; } catch (e) {}
+  try { markDirty(); } catch (e2) {}
+}
+function v567StartFinalSequence() {
+  if (V567_SEQ.busy || V567_CUT.active) return false;
+  var s = v567S(); if (!s) return false;
+  V567_FINAL.pending = false; V567_FINAL.finalizing = true;
+  v567PlaySeq(['act8_finale', 'act9_farewell', 'epilogue'], { from: 'final', onEnd: v567OnTrueEndDone });
+  return true;
+}
+function v567OnTrueEndDone() {
+  V567_FINAL.finalizing = false;
+  var s = v567S(); if (!s) return;
+  s.trueEnd = true; s.trueEndAt = Date.now(); s.truth = true;
+  try { if (saved.codex) saved.codex.endingSeen = true; } catch (e) {}
+  try {
+    if (typeof CHRONICLE !== 'undefined' && CHRONICLE && !CHRONICLE.v567_true_end) {
+      CHRONICLE.v567_true_end = { icon: '🕊', text: 'TRUE END 《네가 없는 세상에서, 다시 너와》 — 루미나(미카)의 작별, 그리고 다시 시작되는 모험' };
+    }
+    if (typeof unlockChronicle === 'function') unlockChronicle('v567_true_end');
+  } catch (e2) {}
+  try { saved.bossRank = 100; } catch (e3) {}
+  try { saved.stats = saved.stats || {}; saved.stats.v567TrueEnd = (saved.stats.v567TrueEnd || 0) + 1; } catch (e4) {}
+  try { if (typeof v54Data === 'function') v54Data().endingSeen = 1; } catch (e4b) {}
+  try { var rb = document.getElementById('v54-replay'); if (rb) rb.textContent = '🕊 TRUE END 다시 보기'; } catch (e4c) {}
+  try { if (typeof v41PendingEnding !== 'undefined') v41PendingEnding = false; } catch (e5) {}
+  try { markDirty(); saveNow(false); } catch (e6) {}
+  try { showToast('🕊 TRUE END 《네가 없는 세상에서, 다시 너와》 — 기록됨 · 자유 탐험 계속'); } catch (e7) {}
+}
+function v567ReplayEpilogue() {
+  if (V567_SEQ.busy || V567_CUT.active) return false;
+  if (typeof dialogOpen !== 'undefined' && dialogOpen) return false;
+  if (typeof dialogQueue !== 'undefined' && dialogQueue && dialogQueue.length) return false;
+  v567PlaySeq(['epilogue'], { from: 'replay', replay: true, onEnd: function () {
+    try { showToast('🕊 TRUE END 《네가 없는 세상에서, 다시 너와》 다시 보기 완료'); } catch (e) {}
+  } });
+  return true;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+ * E. v5.6.7 훅 설치 — v5.6.2~v5.6.6 동작 100% 보존 래퍼
+ * ══════════════════════════════════════════════════════════════════ */
+function v567Tick(dt) {
+  if (typeof saved === 'undefined' || !saved) return;
+  var st = V567.act8;
+  var b = (typeof findActiveBoss === 'function') ? findActiveBoss() : null;
+  try {
+    if (b && b.isBoss && b.rank === 100 && b.phase === 'combat' && !b.removeMe) {
+      if (!st || !st.active || st.boss !== b) v567Act8Begin(b);
+      else v567Act8Tick(dt);
+    } else if (st && st.active) {
+      v567Act8Tick(dt);
+    }
+  } catch (e) {}
+}
+
+V567.hooks = {};
+/* 0) CHRONICLE 진엔딩 기록 키 (normalizeV8 이 CHRONICLE[id] 로 보존) */
+try {
+  if (typeof CHRONICLE !== 'undefined' && CHRONICLE && !CHRONICLE.v567_true_end) {
+    CHRONICLE.v567_true_end = { icon: '🕊', text: 'TRUE END 《네가 없는 세상에서, 다시 너와》 — 루미나(미카)의 작별, 그리고 다시 시작되는 모험' };
+  }
+} catch (e) {}
+
+/* 1) pumpDialogQueue — 대화가 모두 닫힌 뒤 스토리 컷씬 대기열·최종 시퀀스 처리 */
+try {
+  var _v567PumpOrig = pumpDialogQueue;
+  pumpDialogQueue = function () {
+    try {
+      if (!dialogOpen && !V567_CUT.active && !V567_SEQ.busy && (!dialogQueue || !dialogQueue.length)) {
+        if (V567_PRE.pending) { V567_PRE.pending = false; if (v567StartPreFinal()) return; }
+        if (v567Pump()) return;
+      }
+    } catch (e) {}
+    return _v567PumpOrig.apply(this, arguments);
+  };
+  V567.hooks.pump = true;
+} catch (e1) {}
+
+/* 2) finishBoss — RANK별 스토리 컷씬 대기열 + RANK 100 최종 시퀀스 예약 */
+try {
+  var _v567FinishBoss = finishBoss;
+  finishBoss = function (b) {
+    var r = _v567FinishBoss.apply(this, arguments);
+    try {
+      if (b && !b.isExpBoss) {
+        var rk = b.rank || 0;
+        if (rk === 100 || b.kind === 'primordial' || b.isFinalBoss) {
+          v567OnRank100Defeated(b);
+        } else if (saved && saved.bossRank === rk + 1) {
+          var map = { 1: 'rank1_chrono', 2: 'rank2_seraph', 3: 'rank3_nocturne', 4: 'rank4_spider', 5: 'rank5_reddragon', 31: 'act3_records', 61: 'act4_defense', 81: 'act5_final_record', 99: 'act5_sanctuary' };
+          if (map[rk]) v567QueueScene(map[rk]);
+        }
+      }
+    } catch (e) {}
+    return r;
+  };
+  V567.hooks.finishBoss = true;
+} catch (e2) {}
+
+/* 3) spawnBoss — RANK 100 등장 시 진실 공개(ACT 6 → ACT 7) 1회 재생 예약 */
+try {
+  var _v567SpawnBoss = spawnBoss;
+  spawnBoss = function (kind, rank, x, y, sourceLabel, zoneId, opts) {
+    var b = _v567SpawnBoss.apply(this, arguments);
+    try {
+      if (b && (b.rank === 100 || b.kind === 'primordial' || b.isFinalBoss)) {
+        var s = v567S();
+        if (s && !s.truth) {
+          V567_PRE.pending = true;
+          setTimeout(function () {
+            try {
+              if (!V567_PRE.pending) return;
+              if (V567_CUT.active || V567_SEQ.busy) return;
+              if (typeof dialogOpen !== 'undefined' && dialogOpen) return;
+              if (dialogQueue && dialogQueue.length) return;
+              var bb = findActiveBoss();
+              if (!bb || bb.rank !== 100) { V567_PRE.pending = false; return; }
+              V567_PRE.pending = false;
+              v567StartPreFinal();
+            } catch (e) {}
+          }, 420);
+        }
+      }
+    } catch (e0) {}
+    return b;
+  };
+  V567.hooks.spawnBoss = true;
+} catch (e3) {}
+
+/* 4) v54Update → ACT 8 지원 틱 (생존 버프 · 유품 1회성 · 루미나 빛 희미화 · 마지막 페이즈 컷씬) */
+try {
+  var _v567V54Update = v54Update;
+  v54Update = function (dt) {
+    var r = _v567V54Update.apply(this, arguments);
+    try { v567Tick(dt); } catch (e) {}
+    return r;
+  };
+  V567.hooks.v54Update = true;
+} catch (e4) {}
+
+/* 5) damageEnemy — ACT 8 생존 지원 피해 배율 */
+try {
+  var _v567DE = damageEnemy;
+  damageEnemy = function (e, dmg, isCrit, src, sx, sy) {
+    try {
+      if (V567.act8 && V567.act8.active) {
+        var m = v567Act8DmgMul(e);
+        if (m !== 1) dmg = dmg * m;
+      }
+    } catch (e0) {}
+    return _v567DE.call(this, e, dmg, isCrit, src, sx, sy);
+  };
+  V567.hooks.damageEnemy = true;
+} catch (e5) {}
+
+/* 6) v51DrawGuideFairy — 루미나 빛 희미화 오버레이 */
+try {
+  var _v567Fairy = v51DrawGuideFairy;
+  v51DrawGuideFairy = function (t, pointAng) {
+    var r = _v567Fairy.apply(this, arguments);
+    try { v567FairyDimOverlay(t); } catch (e) {}
+    return r;
+  };
+  V567.hooks.fairy = true;
+} catch (e6) {}
+
+/* 7) v54OnVictory — RANK 100 구 파이널 엔딩('네오 서울의 새벽') 대신 TRUE END 시퀀스 담당 */
+try {
+  var _v567V54Vic = v54OnVictory;
+  v54OnVictory = function (b) {
+    var suppress = !!(b && (b.rank >= 100 || b.kind === 'primordial' || b.isFinalBoss));
+    if (suppress) V567._v54EndSuppress = true;
+    var r;
+    try { r = _v567V54Vic.apply(this, arguments); } finally { V567._v54EndSuppress = false; }
+    try { if (suppress && b && !b.isExpBoss) v567OnRank100Defeated(b); } catch (e) {}
+    return r;
+  };
+  V567.hooks.v54OnVictory = true;
+} catch (e7) {}
+
+/* 8) v54StartEnding — 구 파이널 엔딩 진입 차단 / 진엔딩 기록 후엔 TRUE END 다시 보기 */
+try {
+  var _v567V54End = v54StartEnding;
+  v54StartEnding = function () {
+    try {
+      if (V567._v54EndSuppress) return false;
+      var s = v567S();
+      if (s && s.trueEnd) return v567ReplayEpilogue();
+    } catch (e) {}
+    return false;
+  };
+  V567.hooks.v54StartEnding = true;
+} catch (e8) {}
+
+/* 9) v41ShowEnding — 첫 클리어는 TRUE END 시퀀스로 · 다시 보기는 epilogue 컷씬으로 */
+try {
+  var _v567ShowEnding = v41ShowEnding;
+  v41ShowEnding = function (replay) {
+    try {
+      var s = v567S();
+      if (replay) {
+        if (s && s.trueEnd) return v567ReplayEpilogue();
+        return _v567ShowEnding.apply(this, arguments);
+      }
+      if (!V567_SEQ.busy && !V567_CUT.active && !V567_FINAL.finalizing) { if (v567StartFinalSequence()) return true; }
+      return false;
+    } catch (e) { return false; }
+  };
+  V567.hooks.v41ShowEnding = true;
+} catch (e9) {}
+
+/* 10) v422SyncEndingReplay — 일시정지 버튼 라벨 */
+try {
+  var _v567SyncReplay = v422SyncEndingReplay;
+  v422SyncEndingReplay = function () {
+    var r = _v567SyncReplay.apply(this, arguments);
+    try {
+      var el = document.getElementById('b-ending-replay');
+      if (el && typeof saved !== 'undefined' && saved && saved.v567 && saved.v567.trueEnd) el.textContent = '🕊 TRUE END 다시 보기';
+    } catch (e) {}
+    return r;
+  };
+  V567.hooks.syncReplay = true;
+} catch (e10) {}
+
+/* 11) V566_INTRO.start — '처음부터'(from:'new') 직후엔 프롤로그 컷씬. 7막 컷씬은 설정의 '오프닝 티저'로 보존 */
+try {
+  var V566I = window.__V566_INTRO;
+  if (V566I && typeof V566I.start === 'function') {
+    var _v567IntroStart = V566I.start;
+    V566I.start = function (opt) {
+      try {
+        if (opt && opt.from === 'new' && !opt.force) {
+          var t0 = Date.now();
+          var tryStart = function () {
+            try {
+              if (V567_CUT.active || V567_SEQ.busy) return;
+              if (typeof titleOpen !== 'undefined' && titleOpen) { if (Date.now() - t0 < 3000) setTimeout(tryStart, 80); return; }
+              if (typeof endingOpen !== 'undefined' && endingOpen) return;
+              v567Play('prologue', { from: 'new' });
+            } catch (e) { setTimeout(tryStart, 120); }
+          };
+          setTimeout(tryStart, 90);
+          return false;
+        }
+      } catch (e) {}
+      return _v567IntroStart.apply(this, arguments);
+    };
+    V567.hooks.introStart = true;
+  }
+} catch (e11) {}
+
+/* 12) v41TitleRender — 설정에 '📖 스토리 컷씬 다시 보기' 버튼 + 오프닝 티저 명칭 변경 */
+try {
+  var _v567TitleRender = v41TitleRender;
+  v41TitleRender = function (screen) {
+    var r = _v567TitleRender.apply(this, arguments);
+    try {
+      if (screen === 'settings') {
+        var ov = document.getElementById('title-ov');
+        if (ov) {
+          var teaser = ov.querySelector('#t-intro-replay');
+          if (teaser) teaser.textContent = '🎬 오프닝 티저 (7막 컷씬)';
+          if (!ov.querySelector('#t-v567-gallery')) {
+            var btns = ov.querySelector('.title-btns');
+            if (btns) {
+              var b = document.createElement('button');
+              b.id = 't-v567-gallery'; b.type = 'button'; b.className = 'title-btn gold';
+              b.textContent = '📖 스토리 컷씬 다시 보기 (' + v567SeenCount() + '/' + V567_SCENE_IDS.length + ')';
+              b.onclick = function () { try { v567OpenGallery(); } catch (e) {} };
+              btns.insertBefore(b, btns.firstChild);
+            }
+          }
+        }
+      }
+    } catch (e) {}
+    return r;
+  };
+  V567.hooks.titleRender = true;
+} catch (e12) {}
+
+/* 13) renderStoryTab — 메인 스토리 진행·TRUE END 영구 기록 표시 */
+try {
+  var _v567RenderStory = renderStoryTab;
+  renderStoryTab = function () {
+    var h = _v567RenderStory.apply(this, arguments);
+    try {
+      var s = v567S();
+      var seenN = v567SeenCount(), tot = V567_SCENE_IDS.length;
+      var block = '';
+      if (s && s.trueEnd) {
+        block += '<div class="story-now"><div class="story-now-top">🕊 TRUE END — 《네가 없는 세상에서, 다시 너와》</div>'
+          + '<div class="story-now-goal">진엔딩 기록 완료 · 감상한 스토리 컷씬 ' + seenN + '/' + tot + ' · 세이브는 최종 보스 직전의 자유 탐험 상태로 복귀했습니다.</div></div>';
+      } else {
+        block += '<div class="story-now"><div class="story-now-top">📖 메인 스토리 — 《네가 없는 세상에서, 다시 너와》</div>'
+          + '<div class="story-now-goal">감상한 스토리 컷씬 ' + seenN + '/' + tot + ' · RANK를 올리며 이야기를 이어가세요.</div></div>';
+      }
+      return block + h;
+    } catch (e) { return h; }
+  };
+  V567.hooks.renderStoryTab = true;
+} catch (e13) {}
+
+/* 14) damageAlly — 루미나는 게임플레이상 완전 불사(피격 면역) */
+try {
+  var _v567DamageAlly = damageAlly;
+  damageAlly = function (a, dmg) {
+    try { if (a && a.id === 'lumina') return; } catch (e) {}
+    return _v567DamageAlly.apply(this, arguments);
+  };
+  V567.hooks.damageAlly = true;
+} catch (e14) {}
+
+/* 16) v56OnAllyDown — 루미나의 무스포 추모 (진실 공개 전: “미안해요… 못 지켰어요” / 공개 후: “핵에 묶여, 살릴 수 없었어요”) */
+try {
+  var _v567AllyDown = v56OnAllyDown;
+  v56OnAllyDown = function (a) {
+    var r = _v567AllyDown.apply(this, arguments);
+    try {
+      var s = v567S();
+      if (a && a.id && a.id !== 'lumina' && s) {
+        var msg = (!s.truth) ? '✨ 루미나 — “미안해요… 못 지켰어요”' : '✨ 루미나 — “…핵에 묶여, 살릴 수가 없었어요”';
+        if (typeof addPop === 'function' && typeof player !== 'undefined' && player) addPop(a.x || player.x, (a.y || player.y) - 58, msg, '#fde68a', 12);
+        if (typeof showToast === 'function') showToast(msg);
+        s.mourn = (s.mourn || 0) + 1;
+      }
+    } catch (e) {}
+    return r;
+  };
+  V567.hooks.allyDown = true;
+} catch (e16) {}
+
+/* 15) QA/API 훅 */
+window.__V567_SCENES = V567_SCENES;
+window.__V567_HOOKS = function () { return JSON.parse(JSON.stringify(V567.hooks)); };
+window.__V567 = {
+  version: V567_VERSION,
+  cut: V567_CUT,
+  state: v567State,
+  play: function (id, opt) { return v567Play(id, opt || {}); },
+  playSeq: function (ids, opt) { v567PlaySeq(ids, opt || {}); return true; },
+  skip: function () { if (V567_CUT.active) v567Finish(true); return !V567_CUT.active; },
+  scenes: function () { return V567_SCENE_IDS.map(function (id) { var m = V567_META[id]; return { id: id, chapter: m.chapter, title: m.title, seen: v567Seen(id) }; }); },
+  story: function () { var s = v567S(); return s ? JSON.parse(JSON.stringify(s)) : {}; },
+  core: function () { return { kai: v567Core('kai'), serena: v567Core('serena'), verna: v567Core('verna'), pico: v567Core('pico') }; },
+  act8: function () {
+    var st = (V567.act8 && V567.act8.active) ? V567.act8 : (V567.act8Last || V567.act8);
+    if (!st) return null;
+    return { active: !!st.active, supporters: JSON.parse(JSON.stringify(st.supporters)), alive: st.alive.slice(), legacy: st.legacy.slice(), legacyUsed: JSON.parse(JSON.stringify(st.legacyUsed)), pulses: JSON.parse(JSON.stringify(st.pulses)), hints: st.hints, dim: Math.round(st.dim * 100) / 100, dimShown: JSON.parse(JSON.stringify(st.dimShown)), phaseSceneQueued: st.phaseSceneQueued, t: Math.round(st.t * 100) / 100 };
+  },
+  pending: function () { return { pending: V567_PENDING.slice(), prePending: V567_PRE.pending, finalPending: V567_FINAL.pending, finalizing: V567_FINAL.finalizing, seqBusy: V567_SEQ.busy, seqIds: V567_SEQ.ids.slice(), seqI: V567_SEQ.i }; },
+  startFinal: function () { return v567StartFinalSequence(); },
+  preFinal: function () { return v567StartPreFinal(); },
+  replayEpilogue: function () { return v567ReplayEpilogue(); },
+  openGallery: v567OpenGallery,
+  closeGallery: function () { v567CloseGallery(); },
+  trueEnd: function () { var s = v567S(); return !!(s && s.trueEnd); },
+  resetPending: function () { V567_PENDING.length = 0; V567_PRE.pending = false; V567_FINAL.pending = false; }
+};
+
+})();
+/* ═══ V567-ADDON-END ═══ */
 
 initGame();
 </script>

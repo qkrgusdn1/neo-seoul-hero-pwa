@@ -39209,7 +39209,7 @@ function v566IntroPlay(opt) {
   try { document.body.classList.add('v566-intro-on'); } catch (eBC) {}
   var sub = c.el.querySelector('#v566i-sub'); sub.classList.remove('on'); sub.innerHTML = '';
   try { V56.merchant = null; } catch (eM) {}
-  try { if (typeof dialogOpen !== 'undefined') { dialogOpen = true; currentDialog = { title: '🎬 오프닝 컷씬', required: true }; } } catch (eD) {}
+  try { if (typeof dialogOpen !== 'undefined') { dialogOpen = true; currentDialog = { title: '🎬 오프닝 컷씬', required: false }; } } catch (eD) {}
   try { if (document.body && document.body.classList) document.body.classList.remove('dlg-open'); } catch (eB) {}
   try { V566_INTRO_CUT = true; } catch (eC) {}
   /* 이미지 프리로드 */
@@ -39810,6 +39810,15 @@ try {
   var _v566InitGame = initGame;
   initGame = function () { var r = _v566InitGame.apply(this, arguments); try { v566InstallCanvasBindings(); } catch (e) {} return r; };
 } catch (e9) {}
+
+/* 10-b) closeDialogNow → 컷씬 재생 중이면 컷씬을 SKIP 으로 종료 (ESC·닫기·외부 호출 모두 안전) */
+try {
+  var _v566CloseDialogNow = closeDialogNow;
+  closeDialogNow = function () {
+    try { if (V566_INTRO && V566_INTRO.active) { V566_INTRO.skip(); return; } } catch (eI) {}
+    return _v566CloseDialogNow.apply(this, arguments);
+  };
+} catch (eCN) {}
 
 /* 11) QA/API 훅 */
 window.__V566 = {

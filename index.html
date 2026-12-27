@@ -47871,12 +47871,16 @@ function v5615StoryStage(theme, g, w, h, t, ap, ta, bd, opt, runT, runDur, runAp
   var dawn = tm ? (tm === 'dawn' || tm === 'dusk') : /dawn|sunset|day|peace|frost|snow/.test(o);
   var warm = tm ? (tm === 'dusk' || tm === 'ember') : /sunset/.test(o);
   var FEET = h * 0.80, S = Math.min(w, h) / 720 * 2.35;
+  var bi = (beat && typeof beat.i === 'number') ? beat.i : 0;
+  var vx = null;
+  try { vx = plan && plan.def && plan.def.beats && plan.def.beats[bi] && plan.def.beats[bi].vx ? plan.def.beats[bi].vx : null; } catch (eV) {}
   var cols = dawn ? T.day : T.night;
   var gr = g.createLinearGradient(0, 0, 0, h);
   gr.addColorStop(0, cols[0]); gr.addColorStop(0.55, cols[1]); gr.addColorStop(1, cols[2]);
   g.fillStyle = gr; g.fillRect(0, 0, w, h);
   try { T.back(g, w, h, t, dawn, warm); } catch (e1) {}
-  if (tm) v5615TimeWash(g, w, h, t, tm, FEET);
+  /* v5.6.15: 시간대 워시는 동적 동료(vx) 또는 신규 토큰(dusk/storm/ember)에만 — 수제 네임드(v5.6.14)은 무변경 */
+  if (tm && (vx || tm === 'dusk' || tm === 'storm' || tm === 'ember')) v5615TimeWash(g, w, h, t, tm, FEET);
   /* 지면 */
   var gg = g.createLinearGradient(0, FEET - 40, 0, h);
   gg.addColorStop(0, T.ground); gg.addColorStop(1, T.ground2);
@@ -47885,11 +47889,8 @@ function v5615StoryStage(theme, g, w, h, t, ap, ta, bd, opt, runT, runDur, runAp
   for (var x = 0; x <= w; x += w / 24) g.lineTo(x, FEET - 8 + Math.sin(x / w * 9 + 0.6) * 6);
   g.lineTo(w, h); g.closePath(); g.fill();
   g.fillStyle = gg; g.globalAlpha = 0.55; g.fillRect(0, FEET + 6, w, h - FEET); g.globalAlpha = 1;
-  var bi = (beat && typeof beat.i === 'number') ? beat.i : 0;
   try { T.props(g, w, h, t, FEET, S, dawn, warm, { bi: bi, ap: ap, bd: bd, ta: ta }); } catch (e2) {}
   /* v5.6.15: 동적 동료 — 무대별 소품 1~2종 + 부유 파티클 */
-  var vx = null;
-  try { vx = plan && plan.def && plan.def.beats && plan.def.beats[bi] && plan.def.beats[bi].vx ? plan.def.beats[bi].vx : null; } catch (eV) {}
   if (vx && vx.props) v5615DrawPropPair(g, w, h, t, FEET, S, vx);
   /* 캐릭터 — 항상 제자리 idle (달려오기 없음) */
   v5614StageCast(g, w, h, t, ap, ta, beat, plan, {

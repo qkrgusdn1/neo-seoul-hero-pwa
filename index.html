@@ -3611,7 +3611,7 @@ body.dlg-open #v4-tip, body.dlg-open #toast, body.dlg-open #v4-cards, body.dlg-o
  * 단일 HTML/CSS/JS · Canvas 2D · 고정 스텝 루프 · 청크 월드 · v8 세이브
  * ========================================================================== */
 
-const VERSION = '5.6.13';   // v5.6.13: ⚔️ 800/800 고유 전투 프로필(id 해시 공속·사거리·치명타·체력·딜·이속 미세 편차) · 속성 상성(+15%/-12%) · volt 감전 표식 · healer 1:1 회복 55% 조정 · P0 전수 수정(동료 실전 XP·낚시 퀘스트·바이옴 경계·포위 구출 HUD) · 2.5초 CC 면역 일관화 · 🛏️ 수면실(침대·Zzz) · ⚔️ 대련장(동료 vs 동료) 복구 · 동료 티키타카 28세트 · 동료 이야기 전용 컷씬 배경+캐릭터 애니메이션 · 다크 옵시디언 UI 통일  // v5.6.12: ✨ 동료 778명 간지 작명(고정 22인·모모 100% 보존 · 중복 0) + 🧭 기지 '탐사대 작전 테이블' — 1~5명 팀 탐사(자율 후퇴·낙오 전사·루미나 불사·핵심 4인 유품/추모) + 💰 장비 강화·장신구 제작 등급별 차등 가격 + 💬 말 걸기 → 머리 위 말풍선 + 🎁 영입 대화창 ↔ v568 퀘스트 정합  // v5.6.11: ⚖️ 전투 밸런스 재구성 — ① 동적 동료(ex_ally) 네임드 전용 kind(kairos·mecha) 복제 제거 → 일반 전투 kind(blade·guard) 매핑(외형·이름·등급은 lookKind로 100% 보존) ② 스턴 해제 후 2.5초 CC 면역(동료 연속 스턴락 차단·보스/일반/성채 공통) ③ 마법사 2발 탄환 각도 ±0.14→±0.05rad 명중 보정 ④ 🏯 야외 보스 제단/원정 포탈(정지한 분침·일곱 빛의 프리즘 등) 렌더·상호작용·안내 완전 제거 → 각 바이옴 '바이옴 성채'(RANK 1~5·100) 관문 탐험 입장만 유지 + 성채 격파 시 봉인 인장·강탈 스킬·원정 기록·계약핵 직결  // v5.6.10: 🏷 주인공 머리 위 'Lv.X 히어로' 이름표 제거(동료 이름표 유지) · 🏯 야외 보스 제단 → 기존 전용 성역(성채 아레나) 입장·전투·복귀 연결 · 제단 자리를 묵직한 성역 진입 포탈로 재디자인 + 쿨타임/제단 문구 세계관 톤  // v5.6.9: ⚡ PC·실폰 렉 완전 제거 — 오픈월드 지면 타일 캐시 뷰포트 맞춤 동적 용량(최원거리 evict·링 프리페치·1:1 블릿) + 지면 장식·마이크로 디테일 타일 베이크 + 안개 정적 레이어 캐시 + 적응형 DPR·그래픽 품질(자동/성능/고화질)·자동 경량 모드 + backdrop-filter(게임 HUD) 제거 + 미니맵 스로틀 + shadowBlur 0 + 몬스터 스프라이트 LOD  // v5.6.8: 🧹 대련·대련장 제거(대련 버튼·대련장 방·자동 대련 스케줄) + 💬 이동 중 동료 말 걸기(96px·즉시 정지·루틴 복귀) + ⚔ Lv·전투력 카드 표기 + 🏷 머리 위 Lv 이름표 + ⏳ 낚시·약초·사탕·한끼·훈련·탐험 5~10분 활동(MM:SS 카운트다운·Date.now 세이브·활동 중 출전 차단·취소 후 출전) + 📜 영입 조건 퀘스트(캐릭터별 결정론적 고유 조건) + 우측 상시 퀘스트 위젯   // v5.6.8: ⚡ 2D 렉 최적화 — 오픈월드 정적 지면(청크 바닥·바이옴 해안선·수채화 디테일) 오프스크린 타일 캐시 + 글로우·그림자·등급 링 스프라이트 캐시 + 등급 링 shadowBlur 제거 + 800명 도감 루프 정리(v3HudUpdate O(n²)·v54Data 스캔 스로틀·v562SyncIdle 배열 할당) + 저장 스로틀·무변경 쓰기 생략   // v5.6.7: 📖 메인 스토리 《네가 없는 세상에서, 다시 너와》 — 프롤로그(아크 초원 첫 만남) · RANK 1~5 · ACT 3~5 전환 컷씬 + RANK 100 ACT 6 진실 공개 · ACT 7 남은 생명(공명 핵 결속) + ACT 8 생존 4인 지원 버프 / 전사자 유품 1회성 약화 지원 분기 + 루미나 빛 희미화 + ACT 9 소멸 + EPILOGUE TRUE END 《네가 없는 세상에서, 다시 너와》 + 스토리 컷씬 갤러리(설정) + 진엔딩 영구 기록 · 보스 직전 자유 탐험 복귀 + 7막 2049 컷씬은 '오프닝 티저'로 보존   // v5.6.6: 💬 리얼 3~4턴 핑퐁 동료 대화(V566_CONVO · 66세트 · 타이핑 ··· · 20세트 중복 방지 · 말풍선 겹침 0) + 🧙 떠돌이 상인 순간이동 0 · 잡히는 종종걸음 도망(플레이어 속도 58.5%) · 잡히면 20초 거래 고정 · 대련장 방/컷씬/보스전 등장 금지 + 🎬 7막 영화급 오프닝 컷씬(V566_INTRO · SKIP ▸ · 설정 다시 보기) + 🃏 고대 제단 3열 대칭 다크 옵시디언 유물 카드(커스텀 SVG) + ✨ 신규 고유 동료 500명(ex_ally_001~500) · 신규 고유 적 500종(ex_enemy_001~500)   // v5.6.5: x   // v5.6.5: 🔒 조이스틱 위로 이동 시 브라우저 메뉴/시트·오버스크롤 차단(터치 전파 preventDefault + 조이스틱 활성 중 UI 잠금 + rot90 조이스틱 실제 가장자리 안전 여백)   // v5.6.4: ⚔️ 대련장 실시간 1:1 비살상 대련 + 전용 대형 대련장 방(즉시 XP 버튼(spar_now) 폐지 · 링 위에서 실제로 싸운 시간만큼만 XP·유대 적립 · 엄격한 1:1 단일 매치(대련 중 새 시작 차단) · calcSparPower 전투력 비율 XP 배율 · 전투력 상한 감쇠(역전 방지) · 소요시간 12+combatLv×4 · 비살상 HP 바닥 10% · 대강당에서 분리된 1320×900 대련장 방(페이드 입장/복귀 · 백그라운드 타이머)) // v5.6.3: ⚔️ 영입 퀘스트 🔥 초극한 단일 고정(난이도 선택 버튼 UI·패널 완전 제거 · 기존 세이브의 어떤 duelDiff 값이 남아 있어도 항상 'super'로 동작 · tt 20·dmgPct 22.5%·sp 284·cd 0.66·tele 0.84·guardCd 0.68·dodge 1.28·chain 0.62) // v5.6.2: 🏰 기지 간지 리디자인(오픈월드 시타델 성채 외곽+광장+성문 아치 · 실내 대강당: 석조 타일·장미 창·빛줄기·긴 식탁·시설 4곳 아트 전면 교체 · 정적 아트 오프스크린 캐시) + 겹침 정리(기지 Lv 배지→성문 아치 상단 / 퀘스트 토스트→상단 안전 칩 / 출입문 안내→문 앞에서만) + 전 모달 선택지 잘림 0·화자/초상화 매핑(떠돌이 상인 등)·딤 보강 + 출전/대기 동료 분리 + NPC 간격 120px·최근접 우선 + ⚔️ 영입 퀘스트 4단계 복원·리밸런스 // v5.6.1: 🔧 터치 고스트 클릭 완치(상호작용 [F] 알약 click 기반 통일 + 전역 모달 열림 400ms 가드 + 백드롭 pointerdown·click 이중 조건) + 컷인 서브 텍스트 사선 띠 안 정렬·이모지 SVG + 보스 타이틀 컷 중앙 딤 + v5.6: 🏰 거대 성(시타델 요새) 기지 확장 + 살아있는 동료단(수다·장난·식탁·모닥불·꿈 말풍선) + [A] 모모 + 단짝(호칭·선물·복수 출격·원수·유품·추모) + DAY N·HH:MM 고정 시계·아르케 간섭 + 컷인 사선 배너 글자 회전·정중앙 정렬 수정 + 파티 호흡 피버 + 보스 카운터 그로기 + 빈사 호위 + 7% 극적 각성(✦ 각성 배지) + 보스 50% 변신/부위 파괴/쌍둥이(10%)/0.8초 타이틀 컷/유물/바이옴 정화 + 미믹 + 무리 진형/빈사 도망/밤 흉포화 + 무기 3단계 진화 + 랜덤 날씨 + 떠돌이 상인 + 부탁 게시판 + 비밀 지하실 + 낚시/채집 + 우편함/기념 벽 + v5.5: 🖋 카툰 먹선 다크 매트 버튼·스킬·기본공격 아이콘 리디자인(전용 인라인 SVG · 기본 이모지 0 · #161a24/#1e2433 플랫 슬레이트 · #111 먹선 · 하단 입체 림) + 기본공격 먹선 스미어·칼날 잔상·히트스톱 강화 + 모바일/터치 [F] PC 키 표기 제거 + 중복 영입 NPC '요정 루미나' 제거(길잡이 요정 1명만) + 파이널 엔딩 3 「네오 서울의 새벽」 직전 대사 잔상 제거 + 합동 공격 14s→40s · 구출 16s→100s+동료별 쿨 · v5.4: 🏠 독립 기지 구역(허브) ↔ 오픈월드 전환(정문 포털·출구) + 시설 4곳(⚔️ 대련장·🏥 의무실·🔨 장비 제작소·🎯 훈련장) + 동료 집단 시스템 9종(자율 대련/훈련/휴식/산책 · 전투 Lv · 전우애 💞 · 라이벌 · 합동 공격 · 구출 · 탐험 · 승리 세리머니 · 성격 변화) · saved.v54 기본값 병합(기존 v8 필드 무손상) · v5.3: 🏰 독립 보스 성채/아레나 바이옴(오픈월드 거대 성채 파사드 + 독립 관문 아치 → 페이드·성문 연출 → 전용 성채 아레나 입장, 테마별 바닥·성벽·기둥·왕좌 배경, 보스 강림 → 격파/퇴각/패배 시 관문 앞 귀환) · 보스전 상단 HUD 세로 여백 분리(보스명/PHASE/체력바/전술 안내문) · 설정 화면 방향 토글 '가로 고정/자동 회전' 최상단 · 타이틀 버튼 글자 확대·안내문 12px · 5인 동료 체력바 가장자리 클램핑·보스 HUD 회피 · 요정 눈깜빡임 · v5.2: 🏰 타이틀 리디자인(배경 일러스트 + 우측 사선 금테 4버튼 · 처음부터 확인 모달) · 🔄 설정 탭 가로 모드 토글(html.nsh-rot90 ↔ 일반 화면, 별도 키 nsh_force_landscape) · 🏯 RANK N 보스 컨셉 전용 랜드마크 성소 바이옴(관문 아치 통과 진입 시 보스 등장 · 격파 시 RANK N+1 성소 활성화 · 미니맵 방향 마커) · 🖋 몬스터/보스 먹선 SD 마감 + 크기 위계(일반<정예<미니보스<보스) · ⏳ 자이로 크로노스 전용 시계 태엽 후광 · v5.1: 💚 동료 체력바 선명화(먹선 40×6px · 3px 간격 · 피격 잔상) · 한국어 받침 자동 조사(v501Josa) · 영입 대화창/7탭 카툰 먹선 UI 전면 개편 · 동료 전원 4모션 + 2차 물리 + 전용 무기 스미어 · 영입 퀘스트 초극한 단일 고정 + HP 0 항복 승리 · v5.0.1/v5.0:  🎨 카툰 먹선 마스터 리빌드 — 주인공 전용 벡터 SD 치비(은발·붉은 머플러·시안 눈매·위상검·금빛 점선 등급 링) · 동료·NPC 전원 벡터 먹선 치비 통일([S] 검희 세레나 기준선) · 2단 셀 음영·림 하이라이트·입체 접촉 그림자·표정(깜빡임/공격/피격) · 바이옴 안개·빛줄기·빛먼지·랜턴 빛 웅덩이 · 히트스톱 33~50ms·카메라 셰이크·먹선 히트 스파크·crisp 크리티컬 팝업 · 길잡이 말풍선 캐릭터 겹침 제거 (세이브/밸런스 보존) · v4.8.6: 🔄 강제 가로모드(90° 회전 · html.nsh-rot90 · 세로 고정 WebView 대응) · v4.8.5: 실제 이동 변위 기반 전 캐릭터 좌우 반전(facing) 통일(데드존 20px/s·예고/조준 중 타깃 우선·이름표 정방향 유지) + 주인공·동료·몬스터 stride 주파수 실이동 속도 비례 칼동기화(체감 2배 이상 경쾌) · v4.7.0: 🔮 봉인 해제·🆘 포위 구출 리밸런스(DPS 비례 수정 HP · 수호자 파동 · 반동 파동 · 재생 · 다중 웨이브 · 포박 압박 게이지 · 20초 재도전 쿨타임) + 소환 쿨타임(보스 재도전·제단·구출 재소환 무한 방지 · 45초 저장 쿨타임) · v4.6.0: ⚔️ 영입 퀘스트 리밸런스 — 난이도 3단계(보통·격전·극한) · 플레이어 화력 비례 스케일 · 전술 대응(선회·거리 좁히기·간파 가드→반격·후딜 간파 찬스·연격) · 45% 이하 2페이즈(집념) · 승리 보상 · v4.5.5: 대화창 액션 버튼 반폭(50%)·우측 배치('나중에'는 항상 우측 절반 — 좌하단 [F] 알약과 좌/우 완전 분리, [F]는 원위치 유지) + 주인공(플레이어) 필드 치비 v4.5.4 파이프라인 1:1 업그레이드(키아트 — 라벤더 롱헤어·골드 고글·골드 별핀·네이비 재킷 아크 블루 네온 파이핑·아크 코어·발광 블래스터) + 전역 버튼 쫀득 클릭 애니(눌림 scale 0.94·글로우 플래시·140ms 탄성 복귀·리플 링) · v4.5.4: 필드 2등신 치비 ↔ 대화창 바스트업 일러스트 1:1 싱크(v450Profile 단일 진실 원천 — 머리색·헤어·안경·의상 색·악세서리·아크 코어 파생 · 카이 박사 긴 청록 머리 + 사각 안경 + 흰 연구 가운 + 아크 블루 코어) · v4.5.3: '나중에' ↔ [F] 대화 관통 완치(body.dlg-open · [F] 알약 숨김 · 전체 화면 터치 차단막 #dlg-backdrop · 닫기 직후 350ms 고스트 탭 가드 · 하단 안전 여백 max(18px, 12px+safe) · 헤더 기어↔제목 알약 분리) · v4.5.2: #toast 초슬림 핫픽스(폭 ≤244px · 높이 ≤40px · 우측 일시정지·나침반·미니맵·위험 배너와 겹침 0) + 동료 영입/대화창 액션 버튼 겹침 100% 완치(세로 분리 gap 10 · 챔퍼드 clip-path 제거 · 본문만 스크롤·하단 버튼 잘림 0) · v4.5.1: 아레나 v4.3.2 Foley 3종 이식(dash·UI 차임·boss 처치) + 실기기 UI 완치 · v4.5.0: 바스트업 초상화 · 유기적 해안선 바이옴 경계 · 타이틀 키아트 · 3카드 레벨업 · 매트 다크 UI
+const VERSION = '5.6.14';   // v5.6.14: 💬 말풍선 꼬리 실시간 화자 추적·길이 상한(≤34px)+연결 점(아군·고양이·NPC) / 적·보스는 고정 짧은 꼬리 · 겹침 회피 rect 프레임 초기화(긴 꼬리 창 근본 수정) · 🎬 동료 이야기 23인+템플릿 12종 전용 무대·게임 그림체 캐릭터(달려 들어오기 0·제자리 idle·발밑 링 숨김·책상 레이어 정리·레이나 미드나잇 바 신설) · 🛏️ 수면실 수면 HP 회복 + 주인공 낮잠 · 🏥 의무실 유료 치유(등급별 C14~EX140 🪙)  // v5.6.13: ⚔️ 800/800 고유 전투 프로필(id 해시 공속·사거리·치명타·체력·딜·이속 미세 편차) · 속성 상성(+15%/-12%) · volt 감전 표식 · healer 1:1 회복 55% 조정 · P0 전수 수정(동료 실전 XP·낚시 퀘스트·바이옴 경계·포위 구출 HUD) · 2.5초 CC 면역 일관화 · 🛏️ 수면실(침대·Zzz) · ⚔️ 대련장(동료 vs 동료) 복구 · 동료 티키타카 28세트 · 동료 이야기 전용 컷씬 배경+캐릭터 애니메이션 · 다크 옵시디언 UI 통일  // v5.6.12: ✨ 동료 778명 간지 작명(고정 22인·모모 100% 보존 · 중복 0) + 🧭 기지 '탐사대 작전 테이블' — 1~5명 팀 탐사(자율 후퇴·낙오 전사·루미나 불사·핵심 4인 유품/추모) + 💰 장비 강화·장신구 제작 등급별 차등 가격 + 💬 말 걸기 → 머리 위 말풍선 + 🎁 영입 대화창 ↔ v568 퀘스트 정합  // v5.6.11: ⚖️ 전투 밸런스 재구성 — ① 동적 동료(ex_ally) 네임드 전용 kind(kairos·mecha) 복제 제거 → 일반 전투 kind(blade·guard) 매핑(외형·이름·등급은 lookKind로 100% 보존) ② 스턴 해제 후 2.5초 CC 면역(동료 연속 스턴락 차단·보스/일반/성채 공통) ③ 마법사 2발 탄환 각도 ±0.14→±0.05rad 명중 보정 ④ 🏯 야외 보스 제단/원정 포탈(정지한 분침·일곱 빛의 프리즘 등) 렌더·상호작용·안내 완전 제거 → 각 바이옴 '바이옴 성채'(RANK 1~5·100) 관문 탐험 입장만 유지 + 성채 격파 시 봉인 인장·강탈 스킬·원정 기록·계약핵 직결  // v5.6.10: 🏷 주인공 머리 위 'Lv.X 히어로' 이름표 제거(동료 이름표 유지) · 🏯 야외 보스 제단 → 기존 전용 성역(성채 아레나) 입장·전투·복귀 연결 · 제단 자리를 묵직한 성역 진입 포탈로 재디자인 + 쿨타임/제단 문구 세계관 톤  // v5.6.9: ⚡ PC·실폰 렉 완전 제거 — 오픈월드 지면 타일 캐시 뷰포트 맞춤 동적 용량(최원거리 evict·링 프리페치·1:1 블릿) + 지면 장식·마이크로 디테일 타일 베이크 + 안개 정적 레이어 캐시 + 적응형 DPR·그래픽 품질(자동/성능/고화질)·자동 경량 모드 + backdrop-filter(게임 HUD) 제거 + 미니맵 스로틀 + shadowBlur 0 + 몬스터 스프라이트 LOD  // v5.6.8: 🧹 대련·대련장 제거(대련 버튼·대련장 방·자동 대련 스케줄) + 💬 이동 중 동료 말 걸기(96px·즉시 정지·루틴 복귀) + ⚔ Lv·전투력 카드 표기 + 🏷 머리 위 Lv 이름표 + ⏳ 낚시·약초·사탕·한끼·훈련·탐험 5~10분 활동(MM:SS 카운트다운·Date.now 세이브·활동 중 출전 차단·취소 후 출전) + 📜 영입 조건 퀘스트(캐릭터별 결정론적 고유 조건) + 우측 상시 퀘스트 위젯   // v5.6.8: ⚡ 2D 렉 최적화 — 오픈월드 정적 지면(청크 바닥·바이옴 해안선·수채화 디테일) 오프스크린 타일 캐시 + 글로우·그림자·등급 링 스프라이트 캐시 + 등급 링 shadowBlur 제거 + 800명 도감 루프 정리(v3HudUpdate O(n²)·v54Data 스캔 스로틀·v562SyncIdle 배열 할당) + 저장 스로틀·무변경 쓰기 생략   // v5.6.7: 📖 메인 스토리 《네가 없는 세상에서, 다시 너와》 — 프롤로그(아크 초원 첫 만남) · RANK 1~5 · ACT 3~5 전환 컷씬 + RANK 100 ACT 6 진실 공개 · ACT 7 남은 생명(공명 핵 결속) + ACT 8 생존 4인 지원 버프 / 전사자 유품 1회성 약화 지원 분기 + 루미나 빛 희미화 + ACT 9 소멸 + EPILOGUE TRUE END 《네가 없는 세상에서, 다시 너와》 + 스토리 컷씬 갤러리(설정) + 진엔딩 영구 기록 · 보스 직전 자유 탐험 복귀 + 7막 2049 컷씬은 '오프닝 티저'로 보존   // v5.6.6: 💬 리얼 3~4턴 핑퐁 동료 대화(V566_CONVO · 66세트 · 타이핑 ··· · 20세트 중복 방지 · 말풍선 겹침 0) + 🧙 떠돌이 상인 순간이동 0 · 잡히는 종종걸음 도망(플레이어 속도 58.5%) · 잡히면 20초 거래 고정 · 대련장 방/컷씬/보스전 등장 금지 + 🎬 7막 영화급 오프닝 컷씬(V566_INTRO · SKIP ▸ · 설정 다시 보기) + 🃏 고대 제단 3열 대칭 다크 옵시디언 유물 카드(커스텀 SVG) + ✨ 신규 고유 동료 500명(ex_ally_001~500) · 신규 고유 적 500종(ex_enemy_001~500)   // v5.6.5: x   // v5.6.5: 🔒 조이스틱 위로 이동 시 브라우저 메뉴/시트·오버스크롤 차단(터치 전파 preventDefault + 조이스틱 활성 중 UI 잠금 + rot90 조이스틱 실제 가장자리 안전 여백)   // v5.6.4: ⚔️ 대련장 실시간 1:1 비살상 대련 + 전용 대형 대련장 방(즉시 XP 버튼(spar_now) 폐지 · 링 위에서 실제로 싸운 시간만큼만 XP·유대 적립 · 엄격한 1:1 단일 매치(대련 중 새 시작 차단) · calcSparPower 전투력 비율 XP 배율 · 전투력 상한 감쇠(역전 방지) · 소요시간 12+combatLv×4 · 비살상 HP 바닥 10% · 대강당에서 분리된 1320×900 대련장 방(페이드 입장/복귀 · 백그라운드 타이머)) // v5.6.3: ⚔️ 영입 퀘스트 🔥 초극한 단일 고정(난이도 선택 버튼 UI·패널 완전 제거 · 기존 세이브의 어떤 duelDiff 값이 남아 있어도 항상 'super'로 동작 · tt 20·dmgPct 22.5%·sp 284·cd 0.66·tele 0.84·guardCd 0.68·dodge 1.28·chain 0.62) // v5.6.2: 🏰 기지 간지 리디자인(오픈월드 시타델 성채 외곽+광장+성문 아치 · 실내 대강당: 석조 타일·장미 창·빛줄기·긴 식탁·시설 4곳 아트 전면 교체 · 정적 아트 오프스크린 캐시) + 겹침 정리(기지 Lv 배지→성문 아치 상단 / 퀘스트 토스트→상단 안전 칩 / 출입문 안내→문 앞에서만) + 전 모달 선택지 잘림 0·화자/초상화 매핑(떠돌이 상인 등)·딤 보강 + 출전/대기 동료 분리 + NPC 간격 120px·최근접 우선 + ⚔️ 영입 퀘스트 4단계 복원·리밸런스 // v5.6.1: 🔧 터치 고스트 클릭 완치(상호작용 [F] 알약 click 기반 통일 + 전역 모달 열림 400ms 가드 + 백드롭 pointerdown·click 이중 조건) + 컷인 서브 텍스트 사선 띠 안 정렬·이모지 SVG + 보스 타이틀 컷 중앙 딤 + v5.6: 🏰 거대 성(시타델 요새) 기지 확장 + 살아있는 동료단(수다·장난·식탁·모닥불·꿈 말풍선) + [A] 모모 + 단짝(호칭·선물·복수 출격·원수·유품·추모) + DAY N·HH:MM 고정 시계·아르케 간섭 + 컷인 사선 배너 글자 회전·정중앙 정렬 수정 + 파티 호흡 피버 + 보스 카운터 그로기 + 빈사 호위 + 7% 극적 각성(✦ 각성 배지) + 보스 50% 변신/부위 파괴/쌍둥이(10%)/0.8초 타이틀 컷/유물/바이옴 정화 + 미믹 + 무리 진형/빈사 도망/밤 흉포화 + 무기 3단계 진화 + 랜덤 날씨 + 떠돌이 상인 + 부탁 게시판 + 비밀 지하실 + 낚시/채집 + 우편함/기념 벽 + v5.5: 🖋 카툰 먹선 다크 매트 버튼·스킬·기본공격 아이콘 리디자인(전용 인라인 SVG · 기본 이모지 0 · #161a24/#1e2433 플랫 슬레이트 · #111 먹선 · 하단 입체 림) + 기본공격 먹선 스미어·칼날 잔상·히트스톱 강화 + 모바일/터치 [F] PC 키 표기 제거 + 중복 영입 NPC '요정 루미나' 제거(길잡이 요정 1명만) + 파이널 엔딩 3 「네오 서울의 새벽」 직전 대사 잔상 제거 + 합동 공격 14s→40s · 구출 16s→100s+동료별 쿨 · v5.4: 🏠 독립 기지 구역(허브) ↔ 오픈월드 전환(정문 포털·출구) + 시설 4곳(⚔️ 대련장·🏥 의무실·🔨 장비 제작소·🎯 훈련장) + 동료 집단 시스템 9종(자율 대련/훈련/휴식/산책 · 전투 Lv · 전우애 💞 · 라이벌 · 합동 공격 · 구출 · 탐험 · 승리 세리머니 · 성격 변화) · saved.v54 기본값 병합(기존 v8 필드 무손상) · v5.3: 🏰 독립 보스 성채/아레나 바이옴(오픈월드 거대 성채 파사드 + 독립 관문 아치 → 페이드·성문 연출 → 전용 성채 아레나 입장, 테마별 바닥·성벽·기둥·왕좌 배경, 보스 강림 → 격파/퇴각/패배 시 관문 앞 귀환) · 보스전 상단 HUD 세로 여백 분리(보스명/PHASE/체력바/전술 안내문) · 설정 화면 방향 토글 '가로 고정/자동 회전' 최상단 · 타이틀 버튼 글자 확대·안내문 12px · 5인 동료 체력바 가장자리 클램핑·보스 HUD 회피 · 요정 눈깜빡임 · v5.2: 🏰 타이틀 리디자인(배경 일러스트 + 우측 사선 금테 4버튼 · 처음부터 확인 모달) · 🔄 설정 탭 가로 모드 토글(html.nsh-rot90 ↔ 일반 화면, 별도 키 nsh_force_landscape) · 🏯 RANK N 보스 컨셉 전용 랜드마크 성소 바이옴(관문 아치 통과 진입 시 보스 등장 · 격파 시 RANK N+1 성소 활성화 · 미니맵 방향 마커) · 🖋 몬스터/보스 먹선 SD 마감 + 크기 위계(일반<정예<미니보스<보스) · ⏳ 자이로 크로노스 전용 시계 태엽 후광 · v5.1: 💚 동료 체력바 선명화(먹선 40×6px · 3px 간격 · 피격 잔상) · 한국어 받침 자동 조사(v501Josa) · 영입 대화창/7탭 카툰 먹선 UI 전면 개편 · 동료 전원 4모션 + 2차 물리 + 전용 무기 스미어 · 영입 퀘스트 초극한 단일 고정 + HP 0 항복 승리 · v5.0.1/v5.0:  🎨 카툰 먹선 마스터 리빌드 — 주인공 전용 벡터 SD 치비(은발·붉은 머플러·시안 눈매·위상검·금빛 점선 등급 링) · 동료·NPC 전원 벡터 먹선 치비 통일([S] 검희 세레나 기준선) · 2단 셀 음영·림 하이라이트·입체 접촉 그림자·표정(깜빡임/공격/피격) · 바이옴 안개·빛줄기·빛먼지·랜턴 빛 웅덩이 · 히트스톱 33~50ms·카메라 셰이크·먹선 히트 스파크·crisp 크리티컬 팝업 · 길잡이 말풍선 캐릭터 겹침 제거 (세이브/밸런스 보존) · v4.8.6: 🔄 강제 가로모드(90° 회전 · html.nsh-rot90 · 세로 고정 WebView 대응) · v4.8.5: 실제 이동 변위 기반 전 캐릭터 좌우 반전(facing) 통일(데드존 20px/s·예고/조준 중 타깃 우선·이름표 정방향 유지) + 주인공·동료·몬스터 stride 주파수 실이동 속도 비례 칼동기화(체감 2배 이상 경쾌) · v4.7.0: 🔮 봉인 해제·🆘 포위 구출 리밸런스(DPS 비례 수정 HP · 수호자 파동 · 반동 파동 · 재생 · 다중 웨이브 · 포박 압박 게이지 · 20초 재도전 쿨타임) + 소환 쿨타임(보스 재도전·제단·구출 재소환 무한 방지 · 45초 저장 쿨타임) · v4.6.0: ⚔️ 영입 퀘스트 리밸런스 — 난이도 3단계(보통·격전·극한) · 플레이어 화력 비례 스케일 · 전술 대응(선회·거리 좁히기·간파 가드→반격·후딜 간파 찬스·연격) · 45% 이하 2페이즈(집념) · 승리 보상 · v4.5.5: 대화창 액션 버튼 반폭(50%)·우측 배치('나중에'는 항상 우측 절반 — 좌하단 [F] 알약과 좌/우 완전 분리, [F]는 원위치 유지) + 주인공(플레이어) 필드 치비 v4.5.4 파이프라인 1:1 업그레이드(키아트 — 라벤더 롱헤어·골드 고글·골드 별핀·네이비 재킷 아크 블루 네온 파이핑·아크 코어·발광 블래스터) + 전역 버튼 쫀득 클릭 애니(눌림 scale 0.94·글로우 플래시·140ms 탄성 복귀·리플 링) · v4.5.4: 필드 2등신 치비 ↔ 대화창 바스트업 일러스트 1:1 싱크(v450Profile 단일 진실 원천 — 머리색·헤어·안경·의상 색·악세서리·아크 코어 파생 · 카이 박사 긴 청록 머리 + 사각 안경 + 흰 연구 가운 + 아크 블루 코어) · v4.5.3: '나중에' ↔ [F] 대화 관통 완치(body.dlg-open · [F] 알약 숨김 · 전체 화면 터치 차단막 #dlg-backdrop · 닫기 직후 350ms 고스트 탭 가드 · 하단 안전 여백 max(18px, 12px+safe) · 헤더 기어↔제목 알약 분리) · v4.5.2: #toast 초슬림 핫픽스(폭 ≤244px · 높이 ≤40px · 우측 일시정지·나침반·미니맵·위험 배너와 겹침 0) + 동료 영입/대화창 액션 버튼 겹침 100% 완치(세로 분리 gap 10 · 챔퍼드 clip-path 제거 · 본문만 스크롤·하단 버튼 잘림 0) · v4.5.1: 아레나 v4.3.2 Foley 3종 이식(dash·UI 차임·boss 처치) + 실기기 UI 완치 · v4.5.0: 바스트업 초상화 · 유기적 해안선 바이옴 경계 · 타이틀 키아트 · 3카드 레벨업 · 매트 다크 UI
 const SAVE_KEY_V8 = 'neo_seoul_openworld_v8';
 const SAVE_KEY_V7 = 'neo_seoul_openworld_v7';
 const SAVE_KEY_V8_BACKUP = 'neo_seoul_openworld_v8_backup';
@@ -26581,20 +26581,86 @@ function v56UpdateMascot(dt) {
   const dx = tx - m.x, dy = ty - m.y, dd = Math.hypot(dx, dy);
   if (dd > 6) { const sp = Math.min(dd, 46 * dt); m.x += dx / dd * sp; m.y += dy / dd * sp; if (Math.abs(dx) > 2) m.face = dx < 0 ? -1 : 1; }
   /* 마스코트 주변에 앉아 예뻐하는 유휴 동료 */
-  if (simTime - (m.petAt || -99) > 14 && Math.random() < 0.004) { m.petAt = simTime; try { V56.bubbles.push({ x: m.x, y: m.y - 34, text: '😺 골골골…', t: 0, dur: 2.0, col: '#fde68a' }); } catch (e) {} }
+  if (simTime - (m.petAt || -99) > 14 && Math.random() < 0.004) { m.petAt = simTime; try { V56.bubbles.push({ x: m.x, y: m.y - 34, mascot: true, text: '😺 골골골…', t: 0, dur: 2.0, col: '#fde68a' }); } catch (e) {} }
 }
 function v56PetMascot() {
   const m = V56.mascot; m.petAt = simTime;
   const v = v56D();
   try { addPop(m.x, m.y - 30, '😺 골골골…', '#fde68a', 13); } catch (e) {}
-  V56.bubbles.push({ x: m.x, y: m.y - 32, text: '😺 골골골~', t: 0, dur: 2.2, col: '#fde68a' });
+  V56.bubbles.push({ x: m.x, y: m.y - 32, mascot: true, text: '😺 골골골~', t: 0, dur: 2.2, col: '#fde68a' });
   try { sfx('heal'); } catch (e2) {}
   if (v && !v.flags.mascotPet) { v.flags.mascotPet = 1; v56Toast('🐱 시타델 마스코트 — 쓰다듬어 주었다!'); }
-  if (v && v.flags.mascotMourn) V56.bubbles.push({ x: m.x, y: m.y - 50, text: '…냐옹 (빈자리를 바라본다)', t: 0, dur: 2.6, col: '#cbd5e1' });
+  if (v && v.flags.mascotMourn) V56.bubbles.push({ x: m.x, y: m.y - 50, mascot: true, text: '…냐옹 (빈자리를 바라본다)', t: 0, dur: 2.6, col: '#cbd5e1' });
   v56MarkDirty();
 }
 
 /* ── 말풍선 (겹침 방지 · 카메라 컬링) ────────────────────────────── */
+/* v5.6.14 — 말풍선 꼬리 단일 렌더러
+ *   · follow(아군·동료·NPC·고양이): 꼬리 밑변 = 말풍선 테두리에서 화자(anchor) 방향 최근접점,
+ *     꼬리 끝 = 매 프레임 화자 실시간 좌표(거리 ≤ maxTail). 상한을 넘으면 테이퍼드 꼬리(≤34px) + 작은 연결 점 2개
+ *   · fixed(적·몬스터·시스템): 말풍선 바로 아래 짧은 고정 꼬리(화자 거리와 무관, 길어지지 않음)
+ *   · 꼬리 길이는 어떤 경우에도 maxTail 을 넘지 않는다(기괴한 긴 삼각형 금지). */
+function v5614ClampN(v, a, b) { return v < a ? a : (v > b ? b : v); }
+function v5614SpeechTail(bx, by, w, h, ax, ay, o) {
+  o = o || {};
+  const bg = o.bg || '#fffaf3', col = o.col || '#111', lw = (o.lw === undefined ? 2.2 : o.lw);
+  const left = bx - w / 2, right = bx + w / 2, top = by, bottom = by + h;
+  const baseW = o.base || 12, near = Math.max(7, Math.min(11, o.near || 9)), maxTail = o.maxTail || 34;
+  let g;
+  if (o.mode === 'fixed') {
+    const tx = v5614ClampN(ax, left + 13, right - 13);
+    const half = baseW / 2, len = near;
+    g = { mode: 'fixed', p1: { x: tx - half, y: bottom }, p2: { x: tx + half, y: bottom }, tip: { x: tx, y: bottom + len }, base: { x: tx, y: bottom }, len: len, capped: false, dots: 0, dist: len };
+  } else {
+    const inset = 9;
+    const cx = v5614ClampN(ax, left + inset, right - inset), cy = v5614ClampN(ay, top + inset, bottom - inset);
+    const cands = [
+      { x: cx, y: bottom, tx: 1, ty: 0, d: Math.hypot(ax - cx, ay - bottom) },
+      { x: cx, y: top, tx: 1, ty: 0, d: Math.hypot(ax - cx, ay - top) },
+      { x: left, y: cy, tx: 0, ty: 1, d: Math.hypot(ax - left, ay - cy) },
+      { x: right, y: cy, tx: 0, ty: 1, d: Math.hypot(ax - right, ay - cy) }
+    ];
+    let best = cands[0];
+    for (let i = 1; i < 4; i++) if (cands[i].d < best.d - 1.5) best = cands[i];
+    const dx = ax - best.x, dy = ay - best.y, dist = Math.hypot(dx, dy);
+    let ux = 0, uy = 1;
+    if (dist > 0.01) { ux = dx / dist; uy = dy / dist; }
+    const capped = dist > maxTail + 0.5;
+    let len = capped ? maxTail : Math.max(near, dist);
+    const tip = { x: best.x + ux * len, y: best.y + uy * len };
+    const half = baseW / 2;
+    g = { mode: 'follow', p1: { x: best.x - best.tx * half, y: best.y - best.ty * half }, p2: { x: best.x + best.tx * half, y: best.y + best.ty * half }, tip: tip, base: { x: best.x, y: best.y }, len: len, capped: capped, dots: 0, dist: dist };
+  }
+  ctx.save();
+  ctx.lineJoin = 'round';
+  /* 꼬리 본체 — 밑변에서 끝점으로 갈수록 가늘어지는 만화 꼬리 */
+  ctx.beginPath(); ctx.moveTo(g.p1.x, g.p1.y); ctx.lineTo(g.tip.x, g.tip.y); ctx.lineTo(g.p2.x, g.p2.y); ctx.closePath();
+  ctx.fillStyle = bg; ctx.fill();
+  if (lw > 0) { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke(); }
+  /* 상한을 넘어 멀어진 화자 — 꼬리 방향을 따라가는 작은 연결 점 1~2개 */
+  if (g.capped && g.mode === 'follow') {
+    const bl = Math.hypot(g.tip.x - g.base.x, g.tip.y - g.base.y) || 1;
+    const nx = (g.tip.x - g.base.x) / bl, ny = (g.tip.y - g.base.y) / bl;
+    const d1 = g.len + 8, d2 = g.len + 17;
+    if (g.dist > d1 - 2) {
+      ctx.beginPath(); ctx.arc(g.base.x + nx * d1, g.base.y + ny * d1, 2.6, 0, Math.PI * 2); ctx.fillStyle = bg; ctx.fill();
+      if (lw > 0) { ctx.strokeStyle = col; ctx.lineWidth = Math.max(1.4, lw * 0.8); ctx.stroke(); }
+      g.dots++;
+    }
+    if (g.dist > d2) {
+      ctx.beginPath(); ctx.arc(g.base.x + nx * d2, g.base.y + ny * d2, 1.7, 0, Math.PI * 2); ctx.fillStyle = bg; ctx.fill();
+      if (lw > 0) { ctx.strokeStyle = col; ctx.lineWidth = Math.max(1.2, lw * 0.7); ctx.stroke(); }
+      g.dots++;
+    }
+  }
+  ctx.restore();
+  return g;
+}
+function v5614SpeechTailSeam(g, bg) {
+  if (!g) return;
+  ctx.save(); ctx.strokeStyle = bg; ctx.lineWidth = 2.8; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(g.p1.x, g.p1.y); ctx.lineTo(g.p2.x, g.p2.y); ctx.stroke(); ctx.restore();
+}
 function v56DrawBubble(x, y, text, opt) {
   opt = opt || {};
   try {
@@ -26607,35 +26673,52 @@ function v56DrawBubble(x, y, text, opt) {
     let by = y - h;
     const minY = c.y + 64;   /* v5.6: 상단 고정 HUD(시계·간섭·호흡)와 말풍선 겹침 방지 */
     if (by < minY) by = minY;
-    /* 겹침 회피 — 같은 프레임의 다른 말풍선 rect와 비교해 위로 밀어 올림 */
-    for (let k = 0; k < 5; k++) {
-      let hit = false;
+    /* 겹침 회피 — 같은 프레임의 다른 말풍선 rect와만 비교(프레임마다 hubRects 초기화 · v5.6.14) */
+    const hitAny = function (xx, yy) {
       for (let i = 0; i < V56.hubRects.length; i++) {
         const r = V56.hubRects[i];
-        if (bx - w / 2 < r.x + r.w + 3 && bx + w / 2 > r.x - 3 && by < r.y + r.h + 2 && by + h > r.y - 2) { hit = true; by = r.y - h - 3; break; }
+        if (xx - w / 2 < r.x + r.w + 3 && xx + w / 2 > r.x - 3 && yy < r.y + r.h + 2 && yy + h > r.y - 2) return true;
       }
-      if (!hit) break; if (by < minY) { by = minY; break; }
+      return false;
+    };
+    for (let k = 0; k < 5; k++) {
+      if (!hitAny(bx, by)) break;
+      const ny = by - h - 3;
+      if (ny < minY) break;
+      by = ny;
     }
+    if (hitAny(bx, by)) {   /* 위로 더 못 올라가면 좌우로 비켜 본다 */
+      const dir = bx < c.x + c.w / 2 ? 1 : -1;
+      for (let k = 1; k <= 2; k++) {
+        const nx = v5614ClampN(bx + dir * k * (w * 0.62 + 4), c.x + w / 2 + 4, c.x + c.w - w / 2 - 4);
+        if (!hitAny(nx, by)) { bx = nx; break; }
+      }
+    }
+    if (by < minY) by = minY;
     V56.hubRects.push({ x: bx - w / 2, y: by, w: w, h: h });
     const col = opt.col || '#111';
     const bgc = opt.bg || '#fffaf3';
     const tc = opt.tc || '#1a1020';
+    const ax = (typeof opt.anchorX === 'number') ? opt.anchorX : x;
+    const ay = (typeof opt.anchorY === 'number') ? opt.anchorY : y;
+    const tailMode = opt.fixed ? 'fixed' : (opt.tail === 'none' ? 'none' : 'follow');
     ctx.save();
     ctx.lineJoin = 'round';
-    /* 꼬리 */
-    ctx.beginPath(); ctx.moveTo(x - 6, by + h - 0.5); ctx.lineTo(x, y + (opt.tail || 7)); ctx.lineTo(x + 6, by + h - 0.5); ctx.closePath();
-    ctx.fillStyle = bgc; ctx.fill();
-    ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.stroke();
+    /* 꼬리 (v5.6.14: 화자 실시간 추적 · 길이 상한 · 적은 고정 짧은 꼬리) */
+    let tg = null;
+    if (tailMode !== 'none') tg = v5614SpeechTail(bx, by, w, h, ax, ay, { bg: bgc, col: col, lw: 2.2, base: opt.tailBase || 12, near: opt.tail || 9, maxTail: opt.maxTail || 34, mode: tailMode });
     /* 본체 */
     ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx - w / 2, by, w, h, 9); else ctx.rect(bx - w / 2, by, w, h);
     ctx.fillStyle = bgc; ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.stroke();
     /* 꼬리 위 덮개(테두리 이음) */
-    ctx.beginPath(); ctx.moveTo(x - 5, by + h); ctx.lineTo(x + 5, by + h); ctx.strokeStyle = bgc; ctx.lineWidth = 2.6; ctx.stroke();
+    if (tg) v5614SpeechTailSeam(tg, bgc);
     ctx.fillStyle = tc; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     let drawTxt = text;
     if (tw > w - 10) { ctx.font = '900 9px Pretendard, sans-serif'; }
     ctx.fillText(drawTxt, bx, by + h / 2 + 0.5);
     ctx.restore();
+    /* QA 계측용 마지막 꼬리 정보 */
+    try { window.__V5614_TAIL = { bx: bx, by: by, w: w, h: h, ax: ax, ay: ay, mode: opt.fixed ? 'fixed' : tailMode, len: tg ? Math.round(tg.len * 10) / 10 : 0, capped: tg ? !!tg.capped : false, dots: tg ? tg.dots : 0, dist: tg ? Math.round(tg.dist * 10) / 10 : 0, tipX: tg ? Math.round(tg.tip.x * 10) / 10 : 0, tipY: tg ? Math.round(tg.tip.y * 10) / 10 : 0, text: text }; } catch (eQ) {}
   } catch (e) {}
 }
 
@@ -26782,12 +26865,7 @@ function v56HubAlliesAuto(dt) {
         if (ok) { try { v55PracticePair(a.id, ok); v56AddBestPoints(a.id, ok, 1); } catch (e0) {} }
       } else if (st.state === 'train') { v54Xp(a.id, 6); }
       else if (st.state === 'rest') {
-        const s = (typeof v3State === 'function') ? v3State() : null;
-        if (s && s.work && s.work.injury && (s.work.injury[a.id] || 0) > 0) {
-          s.work.injury[a.id] = Math.max(0, s.work.injury[a.id] - 0.5);
-          if (s.work.injury[a.id] <= 0) { v54Log('🏥 ' + v54AllyName(a.id) + ' 부상 회복 완료'); try { v56Toast('🏥 의무실 — ' + v54AllyName(a.id) + ' 부상이 회복되었습니다!'); addPop(a.x, a.y - 60, '🏥 회복 완료!', '#4ade80', 12); } catch (e) {} v56OnAllyHealed(a.id); }
-        }
-        if (a.hp < a.maxHp) a.hp = Math.min(a.maxHp, a.hp + a.maxHp * 0.06);
+        /* v5.6.14: 의무실 즉시 치유는 유료(등급별 가격) — 휴식 중 거저 회복 없음. 수면실 숙면은 시간 비례 무료 회복 */
       } else if (st.state === 'chat' || st.state === 'sit' || st.state === 'watch' || st.state === 'sleep' || st.state === 'trauma') {
         if (a.hp < a.maxHp && st.state !== 'sleep') a.hp = Math.min(a.maxHp, a.hp + a.maxHp * 0.02);
       }
@@ -27784,6 +27862,9 @@ function v56MakeTwin(b1) {
 function v56DrawWorldOverlay() {
   try {
     if (typeof ctx === 'undefined' || !ctx) return;
+    /* v5.6.14: 말풍선 겹침 회피 rect 는 '이번 프레임' 것만 — 이전 프레임/과거 말풍선이 누적돼
+       새 말풍선을 화면 맨 위로 밀어 올리던 버그(긴 꼬리 창의 근본 원인) 수정 */
+    try { V56.hubRects.length = 0; } catch (eR) {}
     const c = V56.cam; const inHub = (typeof V54 !== 'undefined' && V54.active);
     if (!inHub) {
       /* 월드/아레나 카메라 동기화 — 컬링·말풍선·배지 판정용 */
@@ -27799,11 +27880,13 @@ function v56DrawWorldOverlay() {
     if (inHub) {
       for (let i = 0; i < V56.bubbles.length; i++) {
         const b = V56.bubbles[i];
-        let x = b.x, y = b.y;
-        if (b.aid) { const a = v54EntityOf(b.aid); if (!a) continue; x = a.x; y = a.y - 78; if (!v56InHubShow(x, y, 40)) continue; }
+        let x = b.x, y = b.y, follow = false;
+        if (b.aid) { const a = v54EntityOf(b.aid); if (!a) continue; x = a.x; y = a.y - 78; follow = true; if (!v56InHubShow(x, y, 40)) continue; }
+        else if (b.mascot) { const ms = V56.mascot; if (!ms) continue; x = ms.x; y = ms.y - 34; follow = true; if (!v56InHubShow(x, y, 40)) continue; }
         const alpha = Math.min(1, Math.min(b.t * 6 + 0.2, (b.dur - b.t) * 3));
         ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-        v56DrawBubble(x, y, b.text, { col: b.col || '#111', bg: b.bg, tc: b.tc, tail: 8 });
+        /* v5.6.14: 동료·고양이는 실시간 추적 꼬리(follow), 화자 없는 시스템 문구는 고정 짧은 꼬리 */
+        v56DrawBubble(x, y, b.text, { col: b.col || '#111', bg: b.bg, tc: b.tc, tail: 8, fixed: !follow });
         ctx.restore();
       }
       /* 운영 아이콘 (작전 의논) */
@@ -27836,7 +27919,7 @@ function v56DrawWorldOverlay() {
       if (b.t >= b.dur) { V56.allyBubbles.splice(i, 1); continue; }
       const alpha = Math.min(1, Math.min(b.t * 6 + 0.2, (b.dur - b.t) * 3));
       ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-      v56DrawBubble(a.x, a.y - 74 - b.t * 6, b.text, { col: b.col || '#bae6fd', bg: '#0f172a', tc: '#e0f2fe', fs: 9.5, tail: 6 });
+      v56DrawBubble(a.x, a.y - 74 - b.t * 6, b.text, { col: b.col || '#bae6fd', bg: '#0f172a', tc: '#e0f2fe', fs: 9.5, tail: 8, anchorX: a.x, anchorY: a.y - 68 });
       ctx.restore();
     }
     /* 빈사 호위 링 */
@@ -27867,7 +27950,7 @@ function v56DrawWorldOverlay() {
       const b = V56.bossBubbles[i]; b.t += 0.016; if (b.t >= b.dur || !b.bid || b.bid.removeMe) { V56.bossBubbles.splice(i, 1); continue; }
       const e = b.bid; const alpha = Math.min(1, Math.min(b.t * 5 + 0.2, (b.dur - b.t) * 3));
       ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-      v56DrawBubble(e.x, e.y - e.r - 58, b.text, { col: b.col || '#fb7185', bg: '#1a0f1f', tc: '#fecdd3', fs: 10.5, tail: 8 });
+      v56DrawBubble(e.x, e.y - e.r - 58, b.text, { col: b.col || '#fb7185', bg: '#1a0f1f', tc: '#fecdd3', fs: 10.5, tail: 8, fixed: true });
       ctx.restore();
     }
     /* 부위 파괴 오브젝트 */
@@ -34315,14 +34398,7 @@ function v54AlliesAuto(dt) {
       if (d) {
         const ok = a.v54PartnerId;
         if (st.state === 'train') { v54Xp(a.id, 6); }
-        else if (st.state === 'rest') {
-          const s = (typeof v3State === 'function') ? v3State() : null;
-          if (s && s.work && s.work.injury && (s.work.injury[a.id] || 0) > 0) {
-            s.work.injury[a.id] = Math.max(0, s.work.injury[a.id] - 0.5);
-            if (s.work.injury[a.id] <= 0) { v54Log('🏥 ' + v54AllyName(a.id) + ' 부상 회복 완료'); try { showToast('🏥 의무실 — ' + v54AllyName(a.id) + ' 부상이 회복되었습니다!'); addPop(a.x, a.y - 60, '🏥 회복 완료!', '#4ade80', 12); } catch (e) {} }
-          }
-          if (a.hp < a.maxHp) a.hp = Math.min(a.maxHp, a.hp + a.maxHp * 0.06);
-        }
+        else if (st.state === 'rest') { /* v5.6.14: 의무실 자동 무료 회복 제거 — 유료 치유 / 수면실 숙면 */ }
       }
     }
     if (st.t <= 0) { st.state = 'idle'; st.t = 0.8 + Math.random() * 1.2; v54BumpPersona(a.id); }
@@ -38385,14 +38461,12 @@ function v566DrawBubbleBox(ax, ay, text, opt) {
   var col = opt.col || '#111', bgc = opt.bg || '#fffaf3', tc = opt.tc || '#1a1020';
   ctx.save();
   ctx.lineJoin = 'round';
-  /* 꼬리 */
-  var tx = Math.max(bx - w / 2 + 8, Math.min(bx + w / 2 - 8, ax));
-  ctx.beginPath(); ctx.moveTo(tx - 6, by + h - 0.5); ctx.lineTo(tx, ay + 8); ctx.lineTo(tx + 6, by + h - 0.5); ctx.closePath();
-  ctx.fillStyle = bgc; ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.stroke();
+  /* 꼬리 (v5.6.14: 화자 실시간 추적 · 길이 상한 34px + 연결 점 · 겹침 회피로 멀어져도 안 늘어남) */
+  var tgB = v5614SpeechTail(bx, by, w, h, ax, ay + 8, { bg: bgc, col: col, lw: 2.2, base: 12, near: 8, maxTail: 34, mode: 'follow' });
   /* 본체 */
   ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx - w / 2, by, w, h, 9); else ctx.rect(bx - w / 2, by, w, h);
   ctx.fillStyle = bgc; ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(tx - 5, by + h); ctx.lineTo(tx + 5, by + h); ctx.strokeStyle = bgc; ctx.lineWidth = 2.8; ctx.stroke();
+  v5614SpeechTailSeam(tgB, bgc);
   ctx.fillStyle = tc; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.font = '900 ' + fs + 'px Pretendard, sans-serif';
   for (i = 0; i < lines.length; i++) ctx.fillText(lines[i], bx, by + 5.5 + lh * (i + 0.5));
@@ -38409,10 +38483,10 @@ function v566DrawTypingDots(ent, t) {
   var bx = placed.bx, by = placed.by;
   V566_CONVO.frameRects.push(placed.rect);
   ctx.save();
+  var tgD = v5614SpeechTail(bx, by, w, h, ax, ay + 6, { bg: 'rgba(17,19,28,0.92)', col: '#94a3b8', lw: 0, base: 8, near: 7, maxTail: 22, mode: 'follow' });
   ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx - w / 2, by, w, h, 9.5); else ctx.rect(bx - w / 2, by, w, h);
   ctx.fillStyle = 'rgba(17,19,28,0.92)'; ctx.fill(); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.6; ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(ax - 4, by + h); ctx.lineTo(ax, by + h + 6); ctx.lineTo(ax + 4, by + h); ctx.closePath();
-  ctx.fillStyle = 'rgba(17,19,28,0.92)'; ctx.fill();
+  v5614SpeechTailSeam(tgD, 'rgba(17,19,28,0.92)');
   var n = 1 + (Math.floor(t * 6) % 3);
   ctx.fillStyle = '#e2e8f0'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.font = '900 12px Pretendard, sans-serif';
@@ -41164,6 +41238,11 @@ function v567Draw(g, w, h, t, bi, beat, ta, bd, ap, runT, runDur, runAp, plan) {
   var bg = String(beat.bg || 'black'), opt = String(beat.opt || '');
   var colon = bg.indexOf(':'); if (colon >= 0) { opt = bg.slice(colon + 1); bg = bg.slice(0, colon); }
   var fn = V567_BG[bg] || V567_BG.black;
+  /* v5.6.14: 동료 이야기(sty_*) 씬은 대사 맞춤 전용 무대 + 캐릭터(__V5614_BG) 우선 */
+  if (plan && plan.id && String(plan.id).indexOf('sty_') === 0 && window.__V5614_BG && window.__V5614_BG[bg]) {
+    var _T14 = window.__V5614_BG[bg];
+    fn = function (gg, ww, hh, tt, app, taa, bdd, op, rT, rD, rA, bt, pl) { try { v5614StoryStage(bg, gg, ww, hh, tt, app, taa, bdd, op, rT, rD, rA, bt, pl); } catch (e14) { try { _T14.back && _T14.back(gg, ww, hh, tt, /dawn|sunset|day|peace|frost|snow/.test(String(op || '')), /sunset/.test(String(op || ''))); } catch (e15) {} } };
+  }
   g.save();
   try { fn(g, w, h, t, ap, ta, bd, opt, runT, runDur, runAp, beat, plan); } catch (e) {}
   g.restore();
@@ -45367,33 +45446,11 @@ function v5613BgLab(g, w, h, t, ap, ta, bd, opt, runT, runDur, runAp, beat, plan
   v5613CutDust(g, w, h, t, 26, '#fde68a', h * 0.28, h * 0.78, 1.3);
   if (dawn) v5613CutDust(g, w, h, t, 14, '#93c5fd', h * 0.18, h * 0.6, 4.1);
 
-  /* 캐릭터 — 카이(책상 뒤) + 주인공(왼쪽에서 걸어 들어옴) */
-  var allyId = v5613CutAllyId(plan) || 'kai';
-  var kaiDef = v5613CutAllyDef(allyId), heroDef = v5613CutHeroDef();
-  var spk = v5613CutSpeaker(plan, t);
-  var bi = (beat && typeof beat.i === 'number') ? beat.i : 0;
-  var hx = w * 0.34, kx = w * 0.62;
-  var heroMoving = false, heroCast = 0, heroFace = 1, heroWalkT = t * 2.4;
-  if (bi === 0) { /* 1막: narr — 주인공이 걸어 들어오며 카이를 본다 */
-    var k0 = Math.min(1, Math.max(0, ap * 1.25));
-    hx = w * (0.13 + 0.21 * (1 - Math.pow(1 - k0, 2)));
-    heroMoving = k0 < 0.96; heroFace = 1;
-  } else if (bi >= 2) { /* 마지막 막: 주인공이 한 걸음 다가가 손을 내민다 */
-    hx = w * (0.34 + 0.05 * Math.min(1, ap * 1.4));
-    heroFace = 1; heroCast = (spk === 'hero' || spk === 'narr') ? 0.35 + 0.25 * Math.abs(Math.sin(t * 2.4)) : 0;
-  } else { heroFace = 1; }
-  var kaiBow = 0, kaiBob = 0, kaiCast = 0, kaiFace = -1;
-  if (spk === allyId) { kaiBow = 3.4 + Math.sin(t * 1.7) * 0.8; kaiBob = 1.5; }
-  else if (spk === 'hero') { kaiCast = 0.28; kaiBow = -0.6; }
-  else { kaiBow = 2.2 + Math.sin(t * 1.2) * 0.5; }
-  /* 카이(책상 뒤 — 하반신은 책상에 가림) */
-  v5613CutChar(g, kaiDef, kx, FEET - 26, S, { face: kaiFace, bob: kaiBob, bow: kaiBow, castT: kaiCast, idx: 3 });
-  /* 책상 앞면 가림(하반신 커버) */
-  g.fillStyle = '#221910';
-  g.fillRect(w * 0.30, dy - 2, w * 0.56, 30);
-  /* 주인공 */
-  v5613CutChar(g, heroDef, hx, FEET - 4, S, { face: heroFace, bob: heroMoving ? Math.abs(Math.sin(t * 8)) * 2 : Math.sin(t * 2) * 0.8, moving: heroMoving, speed: 150, walkT: heroWalkT, castT: heroCast, idx: 1 });
-  if (heroCast > 0.1) v5613CutReach(g, hx, FEET - 4, 1, Math.min(1, heroCast / 0.35), t, '#7dd3fc');
+  /* 캐릭터 (v5.6.14: 달려 들어오기 없음 · 처음부터 제자리 idle + 호흡 · 카이는 책상 앞에 자연스럽게) */
+  v5614StageCast(g, w, h, t, ap, ta, beat, plan, {
+    allyId: v5613CutAllyId(plan) || 'kai', allyX: w * 0.585, allyY: FEET - 2, allyS: S * 0.96, allyFace: -1, allyIdx: 3,
+    heroX: w * 0.22, heroY: FEET - 4, heroS: S, heroFace: 1, reachCol: '#7dd3fc'
+  });
   /* 왼쪽 위 필름 그레인 톤 */
   g.fillStyle = 'rgba(2,6,14,0.18)'; g.fillRect(0, 0, w, h * 0.12);
 }
@@ -45462,20 +45519,11 @@ function v5613BgArchive(g, w, h, t, ap, ta, bd, opt, runT, runDur, runAp, beat, 
   v5613CutEmbers(g, w, h, t, w * 0.52, dy - 70, 240, 14, 2.4);
   v5613CutDust(g, w, h, t, 22, '#fde68a', h * 0.2, h * 0.78, 6.3);
 
-  /* 캐릭터 */
-  var allyId = v5613CutAllyId(plan) || 'verna';
-  var vDef = v5613CutAllyDef(allyId), heroDef = v5613CutHeroDef();
-  var spk = v5613CutSpeaker(plan, t);
-  var bi = (beat && typeof beat.i === 'number') ? beat.i : 0;
-  var vx = w * 0.60, hx = w * 0.36;
-  var heroCast = 0, heroFace = 1;
-  if (bi === 0) { var k0 = Math.min(1, ap * 1.3); hx = w * (0.16 + 0.20 * (1 - Math.pow(1 - k0, 2))); }
-  if (bi >= 2) { heroCast = (spk === 'hero') ? 0.35 + 0.25 * Math.abs(Math.sin(t * 2.4)) : 0; hx = w * 0.40; }
-  var vBow = (spk === allyId) ? 2.6 + Math.sin(t * 1.5) * 0.7 : 0.4, vCast = (spk === allyId) ? 0.22 : 0;
-  v5613CutChar(g, vDef, vx, FEET - 26, S, { face: -1, bob: vCast ? 1.2 : 0.5, bow: vBow, castT: vCast, idx: 5 });
-  g.fillStyle = '#1d130c'; g.fillRect(w * 0.30, dy - 2, w * 0.56, 30);
-  v5613CutChar(g, heroDef, hx, FEET - 4, S, { face: heroFace, bob: bi === 0 ? Math.abs(Math.sin(t * 8)) * 2 : Math.sin(t * 2) * 0.8, moving: bi === 0 && ap < 0.9, speed: 150, walkT: t * 2.4, castT: heroCast, idx: 1 });
-  if (heroCast > 0.1) v5613CutReach(g, hx, FEET - 4, 1, Math.min(1, heroCast / 0.35), t, '#e7c15b');
+  /* 캐릭터 (v5.6.14: 제자리 idle + 호흡 · 책상 앞에 자연스럽게) */
+  v5614StageCast(g, w, h, t, ap, ta, beat, plan, {
+    allyId: v5613CutAllyId(plan) || 'verna', allyX: w * 0.585, allyY: FEET - 2, allyS: S * 0.96, allyFace: -1, allyIdx: 5,
+    heroX: w * 0.22, heroY: FEET - 4, heroS: S, heroFace: 1, reachCol: '#e7c15b'
+  });
 }
 
 /* ── 모모 — 캠프 등불 · 텐트 · 사탕 병 ── */
@@ -45544,13 +45592,13 @@ function v5613BgCamp(g, w, h, t, ap, ta, bd, opt, runT, runDur, runAp, beat, pla
   var spk = v5613CutSpeaker(plan, t);
   var bi = (beat && typeof beat.i === 'number') ? beat.i : 0;
   var mx = w * 0.585, hx = w * 0.27;
-  var heroMoving = false, heroCast = 0;
-  if (bi === 0) { var k0 = Math.min(1, ap * 1.3); hx = w * (0.10 + 0.17 * (1 - Math.pow(1 - k0, 2))); heroMoving = k0 < 0.95; }
+  var heroCast = 0;
+  /* v5.6.14: 주인공 달려 들어오기 제거 — 처음부터 제자리 idle */
   if (bi >= 1 && spk === 'momo') heroCast = 0;
   var mJump = 0, mBob = Math.sin(t * 2.2) * 0.8;
   if (spk === allyId) { mJump = Math.abs(Math.sin(t * 5.2)) * 3.5; mBob = -mJump; }
   v5613CutChar(g, mDef, mx, FEET - 2, S * 0.92, { face: -1, bob: mBob, castT: (spk === allyId) ? 0.25 : 0, idx: 2 });
-  v5613CutChar(g, heroDef, hx, FEET - 4, S, { face: 1, bob: heroMoving ? Math.abs(Math.sin(t * 8)) * 2 : Math.sin(t * 2) * 0.8, moving: heroMoving, speed: 150, walkT: t * 2.4, castT: heroCast, idx: 1 });
+  v5613CutChar(g, heroDef, hx, FEET - 4, S, { face: 1, bob: 0.4 + Math.sin(t * 2) * 0.7, moving: false, speed: 0, walkT: t * 2.4, castT: heroCast, idx: 1 });
   if (bi >= 1 && spk === 'hero') v5613CutReach(g, hx, FEET - 4, 1, 0.9, t, '#f9a8d4');
   /* 모모에게 사탕을 건네는 연출(마지막 막) — 사탕 모양 입자 */
   if (bi >= 2) {
@@ -45589,9 +45637,8 @@ function v5613BgRelic(g, w, h, t, ap, ta, bd, opt, runT, runDur, runAp, beat, pl
   var bi = (beat && typeof beat.i === 'number') ? beat.i : 0;
   if (def) v5613CutChar(g, def, w * 0.62, FEET - 8, S, { face: -1, bob: spk === allyId ? 1.2 : 0.4, bow: spk === allyId ? 2.4 + Math.sin(t * 1.5) * 0.6 : 0, castT: spk === allyId ? 0.2 : 0, idx: 4 });
   var hx = w * 0.36, heroCast = 0;
-  if (bi === 0) { var k0 = Math.min(1, ap * 1.3); hx = w * (0.15 + 0.21 * (1 - Math.pow(1 - k0, 2))); }
   if (spk === 'hero') heroCast = 0.3 + 0.2 * Math.abs(Math.sin(t * 2.4));
-  v5613CutChar(g, heroDef, hx, FEET - 4, S, { face: 1, bob: bi === 0 && ap < 0.9 ? Math.abs(Math.sin(t * 8)) * 2 : Math.sin(t * 2) * 0.8, moving: bi === 0 && ap < 0.9, speed: 150, walkT: t * 2.4, castT: heroCast, idx: 1 });
+  v5613CutChar(g, heroDef, hx, FEET - 4, S, { face: 1, bob: 0.4 + Math.sin(t * 2) * 0.7, moving: false, speed: 0, walkT: t * 2.4, castT: heroCast, idx: 1 });
   if (heroCast > 0.1) v5613CutReach(g, hx, FEET - 4, 1, Math.min(1, heroCast / 0.3), t, '#fde68a');
 }
 try {
@@ -46009,6 +46056,1145 @@ V5613.api = {
 };
 
 /* ═══ V5613-ADDON-END ═══ */
+
+/* ═══ V5614-ADDON-START ═══ */
+/* ══════════════════════════════════════════════════════════════════
+ * v5.6.14 — 말풍선 꼬리 + 동료 이야기 컷씬 전면 개편 + 수면 회복 · 유료 치유
+ *   1) 말풍선 꼬리 본체는 위(v56DrawBubble / v5614SpeechTail)에서 교체됨
+ *   2) 동료 이야기 컷씬: 수제 23인 + 템플릿 12종 전원 — 대사에 맞는 전용 무대 + 게임 그림체 캐릭터
+ *      · 주인공은 처음부터 제자리 idle (달려 들어오기 0) · 컷씬 중 발밑 금빛 점선 링 숨김
+ *      · 카이 실험실 책상이 몸을 가로지르지 않게 정리
+ *   3) 🛏️ 수면실: 침대에서 자는 동안 HP 회복(+4.5%/초) · 부상 회복 · 주인공 낮잠
+ *   4) 🏥 의무실: 즉시 치유 유료화 — 등급(C/B/A/S/SS/SSS/EX)별 차등 가격 · 골드 부족 시 차단
+ * ══════════════════════════════════════════════════════════════════ */
+var V5614 = window.__V5614 = { ver: '5.6.14', heroNapT: 0, napCount: 0, heals: 0, healSpent: 0, sleepRecovered: 0 };
+
+/* ── 0) 컷씬 공용 — 캐릭터 캐스트 (항상 제자리 idle + 호흡, 달려 들어오기 없음) ── */
+function v5614StageCast(g, w, h, t, ap, ta, beat, plan, cfg) {
+  cfg = cfg || {};
+  var allyId = cfg.allyId || v5613CutAllyId(plan) || null;
+  var spk = v5613CutSpeaker(plan, t);
+  var def = allyId ? v5613CutAllyDef(allyId) : null, heroDef = v5613CutHeroDef();
+  var S = Math.min(w, h) / 720 * 2.35;
+  var aS = cfg.allyS || S * 0.96, hS = cfg.heroS || S;
+  var FEET = h * 0.80;
+  var ax = (cfg.allyX !== undefined) ? cfg.allyX : w * 0.63;
+  var hx = (cfg.heroX !== undefined) ? cfg.heroX : w * 0.31;
+  var ay = (cfg.allyY !== undefined) ? cfg.allyY : FEET - 4;
+  var hy = (cfg.heroY !== undefined) ? cfg.heroY : FEET - 4;
+  var aFace = cfg.allyFace || -1, hFace = cfg.heroFace || 1;
+  if (def) {
+    var aSpeaking = (spk === allyId);
+    var aBob;
+    if (cfg.allyBounce) aBob = aSpeaking ? -Math.abs(Math.sin(t * 5.2)) * 3.5 : Math.sin(t * 2.2) * 0.8;
+    else aBob = 0.5 + Math.sin(t * 2.1) * 0.6 + (aSpeaking ? 0.8 + Math.abs(Math.sin(t * 3.6)) * 0.9 : 0);
+    v5613CutChar(g, def, ax, ay, aS, { face: aFace, bob: aBob, bow: aSpeaking ? 1.6 + Math.sin(t * 1.8) * 0.6 : 0.3, castT: aSpeaking ? 0.16 + 0.1 * Math.abs(Math.sin(t * 2.6)) : 0, idx: cfg.allyIdx || 3 });
+  }
+  var hSpeaking = (spk === 'hero');
+  var hBob = 0.4 + Math.sin(t * 2.0) * 0.7 + (hSpeaking ? 0.7 + Math.abs(Math.sin(t * 3.4)) * 0.8 : 0);
+  var hCast = hSpeaking ? (0.18 + 0.1 * Math.abs(Math.sin(t * 2.5))) : 0;
+  v5613CutChar(g, heroDef, hx, hy, hS, { face: hFace, bob: hBob, moving: false, speed: 0, walkT: t * 2.4, castT: hCast, idx: 1 });
+  if (hCast > 0.1 && cfg.reachCol) v5613CutReach(g, hx, hy, hFace, Math.min(1, hCast / 0.35), t, cfg.reachCol);
+  /* QA 계측 — 이번 프레임에 실제로 그린 캐릭터 */
+  try { window.__V5614_CAST = { allyId: allyId, allyX: Math.round(ax), allyY: Math.round(ay), heroX: Math.round(hx), heroY: Math.round(hy), spk: spk, t: Math.round(t * 100) / 100, allyDrawn: !!def, heroDrawn: true }; } catch (eQC) {}
+  return { allyId: allyId, spk: spk, ax: ax, ay: ay, hx: hx, hy: hy, S: S };
+}
+
+/* ── 1) 스테이지 공용 드로잉 헬퍼 ─────────────────────────────────── */
+function v5614R(g, x, y, ww, hh, r, fill, stroke, lw) {
+  g.beginPath(); if (g.roundRect) g.roundRect(x, y, ww, hh, r); else g.rect(x, y, ww, hh);
+  if (fill) { g.fillStyle = fill; g.fill(); }
+  if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw || 3; g.stroke(); }
+}
+function v5614Stars(g, w, h, t, n, maxY, seed, col) {
+  for (var i = 0; i < n; i++) {
+    var x = v5613P(i * 3.3 + seed) * w, y = v5613P(i * 5.9 + seed) * maxY;
+    g.globalAlpha = 0.3 + 0.6 * v5613P(i * 1.7 + seed) * (0.6 + 0.4 * Math.sin(t * 1.8 + i));
+    g.fillStyle = col || '#e2e8f0'; g.fillRect(x, y, 1.8, 1.8);
+  }
+  g.globalAlpha = 1;
+}
+function v5614Moon(g, w, h, x, y, r, t, col) {
+  g.save(); g.globalCompositeOperation = 'lighter';
+  var mg = g.createRadialGradient(x, y, r * 0.2, x, y, r * 4.6);
+  mg.addColorStop(0, 'rgba(254,249,195,0.50)'); mg.addColorStop(1, 'rgba(254,249,195,0)');
+  g.fillStyle = mg; g.beginPath(); g.arc(x, y, r * 4.6, 0, Math.PI * 2); g.fill(); g.restore();
+  g.fillStyle = col || '#fef9c3'; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+}
+function v5614Hills(g, w, h, baseY, amp, col, ph) {
+  g.fillStyle = col; g.beginPath(); g.moveTo(0, h);
+  for (var x = 0; x <= w; x += w / 30) g.lineTo(x, baseY + Math.sin(x / w * 6.28 * 1.2 + (ph || 0)) * amp + Math.sin(x / w * 15 + (ph || 0)) * amp * 0.3);
+  g.lineTo(w, h); g.closePath(); g.fill();
+}
+function v5614Glow(g, x, y, r, rgb, a) {
+  g.save(); g.globalCompositeOperation = 'lighter';
+  var gr = g.createRadialGradient(x, y, 2, x, y, r);
+  gr.addColorStop(0, 'rgba(' + rgb + ',' + a + ')'); gr.addColorStop(1, 'rgba(' + rgb + ',0)');
+  g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.restore();
+}
+function v5614Rays(g, w, h, x, y, n, col, t) {
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (var i = 0; i < n; i++) {
+    var a = i / n * Math.PI * 2 + Math.sin(t * 0.25 + i) * 0.08;
+    var len = Math.min(w, h) * (0.55 + 0.12 * Math.sin(t * 0.5 + i * 2));
+    g.save(); g.translate(x, y); g.rotate(a);
+    var gr = g.createLinearGradient(0, 0, len, 0); gr.addColorStop(0, col || 'rgba(255,255,255,0.16)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.beginPath(); g.moveTo(0, 0); g.lineTo(len, -10); g.lineTo(len, 10); g.closePath(); g.fill(); g.restore();
+  }
+  g.restore();
+}
+
+/* ── 2) 동료 이야기 전용 무대 테마 (17종 + 기존 lab/archive/camp/relic) ── */
+var V5614_THEMES = {};
+
+/* 레이나 — 미드나잇 바 (어두운 바 카운터 · 병 선반 · 네온 · 유리잔) */
+V5614_THEMES.bar = {
+  night: ['#140c20', '#2a1430', '#0a0610'], day: ['#241226', '#4a2038', '#120a12'],
+  ground: '#1c1119', ground2: '#120a11', reach: '#f9a8d4', allyX: 0.64, heroX: 0.29,
+  back: function (g, w, h, t, dawn) {
+    g.fillStyle = 'rgba(255,255,255,0.03)'; g.fillRect(0, 0, w, h * 0.74);
+    var sx = w * 0.09, sw = w * 0.82, sy = h * 0.11, sh = h * 0.46;
+    v5614R(g, sx, sy, sw, sh, 10, '#1c1220', 'rgba(11,9,24,0.95)', 4);
+    var cols = ['#38bdf8', '#f472b6', '#fbbf24', '#4ade80', '#a78bfa', '#fb7185', '#f59e0b'];
+    for (var r = 0; r < 3; r++) {
+      var ry = sy + sh * (0.32 + r * 0.23);
+      g.fillStyle = '#2a1a28'; g.fillRect(sx + 8, ry, sw - 16, 8);
+      for (var i = 0; i < 26; i++) {
+        var bx = sx + 22 + i * (sw - 40) / 25;
+        var bh = 22 + v5613P(i * 3.1 + r * 7) * 26, bw = 8 + v5613P(i * 5.3 + r) * 7;
+        g.fillStyle = cols[Math.floor(v5613P(i * 9.7 + r * 3) * cols.length)]; g.globalAlpha = 0.78;
+        g.beginPath(); g.roundRect(bx - bw / 2, ry - bh, bw, bh, 3); g.fill(); g.globalAlpha = 1;
+        g.fillStyle = '#1a1020'; g.fillRect(bx - bw * 0.28, ry - bh - 8, bw * 0.56, 9);
+        g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(bx - bw * 0.28, ry - bh + 4, 2, bh - 8);
+      }
+    }
+    /* 네온 사인 MIDNIGHT */
+    var on = 0.72 + 0.28 * Math.sin(t * 2.3) * (Math.sin(t * 0.7) > -0.82 ? 1 : 0.3);
+    v5614Glow(g, w * 0.76, h * 0.17, w * 0.17, '244,114,182', (0.34 * on).toFixed(3));
+    g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '900 ' + Math.round(h * 0.046) + 'px Jua, Pretendard, sans-serif'; g.fillStyle = 'rgba(244,114,182,' + (0.88 * on).toFixed(3) + ')';
+    g.fillText('MIDNIGHT', w * 0.76, h * 0.165);
+    g.font = '900 ' + Math.round(h * 0.026) + 'px Jua, Pretendard, sans-serif'; g.fillStyle = 'rgba(125,211,252,' + (0.86 * on).toFixed(3) + ')';
+    g.fillText('B A R', w * 0.76, h * 0.222);
+    g.restore();
+    /* 펜던트 조명 + 빛 원뿔 */
+    for (var p = 0; p < 3; p++) {
+      var px = w * (0.24 + p * 0.28), py = h * 0.085, pl = h * 0.115;
+      g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(px, 0); g.lineTo(px, py); g.stroke();
+      g.fillStyle = '#e7c15b'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(px - 22, py + 18); g.lineTo(px + 22, py + 18); g.lineTo(px + 12, py); g.lineTo(px - 12, py); g.closePath(); g.fill(); g.stroke();
+      g.save(); g.globalCompositeOperation = 'lighter';
+      var cg = g.createLinearGradient(0, py + 18, 0, py + 18 + pl * 3);
+      cg.addColorStop(0, 'rgba(255,214,140,' + (0.24 + 0.04 * Math.sin(t * 5 + p)).toFixed(3) + ')'); cg.addColorStop(1, 'rgba(255,214,140,0)');
+      g.fillStyle = cg; g.beginPath(); g.moveTo(px - 20, py + 18); g.lineTo(px + 20, py + 18); g.lineTo(px + 86, py + 18 + pl * 3); g.lineTo(px - 86, py + 18 + pl * 3); g.closePath(); g.fill();
+      g.restore();
+    }
+  },
+  props: function (g, w, h, t, FEET, S, dawn, warm, cfg) {
+    var cx = w * 0.16, cw = w * 0.70, cy = FEET - 56;
+    g.fillStyle = '#2a1818'; g.strokeStyle = 'rgba(11,9,24,0.97)'; g.lineWidth = 4;
+    g.beginPath(); g.roundRect(cx, cy, cw, 42, 8); g.fill(); g.stroke();
+    g.fillStyle = '#3e2520'; g.beginPath(); g.roundRect(cx, cy, cw, 12, 6); g.fill();
+    g.fillStyle = 'rgba(231,193,91,0.28)'; g.fillRect(cx + 8, cy + 2, cw - 16, 2);
+    g.fillStyle = '#1a0e10'; g.fillRect(cx + 20, cy + 42, 24, FEET - cy - 2); g.fillRect(cx + cw - 44, cy + 42, 24, FEET - cy - 2);
+    /* 병과 잔 두 개 */
+    g.fillStyle = '#4ade80'; g.globalAlpha = 0.86; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 2.5;
+    g.beginPath(); g.roundRect(w * 0.76, cy - 50, 18, 50, 4); g.fill(); g.stroke(); g.globalAlpha = 1;
+    g.fillStyle = '#1f6b47'; g.fillRect(w * 0.76 + 4, cy - 66, 10, 16);
+    g.fillStyle = 'rgba(186,230,253,0.55)';
+    g.beginPath(); g.roundRect(w * 0.70, cy - 22, 16, 22, 3); g.fill(); g.stroke();
+    g.beginPath(); g.roundRect(w * 0.47, cy - 22, 16, 22, 3); g.fill(); g.stroke();
+    /* 마지막 막: 새 잔이 영웅 앞으로 미끄러져 온다 */
+    if (cfg && cfg.bi >= 2) {
+      var k = Math.min(1, Math.max(0, cfg.ap * 1.25)); var gx = w * 0.47 + (w * 0.325 - w * 0.47) * k;
+      v5614Glow(g, gx + 8, cy - 14, 36, '253,224,71', 0.42);
+      g.fillStyle = 'rgba(253,224,71,0.62)'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 2.5;
+      g.beginPath(); g.roundRect(gx, cy - 24, 16, 24, 3); g.fill(); g.stroke();
+      g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(gx + 3, cy - 20, 2, 16);
+    }
+  },
+  fx: function (g, w, h, t, S) {
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for (var i = 0; i < 22; i++) {
+      var x = (v5613P(i * 2.7) * w + Math.sin(t * 0.4 + i) * 20 + w) % w, y = h * 0.25 + v5613P(i * 4.3) * h * 0.5 + Math.sin(t * 0.8 + i * 1.3) * 10;
+      g.globalAlpha = 0.07 + 0.10 * Math.abs(Math.sin(t * 1.1 + i));
+      g.fillStyle = i % 3 === 0 ? '#f472b6' : '#fde68a';
+      g.beginPath(); g.arc(x, y, 2 + (i % 4) * 1.4, 0, Math.PI * 2); g.fill();
+    }
+    g.restore();
+  }
+};
+
+/* 피코 — 연금술 작업대 (플라스크 선반 · 보글보글 가마솥 · 오래된 빈 병) */
+V5614_THEMES.alchemy = {
+  night: ['#171226', '#2b1e3a', '#0c0814'], day: ['#2a2136', '#4b3448', '#171018'],
+  ground: '#221828', ground2: '#140e18', reach: '#86efac', allyX: 0.63, heroX: 0.30,
+  back: function (g, w, h, t, dawn) {
+    /* 벽 선반 + 빛나는 플라스크들 */
+    for (var r = 0; r < 2; r++) {
+      var sy = h * (0.20 + r * 0.17);
+      g.fillStyle = '#3a2a40'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 3; g.fillRect(w * 0.08, sy, w * 0.46, 8); g.strokeRect(w * 0.08, sy, w * 0.46, 8);
+      for (var i = 0; i < 9; i++) {
+        var fx = w * (0.10 + i * 0.05), fh = h * (0.05 + v5613P(i * 3.3 + r * 5) * 0.04), fw = 14 + v5613P(i * 5.1 + r) * 10;
+        var cols = ['#4ade80', '#f472b6', '#38bdf8', '#fbbf24', '#c084fc'];
+        var c = cols[(i + r * 2) % cols.length];
+        v5614Glow(g, fx + fw / 2, sy - fh * 0.5, fh * 1.2, i % 2 ? '74,222,128' : '192,132,252', 0.16);
+        g.fillStyle = c; g.globalAlpha = 0.82; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 2.4;
+        g.beginPath(); g.moveTo(fx + 3, sy - fh); g.lineTo(fx + fw - 3, sy - fh); g.lineTo(fx + fw - 3, sy - fh * 0.55); g.lineTo(fx + fw, sy - 4); g.lineTo(fx, sy - 4); g.lineTo(fx + 3, sy - fh * 0.55); g.closePath(); g.fill(); g.stroke();
+        g.globalAlpha = 1; g.fillStyle = typeof c === 'string' && c[0] === '#' ? 'rgba(255,255,255,0.3)' : c; g.fillRect(fx + 4, sy - fh + 3, 2, fh * 0.4);
+      }
+    }
+    /* 매달린 약초 단 */
+    for (var k = 0; k < 5; k++) { var hx = w * (0.60 + k * 0.075), hy = h * 0.11 + (k % 2) * 14; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 2; g.beginPath(); g.moveTo(hx, 0); g.lineTo(hx, hy); g.stroke(); g.fillStyle = k % 2 ? '#65a30d' : '#4d7c0f'; g.beginPath(); g.ellipse(hx, hy + 12, 10, 16, 0.2, 0, Math.PI * 2); g.fill(); }
+  },
+  props: function (g, w, h, t, FEET, S, dawn, warm) {
+    /* 작업대(캐릭터 뒤) */
+    var dy = FEET - 46;
+    v5614R(g, w * 0.30, dy, w * 0.52, 30, 8, '#3a2c20', 'rgba(11,9,24,0.97)', 4);
+    g.fillStyle = '#4a3828'; g.fillRect(w * 0.30, dy, w * 0.52, 10);
+    g.fillStyle = '#1d140d'; g.fillRect(w * 0.33, dy + 30, 18, FEET - dy - 26); g.fillRect(w * 0.79, dy + 30, 18, FEET - dy - 26);
+    /* 보글보글 가마솥 (왼쪽) */
+    var ex = w * 0.16, ey = FEET - 6;
+    v5614Glow(g, ex, ey - 26, 90, '74,222,128', 0.28);
+    g.fillStyle = '#1f2937'; g.strokeStyle = 'rgba(11,9,24,0.97)'; g.lineWidth = 4;
+    g.beginPath(); g.ellipse(ex, ey - 22, 44, 34, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.fillStyle = '#86efac'; g.beginPath(); g.ellipse(ex, ey - 42, 36, 10, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.fillStyle = '#4ade80'; for (var b = 0; b < 4; b++) { var ph = v5613Mod(t * 0.55 + b * 0.27, 1); g.globalAlpha = (1 - ph) * 0.85; g.beginPath(); g.arc(ex - 18 + b * 12 + Math.sin(t * 2 + b) * 4, ey - 48 - ph * 46, 4 + ph * 4, 0, Math.PI * 2); g.fill(); } g.globalAlpha = 1;
+    /* 오래된 반쯤 빈 병 (통나무 상자 위) — 피코의 소중한 병 */
+    g.fillStyle = '#4a3423'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 3;
+    g.beginPath(); g.roundRect(w * 0.365, dy - 18, 40, 18, 5); g.fill(); g.stroke();
+    var jx = w * 0.385, jy = dy - 18;
+    g.fillStyle = 'rgba(186,230,253,0.42)'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 2.5;
+    g.beginPath(); g.roundRect(jx - 10, jy - 40, 20, 40, 6); g.fill(); g.stroke();
+    g.fillStyle = 'rgba(129,140,248,0.65)'; g.beginPath(); g.roundRect(jx - 7, jy - 20, 14, 16, 3); g.fill();
+    g.fillStyle = '#a16207'; g.beginPath(); g.roundRect(jx - 7, jy - 47, 14, 7, 2); g.fill();
+    /* 펼쳐진 연구 노트 */
+    v5614R(g, w * 0.615, dy - 12, 46, 12, 3, '#efe2bd', 'rgba(11,9,24,0.95)', 2.6);
+  },
+  fx: function (g, w, h, t, S) {
+    v5613CutDust(g, w, h, t, 20, '#a7f3d0', h * 0.25, h * 0.78, 2.2);
+  }
+};
+
+/* 세레나 — 쓰러진 동료들의 자리 (달빛 폐허 · 꽂힌 검 · 추모비) */
+V5614_THEMES.battlefield = {
+  night: ['#0b1020', '#1c2138', '#070a14'], day: ['#1c1a2e', '#3c2d3e', '#0c0a14'],
+  ground: '#11141f', ground2: '#0a0c14', reach: '#bae6fd', allyX: 0.64, heroX: 0.30,
+  back: function (g, w, h, t, dawn) {
+    v5614Stars(g, w, h, t, 60, h * 0.42, 1.7);
+    v5614Moon(g, w, h, w * 0.80, h * 0.17, Math.min(w, h) * 0.045, t, dawn ? '#fde68a' : '#e2e8f0');
+    v5614Hills(g, w, h, h * 0.60, h * 0.05, '#131a2e', 0.4);
+    v5614Hills(g, w, h, h * 0.68, h * 0.04, '#0c1120', 2.1);
+    /* 부서진 기둥과 깃발 */
+    g.fillStyle = 'rgba(8,11,20,0.9)';
+    g.fillRect(w * 0.10, h * 0.36, w * 0.03, h * 0.40); g.fillRect(w * 0.085, h * 0.36, w * 0.06, h * 0.02);
+    g.fillRect(w * 0.86, h * 0.42, w * 0.026, h * 0.34);
+    g.strokeStyle = 'rgba(148,163,184,0.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(w * 0.115, h * 0.36); g.lineTo(w * 0.115, h * 0.40); g.stroke();
+    g.fillStyle = 'rgba(251,113,133,0.35)'; g.beginPath(); g.moveTo(w * 0.115, h * 0.36); g.quadraticCurveTo(w * 0.15, h * 0.38 + Math.sin(t * 2) * 4, w * 0.165, h * 0.39); g.lineTo(w * 0.115, h * 0.43); g.closePath(); g.fill();
+    /* 옅은 안개 */
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for (var f = 0; f < 3; f++) { var fy = h * (0.60 + f * 0.07); g.fillStyle = 'rgba(148,163,184,0.05)'; g.beginPath(); g.ellipse(w * (0.3 + f * 0.2) + Math.sin(t * 0.3 + f) * 40, fy, w * 0.45, h * 0.03, 0, 0, Math.PI * 2); g.fill(); }
+    g.restore();
+  },
+  props: function (g, w, h, t, FEET) {
+    /* 꽂힌 검들 + 추모비 */
+    var xs = [0.14, 0.24, 0.72, 0.80, 0.90];
+    for (var i = 0; i < xs.length; i++) {
+      var sx = w * xs[i], sy = FEET + 8, bw = 54 + (i % 2) * 16, bh = 34 + (i % 3) * 10;
+      g.fillStyle = '#1b2233'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 3.4;
+      g.beginPath(); g.roundRect(sx - bw / 2, sy - bh, bw, bh, 8); g.fill(); g.stroke();
+      g.fillStyle = 'rgba(226,232,240,0.22)'; g.fillRect(sx - bw / 2 + 8, sy - bh + 6, bw - 16, 3);
+      /* 꽂힌 검 */
+      g.save(); g.translate(sx, sy - bh + 2); g.rotate((i % 2 ? 0.12 : -0.1));
+      g.fillStyle = '#cbd5e1'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 2.4;
+      g.beginPath(); g.moveTo(-4, 0); g.lineTo(-4, -44); g.lineTo(0, -54); g.lineTo(4, -44); g.lineTo(4, 0); g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = '#e7c15b'; g.fillRect(-12, -2, 24, 5); g.fillRect(-2, -16, 4, 14);
+      g.restore();
+      v5614Glow(g, sx, sy - bh - 30, 26, '253,224,71', 0.14 + 0.06 * Math.sin(t * 2 + i));
+    }
+  },
+  fx: function (g, w, h, t, S) {
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for (var i = 0; i < 26; i++) {
+      var x = (v5613P(i * 2.9) * w + Math.sin(t * 0.5 + i) * 24 + w) % w, y = h * 0.78 - v5613Mod(t * (14 + v5613P(i) * 16) + v5613P(i * 7) * 400, 400);
+      g.globalAlpha = 0.25 + 0.35 * Math.abs(Math.sin(t * 1.4 + i)); g.fillStyle = i % 3 ? '#e2e8f0' : '#fda4af';
+      g.beginPath(); g.arc(x, y, 1.6 + (i % 3), 0, Math.PI * 2); g.fill();
+    }
+    g.restore();
+  }
+};
+
+/* 아크 초원 (펜리르 · 템플릿) */
+V5614_THEMES.meadow = {
+  night: ['#071226', '#12274a', '#0a1a12'], day: ['#1e2b46', '#6b4a6e', '#8a5a52'],
+  ground: '#122a1c', ground2: '#0a1a12', reach: '#fde68a', allyX: 0.64, heroX: 0.30,
+  back: function (g, w, h, t, dawn) {
+    if (!dawn) v5614Stars(g, w, h, t, 80, h * 0.46, 2.3);
+    var sx = w * 0.78, sy = h * 0.20;
+    if (dawn) { v5614Glow(g, sx, sy, w * 0.34, '255,180,120', 0.42); g.fillStyle = '#fee2a8'; g.beginPath(); g.arc(sx, sy, Math.min(w, h) * 0.065, 0, Math.PI * 2); g.fill(); }
+    else v5614Moon(g, w, h, sx, sy, Math.min(w, h) * 0.05, t);
+    v5614Hills(g, w, h, h * 0.60, h * 0.06, dawn ? '#2a2f52' : '#0c1a34', 0.5);
+    v5614Hills(g, w, h, h * 0.68, h * 0.05, dawn ? '#1f3348' : '#0f2618', 1.9);
+    /* 풀잎 실루엣 */
+    for (var i = 0; i < 110; i++) {
+      var bx = v5613P(i * 3.1 + 7) * w, by = h * (0.70 + v5613P(i + 55) * 0.26);
+      var sway = Math.sin(t * 1.6 + bx * 0.012 + i) * (4 + (by - h * 0.68) * 0.05);
+      g.strokeStyle = (i % 3 === 0) ? 'rgba(134,190,120,0.30)' : 'rgba(70,120,80,0.32)'; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(bx, by); g.quadraticCurveTo(bx + sway * 0.4, by - 8, bx + sway, by - 14 - v5613P(i) * 8); g.stroke();
+    }
+  },
+  props: function (g, w, h, t, FEET) {
+    /* 큰 바위 + 들꽃 한 무리 */
+    g.fillStyle = '#1b2433'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 3.4;
+    g.beginPath(); g.moveTo(w * 0.82, FEET + 6); g.quadraticCurveTo(w * 0.845, FEET - 46, w * 0.885, FEET - 44); g.quadraticCurveTo(w * 0.925, FEET - 40, w * 0.94, FEET + 6); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = '#2a3448'; g.beginPath(); g.moveTo(w * 0.832, FEET - 8); g.quadraticCurveTo(w * 0.86, FEET - 44, w * 0.89, FEET - 38); g.quadraticCurveTo(w * 0.87, FEET - 24, w * 0.865, FEET - 6); g.closePath(); g.fill();
+    for (var i = 0; i < 9; i++) { var fx = w * (0.10 + i * 0.035), fy = FEET + 4 - (i % 2) * 8; g.fillStyle = i % 3 === 0 ? '#fde68a' : (i % 3 === 1 ? '#f9a8d4' : '#e0f2fe'); g.beginPath(); g.arc(fx, fy, 3.4, 0, Math.PI * 2); g.fill(); g.strokeStyle = '#4d7c0f'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(fx, fy); g.lineTo(fx + 1, fy + 12); g.stroke(); }
+  },
+  fx: function (g, w, h, t, S, dawn) {
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for (var m = 0; m < 30; m++) {
+      var mx = (v5613P(m) * w + t * (5 + v5613P(m + 9) * 8) + Math.sin(t * 0.7 + m) * 14) % w;
+      var my = v5613P(m + 30) * h * 0.62 + h * 0.2 + Math.sin(t * 0.9 + m) * 10;
+      g.globalAlpha = 0.22 + 0.42 * Math.abs(Math.sin(t * 1.3 + m * 1.7)); g.fillStyle = m % 4 === 0 ? '#f9a8d4' : '#fef3c7';
+      g.beginPath(); g.arc(mx, my, 1.5 + (m % 3), 0, Math.PI * 2); g.fill();
+    }
+    g.restore();
+  }
+};
+
+/* 자이로 크로노스 (메카 MK-9 · 템플릿) */
+V5614_THEMES.clockwork = {
+  night: ['#0a1226', '#10203c', '#050812'], day: ['#14243e', '#243c5c', '#0a1018'],
+  ground: '#101a2c', ground2: '#080d16', reach: '#7dd3fc', allyX: 0.64, heroX: 0.30,
+  back: function (g, w, h, t, dawn) {
+    v5614Glow(g, w * 0.5, h * 0.44, Math.min(w, h) * 0.66, '56,189,248', 0.24);
+    var cx = w * 0.5, cy = h * 0.44, R = Math.min(w, h) * 0.34;
+    if (typeof v567Gear === 'function') {
+      v567Gear(g, cx, cy, R, 22, t * 0.25, 'rgba(148,197,235,.12)', 'rgba(125,211,252,.5)', 3);
+      v567Gear(g, cx, cy, R * 0.62, 16, -t * 0.42, 'rgba(148,197,235,.10)', 'rgba(253,224,71,.5)', 2.4);
+      v567Gear(g, cx + R * 1.12, cy - R * 0.68, R * 0.4, 14, t * 0.6, 'rgba(148,197,235,.10)', 'rgba(125,211,252,.4)', 2.2);
+      v567Gear(g, cx - R * 1.15, cy + R * 0.66, R * 0.46, 16, -t * 0.5, 'rgba(148,197,235,.10)', 'rgba(253,224,71,.4)', 2.2);
+    }
+    /* 시계 바늘 */
+    g.save(); g.translate(cx, cy); g.strokeStyle = 'rgba(253,224,71,.8)'; g.lineCap = 'round';
+    g.lineWidth = 5; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(-0.9 + t * 1.2) * R * 0.5, Math.sin(-0.9 + t * 1.2) * R * 0.5); g.stroke();
+    g.lineWidth = 3.4; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(2.4 + t * 0.15) * R * 0.66, Math.sin(2.4 + t * 0.15) * R * 0.66); g.stroke();
+    g.restore();
+    v5614Stars(g, w, h, t, 30, h * 0.4, 4.4, '#bae6fd');
+  },
+  props: function (g, w, h, t, FEET) {
+    /* 기계 단상 + 파이프 */
+    v5614R(g, w * 0.08, FEET - 40, w * 0.14, 52, 6, '#1c2940', 'rgba(11,9,24,0.97)', 4);
+    v5614R(g, w * 0.80, FEET - 62, w * 0.15, 74, 6, '#1c2940', 'rgba(11,9,24,0.97)', 4);
+    g.fillStyle = 'rgba(125,211,252,0.55)'; g.fillRect(w * 0.10, FEET - 26, w * 0.10, 4); g.fillRect(w * 0.82, FEET - 46, w * 0.11, 4);
+    g.fillStyle = 'rgba(253,224,71,0.75)'; for (var i = 0; i < 4; i++) { var bl = 0.4 + 0.6 * Math.abs(Math.sin(t * 3 + i * 1.3)); g.globalAlpha = bl; g.beginPath(); g.arc(w * (0.86 + i * 0.022), FEET - 56, 4, 0, Math.PI * 2); g.fill(); } g.globalAlpha = 1;
+  },
+  fx: function (g, w, h, t) { v5613CutDust(g, w, h, t, 18, '#7dd3fc', h * 0.2, h * 0.78, 5.1); }
+};
+
+/* 공허의 망자 성소 (리치 노바) */
+V5614_THEMES.crypt = {
+  night: ['#0a0818', '#171232', '#04030a'], day: ['#181430', '#2c224a', '#08060f'],
+  ground: '#12102a', ground2: '#080614', reach: '#c4b5fd', allyX: 0.64, heroX: 0.30,
+  back: function (g, w, h, t, dawn) {
+    /* 고딕 아치 창 3개 */
+    for (var i = 0; i < 3; i++) {
+      var ax = w * (0.22 + i * 0.28), ay = h * 0.14, aw = w * 0.11, ah = h * 0.34;
+      g.fillStyle = 'rgba(76,29,149,0.35)'; g.beginPath(); g.moveTo(ax - aw / 2, ay + ah); g.lineTo(ax - aw / 2, ay + ah * 0.35); g.quadraticCurveTo(ax, ay - ah * 0.2, ax + aw / 2, ay + ah * 0.35); g.lineTo(ax + aw / 2, ay + ah); g.closePath(); g.fill();
+      g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 4; g.stroke();
+      g.strokeStyle = 'rgba(192,132,252,0.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(ax, ay); g.lineTo(ax, ay + ah); g.moveTo(ax - aw / 2, ay + ah * 0.55); g.lineTo(ax + aw / 2, ay + ah * 0.55); g.stroke();
+    }
+    /* 떠다니는 망령 고리 */
+    for (var k = 0; k < 5; k++) {
+      var ph = (t * 0.16 + k / 5) % 1; g.save(); g.globalAlpha = (1 - ph) * 0.35; g.strokeStyle = 'rgba(192,132,252,0.8)'; g.lineWidth = 2;
+      g.beginPath(); g.ellipse(w * 0.56, h * 0.42, 30 + ph * w * 0.36, (30 + ph * w * 0.36) * 0.42, 0, 0, Math.PI * 2); g.stroke(); g.restore();
+    }
+    v5614Glow(g, w * 0.56, h * 0.40, Math.min(w, h) * 0.4, '139,92,246', 0.20);
+  },
+  props: function (g, w, h, t, FEET) {
+    /* 비석 3개 + 촛불 */
+    var xs = [0.13, 0.20, 0.84];
+    for (var i = 0; i < xs.length; i++) {
+      var sx = w * xs[i], sh = 40 + (i % 2) * 14;
+      g.fillStyle = '#262346'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 3.4;
+      g.beginPath(); g.roundRect(sx - 20, FEET - sh + 6, 40, sh, 14); g.fill(); g.stroke();
+      g.fillStyle = 'rgba(192,132,252,0.4)'; g.fillRect(sx - 3, FEET - sh + 18, 6, 18); g.fillRect(sx - 9, FEET - sh + 24, 18, 6);
+      var fl = 5 + Math.sin(t * 9 + i * 2) * 1.6; v5614Glow(g, sx + 26, FEET - sh + 2, 26, '192,132,252', 0.35);
+      g.fillStyle = '#ddd6fe'; g.fillRect(sx + 23, FEET - sh + 2, 6, 14);
+      g.fillStyle = '#e9d5ff'; g.beginPath(); g.ellipse(sx + 26, FEET - sh - 5 - fl * 0.4, 3.4, 5 + fl * 0.5, 0, 0, Math.PI * 2); g.fill();
+    }
+    /* 레이스 칸델라 */
+    g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 3; g.beginPath(); g.moveTo(w * 0.50, FEET + 4); g.lineTo(w * 0.50, FEET - 44); g.stroke();
+    g.beginPath(); g.moveTo(w * 0.46, FEET - 30); g.lineTo(w * 0.54, FEET - 30); g.stroke();
+    for (var c = 0; c < 3; c++) { var cx = w * (0.47 + c * 0.03), cy = FEET - 32; g.fillStyle = '#e9d5ff'; g.fillRect(cx - 2, cy - 10, 4, 10); v5614Glow(g, cx, cy - 14, 18, '192,132,252', 0.4); g.beginPath(); g.ellipse(cx, cy - 14, 2.4, 4, 0, 0, Math.PI * 2); g.fill(); }
+  },
+  fx: function (g, w, h, t) {
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for (var i = 0; i < 24; i++) {
+      var x = (v5613P(i * 3.7) * w + Math.sin(t * 0.6 + i) * 16 + w) % w, y = h * 0.80 - v5613Mod(t * (10 + v5613P(i) * 14) + v5613P(i * 5) * 300, 300);
+      g.globalAlpha = 0.25 + 0.4 * Math.abs(Math.sin(t * 1.2 + i)); g.fillStyle = '#c4b5fd';
+      g.beginPath(); g.arc(x, y, 1.8 + (i % 2), 0, Math.PI * 2); g.fill();
+    }
+    g.restore();
+  }
+};
+
+/* 이그니스 — 용암 동굴 (작은 용 · 불씨) */
+V5614_THEMES.dragon = {
+  night: ['#1a0a10', '#3a1414', '#0d0508'], day: ['#2a0f14', '#6b1a14', '#e0691c'],
+  ground: '#241014', ground2: '#120709', reach: '#fdba74', allyX: 0.62, heroX: 0.30,
+  back: function (g, w, h, t, dawn) {
+    /* 동굴 천장 종유석 */
+    g.fillStyle = '#120608';
+    for (var i = 0; i < 9; i++) { var sx = w * (0.04 + i * 0.115), sh = h * (0.06 + v5613P(i * 2.3) * 0.12); g.beginPath(); g.moveTo(sx - w * 0.03, 0); g.lineTo(sx + w * 0.03, 0); g.lineTo(sx, sh); g.closePath(); g.fill(); }
+    /* 용암 호수 (오른쪽) */
+    v5614Glow(g, w * 0.74, h * 0.66, Math.min(w, h) * 0.5, '255,120,50', 0.32);
+    g.fillStyle = 'rgba(255,120,40,' + (0.45 + 0.08 * Math.sin(t * 2)).toFixed(3) + ')';
+    g.beginPath(); g.ellipse(w * 0.74, h * 0.68, w * 0.26, h * 0.045, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = 'rgba(253,224,71,0.55)'; g.beginPath(); g.ellipse(w * 0.72, h * 0.675, w * 0.13, h * 0.018, 0, 0, Math.PI * 2); g.fill();
+    /* 동굴 벽 */
+    g.fillStyle = 'rgba(20,8,10,0.9)'; g.beginPath(); g.moveTo(0, h); g.lineTo(0, h * 0.30); g.quadraticCurveTo(w * 0.10, h * 0.40, w * 0.14, h * 0.62); g.lineTo(w * 0.16, h); g.closePath(); g.fill();
+  },
+  props: function (g, w, h, t, FEET) {
+    /* 바위 둥지 + 발광 알 */
+    g.fillStyle = '#2a1416'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 3.4;
+    g.beginPath(); g.moveTo(w * 0.78, FEET + 8); g.quadraticCurveTo(w * 0.84, FEET - 52, w * 0.90, FEET - 30); g.quadraticCurveTo(w * 0.95, FEET - 12, w * 0.96, FEET + 8); g.closePath(); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(w * 0.08, FEET + 8); g.quadraticCurveTo(w * 0.12, FEET - 38, w * 0.18, FEET - 22); g.quadraticCurveTo(w * 0.22, FEET - 8, w * 0.22, FEET + 8); g.closePath(); g.fill(); g.stroke();
+    v5614Glow(g, w * 0.13, FEET - 36, 34, '253,224,71', 0.3 + 0.1 * Math.sin(t * 2.2));
+    g.fillStyle = 'rgba(253,224,71,0.8)'; g.beginPath(); g.ellipse(w * 0.13, FEET - 34, 8, 10, 0.2, 0, Math.PI * 2); g.fill();
+  },
+  fx: function (g, w, h, t) {
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for (var k = 0; k < 60; k++) {
+      var ex = v5613P(k) * w, ey = h - ((t * (26 + v5613P(k + 9) * 60) + v5613P(k + 20) * h) % h); var sz = 1.4 + v5613P(k + 3) * 2.2;
+      g.fillStyle = (k % 3 === 0) ? 'rgba(255,200,120,' + (0.35 + 0.4 * Math.abs(Math.sin(t * 3 + k))).toFixed(3) + ')' : 'rgba(255,110,60,' + (0.3 + 0.4 * Math.abs(Math.sin(t * 2.4 + k))).toFixed(3) + ')';
+      g.beginPath(); g.arc(ex, ey, sz, 0, Math.PI * 2); g.fill();
+    }
+    g.restore();
+  }
+};
+
+/* 성역 대강당 — 스테인드글라스 장미창 + 촛불 + 캐릭터 (아우리엘 · 템플릿) */
+V5614_THEMES.sanctuary = {
+  night: ['#0d1425', '#1b2438', '#0c090f'], day: ['#2a2238', '#5a4232', '#1c1410'],
+  ground: '#2a1f1c', ground2: '#140e0d', reach: '#fde68a', allyX: 0.64, heroX: 0.30,
+  back: function (g, w, h, t, dawn) {
+    var cx = w * 0.5, wy = h * 0.30;
+    /* 빛줄기 */
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for (var i = 0; i < 5; i++) {
+      var bx = cx + (i - 2) * w * 0.09;
+      var bg = g.createLinearGradient(0, wy, 0, h * 0.84);
+      bg.addColorStop(0, dawn ? 'rgba(255,226,170,.24)' : 'rgba(255,210,150,.13)'); bg.addColorStop(1, 'rgba(255,210,150,0)');
+      g.fillStyle = bg; g.beginPath(); g.moveTo(bx - w * 0.018, wy); g.lineTo(bx + w * 0.018, wy); g.lineTo(bx + (i - 2) * w * 0.09 + w * 0.17, h * 0.84); g.lineTo(bx + (i - 2) * w * 0.09 - w * 0.17, h * 0.84); g.closePath(); g.fill();
+    }
+    g.restore();
+    /* 장미창 */
+    var R = Math.min(w, h) * 0.16;
+    g.save(); g.translate(cx, wy);
+    g.fillStyle = 'rgba(10,14,26,.85)'; g.beginPath(); g.arc(0, 0, R, 0, Math.PI * 2); g.fill();
+    var cols = ['rgba(253,224,71,.55)', 'rgba(125,211,252,.5)', 'rgba(244,114,182,.45)', 'rgba(134,239,172,.45)', 'rgba(251,191,36,.5)'];
+    for (var k = 0; k < 12; k++) { var a0 = k / 12 * Math.PI * 2 + 0.05, a1 = (k + 1) / 12 * Math.PI * 2 + 0.05; g.fillStyle = cols[k % 5]; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R * 0.86, a0, a1); g.closePath(); g.fill(); }
+    g.fillStyle = 'rgba(10,14,26,.9)'; g.beginPath(); g.arc(0, 0, R * 0.26, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = 'rgba(20,16,28,.95)'; g.lineWidth = R * 0.055;
+    g.beginPath(); g.arc(0, 0, R, 0, Math.PI * 2); g.stroke(); g.beginPath(); g.arc(0, 0, R * 0.52, 0, Math.PI * 2); g.stroke();
+    for (var s = 0; s < 12; s++) { var a = s / 12 * Math.PI * 2 + 0.05; g.beginPath(); g.moveTo(Math.cos(a) * R * 0.26, Math.sin(a) * R * 0.26); g.lineTo(Math.cos(a) * R * 0.86, Math.sin(a) * R * 0.86); g.stroke(); }
+    g.restore();
+    /* 기둥 2개 */
+    g.fillStyle = 'rgba(12,10,18,.9)';
+    g.fillRect(w * 0.06, h * 0.06, w * 0.045, h * 0.9); g.fillRect(w * 0.895, h * 0.06, w * 0.045, h * 0.9);
+  },
+  props: function (g, w, h, t, FEET) {
+    /* 제단 뒤쪽 촛대 열 (캐릭터 등 뒤로 멀리) */
+    var by = h * 0.70;
+    g.fillStyle = 'rgba(8,7,12,.90)'; g.fillRect(w * 0.28, by, w * 0.44, h * 0.035);
+    for (var cd = 0; cd < 5; cd++) {
+      var cx = w * (0.31 + cd * 0.095), cy = by;
+      g.fillStyle = 'rgba(240,230,210,.75)'; g.fillRect(cx - 2, cy - 12, 4, 12);
+      v5614Glow(g, cx, cy - 17, 16, '255,214,130', (0.55 + 0.2 * Math.sin(t * 6 + cd)).toFixed(3));
+      g.fillStyle = '#ffe6a8'; g.beginPath(); g.ellipse(cx, cy - 17, 2.6, 4.4 + Math.sin(t * 9 + cd) * 1.2, 0, 0, Math.PI * 2); g.fill();
+    }
+  },
+  fx: function (g, w, h, t) { v5613CutDust(g, w, h, t, 26, '#fef3c7', h * 0.2, h * 0.75, 3.3); }
+};
+
+/* 만화경 세라프 0호 (루시안 — 일곱 권능 · 템플릿) */
+V5614_THEMES.prism = {
+  night: ['#081226', '#122742', '#050814'], day: ['#122036', '#2a3a55', '#0a0f1a'],
+  ground: '#101c30', ground2: '#080e18', reach: '#93c5fd', allyX: 0.64, heroX: 0.30,
+  back: function (g, w, h, t, dawn) {
+    var cx = w * 0.5, cy = h * 0.42;
+    v5614Rays(g, w, h, cx, cy, 18, 'rgba(255,255,255,0.13)', t);
+    v5614Glow(g, cx, cy, Math.min(w, h) * 0.34, '191,219,254', 0.30);
+    for (var k = 0; k < 10; k++) {
+      var ang = k / 10 * Math.PI * 2 + Math.sin(t * 0.3 + k) * 0.25; g.save(); g.translate(cx, cy); g.rotate(ang);
+      var rad = Math.min(w, h) * (0.24 + 0.06 * Math.sin(t * 0.5 + k));
+      g.fillStyle = ['rgba(125,211,252,.22)', 'rgba(244,114,182,.20)', 'rgba(255,255,255,.18)', 'rgba(253,224,71,.16)'][k % 4];
+      g.beginPath(); g.moveTo(rad * 0.35, 0); g.lineTo(rad * 1.15, -rad * 0.15); g.lineTo(rad * 0.95, rad * 0.2); g.closePath(); g.fill(); g.restore();
+    }
+    for (var m = 0; m < 22; m++) {
+      var x = (v5613P(m) * w + Math.sin(t * 0.6 + m) * 20), y = v5613P(m + 13) * h * 0.74 + h * 0.08;
+      g.save(); g.translate(x, y); g.rotate(t * 0.4 * (m % 2 ? 1 : -1) + m);
+      g.fillStyle = 'rgba(224,242,254,' + (0.18 + 0.25 * Math.abs(Math.sin(t * 1.1 + m))).toFixed(3) + ')';
+      g.beginPath(); g.moveTo(0, -7); g.lineTo(4, 0); g.lineTo(0, 7); g.lineTo(-4, 0); g.closePath(); g.fill(); g.restore();
+    }
+  },
+  props: function (g, w, h, t, FEET) {
+    /* 일곱 권능 — 떠도는 빛 구슬 7개 */
+    var cx = w * 0.63, cy = FEET - 96;
+    for (var i = 0; i < 7; i++) {
+      var a = t * 0.6 + i * (Math.PI * 2 / 7), px = cx + Math.cos(a) * (w * 0.11), py = cy + Math.sin(a) * (h * 0.07);
+      var col = ['253,224,71', '125,211,252', '244,114,182', '134,239,172', '251,146,60', '192,132,252', '226,232,240'][i];
+      v5614Glow(g, px, py, 22, col, 0.55);
+      g.fillStyle = 'rgba(' + col + ',0.95)'; g.beginPath(); g.arc(px, py, 5, 0, Math.PI * 2); g.fill();
+    }
+    /* 수정 단상 (왼쪽) */
+    v5614R(g, w * 0.10, FEET - 30, w * 0.10, 40, 6, '#1b2a44', 'rgba(11,9,24,0.95)', 3.4);
+    g.save(); g.translate(w * 0.15, FEET - 52 + Math.sin(t * 2) * 3);
+    g.fillStyle = 'rgba(186,230,253,0.85)'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 2.6;
+    g.beginPath(); g.moveTo(0, -20); g.lineTo(11, 0); g.lineTo(0, 20); g.lineTo(-11, 0); g.closePath(); g.fill(); g.stroke(); g.restore();
+  },
+  fx: function (g, w, h, t) { v5613CutDust(g, w, h, t, 22, '#bae6fd', h * 0.14, h * 0.74, 6.6); }
+};
+
+/* 산타 — 선물 받지 못한 밤 (눈 내리는 마을 · 트리 · 빈 양말) */
+V5614_THEMES.xmas = {
+  night: ['#0b1a2e', '#1c3350', '#0a1220'], day: ['#243b5a', '#6a7c9a', '#d9c8ae'],
+  ground: '#dbe7f5', ground2: '#9fb3cc', reach: '#fca5a5', allyX: 0.63, heroX: 0.30,
+  back: function (g, w, h, t, dawn) {
+    v5614Stars(g, w, h, t, 70, h * 0.42, 7.1);
+    v5614Moon(g, w, h, w * 0.80, h * 0.17, Math.min(w, h) * 0.045, t);
+    /* 마을 지붕 실루엣 + 창불빛 */
+    g.fillStyle = '#0e1c30';
+    for (var i = 0; i < 6; i++) {
+      var hx = w * (0.02 + i * 0.155), hw = w * 0.13, hh = h * (0.09 + (i % 3) * 0.03);
+      g.beginPath(); g.moveTo(hx, h * 0.66); g.lineTo(hx + hw * 0.5, h * 0.66 - hh); g.lineTo(hx + hw, h * 0.66); g.closePath(); g.fill();
+      g.fillRect(hx + hw * 0.15, h * 0.66, hw * 0.7, h * 0.06);
+      g.fillStyle = 'rgba(253,224,71,0.8)'; g.fillRect(hx + hw * 0.42, h * 0.665, 8, 8); g.fillStyle = '#0e1c30';
+    }
+    v5614Hills(g, w, h, h * 0.72, h * 0.025, '#c9d9ee', 0.8);
+  },
+  props: function (g, w, h, t, FEET) {
+    /* 크리스마스 트리 (오른쪽) */
+    var tx = w * 0.83;
+    g.fillStyle = '#5a3d24'; g.fillRect(tx - 10, FEET - 22, 20, 30);
+    for (var l = 0; l < 3; l++) {
+      var ly = FEET - 22 - l * 34, lw = 76 - l * 16;
+      g.fillStyle = ['#166534', '#15803d', '#16a34a'][l]; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 3.4;
+      g.beginPath(); g.moveTo(tx - lw, ly); g.lineTo(tx, ly - 52); g.lineTo(tx + lw, ly); g.closePath(); g.fill(); g.stroke();
+      for (var b = 0; b < 3; b++) { var bx = tx - lw * 0.6 + b * lw * 0.6, by = ly - 12 - (b % 2) * 10; g.fillStyle = ['#fde047', '#f472b6', '#38bdf8'][(l + b) % 3]; g.globalAlpha = 0.6 + 0.4 * Math.abs(Math.sin(t * 3 + l + b * 1.7)); g.beginPath(); g.arc(bx, by, 4.4, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1; }
+    }
+    v5614Glow(g, tx, FEET - 168, 28, '253,224,71', 0.5);
+    g.fillStyle = '#fde047'; g.beginPath(); g.arc(tx, FEET - 168, 7, 0, Math.PI * 2); g.fill();
+    /* 선물 상자 */
+    var gx = [0.12, 0.185, 0.24], gc = ['#f472b6', '#38bdf8', '#fbbf24'];
+    for (var q = 0; q < 3; q++) { var bx2 = w * gx[q], bs = 26 + (q % 2) * 8; v5614R(g, bx2, FEET - bs + 8, bs, bs, 4, gc[q], 'rgba(11,9,24,0.95)', 3); g.fillStyle = '#fde68a'; g.fillRect(bx2 + bs / 2 - 2, FEET - bs + 8, 4, bs); g.fillRect(bx2, FEET - bs + 8 + bs * 0.4, bs, 4); }
+    /* 빈 양말 — 나무 기둥에 걸린 작은 양말 */
+    var px = w * 0.44; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 4; g.beginPath(); g.moveTo(px, FEET + 6); g.lineTo(px, FEET - 66); g.moveTo(px - 26, FEET - 60); g.lineTo(px + 26, FEET - 60); g.stroke();
+    g.fillStyle = '#f8fafc'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 3;
+    g.beginPath(); g.roundRect(px + 2, FEET - 60, 18, 30, 6); g.lineTo(px + 8, FEET - 30); g.lineTo(px + 26, FEET - 30); g.lineTo(px + 26, FEET - 48); g.lineTo(px + 20, FEET - 60); g.closePath(); g.fill(); g.stroke();
+  },
+  fx: function (g, w, h, t) { v5613CutSnow(g, w, h, t, 80, 3.1); }
+};
+
+/* 대나무 숲 (백야 — 여우불 · 글라시아 — 얼음·번개) */
+V5614_THEMES.bamboo = {
+  night: ['#0a1a1c', '#12302c', '#05100e'], day: ['#16282a', '#2c4a44', '#0a1614'],
+  ground: '#0f241e', ground2: '#081410', reach: '#a7f3d0', allyX: 0.64, heroX: 0.30,
+  back: function (g, w, h, t, dawn) {
+    v5614Moon(g, w, h, w * 0.76, h * 0.16, Math.min(w, h) * 0.045, t);
+    /* 대나무 줄기 */
+    for (var i = 0; i < 22; i++) {
+      var bx = w * (0.02 + i * 0.045) + v5613P(i * 3.3) * 12, bw = 8 + v5613P(i * 1.7) * 6;
+      var sway = Math.sin(t * 0.8 + i) * 6;
+      g.strokeStyle = i % 3 === 0 ? 'rgba(52,110,74,0.85)' : (i % 3 === 1 ? 'rgba(34,84,60,0.85)' : 'rgba(74,140,96,0.8)');
+      g.lineWidth = bw; g.lineCap = 'butt';
+      g.beginPath(); g.moveTo(bx, h); g.quadraticCurveTo(bx + sway * 0.4, h * 0.5, bx + sway, -10); g.stroke();
+      g.strokeStyle = 'rgba(11,9,24,0.5)'; g.lineWidth = 1.6;
+      for (var s = 0; s < 5; s++) { var sy = h * (0.15 + s * 0.18); g.beginPath(); g.moveTo(bx - bw / 2 + sway * 0.2, sy); g.lineTo(bx + bw / 2 + sway * 0.2, sy); g.stroke(); }
+    }
+    /* 잎 그림자 */
+    g.fillStyle = 'rgba(10,30,22,0.55)';
+    for (var l = 0; l < 16; l++) { var lx = v5613P(l * 4.4) * w, ly = v5613P(l * 2.2) * h * 0.45; g.save(); g.translate(lx, ly); g.rotate(v5613P(l) * 3); g.beginPath(); g.ellipse(0, 0, 28, 5, 0, 0, Math.PI * 2); g.fill(); g.restore(); }
+  },
+  props: function (g, w, h, t, FEET) {
+    /* 석등 + 여우불 */
+    var lx = w * 0.12;
+    v5614R(g, lx - 12, FEET - 46, 24, 52, 4, '#334155', 'rgba(11,9,24,0.95)', 3.4);
+    v5614R(g, lx - 20, FEET - 62, 40, 18, 4, '#334155', 'rgba(11,9,24,0.95)', 3.4);
+    v5614Glow(g, lx, FEET - 54, 40, '253,186,116', 0.45 + 0.1 * Math.sin(t * 5));
+    g.fillStyle = '#fde68a'; g.fillRect(lx - 8, FEET - 58, 16, 10);
+    for (var k = 0; k < 4; k++) {
+      var ph = (t * 0.22 + k * 0.25) % 1; var fx = w * (0.2 + k * 0.2) + Math.sin(t * 0.9 + k * 2) * 34, fy = FEET - 70 - Math.sin(ph * Math.PI) * 40;
+      g.globalAlpha = 0.4 + 0.5 * Math.sin(ph * Math.PI); v5614Glow(g, fx, fy, 18, k % 2 ? '125,211,252' : '167,243,208', 0.6);
+      g.fillStyle = k % 2 ? '#bae6fd' : '#a7f3d0'; g.beginPath(); g.arc(fx, fy, 4, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1;
+    }
+  },
+  fx: function (g, w, h, t) {
+    v5613CutDust(g, w, h, t, 20, '#a7f3d0', h * 0.2, h * 0.78, 8.2);
+    for (var i = 0; i < 8; i++) { var x = (v5613P(i * 6.1) * w + Math.sin(t * 0.8 + i) * 30 + w) % w, y = (v5613P(i * 3.3) * h * 0.8 + t * 26 * (0.5 + v5613P(i))) % (h * 0.86) + h * 0.06; g.fillStyle = 'rgba(134,239,172,0.45)'; g.save(); g.translate(x, y); g.rotate(t * 1.2 + i); g.beginPath(); g.ellipse(0, 0, 8, 2.4, 0, 0, Math.PI * 2); g.fill(); g.restore(); }
+  }
+};
+
+/* 빙하 설원 (아카네 — 빙하에 멈춘 검집) */
+V5614_THEMES.glacier = {
+  night: ['#0a1626', '#17304a', '#081018'], day: ['#16263a', '#33526e', '#c9d6e6'],
+  ground: '#d7e7f6', ground2: '#9fbcd6', reach: '#bae6fd', allyX: 0.64, heroX: 0.30,
+  back: function (g, w, h, t, dawn) {
+    v5614Stars(g, w, h, t, 60, h * 0.4, 9.3);
+    /* 오로라 */
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for (var a = 0; a < 3; a++) {
+      var g2 = g.createLinearGradient(0, h * 0.05, 0, h * 0.45);
+      g2.addColorStop(0, 'rgba(134,239,172,0)'); g2.addColorStop(0.4, 'rgba(134,239,172,0.16)'); g2.addColorStop(1, 'rgba(125,211,252,0)');
+      g.fillStyle = g2; g.beginPath(); g.moveTo(0, h * 0.10 + a * 12);
+      for (var x = 0; x <= w; x += w / 24) g.lineTo(x, h * (0.10 + a * 0.04) + Math.sin(x / w * 5 + t * 0.6 + a * 2) * 22);
+      g.lineTo(w, h * 0.46); g.lineTo(0, h * 0.46); g.closePath(); g.fill();
+    }
+    g.restore();
+    /* 얼음 봉우리 */
+    g.fillStyle = '#22384f';
+    for (var i = 0; i < 5; i++) { var px = w * (0.05 + i * 0.22), ph = h * (0.16 + (i % 2) * 0.08); g.beginPath(); g.moveTo(px, h * 0.66); g.lineTo(px + w * 0.09, h * 0.66 - ph); g.lineTo(px + w * 0.2, h * 0.66); g.closePath(); g.fill(); }
+    g.fillStyle = 'rgba(224,242,254,0.35)';
+    for (var j = 0; j < 5; j++) { var qx = w * (0.05 + j * 0.22), qh = h * (0.16 + (j % 2) * 0.08); g.beginPath(); g.moveTo(qx + w * 0.09, h * 0.66 - qh); g.lineTo(qx + w * 0.09 + w * 0.03, h * 0.66 - qh * 0.66); g.lineTo(qx + w * 0.09 - w * 0.03, h * 0.66 - qh * 0.66); g.closePath(); g.fill(); }
+    v5614Hills(g, w, h, h * 0.70, h * 0.03, '#bcd3e8', 1.4);
+  },
+  props: function (g, w, h, t, FEET) {
+    /* 얼음 속에 멈춘 검집 */
+    var ix = w * 0.14, iy = FEET + 4;
+    g.fillStyle = 'rgba(147,197,253,0.45)'; g.strokeStyle = 'rgba(11,9,24,0.9)'; g.lineWidth = 3.4;
+    g.beginPath(); g.moveTo(ix - 26, iy); g.lineTo(ix - 18, iy - 58); g.lineTo(ix + 4, iy - 74); g.lineTo(ix + 24, iy - 50); g.lineTo(ix + 28, iy); g.closePath(); g.fill(); g.stroke();
+    g.save(); g.translate(ix + 2, iy - 36); g.rotate(0.22);
+    g.fillStyle = '#1f2937'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 2.6; g.beginPath(); g.roundRect(-5, -34, 10, 68, 4); g.fill(); g.stroke();
+    g.fillStyle = '#e7c15b'; g.fillRect(-10, -6, 20, 6);
+    g.restore();
+    g.fillStyle = 'rgba(255,255,255,0.5)'; g.beginPath(); g.moveTo(ix - 14, iy - 50); g.lineTo(ix - 4, iy - 66); g.lineTo(ix - 2, iy - 40); g.closePath(); g.fill();
+    /* 고드름 */
+    g.fillStyle = 'rgba(186,230,253,0.7)';
+    for (var k = 0; k < 5; k++) { var cx = w * (0.86 + k * 0.026), ch = 18 + (k % 3) * 12; g.beginPath(); g.moveTo(cx - 4, 0); g.lineTo(cx + 4, 0); g.lineTo(cx, ch + 20); g.closePath(); g.fill(); }
+  },
+  fx: function (g, w, h, t) { v5613CutSnow(g, w, h, t, 70, 4.6); }
+};
+
+/* 사령관 사무실 / 방어전 (레온 · 템플릿 defense) */
+V5614_THEMES.office = {
+  night: ['#14101c', '#261b26', '#0a070d'], day: ['#241a20', '#3e2c2c', '#14100f'],
+  ground: '#1a1218', ground2: '#0e090d', reach: '#fde68a', allyX: 0.63, heroX: 0.30,
+  back: function (g, w, h, t, dawn) {
+    /* 대형 전술 지도 */
+    var mx = w * 0.10, my = h * 0.13, mw = w * 0.52, mh = h * 0.36;
+    v5614R(g, mx, my, mw, mh, 6, '#2a2a3a', 'rgba(11,9,24,0.95)', 4);
+    g.fillStyle = '#3a4a5c'; g.fillRect(mx + 10, my + 10, mw - 20, mh - 20);
+    g.strokeStyle = 'rgba(125,211,252,0.45)'; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(mx + 24, my + mh * 0.7); g.quadraticCurveTo(mx + mw * 0.4, my + mh * 0.3, mx + mw - 30, my + mh * 0.55); g.stroke();
+    g.beginPath(); g.moveTo(mx + 30, my + mh * 0.4); g.quadraticCurveTo(mx + mw * 0.55, my + mh * 0.7, mx + mw - 24, my + mh * 0.3); g.stroke();
+    for (var i = 0; i < 7; i++) {
+      var px = mx + 24 + v5613P(i * 3.3) * (mw - 60), py = my + 20 + v5613P(i * 5.1 + 2) * (mh - 50);
+      g.fillStyle = i % 3 === 0 ? '#fb7185' : (i % 3 === 1 ? '#fde047' : '#7dd3fc');
+      g.beginPath(); g.arc(px, py, 4.6, 0, Math.PI * 2); g.fill(); g.strokeStyle = 'rgba(11,9,24,0.9)'; g.lineWidth = 1.6; g.stroke();
+      if (i % 2 === 0) { v5614Glow(g, px, py, 14, '253,224,71', 0.2 + 0.15 * Math.sin(t * 2 + i)); }
+    }
+    /* 깃발 2개 */
+    for (var f = 0; f < 2; f++) {
+      var fx = w * (0.70 + f * 0.12), fy = h * 0.10;
+      g.fillStyle = '#e7c15b'; g.fillRect(fx - 2, fy, 4, h * 0.36);
+      g.fillStyle = f ? '#60a5fa' : '#fb7185'; g.beginPath(); g.moveTo(fx, fy + 4); g.lineTo(fx + 44, fy + 16 + Math.sin(t * 2 + f) * 3); g.lineTo(fx, fy + 34); g.closePath(); g.fill();
+    }
+    /* 창문 */
+    v5614R(g, w * 0.72, h * 0.28, w * 0.20, h * 0.24, 6, '#14203a', 'rgba(11,9,24,0.95)', 4);
+    v5614Stars(g, w, h, t, 12, h * 0.24, 6.6);
+  },
+  props: function (g, w, h, t, FEET) {
+    /* 쓰지 못한 위로 편지 더미 + 촛대 */
+    var dx = w * 0.12, dy = FEET - 30;
+    v5614R(g, dx - 20, dy, w * 0.34, 24, 6, '#33231c', 'rgba(11,9,24,0.95)', 3.6);
+    for (var i = 0; i < 5; i++) { v5614R(g, dx + i * 30, dy - 8 - (i % 2) * 5, 56, 12, 2, '#efe2bd', 'rgba(11,9,24,0.9)', 2.2); g.fillStyle = 'rgba(251,113,133,0.8)'; g.beginPath(); g.arc(dx + i * 30 + 48, dy - 4 - (i % 2) * 5, 3, 0, Math.PI * 2); g.fill(); }
+    var cx = w * 0.50, cy = dy - 6;
+    g.fillStyle = '#e7c15b'; g.fillRect(cx - 12, cy - 4, 24, 6); g.fillRect(cx - 1.5, cy - 26, 3, 22);
+    v5614Glow(g, cx, cy - 34, 40, '253,224,71', 0.35 + 0.08 * Math.sin(t * 7));
+    g.fillStyle = '#fde68a'; g.beginPath(); g.ellipse(cx, cy - 32, 4, 8 + Math.sin(t * 9) * 1.6, 0, 0, Math.PI * 2); g.fill();
+  },
+  fx: function (g, w, h, t) { v5613CutDust(g, w, h, t, 20, '#fde68a', h * 0.2, h * 0.78, 7.7); }
+};
+
+/* 네온 거리 (일렉트로닉 고양이 — 꺼진 간판) */
+V5614_THEMES.neon = {
+  night: ['#0a0a1e', '#151235', '#05040f'], day: ['#1a1430', '#35284a', '#0a0814'],
+  ground: '#12102a', ground2: '#070614', reach: '#f0abfc', allyX: 0.64, heroX: 0.30,
+  back: function (g, w, h, t, dawn) {
+    /* 건물 실루엣 */
+    g.fillStyle = '#0d0c24';
+    for (var i = 0; i < 8; i++) { var bx = w * (i * 0.13), bw = w * 0.12, bh = h * (0.28 + v5613P(i * 3.1) * 0.3); g.fillRect(bx, h * 0.70 - bh, bw - 4, bh + h * 0.06); }
+    /* 창문 불빛 */
+    for (var wy = 0; wy < 5; wy++) for (var wx = 0; wx < 22; wx++) {
+      if (v5613P(wx * 3.7 + wy * 7.3) < 0.55) continue;
+      var x = wx * w / 22 + 6, y = h * 0.16 + wy * h * 0.075;
+      g.fillStyle = (wx + wy) % 4 === 0 ? 'rgba(244,114,182,0.5)' : ((wx + wy) % 4 === 1 ? 'rgba(125,211,252,0.5)' : 'rgba(253,224,71,0.36)');
+      g.fillRect(x, y, w / 44, h * 0.03);
+    }
+    /* 네온 간판들 */
+    var signs = [[0.10, 0.14, '#f472b6'], [0.46, 0.11, '#38bdf8'], [0.84, 0.20, '#fde047']];
+    for (var s = 0; s < signs.length; s++) {
+      var sx = w * signs[s][0], sy = h * signs[s][1], sw = w * 0.13, sh = h * 0.07;
+      var on = (s === 0) ? (0.35 + 0.25 * (Math.sin(t * 9) > 0.3 ? 1 : 0)) : (0.7 + 0.3 * Math.sin(t * 2 + s));
+      v5614Glow(g, sx + sw / 2, sy + sh / 2, sw * 1.3, s === 0 ? '244,114,182' : (s === 1 ? '56,189,248' : '253,224,71'), 0.2 * on);
+      g.strokeStyle = signs[s][2]; g.globalAlpha = 0.4 + 0.5 * on; g.lineWidth = 3; g.strokeRect(sx, sy, sw, sh); g.globalAlpha = 1;
+      g.fillStyle = signs[s][2]; g.globalAlpha = 0.22 + 0.4 * on; g.fillRect(sx + 6, sy + 6, sw - 12, sh - 12); g.globalAlpha = 1;
+    }
+    /* 젖은 바닥 반사 */
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for (var r = 0; r < 5; r++) { g.fillStyle = 'rgba(192,132,252,0.06)'; g.beginPath(); g.ellipse(w * (0.1 + r * 0.2), h * 0.78, w * 0.1, h * 0.02, 0, 0, Math.PI * 2); g.fill(); }
+    g.restore();
+  },
+  props: function (g, w, h, t, FEET) {
+    /* 꺼진 고양이 간판 + 자판기 */
+    var sx = w * 0.10, sy = FEET - 92;
+    g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 4; g.beginPath(); g.moveTo(sx + 44, FEET + 4); g.lineTo(sx + 44, sy + 52); g.stroke();
+    v5614R(g, sx, sy, 92, 52, 8, '#1b1836', 'rgba(11,9,24,0.95)', 4);
+    var fl = Math.sin(t * 13) > 0.82 ? 0.9 : 0.28;
+    g.save(); g.globalAlpha = fl; g.fillStyle = '#7dd3fc'; g.font = '900 24px Jua, Pretendard, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🐱', sx + 46, sy + 27); g.restore();
+    /* 자판기 */
+    v5614R(g, w * 0.86, FEET - 68, 44, 74, 6, '#1e2a4a', 'rgba(11,9,24,0.95)', 3.6);
+    v5614Glow(g, w * 0.86 + 22, FEET - 44, 60, '125,211,252', 0.28);
+    g.fillStyle = 'rgba(224,242,254,0.8)'; g.fillRect(w * 0.86 + 6, FEET - 60, 32, 28);
+  },
+  fx: function (g, w, h, t) { v5613CutRain(g, 0, 0, w, h, t, 60, 3.7); }
+};
+
+/* 벚꽃 숲 (미야 — 매혹의 마녀) */
+V5614_THEMES.sakura = {
+  night: ['#1a1024', '#33203c', '#0e0814'], day: ['#2a1b30', '#5c3a58', '#c98fa0'],
+  ground: '#1c1424', ground2: '#0e0814', reach: '#f9a8d4', allyX: 0.63, heroX: 0.30,
+  back: function (g, w, h, t, dawn) {
+    v5614Moon(g, w, h, w * 0.78, h * 0.17, Math.min(w, h) * 0.05, t, dawn ? '#fce7f3' : '#fde68a');
+    /* 벚나무 실루엣 + 꽃 무리 */
+    var tx = w * 0.86, ty = h * 0.66;
+    g.fillStyle = '#1c1018'; g.beginPath(); g.moveTo(tx - 18, ty); g.quadraticCurveTo(tx - 8, ty - 70, tx - 36, ty - 130); g.lineTo(tx - 26, ty - 132); g.quadraticCurveTo(tx + 2, ty - 74, tx + 14, ty); g.closePath(); g.fill();
+    g.strokeStyle = '#1c1018'; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath(); g.moveTo(tx - 26, ty - 128); g.quadraticCurveTo(tx - 70, ty - 190, tx - 110, ty - 200); g.moveTo(tx - 24, ty - 128); g.quadraticCurveTo(tx + 20, ty - 200, tx + 50, ty - 210); g.stroke();
+    for (var i = 0; i < 44; i++) {
+      var a = v5613P(i * 3.3) * Math.PI * 2, rr = v5613P(i * 5.1) * w * 0.14;
+      var bx = tx - 40 + Math.cos(a) * rr * 1.5, by = ty - 190 + Math.sin(a) * rr * 0.6;
+      g.fillStyle = ['rgba(249,168,212,0.72)', 'rgba(244,114,182,0.6)', 'rgba(252,231,243,0.62)'][i % 3];
+      g.beginPath(); g.arc(bx, by, 6 + v5613P(i) * 5, 0, Math.PI * 2); g.fill();
+    }
+    /* 먼 나무들 */
+    g.fillStyle = 'rgba(40,24,44,0.9)';
+    for (var k = 0; k < 4; k++) { var fx = w * (0.06 + k * 0.12), fh = h * (0.2 + (k % 2) * 0.05); g.fillRect(fx - 5, h * 0.70 - fh, 10, fh); g.beginPath(); g.arc(fx, h * 0.70 - fh, 34, 0, Math.PI * 2); g.fill(); }
+  },
+  props: function (g, w, h, t, FEET) {
+    /* 나무 벤치 + 흩날리는 꽃잎 무더기 */
+    v5614R(g, w * 0.10, FEET - 22, w * 0.16, 14, 4, '#3a2634', 'rgba(11,9,24,0.95)', 3.2);
+    g.fillStyle = '#2a1a26'; g.fillRect(w * 0.10 + 8, FEET - 8, 8, 16); g.fillRect(w * 0.10 + w * 0.16 - 16, FEET - 8, 8, 16);
+    for (var i = 0; i < 14; i++) { var x = w * (0.08 + v5613P(i * 2.3) * 0.2), y = FEET + 2 + v5613P(i * 4.1) * 10; g.fillStyle = 'rgba(249,168,212,0.65)'; g.beginPath(); g.ellipse(x, y, 4.5, 2.4, v5613P(i) * 3, 0, Math.PI * 2); g.fill(); }
+  },
+  fx: function (g, w, h, t) {
+    for (var i = 0; i < 40; i++) {
+      var x = (v5613P(i * 3.7) * w + t * (14 + v5613P(i + 3) * 26) + Math.sin(t * 0.9 + i) * 20) % w;
+      var y = (v5613P(i * 5.3) * h + t * (22 + v5613P(i + 7) * 26)) % h;
+      g.fillStyle = i % 3 ? 'rgba(249,168,212,0.75)' : 'rgba(252,231,243,0.7)';
+      g.save(); g.translate(x, y); g.rotate(t * 1.4 + i); g.beginPath(); g.ellipse(0, 0, 5.5, 2.6, 0, 0, Math.PI * 2); g.fill(); g.restore();
+    }
+  }
+};
+
+/* 신사 · 토리이 (쿠로 — 부적 · 네코노카미 — 푸른 가면) */
+V5614_THEMES.shrine = {
+  night: ['#0e1418', '#1c2a2a', '#05080a'], day: ['#1c2428', '#3a4744', '#0c1010'],
+  ground: '#141c1c', ground2: '#080c0c', reach: '#93c5fd', allyX: 0.64, heroX: 0.30,
+  back: function (g, w, h, t, dawn) {
+    v5614Moon(g, w, h, w * 0.76, h * 0.16, Math.min(w, h) * 0.045, t);
+    /* 토리이 */
+    var cx = w * 0.46, tw = w * 0.36, ty = h * 0.30;
+    g.fillStyle = '#7f1d1d'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 4;
+    g.fillRect(cx - tw * 0.42, ty + 16, 22, h * 0.40); g.fillRect(cx + tw * 0.42 - 22, ty + 16, 22, h * 0.40); g.strokeRect(cx - tw * 0.42, ty + 16, 22, h * 0.40); g.strokeRect(cx + tw * 0.42 - 22, ty + 16, 22, h * 0.40);
+    g.beginPath(); g.roundRect(cx - tw * 0.52, ty, tw * 1.04, 20, 6); g.fill(); g.stroke();
+    g.beginPath(); g.roundRect(cx - tw * 0.44, ty + 34, tw * 0.88, 12, 4); g.fill(); g.stroke();
+    /* 부적 줄 — 흔들리는 종이 부적 */
+    g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx - tw * 0.36, ty + 54); g.quadraticCurveTo(cx, ty + 72, cx + tw * 0.36, ty + 54); g.stroke();
+    for (var i = 0; i < 7; i++) {
+      var k = i / 6, px = cx - tw * 0.34 + tw * 0.68 * k, py = ty + 58 + Math.sin(k * Math.PI) * 12;
+      g.save(); g.translate(px, py); g.rotate(Math.sin(t * 1.8 + i) * 0.12);
+      g.fillStyle = '#f8fafc'; g.strokeStyle = 'rgba(11,9,24,0.9)'; g.lineWidth = 2; g.fillRect(-6, 0, 12, 26); g.strokeRect(-6, 0, 12, 26);
+      g.fillStyle = '#dc2626'; g.fillRect(-2, 5, 4, 16); g.restore();
+    }
+    v5614Glow(g, cx, ty + 90, Math.min(w, h) * 0.3, '147,197,253', 0.16);
+  },
+  props: function (g, w, h, t, FEET) {
+    /* 석등 2개 + 푸른 가면 단상 */
+    for (var i = 0; i < 2; i++) {
+      var lx = w * (0.10 + i * 0.78);
+      v5614R(g, lx - 12, FEET - 48, 24, 54, 4, '#334155', 'rgba(11,9,24,0.95)', 3.4);
+      v5614R(g, lx - 20, FEET - 64, 40, 18, 4, '#334155', 'rgba(11,9,24,0.95)', 3.4);
+      v5614Glow(g, lx, FEET - 56, 34, '253,186,116', 0.4 + 0.1 * Math.sin(t * 5 + i));
+      g.fillStyle = '#fde68a'; g.fillRect(lx - 8, FEET - 60, 16, 10);
+    }
+    /* 푸른 고양이 가면 */
+    var mx = w * 0.47, my = FEET - 60;
+    v5614R(g, mx - 22, FEET - 14, 44, 22, 4, '#1e293b', 'rgba(11,9,24,0.95)', 3.2);
+    g.save(); g.translate(mx, my + Math.sin(t * 2) * 2);
+    v5614Glow(g, 0, 0, 40, '56,189,248', 0.3);
+    g.fillStyle = '#38bdf8'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 2.8;
+    g.beginPath(); g.moveTo(-18, -6); g.lineTo(-14, -24); g.lineTo(-4, -12); g.lineTo(4, -12); g.lineTo(14, -24); g.lineTo(18, -6); g.quadraticCurveTo(16, 16, 0, 18); g.quadraticCurveTo(-16, 16, -18, -6); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = '#0b1020'; g.beginPath(); g.ellipse(-7, -2, 4, 3, 0.2, 0, Math.PI * 2); g.ellipse(7, -2, 4, 3, -0.2, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#e0f2fe'; g.fillRect(-3, 8, 6, 2);
+    g.restore();
+  },
+  fx: function (g, w, h, t) { v5613CutDust(g, w, h, t, 22, '#bae6fd', h * 0.2, h * 0.78, 9.9); }
+};
+
+/* 별빛 고원 (스텔라 — 별을 세는 밤) */
+V5614_THEMES.starfield = {
+  night: ['#050920', '#101b42', '#070b1a'], day: ['#0a1230', '#1e2c5a', '#3a3a5a'],
+  ground: '#101a34', ground2: '#080c1a', reach: '#fde68a', allyX: 0.64, heroX: 0.30,
+  back: function (g, w, h, t, dawn) {
+    v5614Stars(g, w, h, t, 150, h * 0.60, 10.3);
+    /* 우리은하 띠 */
+    g.save(); g.globalCompositeOperation = 'lighter';
+    var g2 = g.createLinearGradient(0, h * 0.05, w, h * 0.5);
+    g2.addColorStop(0, 'rgba(125,211,252,0)'); g2.addColorStop(0.5, 'rgba(186,230,253,0.13)'); g2.addColorStop(1, 'rgba(244,114,182,0)');
+    g.fillStyle = g2; g.beginPath(); g.moveTo(0, h * 0.16); g.lineTo(w, h * 0.46); g.lineTo(w, h * 0.56); g.lineTo(0, h * 0.26); g.closePath(); g.fill();
+    g.restore();
+    /* 큰 별 + 유성 */
+    v5614Glow(g, w * 0.80, h * 0.16, 90, '254,249,195', 0.45);
+    g.fillStyle = '#fefce8'; g.beginPath(); g.arc(w * 0.80, h * 0.16, 16, 0, Math.PI * 2); g.fill();
+    for (var s = 0; s < 3; s++) {
+      var ph = (t * 0.35 + s * 0.37) % 1; var sx = w * (0.15 + s * 0.25) + ph * w * 0.22, sy = h * (0.08 + s * 0.05) + ph * h * 0.14;
+      g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = 'rgba(224,242,254,' + (0.7 * Math.sin(ph * Math.PI)).toFixed(3) + ')'; g.lineWidth = 2.4;
+      g.beginPath(); g.moveTo(sx, sy); g.lineTo(sx - w * 0.05, sy - h * 0.035); g.stroke(); g.restore();
+    }
+    v5614Hills(g, w, h, h * 0.66, h * 0.04, '#0c1530', 0.7);
+  },
+  props: function (g, w, h, t, FEET) {
+    /* 망원경 + 별 지도 */
+    var tx = w * 0.12, ty = FEET - 40;
+    g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 4; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(tx, ty); g.lineTo(tx - 16, FEET + 6); g.moveTo(tx, ty); g.lineTo(tx + 16, FEET + 6); g.moveTo(tx, ty); g.lineTo(tx, FEET + 6); g.stroke();
+    g.save(); g.translate(tx, ty); g.rotate(-0.5 + Math.sin(t * 0.5) * 0.04);
+    g.fillStyle = '#1e3a5f'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 3.2;
+    g.beginPath(); g.roundRect(-14, -10, 60, 18, 6); g.fill(); g.stroke();
+    g.fillStyle = '#7dd3fc'; g.beginPath(); g.arc(46, -1, 8, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.restore();
+    /* 별자리 지도 (바닥에 펼쳐진) */
+    v5614R(g, w * 0.84, FEET - 10, 54, 16, 3, '#efe2bd', 'rgba(11,9,24,0.9)', 2.4);
+  },
+  fx: function (g, w, h, t) { v5613CutDust(g, w, h, t, 24, '#bae6fd', h * 0.15, h * 0.78, 11.1); }
+};
+
+/* 공허 지휘 (카이로스 — 법칙 · 템플릿 voidchoir) */
+V5614_THEMES.voidchoir = {
+  night: ['#07061a', '#0d0b26', '#020208'], day: ['#12102e', '#241c48', '#06040f'],
+  ground: '#100e28', ground2: '#07061a', reach: '#c4b5fd', allyX: 0.64, heroX: 0.30,
+  back: function (g, w, h, t, dawn) {
+    var cx = w * 0.5, cy = h * 0.42;
+    v5614Glow(g, cx, cy, Math.min(w, h) * 0.5, '139,92,246', 0.26);
+    for (var i = 0; i < 6; i++) {
+      var ph = ((t * 0.30 + i / 6) % 1); g.save(); g.globalAlpha = (1 - ph) * 0.5; g.strokeStyle = 'rgba(192,132,252,.75)'; g.lineWidth = 2.2;
+      g.beginPath(); g.ellipse(cx, cy, 30 + ph * w * 0.42, (30 + ph * w * 0.42) * 0.46, 0, 0, Math.PI * 2); g.stroke(); g.restore();
+    }
+    /* 법칙의 룬 원 */
+    g.save(); g.translate(cx, h * 0.72); g.strokeStyle = 'rgba(192,132,252,0.5)'; g.lineWidth = 2.4; g.rotate(t * 0.12);
+    g.beginPath(); g.ellipse(0, 0, w * 0.28, h * 0.06, 0, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.ellipse(0, 0, w * 0.2, h * 0.04, 0, 0, Math.PI * 2); g.stroke();
+    for (var k = 0; k < 8; k++) { var a = k / 8 * Math.PI * 2; g.fillStyle = 'rgba(253,224,71,0.7)'; g.beginPath(); g.arc(Math.cos(a) * w * 0.28, Math.sin(a) * h * 0.06, 3.4, 0, Math.PI * 2); g.fill(); }
+    g.restore();
+    for (var m = 0; m < 26; m++) {
+      var x = (v5613P(m) * w + Math.sin(t * 0.8 + m) * 18), y = (v5613P(m + 33) * h * 0.6 + h * 0.1 + Math.cos(t * 0.6 + m) * 10);
+      g.fillStyle = 'rgba(216,180,254,' + (0.15 + 0.35 * Math.abs(Math.sin(t * 1.4 + m))).toFixed(3) + ')';
+      g.beginPath(); g.arc(x, y, 2 + (m % 3), 0, Math.PI * 2); g.fill();
+    }
+  },
+  props: function (g, w, h, t, FEET) {
+    /* 떠 있는 시간의 모래시계 + 룬 석주 */
+    for (var i = 0; i < 2; i++) { var px = w * (0.07 + i * 0.86); v5614R(g, px - 14, FEET - 60, 28, 66, 4, '#1c1840', 'rgba(11,9,24,0.95)', 3.4); g.fillStyle = 'rgba(192,132,252,0.6)'; g.fillRect(px - 6, FEET - 48, 12, 4); g.fillRect(px - 6, FEET - 32, 12, 4); }
+    var hx = w * 0.14, hy = FEET - 92 + Math.sin(t * 1.6) * 4;
+    v5614Glow(g, hx, hy, 34, '192,132,252', 0.4);
+    g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 3; g.fillStyle = 'rgba(196,181,253,0.7)';
+    g.beginPath(); g.moveTo(hx - 12, hy - 20); g.lineTo(hx + 12, hy - 20); g.lineTo(hx + 2, hy); g.lineTo(hx + 12, hy + 20); g.lineTo(hx - 12, hy + 20); g.lineTo(hx - 2, hy); g.closePath(); g.fill(); g.stroke();
+  },
+  fx: function (g, w, h, t) { v5613CutDust(g, w, h, t, 22, '#c4b5fd', h * 0.15, h * 0.78, 12.3); }
+};
+
+/* 거미줄 동굴 (템플릿 web) */
+V5614_THEMES.web = {
+  night: ['#07110e', '#0e1e18', '#03070a'], day: ['#0e1a16', '#182a24', '#060c0a'],
+  ground: '#0a1512', ground2: '#040908', reach: '#86efac', allyX: 0.64, heroX: 0.30,
+  back: function (g, w, h, t) {
+    g.strokeStyle = 'rgba(203,213,225,.22)'; g.lineWidth = 1.4;
+    var cx = w * 0.82, cy = h * 0.10;
+    for (var i = 0; i < 10; i++) { var a = i / 10 * Math.PI * 0.9 + 0.4; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * w * 0.6, cy + Math.sin(a) * h * 0.8); g.stroke(); }
+    for (var r = 1; r <= 4; r++) { g.beginPath(); for (var s = 0; s <= 10; s++) { var a2 = s / 10 * Math.PI * 0.9 + 0.4, rr = Math.min(w, h) * r * 0.1; var px = cx + Math.cos(a2) * rr, py = cy + Math.sin(a2) * rr; if (s === 0) g.moveTo(px, py); else g.lineTo(px, py); } g.stroke(); }
+    var cx2 = w * 0.06, cy2 = h * 0.14;
+    for (var j = 0; j < 8; j++) { var a3 = j / 8 * Math.PI * 0.7 + 0.1; g.beginPath(); g.moveTo(cx2, cy2); g.lineTo(cx2 + Math.cos(a3) * w * 0.4, cy2 + Math.sin(a3) * h * 0.5); g.stroke(); }
+    v5614Glow(g, w * 0.5, h * 0.42, Math.min(w, h) * 0.4, '52,211,153', 0.14);
+  },
+  props: function (g, w, h, t, FEET) {
+    for (var i = 0; i < 3; i++) { var rx = w * (0.08 + i * 0.40), rh = 30 + (i % 2) * 16; g.fillStyle = '#12241e'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 3.4; g.beginPath(); g.moveTo(rx, FEET + 8); g.quadraticCurveTo(rx + 20, FEET - rh - 10, rx + 52, FEET - rh); g.quadraticCurveTo(rx + 70, FEET - 10, rx + 76, FEET + 8); g.closePath(); g.fill(); g.stroke(); }
+    var lx = w * 0.90, ly = FEET - 40; v5614Glow(g, lx, ly, 36, '134,239,172', 0.4 + 0.1 * Math.sin(t * 4)); g.fillStyle = '#a7f3d0'; g.beginPath(); g.arc(lx, ly, 6, 0, Math.PI * 2); g.fill();
+  },
+  fx: function (g, w, h, t) { v5613CutDust(g, w, h, t, 18, '#a7f3d0', h * 0.2, h * 0.78, 13.7); }
+};
+
+/* 템플릿·구 씬 키 별칭 */
+V5614_THEMES.defense = V5614_THEMES.office;
+V5614_THEMES.ruins = V5614_THEMES.battlefield;
+
+/* ── 3) 동료 이야기 스테이지 엔진 ──────────────────────────────────── */
+function v5614StoryStage(theme, g, w, h, t, ap, ta, bd, opt, runT, runDur, runAp, beat, plan) {
+  var T = V5614_THEMES[theme] || V5614_THEMES.meadow;
+  var o = String(opt || '');
+  var dawn = /dawn|sunset|day|peace|frost|snow/.test(o);
+  var warm = /sunset/.test(o);
+  var FEET = h * 0.80, S = Math.min(w, h) / 720 * 2.35;
+  var cols = dawn ? T.day : T.night;
+  var gr = g.createLinearGradient(0, 0, 0, h);
+  gr.addColorStop(0, cols[0]); gr.addColorStop(0.55, cols[1]); gr.addColorStop(1, cols[2]);
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  try { T.back(g, w, h, t, dawn, warm); } catch (e1) {}
+  /* 지면 */
+  var gg = g.createLinearGradient(0, FEET - 40, 0, h);
+  gg.addColorStop(0, T.ground); gg.addColorStop(1, T.ground2);
+  g.fillStyle = T.ground;
+  g.beginPath(); g.moveTo(0, h); g.lineTo(0, FEET - 8);
+  for (var x = 0; x <= w; x += w / 24) g.lineTo(x, FEET - 8 + Math.sin(x / w * 9 + 0.6) * 6);
+  g.lineTo(w, h); g.closePath(); g.fill();
+  g.fillStyle = gg; g.globalAlpha = 0.55; g.fillRect(0, FEET + 6, w, h - FEET); g.globalAlpha = 1;
+  var bi = (beat && typeof beat.i === 'number') ? beat.i : 0;
+  try { T.props(g, w, h, t, FEET, S, dawn, warm, { bi: bi, ap: ap, bd: bd, ta: ta }); } catch (e2) {}
+  /* 캐릭터 — 항상 제자리 idle (달려 들어오기 없음) */
+  v5614StageCast(g, w, h, t, ap, ta, beat, plan, {
+    allyId: v5613CutAllyId(plan), allyX: w * (T.allyX || 0.64), allyY: FEET - 4, allyS: S * 0.96, allyFace: -1, allyIdx: 3,
+    heroX: w * (T.heroX || 0.30), heroY: FEET - 4, heroS: S, heroFace: 1, reachCol: T.reach || '#7dd3fc', allyBounce: !!T.bounce
+  });
+  try { T.fx(g, w, h, t, S, dawn); } catch (e3) {}
+  try { window.__V5614_STAGE = { theme: theme, opt: o, beat: bi, t: Math.round(t * 100) / 100, allyX: Math.round(w * (T.allyX || 0.64)), heroX: Math.round(w * (T.heroX || 0.30)), w: w, h: h }; } catch (eQS) {}
+}
+
+/* ── 4) 스토리 전용 무대 등록 — V567_BG 는 v5.6.7 애드온 IIFE 내부라 v567Draw 가 직접 조회한다.
+ *       동료 이야기(sty_*) 씬일 때만 window.__V5614_BG[테마] 를 사용 (메인 스토리 무변경) */
+try { window.__V5614_BG = V5614_THEMES; } catch (eBg14) {}
+
+/* ── 5) V568_STORY_NAMED — 수제 23인 무대를 대사에 맞는 전용 테마로 재배치 ── */
+try {
+  var V5614_NAMED_THEME = {
+    reina: 'bar', pico: 'alchemy', serena: 'battlefield', fenrir: 'meadow', mecha: 'clockwork', lich: 'crypt',
+    dragon: 'dragon', auriel: 'sanctuary', lucian: 'prism', kairos: 'voidchoir', santa: 'xmas', bluedragon: 'bamboo',
+    akane: 'glacier', leon: 'office', byakuya: 'bamboo', voltcat: 'neon', miya: 'sakura', kuro: 'shrine',
+    nekonokami: 'shrine', stella: 'starfield'
+  };
+  Object.keys(V5614_NAMED_THEME).forEach(function (id) {
+    var meta = V568_STORY_NAMED[id]; if (!meta || !meta.beats) return;
+    var th = V5614_NAMED_THEME[id];
+    for (var i = 0; i < meta.beats.length; i++) {
+      var bg = String(meta.beats[i].bg || 'night');
+      var colon = bg.indexOf(':');
+      var sub = colon >= 0 ? bg.slice(colon + 1) : 'night';
+      meta.beats[i].bg = th + ':' + sub;
+    }
+  });
+  /* 모모는 통통 튀는 연출 유지 */
+  try { if (V5614_THEMES.meadow) V5614_THEMES.meadow.bounce = false; } catch (eB) {}
+} catch (eMap) {}
+
+/* ── 6) 컷씬 중 발밑 금빛 점선 등급 링 숨김 ───────────────────────── */
+window.__v5614CutNoRing = false;
+try {
+  var _v5614RankRing = v50RankRing;
+  v50RankRing = function (td, tier, bob, idx) {
+    if (window.__v5614CutNoRing) return;
+    return _v5614RankRing.apply(this, arguments);
+  };
+} catch (eRing) {}
+try {
+  var _v5614CutChar = v5613CutChar;
+  v5613CutChar = function (g, def, x, y, sc, pose) {
+    var prev = window.__v5614CutNoRing; window.__v5614CutNoRing = true;
+    try { return _v5614CutChar.apply(this, arguments); }
+    finally { window.__v5614CutNoRing = prev; }
+  };
+} catch (eCC) {}
+
+/* ═══ V5614-ADDON-PART-A-END ═══ */
+
+/* ═══ V5614-ADDON-PART-B-START ═══ */
+/* ── 7) 🛏️ 수면실 — 자는 동안 HP 회복 · 부상 회복 · 주인공 낮잠 ─────── */
+var V5614_SLEEP_RATE = 0.045;   /* 초당 최대 HP 의 4.5% 회복 (30초면 만전) */
+var V5614_SLEEP_INJ = 0.42;     /* 초당 부상(분) 감소 */
+var _v5614HubAuto = v56HubAlliesAuto;
+v56HubAlliesAuto = function (dt) {
+  var r = _v5614HubAuto.apply(this, arguments);
+  try {
+    var d2 = (typeof dt === 'number' && dt > 0 && dt < 0.5) ? dt : 0.016;
+    if (V54.active) {
+      for (var i = 0; i < allyEntities.length; i++) {
+        var a = allyEntities[i]; if (!a || !a.v54) continue;
+        var st = a.v54;
+        if (st.state === 'sleep' && st.sleepBed !== undefined && st.sleepBed !== null) {
+          if (a.hp < a.maxHp) {
+            var before = a.hp;
+            a.hp = Math.min(a.maxHp, a.hp + a.maxHp * V5614_SLEEP_RATE * d2);
+            V5614.sleepRecovered += (a.hp - before);
+            if (a.hp >= a.maxHp - 0.01 && !st._v5614Full) {
+              st._v5614Full = 1;
+              try { addPop(a.x, a.y - 52, '💤 HP 회복 완료!', '#86efac', 11); } catch (e1) {}
+            }
+          }
+          var s = (typeof v3State === 'function') ? v3State() : null;
+          if (s && s.work && s.work.injury && (s.work.injury[a.id] || 0) > 0) {
+            s.work.injury[a.id] = Math.max(0, s.work.injury[a.id] - V5614_SLEEP_INJ * d2);
+            if (s.work.injury[a.id] <= 0) {
+              try { v54Log('🛏️ ' + v54AllyName(a.id) + ' 수면실 숙면 — 부상 회복 완료'); v56Toast('🛏️ ' + v54AllyName(a.id) + ' 부상 회복 완료 (수면실)'); } catch (e2) {}
+              try { v56OnAllyHealed(a.id); } catch (e3) {}
+            }
+          }
+        } else if (st._v5614Full) { st._v5614Full = 0; }
+      }
+      /* 주인공 낮잠 — 수면실에서 시간이 지나며 HP 회복 */
+      if (V5614.heroNapT > 0) {
+        V5614.heroNapT = Math.max(0, V5614.heroNapT - d2);
+        try {
+          if (player && player.dead <= 0 && player.hp < player.maxHp) player.hp = Math.min(player.maxHp, player.hp + player.maxHp * 0.05 * d2);
+          if (V5614.heroNapT === 0) {
+            try { addPop(player.x, player.y - 60, '☀️ 낮잠에서 깼다 — HP 회복!', '#fde047', 12); } catch (e4) {}
+            try { v56Toast('🛌 영웅 낮잠 완료 — HP 회복!'); } catch (e5) {}
+          }
+        } catch (e6) {}
+      }
+    }
+  } catch (e) {}
+  return r;
+};
+window.v5614HeroNapStart = function () {
+  V5614.heroNapT = 10; V5614.napCount++;
+  try { addPop(player.x, player.y - 60, '💤 낮잠 시작…', '#bae6fd', 11); } catch (e) {}
+  try { v56Toast('🛌 영웅 낮잠 (10초) — 잠자는 동안 HP 가 서서히 회복됩니다'); } catch (e2) {}
+};
+
+/* ── 8) 🏥 의무실 — 유료 치유 (등급별 차등 가격 C~EX) ─────────────── */
+var V5614_HEAL_BASE = 20;                                         /* B등급 기준 20골드 */
+var V5614_TIER_MUL = { C: 0.7, B: 1.0, A: 1.4, S: 2.0, SS: 3.0, SSS: 4.5, EX: 7.0 };
+function v5614TierOf(id) { try { var d = getAllyDef(id); return (d && d.tier) || 'C'; } catch (e) { return 'C'; } }
+function v5614HealCost(id) { var t = v5614TierOf(id); var m = V5614_TIER_MUL[t] || 1; return Math.max(1, Math.round(V5614_HEAL_BASE * m)); }
+function v5614NeedHeal(id) {
+  var s = (typeof v3State === 'function') ? v3State() : null;
+  var inj = (s && s.work && s.work.injury) ? (s.work.injury[id] || 0) : 0;
+  var a = (typeof v54EntityOf === 'function') ? v54EntityOf(id) : null;
+  var hpLow = !!(a && a.hp < a.maxHp - 0.5);
+  return { inj: inj, hpLow: hpLow, need: inj > 0 || hpLow };
+}
+function v5614HealAllCost() {
+  var owned = (saved.allies || []), tot = 0, n = 0;
+  for (var i = 0; i < owned.length; i++) { if (v5614NeedHeal(owned[i]).need) { tot += v5614HealCost(owned[i]); n++; } }
+  return { total: tot, count: n };
+}
+function v5614RenderInfirmPanel() {
+  var p = document.getElementById('v54-panel'); if (!p) return;
+  var s = (typeof v3State === 'function') ? v3State() : null;
+  var gold = (s && s.recruit && s.recruit.gold) || 0;
+  var owned = (saved.allies || []).slice();
+  var all = v5614HealAllCost();
+  var h = '';
+  h += '<div class="v54-note">🏥 <b>의무실 — 유료 치유</b> · 부상(🩹)과 잃은 체력을 즉시 회복합니다. <b>등급별 차등 가격</b> (C 14 ~ EX 140 🪙 · 장비 제작소와 동일 등급 배율) · 보유 골드 <b>🪙 ' + gold + '</b><br><span style="opacity:.82">🛏️ 수면실 침대에서 자면 시간이 지나며 <b>무료</b>로 서서히 회복됩니다 (+4.5%/초 · 부상도 회복).</span></div>';
+  h += '<div class="v54-list">';
+  var any = false;
+  for (var i = 0; i < owned.length; i++) {
+    var id = owned[i]; var st = v5614NeedHeal(id); var tr = v5614TierOf(id); var cost = v5614HealCost(id);
+    var a = (typeof v54EntityOf === 'function') ? v54EntityOf(id) : null;
+    any = true;
+    var hpTxt = a ? ('HP ' + Math.round(a.hp) + '/' + Math.round(a.maxHp)) : '';
+    h += '<div class="v54-row"><span class="v54-nm">' + v54AllyIcon(id) + ' ' + v54AllyName(id) + ' <span class="v56-pill cyan">[' + tr + ']</span></span><span class="v54-tag">' + (st.inj > 0 ? '🩹 부상 ' + Math.ceil(st.inj) + '분' : '✅ 건강') + (hpTxt ? ' · ' + hpTxt : '') + '</span>' + (st.need ? '<button class="v54-btn small" data-v54act="heal" data-id="' + id + '">🏥 치료 🪙' + cost + '</button>' : '<span class="v54-tag">회복 불필요</span>') + '</div>';
+  }
+  if (!any) h += '<div class="v54-row">소유 동료가 없습니다.</div>';
+  h += '</div><button class="v54-btn" data-v54act="healall">' + (all.count ? '🏥 전원 치료 🪙' + all.total + ' (' + all.count + '명)' : '🏥 전원 치료 — 치료할 동료 없음') + '</button>';
+  var d = v54Data();
+  h += '<div class="v54-log"><b>기지 소식</b><br>' + (d && d.log.length ? d.log.slice(0, 5).map(function (x) { return '· ' + String(x).replace(/^[0-9.]+ /, ''); }).join('<br>') : '아직 소식이 없습니다.') + '</div>';
+  var t = p.querySelector('.v54-title'); if (t) t.innerHTML = '🏥 의무실 <small>유료 치유 · 등급별 차등 가격</small>';
+  var body = p.querySelector('.v54-body'); if (body) body.innerHTML = h;
+}
+function v5614AppendSleepExtra() {
+  var p = document.getElementById('v54-panel'); if (!p) return;
+  var body = p.querySelector('.v54-body'); if (!body) return;
+  if (body.querySelector('#v5614-nap-row')) return;
+  var box = document.createElement('div'); box.id = 'v5614-nap-row'; box.className = 'v56-sec';
+  var hpTxt = 'HP ' + Math.round(player.hp) + '/' + Math.round(player.maxHp);
+  var napTxt = V5614.heroNapT > 0 ? ('💤 낮잠 중… ' + V5614.heroNapT.toFixed(1) + '초 남음 · ' + hpTxt) : hpTxt;
+  box.innerHTML = '<div class="v56-sec-h">💤 수면 회복</div><div class="v54-note">침대에서 자는 동안 <b>초당 최대 HP의 4.5%</b>가 회복되고, 부상(🩹)도 함께 가라앉습니다. (무료 · 시간이 걸림)</div><div class="v54-row"><span class="v54-nm">🦸 주인공</span><span class="v54-tag">' + napTxt + '</span>' + (V5614.heroNapT > 0 ? '<span class="v54-tag">💤 Zzz…</span>' : '<button class="v54-btn small" data-v54act="v5614_nap">🛌 영웅 낮잠 자기 (10초)</button>') + '</div>';
+  var log = body.querySelector('.v54-log');
+  if (log && log.parentNode === body) body.insertBefore(box, log); else body.appendChild(box);
+}
+var _v5614RenderPanel = v54RenderPanel;
+v54RenderPanel = function () {
+  try { if (String(V54.panelFac || '') === 'infirm') { v5614RenderInfirmPanel(); return; } } catch (e0) {}
+  var r = _v5614RenderPanel.apply(this, arguments);
+  try { if (String(V54.panelFac || '') === 'sleep') v5614AppendSleepExtra(); } catch (e2) {}
+  return r;
+};
+function v5614DoHeal(id, silent) {
+  var s = (typeof v3State === 'function') ? v3State() : null; if (!s || !s.recruit) return false;
+  var st = v5614NeedHeal(id);
+  if (!st.need) { if (!silent) { try { showToast('🏥 ' + v54AllyName(id) + ' — 회복이 필요 없습니다'); } catch (e0) {} } return false; }
+  var cost = v5614HealCost(id);
+  if ((s.recruit.gold || 0) < cost) {
+    try { showToast('🪙 골드 부족 — ' + v54AllyName(id) + '[' + v5614TierOf(id) + '] 치료 🪙' + cost + ' (보유 🪙' + (s.recruit.gold || 0) + ')'); } catch (e1) {}
+    try { sfx('block'); } catch (e1b) {}
+    return false;
+  }
+  s.recruit.gold -= cost;
+  if (s.work && s.work.injury) s.work.injury[id] = 0;
+  var a = (typeof v54EntityOf === 'function') ? v54EntityOf(id) : null;
+  if (a) { a.hp = a.maxHp; if (a.v54) a.v54._v5614Full = 1; try { addPop(a.x, a.y - 60, '🏥 치료 완료! 🪙-' + cost, '#4ade80', 12); } catch (e2) {} }
+  V5614.heals++; V5614.healSpent += cost;
+  try { v54Log('🏥 ' + v54AllyName(id) + '[' + v5614TierOf(id) + '] 치료 완료 — 🪙-' + cost); } catch (e3) {}
+  try { showToast('🏥 ' + v54AllyIcon(id) + ' ' + v54AllyName(id) + ' 치료 완료 — 🪙 -' + cost + ' (등급 ' + v5614TierOf(id) + ')'); } catch (e4) {}
+  try { sfx('heal'); } catch (e5) {}
+  return true;
+}
+function v5614DoHealAll() {
+  var s = (typeof v3State === 'function') ? v3State() : null; if (!s || !s.recruit) return false;
+  var owned = (saved.allies || []); var list = [], total = 0;
+  for (var i = 0; i < owned.length; i++) { if (v5614NeedHeal(owned[i]).need) { list.push(owned[i]); total += v5614HealCost(owned[i]); } }
+  if (!list.length) { try { showToast('🏥 치료가 필요한 동료가 없습니다'); } catch (e0) {} return false; }
+  if ((s.recruit.gold || 0) < total) {
+    try { showToast('🪙 골드 부족 — 전원 치료 🪙' + total + ' 필요 (보유 🪙' + (s.recruit.gold || 0) + ')'); } catch (e1) {}
+    try { sfx('block'); } catch (e1b) {}
+    return false;
+  }
+  s.recruit.gold -= total;
+  for (var k = 0; k < list.length; k++) {
+    var id = list[k];
+    if (s.work && s.work.injury) s.work.injury[id] = 0;
+    var a = (typeof v54EntityOf === 'function') ? v54EntityOf(id) : null;
+    if (a) { a.hp = a.maxHp; if (a.v54) a.v54._v5614Full = 1; try { addPop(a.x, a.y - 60, '🏥 치료 완료!', '#4ade80', 11); } catch (e2) {} }
+  }
+  V5614.heals += list.length; V5614.healSpent += total;
+  try { v54Log('🏥 전원 치료 완료 — ' + list.length + '명 · 🪙-' + total); } catch (e3) {}
+  try { showToast('🏥 전원 치료 완료 — ' + list.length + '명 · 🪙 -' + total); } catch (e4) {}
+  try { sfx('heal'); } catch (e5) {}
+  return true;
+}
+var _v5614PanelAct = v54PanelAct;
+v54PanelAct = function (act, id) {
+  try {
+    if (act === 'heal' && id) { var ok = v5614DoHeal(id, false); markDirty(); v54RenderPanel(); return ok; }
+    if (act === 'healall') { var ok2 = v5614DoHealAll(); markDirty(); v54RenderPanel(); return ok2; }
+    if (act === 'v5614_nap') { window.v5614HeroNapStart(); try { v54RenderPanel(); } catch (e0) {} return true; }
+  } catch (e) {}
+  return _v5614PanelAct.apply(this, arguments);
+};
+
+/* ── 9) QA / 검증 훅 ──────────────────────────────────────────────── */
+V5614.api = {
+  healCost: v5614HealCost, tierOf: v5614TierOf, healAllCost: v5614HealAllCost, heal: v5614DoHeal, healAll: v5614DoHealAll,
+  needHeal: v5614NeedHeal, napStart: window.v5614HeroNapStart,
+  state: function () {
+    return {
+      ver: V5614.ver, heroNapT: Math.round(V5614.heroNapT * 100) / 100, heals: V5614.heals, healSpent: V5614.healSpent,
+      sleepRecovered: Math.round(V5614.sleepRecovered), lastTail: window.__V5614_TAIL || null, themes: Object.keys(V5614_THEMES),
+      sleepRate: V5614_SLEEP_RATE, healBase: V5614_HEAL_BASE
+    };
+  }
+};
+/* ═══ V5614-ADDON-PART-B-END ═══ */
+
 
 initGame();
 </script>

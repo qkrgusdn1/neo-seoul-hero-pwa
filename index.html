@@ -87,7 +87,7 @@
   .tr-btns { display: flex; flex-direction: column; gap: 6px; }
   .icon-btn {
     width: 44px; height: 44px; border-radius: 50%;
-    background: var(--glass); backdrop-filter: blur(8px);
+    background: var(--glass);
     border: 1.5px solid rgba(251, 191, 36, 0.55); color: #fde68a;
     font-size: 19px; display: flex; align-items: center; justify-content: center; cursor: pointer;
     box-shadow: 0 4px 12px rgba(0,0,0,0.4); flex: 0 0 auto;
@@ -349,7 +349,7 @@
   }
   .cbtn {
     position: absolute; border-radius: 50%; border: 2px solid rgba(255,255,255,0.35);
-    background: rgba(15, 23, 42, 0.86); backdrop-filter: blur(8px);
+    background: rgba(15, 23, 42, 0.92);
     color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
     padding-bottom: 9px;
     cursor: pointer; pointer-events: auto; overflow: visible; box-shadow: 0 6px 18px rgba(0,0,0,0.55);
@@ -1773,7 +1773,7 @@
     box-shadow: 0 0 10px rgba(158, 120, 255, 0.36), 0 0 2px rgba(220, 200, 255, 0.65), 0 6px 14px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
     color: #f4eeff !important; text-align: left !important; font-weight: 800 !important;
     white-space: normal; word-break: keep-all; overflow: hidden !important; text-overflow: clip !important;
-    z-index: 99999; pointer-events: none; backdrop-filter: blur(6px);
+    z-index: 99999; pointer-events: none;
   }
   /* 390px 미만 기기(320~389): ⏸(right 90 · 44px) 좌측 134px 예약 — 최소 2px 여유 확보 */
   @media (max-width: 389px) {
@@ -3389,6 +3389,15 @@ body.dlg-open #v4-tip, body.dlg-open #toast, body.dlg-open #v4-cards, body.dlg-o
   }
 
 </style>
+<style id="v569-base-css">
+  /* v5.6.9: 게임 중 상시 표시 HUD 의 backdrop-filter 완전 제거 + 경량 모드 전역 해제 */
+  body.nsh-lite *, body.nsh-lite *::before, body.nsh-lite *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .p-toggle.v569-qrow { gap: 4px; }
+  .p-toggle.v569-qrow .v569-qbtns { display: inline-flex; gap: 4px; flex: 0 0 auto; }
+  .p-toggle.v569-qrow button { min-width: 0 !important; min-height: 34px !important; padding: 2px 8px !important; font-size: 11px !important; border-radius: 10px !important; }
+  .title-tog .v569-qbtns { display: inline-flex; gap: 4px; flex: 0 0 auto; }
+  .title-tog .v569-qbtns button { min-height: 28px !important; padding: 2px 7px !important; font-size: 11px !important; }
+</style>
 <!-- NSH-PWA-HEAD-START -->
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#0b0e17">
@@ -3602,7 +3611,7 @@ body.dlg-open #v4-tip, body.dlg-open #toast, body.dlg-open #v4-cards, body.dlg-o
  * 단일 HTML/CSS/JS · Canvas 2D · 고정 스텝 루프 · 청크 월드 · v8 세이브
  * ========================================================================== */
 
-const VERSION = '5.6.8';   // v5.6.8: 🧹 친선전·대련장 제거(친선전 버튼·대련장 방·자동 대련 스케줄) + 💬 이동 중 동료 말 걸기(96px·즉시 정지·루틴 복귀) + ⚔ Lv·전투력 카드 표기 + 🏷 머리 위 Lv 이름표 + ⏳ 낚시·약초·사탕·한끼·훈련·탐험 5~10분 활동(MM:SS 카운트다운·Date.now 세이브·활동 중 출전 차단·취소 후 출전) + 📜 영입 조건 퀘스트(캐릭터별 결정론적 고유 조건) + 우측 상시 퀘스트 위젯   // v5.6.8: ⚡ 2D 렉 최적화 — 오픈월드 정적 지면(청크 바닥·바이옴 해안선·수채화 디테일) 오프스크린 타일 캐시 + 글로우·그림자·등급 링 스프라이트 캐시 + 등급 링 shadowBlur 제거 + 800명 도감 루프 정리(v3HudUpdate O(n²)·v54Data 스캔 스로틀·v562SyncIdle 배열 할당) + 저장 스로틀·무변경 쓰기 생략   // v5.6.7: 📖 메인 스토리 《네가 없는 세상에서, 다시 너와》 — 프롤로그(아크 초원 첫 만남) · RANK 1~5 · ACT 3~5 전환 컷씬 + RANK 100 ACT 6 진실 공개 · ACT 7 남은 생명(공명 핵 결속) + ACT 8 생존 4인 지원 버프 / 전사자 유품 1회성 약화 지원 분기 + 루미나 빛 희미화 + ACT 9 소멸 + EPILOGUE TRUE END 《네가 없는 세상에서, 다시 너와》 + 스토리 컷씬 갤러리(설정) + 진엔딩 영구 기록 · 보스 직전 자유 탐험 복귀 + 7막 2049 컷씬은 '오프닝 티저'로 보존   // v5.6.6: 💬 리얼 3~4턴 핑퐁 동료 대화(V566_CONVO · 66세트 · 타이핑 ··· · 20세트 중복 방지 · 말풍선 겹침 0) + 🧙 떠돌이 상인 순간이동 0 · 잡히는 종종걸음 도망(플레이어 속도 58.5%) · 잡히면 20초 거래 고정 · 대련장 방/컷씬/보스전 등장 금지 + 🎬 7막 영화급 오프닝 컷씬(V566_INTRO · SKIP ▸ · 설정 다시 보기) + 🃏 고대 제단 3열 대칭 다크 옵시디언 유물 카드(커스텀 SVG) + ✨ 신규 고유 동료 500명(ex_ally_001~500) · 신규 고유 적 500종(ex_enemy_001~500)   // v5.6.5: x   // v5.6.5: 🔒 조이스틱 위로 이동 시 브라우저 메뉴/시트·오버스크롤 차단(터치 전파 preventDefault + 조이스틱 활성 중 UI 잠금 + rot90 조이스틱 실제 가장자리 안전 여백)   // v5.6.4: ⚔️ 대련장 실시간 1:1 비살상 대련 + 전용 대형 대련장 방(즉시 XP 버튼(spar_now) 폐지 · 링 위에서 실제로 싸운 시간만큼만 XP·유대 적립 · 엄격한 1:1 단일 매치(대련 중 새 시작 차단) · calcSparPower 전투력 비율 XP 배율 · 전투력 상한 감쇠(역전 방지) · 소요시간 12+combatLv×4 · 비살상 HP 바닥 10% · 대강당에서 분리된 1320×900 대련장 방(페이드 입장/복귀 · 백그라운드 타이머)) // v5.6.3: ⚔️ 친선 대련 🔥 초극한 단일 고정(난이도 선택 버튼 UI·패널 완전 제거 · 기존 세이브의 어떤 duelDiff 값이 남아 있어도 항상 'super'로 동작 · tt 20·dmgPct 22.5%·sp 284·cd 0.66·tele 0.84·guardCd 0.68·dodge 1.28·chain 0.62) // v5.6.2: 🏰 기지 간지 리디자인(오픈월드 시타델 성채 외곽+광장+성문 아치 · 실내 대강당: 석조 타일·장미 창·빛줄기·긴 식탁·시설 4곳 아트 전면 교체 · 정적 아트 오프스크린 캐시) + 겹침 정리(기지 Lv 배지→성문 아치 상단 / 퀘스트 토스트→상단 안전 칩 / 출입문 안내→문 앞에서만) + 전 모달 선택지 잘림 0·화자/초상화 매핑(떠돌이 상인 등)·딤 보강 + 출전/대기 동료 분리 + NPC 간격 120px·최근접 우선 + ⚔️ 친선 대련 4단계 복원·리밸런스 // v5.6.1: 🔧 터치 고스트 클릭 완치(상호작용 [F] 알약 click 기반 통일 + 전역 모달 열림 400ms 가드 + 백드롭 pointerdown·click 이중 조건) + 컷인 서브 텍스트 사선 띠 안 정렬·이모지 SVG + 보스 타이틀 컷 중앙 딤 + v5.6: 🏰 거대 성(시타델 요새) 기지 확장 + 살아있는 동료단(수다·장난·식탁·모닥불·꿈 말풍선) + [A] 모모 + 단짝(호칭·선물·복수 출격·원수·유품·추모) + DAY N·HH:MM 고정 시계·아르케 간섭 + 컷인 사선 배너 글자 회전·정중앙 정렬 수정 + 파티 호흡 피버 + 보스 카운터 그로기 + 빈사 호위 + 7% 극적 각성(✦ 각성 배지) + 보스 50% 변신/부위 파괴/쌍둥이(10%)/0.8초 타이틀 컷/유물/바이옴 정화 + 미믹 + 무리 진형/빈사 도망/밤 흉포화 + 무기 3단계 진화 + 랜덤 날씨 + 떠돌이 상인 + 부탁 게시판 + 비밀 지하실 + 낚시/채집 + 우편함/기념 벽 + v5.5: 🖋 카툰 먹선 다크 매트 버튼·스킬·기본공격 아이콘 리디자인(전용 인라인 SVG · 기본 이모지 0 · #161a24/#1e2433 플랫 슬레이트 · #111 먹선 · 하단 입체 림) + 기본공격 먹선 스미어·칼날 잔상·히트스톱 강화 + 모바일/터치 [F] PC 키 표기 제거 + 중복 영입 NPC '요정 루미나' 제거(길잡이 요정 1명만) + 파이널 엔딩 3 「네오 서울의 새벽」 직전 대사 잔상 제거 + 합동 공격 14s→40s · 구출 16s→100s+동료별 쿨 · v5.4: 🏠 독립 기지 구역(허브) ↔ 오픈월드 전환(정문 포털·출구) + 시설 4곳(⚔️ 대련장·🏥 의무실·🔨 장비 제작소·🎯 훈련장) + 동료 집단 시스템 9종(자율 대련/훈련/휴식/산책 · 전투 Lv · 전우애 💞 · 라이벌 · 합동 공격 · 구출 · 탐험 · 승리 세리머니 · 성격 변화) · saved.v54 기본값 병합(기존 v8 필드 무손상) · v5.3: 🏰 독립 보스 성채/아레나 바이옴(오픈월드 거대 성채 파사드 + 독립 관문 아치 → 페이드·성문 연출 → 전용 성채 아레나 입장, 테마별 바닥·성벽·기둥·왕좌 배경, 보스 강림 → 격파/퇴각/패배 시 관문 앞 귀환) · 보스전 상단 HUD 세로 여백 분리(보스명/PHASE/체력바/전술 안내문) · 설정 화면 방향 토글 '가로 고정/자동 회전' 최상단 · 타이틀 버튼 글자 확대·안내문 12px · 5인 동료 체력바 가장자리 클램핑·보스 HUD 회피 · 요정 눈깜빡임 · v5.2: 🏰 타이틀 리디자인(배경 일러스트 + 우측 사선 금테 4버튼 · 처음부터 확인 모달) · 🔄 설정 탭 가로 모드 토글(html.nsh-rot90 ↔ 일반 화면, 별도 키 nsh_force_landscape) · 🏯 RANK N 보스 컨셉 전용 랜드마크 성소 바이옴(관문 아치 통과 진입 시 보스 등장 · 격파 시 RANK N+1 성소 활성화 · 미니맵 방향 마커) · 🖋 몬스터/보스 먹선 SD 마감 + 크기 위계(일반<정예<미니보스<보스) · ⏳ 자이로 크로노스 전용 시계 태엽 후광 · v5.1: 💚 동료 체력바 선명화(먹선 40×6px · 3px 간격 · 피격 잔상) · 한국어 받침 자동 조사(v501Josa) · 영입 대화창/7탭 카툰 먹선 UI 전면 개편 · 동료 전원 4모션 + 2차 물리 + 전용 무기 스미어 · 친선 대련 초극한 단일 고정 + HP 0 항복 승리 · v5.0.1/v5.0:  🎨 카툰 먹선 마스터 리빌드 — 주인공 전용 벡터 SD 치비(은발·붉은 머플러·시안 눈매·위상검·금빛 점선 등급 링) · 동료·NPC 전원 벡터 먹선 치비 통일([S] 검희 세레나 기준선) · 2단 셀 음영·림 하이라이트·입체 접촉 그림자·표정(깜빡임/공격/피격) · 바이옴 안개·빛줄기·빛먼지·랜턴 빛 웅덩이 · 히트스톱 33~50ms·카메라 셰이크·먹선 히트 스파크·crisp 크리티컬 팝업 · 길잡이 말풍선 캐릭터 겹침 제거 (세이브/밸런스 보존) · v4.8.6: 🔄 강제 가로모드(90° 회전 · html.nsh-rot90 · 세로 고정 WebView 대응) · v4.8.5: 실제 이동 변위 기반 전 캐릭터 좌우 반전(facing) 통일(데드존 20px/s·예고/조준 중 타깃 우선·이름표 정방향 유지) + 주인공·동료·몬스터 stride 주파수 실이동 속도 비례 칼동기화(체감 2배 이상 경쾌) · v4.7.0: 🔮 봉인 해제·🆘 포위 구출 리밸런스(DPS 비례 수정 HP · 수호자 파동 · 반동 파동 · 재생 · 다중 웨이브 · 포박 압박 게이지 · 20초 재도전 쿨타임) + 소환 쿨타임(보스 재도전·제단·구출 재소환 무한 방지 · 45초 저장 쿨타임) · v4.6.0: ⚔️ 친선 대련 리밸런스 — 난이도 3단계(보통·격전·극한) · 플레이어 화력 비례 스케일 · 전술 대응(선회·거리 좁히기·간파 가드→반격·후딜 간파 찬스·연격) · 45% 이하 2페이즈(집념) · 승리 보상 · v4.5.5: 대화창 액션 버튼 반폭(50%)·우측 배치('나중에'는 항상 우측 절반 — 좌하단 [F] 알약과 좌/우 완전 분리, [F]는 원위치 유지) + 주인공(플레이어) 필드 치비 v4.5.4 파이프라인 1:1 업그레이드(키아트 — 라벤더 롱헤어·골드 고글·골드 별핀·네이비 재킷 아크 블루 네온 파이핑·아크 코어·발광 블래스터) + 전역 버튼 쫀득 클릭 애니(눌림 scale 0.94·글로우 플래시·140ms 탄성 복귀·리플 링) · v4.5.4: 필드 2등신 치비 ↔ 대화창 바스트업 일러스트 1:1 싱크(v450Profile 단일 진실 원천 — 머리색·헤어·안경·의상 색·악세서리·아크 코어 파생 · 카이 박사 긴 청록 머리 + 사각 안경 + 흰 연구 가운 + 아크 블루 코어) · v4.5.3: '나중에' ↔ [F] 대화 관통 완치(body.dlg-open · [F] 알약 숨김 · 전체 화면 터치 차단막 #dlg-backdrop · 닫기 직후 350ms 고스트 탭 가드 · 하단 안전 여백 max(18px, 12px+safe) · 헤더 기어↔제목 알약 분리) · v4.5.2: #toast 초슬림 핫픽스(폭 ≤244px · 높이 ≤40px · 우측 일시정지·나침반·미니맵·위험 배너와 겹침 0) + 동료 영입/대화창 액션 버튼 겹침 100% 완치(세로 분리 gap 10 · 챔퍼드 clip-path 제거 · 본문만 스크롤·하단 버튼 잘림 0) · v4.5.1: 아레나 v4.3.2 Foley 3종 이식(dash·UI 차임·boss 처치) + 실기기 UI 완치 · v4.5.0: 바스트업 초상화 · 유기적 해안선 바이옴 경계 · 타이틀 키아트 · 3카드 레벨업 · 매트 다크 UI
+const VERSION = '5.6.9';   // v5.6.9: ⚡ PC·실폰 렉 완전 제거 — 오픈월드 지면 타일 캐시 뷰포트 맞춤 동적 용량(최원거리 evict·링 프리페치·1:1 블릿) + 지면 장식·마이크로 디테일 타일 베이크 + 안개 정적 레이어 캐시 + 적응형 DPR·그래픽 품질(자동/성능/고화질)·자동 경량 모드 + backdrop-filter(게임 HUD) 제거 + 미니맵 스로틀 + shadowBlur 0 + 몬스터 스프라이트 LOD  // v5.6.8: 🧹 친선전·대련장 제거(친선전 버튼·대련장 방·자동 대련 스케줄) + 💬 이동 중 동료 말 걸기(96px·즉시 정지·루틴 복귀) + ⚔ Lv·전투력 카드 표기 + 🏷 머리 위 Lv 이름표 + ⏳ 낚시·약초·사탕·한끼·훈련·탐험 5~10분 활동(MM:SS 카운트다운·Date.now 세이브·활동 중 출전 차단·취소 후 출전) + 📜 영입 조건 퀘스트(캐릭터별 결정론적 고유 조건) + 우측 상시 퀘스트 위젯   // v5.6.8: ⚡ 2D 렉 최적화 — 오픈월드 정적 지면(청크 바닥·바이옴 해안선·수채화 디테일) 오프스크린 타일 캐시 + 글로우·그림자·등급 링 스프라이트 캐시 + 등급 링 shadowBlur 제거 + 800명 도감 루프 정리(v3HudUpdate O(n²)·v54Data 스캔 스로틀·v562SyncIdle 배열 할당) + 저장 스로틀·무변경 쓰기 생략   // v5.6.7: 📖 메인 스토리 《네가 없는 세상에서, 다시 너와》 — 프롤로그(아크 초원 첫 만남) · RANK 1~5 · ACT 3~5 전환 컷씬 + RANK 100 ACT 6 진실 공개 · ACT 7 남은 생명(공명 핵 결속) + ACT 8 생존 4인 지원 버프 / 전사자 유품 1회성 약화 지원 분기 + 루미나 빛 희미화 + ACT 9 소멸 + EPILOGUE TRUE END 《네가 없는 세상에서, 다시 너와》 + 스토리 컷씬 갤러리(설정) + 진엔딩 영구 기록 · 보스 직전 자유 탐험 복귀 + 7막 2049 컷씬은 '오프닝 티저'로 보존   // v5.6.6: 💬 리얼 3~4턴 핑퐁 동료 대화(V566_CONVO · 66세트 · 타이핑 ··· · 20세트 중복 방지 · 말풍선 겹침 0) + 🧙 떠돌이 상인 순간이동 0 · 잡히는 종종걸음 도망(플레이어 속도 58.5%) · 잡히면 20초 거래 고정 · 대련장 방/컷씬/보스전 등장 금지 + 🎬 7막 영화급 오프닝 컷씬(V566_INTRO · SKIP ▸ · 설정 다시 보기) + 🃏 고대 제단 3열 대칭 다크 옵시디언 유물 카드(커스텀 SVG) + ✨ 신규 고유 동료 500명(ex_ally_001~500) · 신규 고유 적 500종(ex_enemy_001~500)   // v5.6.5: x   // v5.6.5: 🔒 조이스틱 위로 이동 시 브라우저 메뉴/시트·오버스크롤 차단(터치 전파 preventDefault + 조이스틱 활성 중 UI 잠금 + rot90 조이스틱 실제 가장자리 안전 여백)   // v5.6.4: ⚔️ 대련장 실시간 1:1 비살상 대련 + 전용 대형 대련장 방(즉시 XP 버튼(spar_now) 폐지 · 링 위에서 실제로 싸운 시간만큼만 XP·유대 적립 · 엄격한 1:1 단일 매치(대련 중 새 시작 차단) · calcSparPower 전투력 비율 XP 배율 · 전투력 상한 감쇠(역전 방지) · 소요시간 12+combatLv×4 · 비살상 HP 바닥 10% · 대강당에서 분리된 1320×900 대련장 방(페이드 입장/복귀 · 백그라운드 타이머)) // v5.6.3: ⚔️ 친선 대련 🔥 초극한 단일 고정(난이도 선택 버튼 UI·패널 완전 제거 · 기존 세이브의 어떤 duelDiff 값이 남아 있어도 항상 'super'로 동작 · tt 20·dmgPct 22.5%·sp 284·cd 0.66·tele 0.84·guardCd 0.68·dodge 1.28·chain 0.62) // v5.6.2: 🏰 기지 간지 리디자인(오픈월드 시타델 성채 외곽+광장+성문 아치 · 실내 대강당: 석조 타일·장미 창·빛줄기·긴 식탁·시설 4곳 아트 전면 교체 · 정적 아트 오프스크린 캐시) + 겹침 정리(기지 Lv 배지→성문 아치 상단 / 퀘스트 토스트→상단 안전 칩 / 출입문 안내→문 앞에서만) + 전 모달 선택지 잘림 0·화자/초상화 매핑(떠돌이 상인 등)·딤 보강 + 출전/대기 동료 분리 + NPC 간격 120px·최근접 우선 + ⚔️ 친선 대련 4단계 복원·리밸런스 // v5.6.1: 🔧 터치 고스트 클릭 완치(상호작용 [F] 알약 click 기반 통일 + 전역 모달 열림 400ms 가드 + 백드롭 pointerdown·click 이중 조건) + 컷인 서브 텍스트 사선 띠 안 정렬·이모지 SVG + 보스 타이틀 컷 중앙 딤 + v5.6: 🏰 거대 성(시타델 요새) 기지 확장 + 살아있는 동료단(수다·장난·식탁·모닥불·꿈 말풍선) + [A] 모모 + 단짝(호칭·선물·복수 출격·원수·유품·추모) + DAY N·HH:MM 고정 시계·아르케 간섭 + 컷인 사선 배너 글자 회전·정중앙 정렬 수정 + 파티 호흡 피버 + 보스 카운터 그로기 + 빈사 호위 + 7% 극적 각성(✦ 각성 배지) + 보스 50% 변신/부위 파괴/쌍둥이(10%)/0.8초 타이틀 컷/유물/바이옴 정화 + 미믹 + 무리 진형/빈사 도망/밤 흉포화 + 무기 3단계 진화 + 랜덤 날씨 + 떠돌이 상인 + 부탁 게시판 + 비밀 지하실 + 낚시/채집 + 우편함/기념 벽 + v5.5: 🖋 카툰 먹선 다크 매트 버튼·스킬·기본공격 아이콘 리디자인(전용 인라인 SVG · 기본 이모지 0 · #161a24/#1e2433 플랫 슬레이트 · #111 먹선 · 하단 입체 림) + 기본공격 먹선 스미어·칼날 잔상·히트스톱 강화 + 모바일/터치 [F] PC 키 표기 제거 + 중복 영입 NPC '요정 루미나' 제거(길잡이 요정 1명만) + 파이널 엔딩 3 「네오 서울의 새벽」 직전 대사 잔상 제거 + 합동 공격 14s→40s · 구출 16s→100s+동료별 쿨 · v5.4: 🏠 독립 기지 구역(허브) ↔ 오픈월드 전환(정문 포털·출구) + 시설 4곳(⚔️ 대련장·🏥 의무실·🔨 장비 제작소·🎯 훈련장) + 동료 집단 시스템 9종(자율 대련/훈련/휴식/산책 · 전투 Lv · 전우애 💞 · 라이벌 · 합동 공격 · 구출 · 탐험 · 승리 세리머니 · 성격 변화) · saved.v54 기본값 병합(기존 v8 필드 무손상) · v5.3: 🏰 독립 보스 성채/아레나 바이옴(오픈월드 거대 성채 파사드 + 독립 관문 아치 → 페이드·성문 연출 → 전용 성채 아레나 입장, 테마별 바닥·성벽·기둥·왕좌 배경, 보스 강림 → 격파/퇴각/패배 시 관문 앞 귀환) · 보스전 상단 HUD 세로 여백 분리(보스명/PHASE/체력바/전술 안내문) · 설정 화면 방향 토글 '가로 고정/자동 회전' 최상단 · 타이틀 버튼 글자 확대·안내문 12px · 5인 동료 체력바 가장자리 클램핑·보스 HUD 회피 · 요정 눈깜빡임 · v5.2: 🏰 타이틀 리디자인(배경 일러스트 + 우측 사선 금테 4버튼 · 처음부터 확인 모달) · 🔄 설정 탭 가로 모드 토글(html.nsh-rot90 ↔ 일반 화면, 별도 키 nsh_force_landscape) · 🏯 RANK N 보스 컨셉 전용 랜드마크 성소 바이옴(관문 아치 통과 진입 시 보스 등장 · 격파 시 RANK N+1 성소 활성화 · 미니맵 방향 마커) · 🖋 몬스터/보스 먹선 SD 마감 + 크기 위계(일반<정예<미니보스<보스) · ⏳ 자이로 크로노스 전용 시계 태엽 후광 · v5.1: 💚 동료 체력바 선명화(먹선 40×6px · 3px 간격 · 피격 잔상) · 한국어 받침 자동 조사(v501Josa) · 영입 대화창/7탭 카툰 먹선 UI 전면 개편 · 동료 전원 4모션 + 2차 물리 + 전용 무기 스미어 · 친선 대련 초극한 단일 고정 + HP 0 항복 승리 · v5.0.1/v5.0:  🎨 카툰 먹선 마스터 리빌드 — 주인공 전용 벡터 SD 치비(은발·붉은 머플러·시안 눈매·위상검·금빛 점선 등급 링) · 동료·NPC 전원 벡터 먹선 치비 통일([S] 검희 세레나 기준선) · 2단 셀 음영·림 하이라이트·입체 접촉 그림자·표정(깜빡임/공격/피격) · 바이옴 안개·빛줄기·빛먼지·랜턴 빛 웅덩이 · 히트스톱 33~50ms·카메라 셰이크·먹선 히트 스파크·crisp 크리티컬 팝업 · 길잡이 말풍선 캐릭터 겹침 제거 (세이브/밸런스 보존) · v4.8.6: 🔄 강제 가로모드(90° 회전 · html.nsh-rot90 · 세로 고정 WebView 대응) · v4.8.5: 실제 이동 변위 기반 전 캐릭터 좌우 반전(facing) 통일(데드존 20px/s·예고/조준 중 타깃 우선·이름표 정방향 유지) + 주인공·동료·몬스터 stride 주파수 실이동 속도 비례 칼동기화(체감 2배 이상 경쾌) · v4.7.0: 🔮 봉인 해제·🆘 포위 구출 리밸런스(DPS 비례 수정 HP · 수호자 파동 · 반동 파동 · 재생 · 다중 웨이브 · 포박 압박 게이지 · 20초 재도전 쿨타임) + 소환 쿨타임(보스 재도전·제단·구출 재소환 무한 방지 · 45초 저장 쿨타임) · v4.6.0: ⚔️ 친선 대련 리밸런스 — 난이도 3단계(보통·격전·극한) · 플레이어 화력 비례 스케일 · 전술 대응(선회·거리 좁히기·간파 가드→반격·후딜 간파 찬스·연격) · 45% 이하 2페이즈(집념) · 승리 보상 · v4.5.5: 대화창 액션 버튼 반폭(50%)·우측 배치('나중에'는 항상 우측 절반 — 좌하단 [F] 알약과 좌/우 완전 분리, [F]는 원위치 유지) + 주인공(플레이어) 필드 치비 v4.5.4 파이프라인 1:1 업그레이드(키아트 — 라벤더 롱헤어·골드 고글·골드 별핀·네이비 재킷 아크 블루 네온 파이핑·아크 코어·발광 블래스터) + 전역 버튼 쫀득 클릭 애니(눌림 scale 0.94·글로우 플래시·140ms 탄성 복귀·리플 링) · v4.5.4: 필드 2등신 치비 ↔ 대화창 바스트업 일러스트 1:1 싱크(v450Profile 단일 진실 원천 — 머리색·헤어·안경·의상 색·악세서리·아크 코어 파생 · 카이 박사 긴 청록 머리 + 사각 안경 + 흰 연구 가운 + 아크 블루 코어) · v4.5.3: '나중에' ↔ [F] 대화 관통 완치(body.dlg-open · [F] 알약 숨김 · 전체 화면 터치 차단막 #dlg-backdrop · 닫기 직후 350ms 고스트 탭 가드 · 하단 안전 여백 max(18px, 12px+safe) · 헤더 기어↔제목 알약 분리) · v4.5.2: #toast 초슬림 핫픽스(폭 ≤244px · 높이 ≤40px · 우측 일시정지·나침반·미니맵·위험 배너와 겹침 0) + 동료 영입/대화창 액션 버튼 겹침 100% 완치(세로 분리 gap 10 · 챔퍼드 clip-path 제거 · 본문만 스크롤·하단 버튼 잘림 0) · v4.5.1: 아레나 v4.3.2 Foley 3종 이식(dash·UI 차임·boss 처치) + 실기기 UI 완치 · v4.5.0: 바스트업 초상화 · 유기적 해안선 바이옴 경계 · 타이틀 키아트 · 3카드 레벨업 · 매트 다크 UI
 const SAVE_KEY_V8 = 'neo_seoul_openworld_v8';
 const SAVE_KEY_V7 = 'neo_seoul_openworld_v7';
 const SAVE_KEY_V8_BACKUP = 'neo_seoul_openworld_v8_backup';
@@ -13145,6 +13154,7 @@ function v430RenderSub(panelTab) {
     html += `<div class="p-toggle v53-land-toggle"><span>🔄 화면 방향 <small class="v52-land-sub">가로 고정 / 자동 회전</small></span><button class="${_landOn ? 'on' : ''}" data-act="v52_land" data-key="v52_land">${_landOn ? '📱 가로 고정' : '🔄 자동 회전'}</button></div>`;
     html += `<div class="v53-land-note">가로 고정 = 세로로 든 폰을 90° 회전해 가로 화면으로 고정 · 자동 회전 = 기기 방향을 그대로 따라갑니다.</div>`;
     html += tog('sound', '🔊 효과음') + tog('bgm', '🎵 배경음악') + tog('shake', '📳 화면 흔들림') + tog('lowFx', '🪶 저사양 모드(이펙트 감소)') + tog('autoAim', '🎯 자동 조준');
+    if (typeof v569QualityRowHtml === 'function') html += v569QualityRowHtml();
     if (typeof v421SettingsModeHtml === 'function') html += v421SettingsModeHtml();
     html += '<div class="p-h">세이브 정보</div>'
       + `<div class="p-note">저장 키: ${SAVE_KEY_V8} (v${saved.version}) · 불러오기: ${saveMeta.loadedFrom}${saveMeta.migrated ? ' → v7에서 무손실 마이그레이션' : ''}${saveMeta.corrupt ? ' · 손상 감지됨' : ''}${saveMeta.backupUsed ? ' · 백업 복구됨' : ''}<br>세이브 크기: ${(() => { try { return JSON.stringify(saved).length; } catch (e) { return 0; } })()}자 · v7 원본 키는 수정하지 않고 보존됩니다.<br>진행도: Lv.${saved.lv} · ${saved.kills}킬 · 보스 RANK ${saved.bossRank} · 사망 ${saved.stats.deaths} · 플레이 ${Math.floor(simTime / 60)}분</div>`;
@@ -13487,7 +13497,7 @@ function resize() {
   /* v4.8.6: 강제 가로모드(90° 회전) 중에는 로컬 폭 = innerHeight, 로컬 높이 = innerWidth */
   if (typeof nshRotActive !== 'undefined' && nshRotActive) { W = _nshVH; H = _nshVW; }
   else { W = _nshVW; H = _nshVH; }
-  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  DPR = (typeof v569PickDpr === 'function') ? v569PickDpr(W, H) : Math.min(window.devicePixelRatio || 1, 2);   /* v5.6.9: 적응형 렌더 스케일 */
   dom.canvas.width = Math.round(W * DPR);
   dom.canvas.height = Math.round(H * DPR);
   try { ctx.setTransform(DPR, 0, 0, DPR, 0, 0); } catch (e) {}
@@ -13623,9 +13633,9 @@ function buildGroundPatterns() {
   });
 }
 
-function drawInitialWorldDecor(camX, camY) {
-  const __vw = (typeof VIEW_W === 'number' && VIEW_W > 0) ? VIEW_W : W;   /* v4.2.1: PC 시야 배율 */
-  const __vh = (typeof VIEW_H === 'number' && VIEW_H > 0) ? VIEW_H : H;
+function drawInitialWorldDecor(camX, camY, vwOpt, vhOpt) {
+  const __vw = (vwOpt !== undefined) ? vwOpt : ((typeof VIEW_W === 'number' && VIEW_W > 0) ? VIEW_W : W);
+  const __vh = (vhOpt !== undefined) ? vhOpt : ((typeof VIEW_H === 'number' && VIEW_H > 0) ? VIEW_H : H);
   const f = simTime;
   /* v4.0: 자수정 석조 길 (굵은 잉크 테두리 + 골드 룬 장식) */
   const drawStonePath = (x0, y0, cx1, cy1, x1, y1, cx2, cy2, x2, y2) => {
@@ -14526,9 +14536,11 @@ function drawTele(t) {
     const fired = t.fireAt >= 0 && t.t >= t.fireAt;
     ctx.translate(t.x, t.y); ctx.rotate(t.ang);
     if (fired) {
-      ctx.globalAlpha = 0.85; ctx.fillStyle = t.col; ctx.shadowColor = t.col; ctx.shadowBlur = 14;
+      ctx.globalAlpha = 0.30; ctx.fillStyle = t.col;
+      ctx.fillRect(-4, -t.width / 2 - 4, t.len + 8, t.width + 8);
+      ctx.globalAlpha = 0.85; ctx.fillStyle = t.col;
       ctx.fillRect(0, -t.width / 2, t.len, t.width);
-      ctx.shadowBlur = 0; ctx.globalAlpha = 0.95; ctx.fillStyle = '#fff';
+      ctx.globalAlpha = 0.95; ctx.fillStyle = '#fff';
       ctx.fillRect(0, -t.width / 6, t.len, t.width / 3);
     } else {
       ctx.globalAlpha = 0.35 + 0.5 * k; ctx.fillStyle = t.col;
@@ -16147,9 +16159,9 @@ function render() {
       else if (typeof v440DrawBiomeBlend === 'function') v440DrawBiomeBlend(camX, camY, __vw, __vh);
       if (typeof v450DrawGroundDetail === 'function') v450DrawGroundDetail(camX, camY, __vw, __vh);
     }
-    if (typeof v440DrawChunkMicro === 'function') v440DrawChunkMicro(camX, camY, __vw, __vh);
+    if (!V569_GROUND_DRAWN && typeof v440DrawChunkMicro === 'function') v440DrawChunkMicro(camX, camY, __vw, __vh);   /* v5.6.9: 타일 베이크됨 */
   }
-  if (camX < 2600 && camX + __vw > -200 && camY < 2600 && camY + __vh > -200) drawInitialWorldDecor(camX, camY);
+  if (!V569_GROUND_DRAWN && camX < 2600 && camX + __vw > -200 && camY < 2600 && camY + __vh > -200) drawInitialWorldDecor(camX, camY);   /* v5.6.9: 타일 베이크됨 */
   /* v4.0: 기지 성소 바닥·제단·흔적 같은 지면 레벨 v3 월드 비주얼은 NPC·상자·캐릭터보다 먼저 그린다 */
   if (typeof drawV3World === 'function') drawV3World(camX, camY);
   /* v5.0: 따뜻한 랜턴·체크포인트·제단 빛 웅덩이 (바닥 레이어) */
@@ -16981,7 +16993,7 @@ function raf(now) {
   if (isSimPaused()) { acc = 0; input.attack = false; return; }   // v4.1.3: 일시정지 중 공격 입력 고착 방지
   if (rawDt > 0) {
     perfEma = lerp(perfEma, rawDt, 0.05);
-    if (perfEma > 0.030) autoLowFx = true;          // 평균 33FPS 미만 → 이펙트 자동 감소
+    if (perfEma > 0.030 || (typeof V569 !== 'undefined' && V569.light)) autoLowFx = true;          // 평균 33FPS 미만 또는 경량 모드 → 이펙트 감소
     else if (perfEma < 0.022) autoLowFx = false;    // 45FPS 이상 회복 → 복구
   }
   acc += dt;
@@ -17200,6 +17212,7 @@ function v41TitleRender(screen) {
       modal += `<div class="title-modal-title">⚙️ 설정</div><div class="title-togs">`
         + `<div class="title-tog v53-title-land"><span>🔄 화면 방향 <small style="opacity:.82;font-weight:700">가로 고정 / 자동 회전</small></span><button class="title-btn small ${_landOnT ? 'gold' : 'purple'}" data-lands="1">${_landOnT ? '📱 가로 고정' : '🔄 자동 회전'}</button></div>`
         + tog('sound', '🔊 효과음') + tog('bgm', '🎵 배경음악') + tog('shake', '📳 화면 흔들림') + tog('lowFx', '🪶 저사양 이펙트') + tog('autoAim', '🎯 자동 조준')
+        + (typeof v569QualityRowHtml === 'function' ? v569QualityRowHtml('title') : '')
         + `<div class="title-tog"><span>🖥️ 화면 모드</span><span class="title-vm-btns">` + (typeof v421TitleModeBtns === 'function' ? v421TitleModeBtns() : '') + `</span></div>`
         + `</div><div class="title-btns"><button class="title-btn gold" id="t-settings-close">닫기</button></div>`;
     } else if (screen === 'quit') {
@@ -22540,11 +22553,14 @@ function v430DrawMonster(e, _g, _noHud) {
   ctx.fillStyle = 'rgba(0,0,0,0.68)'; ctx.fillRect(e.x - bw / 2, e.y - e.r - 12, bw, 4);
   ctx.fillStyle = (e.rarity >= 3 ? rs.color : e.col); ctx.fillRect(e.x - bw / 2, e.y - e.r - 12, bw * Math.max(0, e.hp / e.maxHp), 4);
   try {
+    if (typeof v569DrawRarityLabel === 'function') v569DrawRarityLabel(e, rs);
+    else {
     const lbl = '[' + rs.ko + ']';
     ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center';
     if (e.rarity >= 3) { const tw2 = lbl.length * 8 + 6; ctx.fillStyle = 'rgba(6,10,20,0.78)'; ctx.fillRect(e.x - tw2 / 2, e.y - e.r - 27, tw2, 12); }
     ctx.fillStyle = rs.color; ctx.fillText(lbl, e.x, e.y - e.r - 17);
     ctx.textAlign = 'left';
+    }
   } catch (eLbl) {}
 }
 
@@ -31869,23 +31885,33 @@ const V50_BIOME_FOG = {
   neon:    { top: 'rgba(120,92,255,0.16)',  edge: 'rgba(10,6,30,0.38)' },
   void:    { top: 'rgba(140,90,220,0.17)',  edge: 'rgba(8,4,26,0.42)' }
 };
+let V569_ATMO_C = null, V569_ATMO_KEY = '';
 function v50DrawAtmosphere(theme) {
+  try { if (typeof V569 !== 'undefined' && V569.light) return; } catch (eL) {}   /* v5.6.9: 경량 모드에선 안개 생략 */
   const pal = V50_BIOME_FOG[theme] || V50_BIOME_FOG.meadow;
   const t = simTime;
+  const dprA = (typeof DPR === 'number' && DPR > 0) ? DPR : 1;
+  const key = theme + '|' + W + 'x' + H + '|' + dprA;
+  if (V569_ATMO_KEY !== key || !V569_ATMO_C) {
+    try {
+      const cv = document.createElement('canvas');
+      cv.width = Math.max(1, Math.round(W * dprA)); cv.height = Math.max(1, Math.round(H * dprA));
+      const g = cv.getContext('2d'); g.setTransform(dprA, 0, 0, dprA, 0, 0);
+      let lg = g.createLinearGradient(0, 0, 0, H * 0.46);
+      lg.addColorStop(0, pal.top); lg.addColorStop(1, 'rgba(0,0,0,0)');
+      g.globalAlpha = 0.5; g.fillStyle = lg; g.fillRect(0, 0, W, H * 0.46);
+      let lg2 = g.createLinearGradient(0, H, 0, H * 0.70);
+      lg2.addColorStop(0, pal.top); lg2.addColorStop(1, 'rgba(0,0,0,0)');
+      g.globalAlpha = 0.26; g.fillStyle = lg2; g.fillRect(0, H * 0.70, W, H * 0.30);
+      let rg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.36, W / 2, H / 2, Math.max(W, H) * 0.74);
+      rg.addColorStop(0, 'rgba(0,0,0,0)'); rg.addColorStop(1, pal.edge);
+      g.globalAlpha = 1; g.fillStyle = rg; g.fillRect(0, 0, W, H);
+      V569_ATMO_C = cv; V569_ATMO_KEY = key;
+    } catch (eA) { V569_ATMO_C = null; V569_ATMO_KEY = ''; }
+  }
   ctx.save();
-  /* v5.0-fb: 대기 안개 불투명도 5~9% 로 절제 (팔레트 알파 × 0.5) */
-  let g = ctx.createLinearGradient(0, 0, 0, H * 0.46);
-  g.addColorStop(0, pal.top); g.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.globalAlpha = 0.5; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H * 0.46);
-  /* 하단 습기 안개 — 화면 전체가 아니라 하단 30% 에만 */
-  let g2 = ctx.createLinearGradient(0, H, 0, H * 0.70);
-  g2.addColorStop(0, pal.top); g2.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.globalAlpha = 0.26; ctx.fillStyle = g2; ctx.fillRect(0, H * 0.70, W, H * 0.30); ctx.globalAlpha = 1;
-  /* 대기 원근 색조 비네트 */
-  let g3 = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.36, W / 2, H / 2, Math.max(W, H) * 0.74);
-  g3.addColorStop(0, 'rgba(0,0,0,0)'); g3.addColorStop(1, pal.edge);
-  ctx.fillStyle = g3; ctx.fillRect(0, 0, W, H);
-  /* 은은한 대각 빛줄기 2줄 */
+  if (V569_ATMO_C) ctx.drawImage(V569_ATMO_C, 0, 0, W, H);
+  /* 은은한 대각 빛줄기 2줄 (동적) */
   ctx.globalCompositeOperation = 'lighter';
   ctx.globalAlpha = 0.042 + 0.012 * Math.sin(t * 0.7);
   ctx.fillStyle = '#fff4d6';
@@ -38610,7 +38636,7 @@ function v566IntroEnsureCss() {
       + '#v566-intro .v566i-skip{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:calc(env(safe-area-inset-right,0px) + 16px);z-index:8;'
       + 'padding:7px 14px 7px 16px;border-radius:999px;border:1px solid rgba(253,224,71,.55);background:rgba(8,10,18,.62);color:#fde68a;'
       + 'font-family:Pretendard,Jua,sans-serif;font-weight:900;font-size:12px;letter-spacing:1.4px;cursor:pointer;-webkit-tap-highlight-color:transparent;'
-      + 'backdrop-filter:blur(3px);transition:background .15s,transform .12s}'
+      + 'transition:background .15s,transform .12s}'
       + '#v566-intro .v566i-skip:active{transform:scale(.94);background:rgba(253,224,71,.22)}'
       + '#v566-intro .v566i-act{position:absolute;left:calc(env(safe-area-inset-left,0px) + 18px);top:calc(env(safe-area-inset-top,0px) + 18px);z-index:8;'
       + 'font-family:Jua,Pretendard,sans-serif;font-weight:900;font-size:11px;letter-spacing:2px;color:rgba(253,224,71,.72);text-shadow:0 1px 4px #000;pointer-events:none}'
@@ -38958,12 +38984,11 @@ function v566IntroDraw(g, w, h, t, act, ta) {   /* ta = act 내부 경과 시간
     g.textAlign = 'center'; g.textBaseline = 'middle';
     var fs1 = Math.round(Math.min(w * 0.115, h * 0.2));
     g.font = '900 ' + fs1 + 'px Jua, Pretendard, sans-serif';
-    g.shadowColor = 'rgba(253,224,71,0.65)'; g.shadowBlur = 26;
     var gold = g.createLinearGradient(0, -fs1 * 0.5, 0, fs1 * 0.5);
     gold.addColorStop(0, '#fff7d6'); gold.addColorStop(0.5, '#fde68a'); gold.addColorStop(1, '#d97706');
+    g.fillStyle = 'rgba(217,119,6,0.35)'; g.fillText('네오 서울 히어로', 0, -fs1 * 0.1 + Math.max(2, fs1 * 0.045));
     g.fillStyle = gold;
     g.fillText('네오 서울 히어로', 0, -fs1 * 0.1);
-    g.shadowBlur = 0;
     g.fillStyle = '#fef3c7'; g.font = '800 ' + Math.round(fs1 * 0.3) + 'px Pretendard, sans-serif';
     g.fillText('N E O   S E O U L   H E R O', 0, fs1 * 0.66);
     g.restore();
@@ -39908,7 +39933,7 @@ function v567EnsureCss() {
       + '#v567-cut.v567-open .v567-bar{height:0}'
       + '#v567-cut .v567-vig{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 46%, rgba(0,0,0,.56) 100%)}'
       + '#v567-cut .v567-act{position:absolute;left:calc(env(safe-area-inset-left,0px) + 18px);top:calc(env(safe-area-inset-top,0px) + 12px);z-index:6;font-family:Jua,Pretendard,sans-serif;font-weight:900;font-size:calc(var(--v567w) * .0118);letter-spacing:2.6px;color:rgba(253,224,71,.80);text-shadow:0 1px 4px #000;pointer-events:none;white-space:nowrap}'
-      + '#v567-cut .v567-skip{position:absolute;top:calc(env(safe-area-inset-top,0px) + 9px);right:calc(env(safe-area-inset-right,0px) + 14px);z-index:8;padding:6px 13px 6px 15px;border-radius:999px;border:1px solid rgba(253,224,71,.55);background:rgba(8,10,18,.62);color:#fde68a;font-family:Jua,Pretendard,sans-serif;font-weight:900;font-size:calc(var(--v567w) * .0106);letter-spacing:1.4px;cursor:pointer;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(3px);transition:background .15s,transform .12s;min-height:30px;line-height:1.1}'
+      + '#v567-cut .v567-skip{position:absolute;top:calc(env(safe-area-inset-top,0px) + 9px);right:calc(env(safe-area-inset-right,0px) + 14px);z-index:8;padding:6px 13px 6px 15px;border-radius:999px;border:1px solid rgba(253,224,71,.55);background:rgba(8,10,18,.62);color:#fde68a;font-family:Jua,Pretendard,sans-serif;font-weight:900;font-size:calc(var(--v567w) * .0106);letter-spacing:1.4px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,transform .12s;min-height:30px;line-height:1.1}'
       + '#v567-cut .v567-skip:active{transform:scale(.94);background:rgba(253,224,71,.22)}'
       + '#v567-cut .v567-dlg{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--bar) * .42 + var(--v567w) * .013);width:88%;display:flex;flex-direction:column;align-items:center;gap:calc(var(--v567w) * .0045);z-index:5;pointer-events:none;opacity:0;transition:opacity .28s ease}'
       + '#v567-cut .v567-dlg.on{opacity:1}'
@@ -40911,11 +40936,10 @@ function v567BgCredits(g, w, h, t, ap, ta, bd, opt) {
   g.save(); g.globalAlpha = tIn; g.textAlign = 'center'; g.textBaseline = 'middle';
   var fs = Math.round(Math.min(w * 0.058, h * 0.105));
   g.font = '900 ' + fs + 'px Jua, Pretendard, sans-serif';
-  g.shadowColor = 'rgba(253,224,71,.55)'; g.shadowBlur = 24;
   var gold = g.createLinearGradient(0, h * 0.24 - fs * 0.5, 0, h * 0.24 + fs * 0.5);
   gold.addColorStop(0, '#fff7d6'); gold.addColorStop(0.5, '#fde68a'); gold.addColorStop(1, '#d97706');
+  g.fillStyle = 'rgba(217,119,6,0.35)'; g.fillText('TRUE END', cx, h * 0.24 + Math.max(2, fs * 0.05));
   g.fillStyle = gold; g.fillText('TRUE END', cx, h * 0.24);
-  g.shadowBlur = 0;
   var fs2 = Math.round(Math.min(w * 0.028, h * 0.05));
   g.font = '800 ' + fs2 + 'px Pretendard, Jua, sans-serif'; g.fillStyle = '#f6f1e4';
   g.fillText('《네가 없는 세상에서, 다시 너와》', cx, h * 0.375);
@@ -42017,20 +42041,44 @@ window.__V567 = {
  *   D. localStorage 저장 스로틀 + 변경 없음 시 재기록 생략
  *   ※ 기능·비주얼·세이브 키·v5.6.4~v5.6.7 요소는 하나도 바꾸지 않는다.
  * ══════════════════════════════════════════════════════════════════ */
-const V568_GD = { T: 192, PAD: 2, MAX: 40, map: new Map(), order: [], S: 0, builds: 0, hits: 0, evicts: 0 };
+const V568_GD = { T: 192, PAD: 2, MAX: 0, map: new Map(), order: [], S: 0, builds: 0, hits: 0, evicts: 0, rebuilds: 0 };
 const V568_SCAN = { n: -1, t: 0 };
 let V568_LAST_SAVE = '';
+var V569_GROUND_DRAWN = false;
+var V569_GD_INFO = { cols: 0, rows: 0, max: 0, exact: false };
 
 function v568GroundScale() {
+  /* v5.6.9: 타일 픽셀 스케일 = 장치 렌더 스케일(DPR×시야배율)을 단계 양자화 — 확대/축소 중 캐시 재빌드 최소화 */
   const vm = (typeof W === 'number' && W > 0 && typeof VIEW_W === 'number' && VIEW_W > 0) ? (W / VIEW_W) : 1;
   const s = (typeof DPR === 'number' && DPR > 0 ? DPR : 1) * vm;
-  return Math.max(1, Math.min(2.4, Math.round(s * 20) / 20));
+  /* v5.6.9: 0.01 단위 — 현재 장치 스케일과 0.005 이내로 일치시켜 1:1 정수 픽셀 블릿 경로를 유지 */
+  return Math.max(0.5, Math.min(3, Math.round(s * 100) / 100));
 }
-/* 한 타일(192×192 월드 px + 2px 겹침)을 기존과 완전히 같은 함수로 오프스크린에 렌더 */
+/* v5.6.9: 청크 마이크로 디테일(야생화·풀잎·조약돌)을 지면 타일 빌드 시 1회 베이크 (매 프레임 그리기 제거) */
+function v569BakeMicro(x0, y0, TOT) {
+  try {
+    const c0x = Math.floor(x0 / CHUNK), c1x = Math.floor((x0 + TOT) / CHUNK);
+    const c0y = Math.floor(y0 / CHUNK), c1y = Math.floor((y0 + TOT) / CHUNK);
+    const low = !!(saved && saved.settings && (saved.settings.lowFx || saved.settings.quality === 'perf'));
+    for (let cy = c0y; cy <= c1y; cy++) {
+      for (let cx = c0x; cx <= c1x; cx++) {
+        const ch = getChunk(cx, cy); if (!ch || !ch.micro) continue;
+        const pal = GROUND_PAL[(ch.biome && ch.biome.theme) || 'meadow'] || GROUND_PAL.meadow;
+        const ms = ch.micro;
+        for (let j = 0; j < ms.length; j++) {
+          const m = ms[j];
+          if (m.x < x0 - 24 || m.x > x0 + TOT + 24 || m.y < y0 - 24 || m.y > y0 + TOT + 24) continue;
+          v440DrawMicroItem(m, pal, low);
+        }
+      }
+    }
+  } catch (eM) {}
+}
+/* 한 타일(192×192 월드 px + 2px 겹침)을 기존과 동일한 함수로 오프스크린에 렌더 */
 function v568BuildGroundTile(tx, ty, S) {
   const T = V568_GD.T, PAD = V568_GD.PAD, TOT = T + PAD;
   const cv = document.createElement('canvas');
-  cv.width = Math.round(TOT * S); cv.height = Math.round(TOT * S);
+  cv.width = Math.max(1, Math.round(TOT * S)); cv.height = Math.max(1, Math.round(TOT * S));
   const g = cv.getContext('2d');
   g.setTransform(S, 0, 0, S, 0, 0);
   const x0 = tx * T, y0 = ty * T;
@@ -42051,8 +42099,17 @@ function v568BuildGroundTile(tx, ty, S) {
     if (typeof v450DrawBiomeShore === 'function') v450DrawBiomeShore(x0, y0, TOT, TOT);
     else if (typeof v440DrawBiomeBlend === 'function') v440DrawBiomeBlend(x0, y0, TOT, TOT);
     if (typeof v450DrawGroundDetail === 'function') v450DrawGroundDetail(x0, y0, TOT, TOT);
+    /* v5.6.9: 청크 마이크로 디테일 베이크 */
+    if (typeof v569BakeMicro === 'function') v569BakeMicro(x0, y0, TOT);
+    /* v5.6.9: 초기 월드 장식(석조 길·광장·연못·꽃) 베이크 — 기존 매 프레임 drawInitialWorldDecor 대체 */
+    if (typeof drawInitialWorldDecor === 'function' && x0 < 2600 && x0 + TOT > -200 && y0 < 2600 && y0 + TOT > -200) {
+      const __st = simTime;
+      try { simTime = 0; drawInitialWorldDecor(x0 - 2, y0 - 2, TOT + 4, TOT + 4); } catch (eD) {}
+      simTime = __st;
+    }
   } catch (e) {
     try { ctx = keep; } catch (e0) {}
+    V568_GD.builds++;
     return cv;
   }
   ctx = keep;
@@ -42060,30 +42117,92 @@ function v568BuildGroundTile(tx, ty, S) {
   return cv;
 }
 function v568DrawGround(camX, camY, vw, vh) {
-  const G = V568_GD, T = G.T, TOT = T + G.PAD;
+  const G = V568_GD, T = G.T, PAD = G.PAD, TOT = T + PAD;
   const S = v568GroundScale();
-  if (G.S !== S) { G.map.clear(); G.order.length = 0; G.S = S; }
+  V569_GROUND_DRAWN = true;
+  G.S = S;
   const tx0 = Math.floor(camX / T), tx1 = Math.floor((camX + vw) / T);
   const ty0 = Math.floor(camY / T), ty1 = Math.floor((camY + vh) / T);
-  for (let ty = ty0; ty <= ty1; ty++) {
-    for (let tx = tx0; tx <= tx1; tx++) {
-      const key = tx + ',' + ty;
-      let cv = G.map.get(key);
-      if (cv) { G.hits++; }
-      else {
-        if (G.map.size >= G.MAX) {
-          const vis = {};
-          for (let yy = ty0; yy <= ty1; yy++) for (let xx = tx0; xx <= tx1; xx++) vis[xx + ',' + yy] = 1;
-          for (let i = 0; i < G.order.length && G.map.size >= G.MAX; i++) {
-            const k = G.order[i];
-            if (!vis[k]) { G.map.delete(k); G.order.splice(i, 1); i--; G.evicts++; }
-          }
-          if (G.map.size >= G.MAX) { G.map.clear(); G.order.length = 0; }
-        }
-        cv = v568BuildGroundTile(tx, ty, S);
-        G.map.set(key, cv); G.order.push(key);
+  const cols = tx1 - tx0 + 1, rows = ty1 - ty0 + 1;
+  /* v5.6.9: 뷰포트(+1링)에 맞춘 동적 캐시 용량 — 1920×1080에서 40장 고정 → 전 타일 매 프레임 재빌드하던 치명 병목 제거 */
+  const wantMax = (cols + 2) * (rows + 2) + 10;
+  if (!G.MAX || G.MAX < wantMax) G.MAX = wantMax;
+  else if (G.MAX > wantMax + 48) G.MAX = wantMax;
+  V569_GD_INFO.cols = cols; V569_GD_INFO.rows = rows; V569_GD_INFO.max = G.MAX;
+  /* 현재 캔버스 장치 변환(DPR·시야배율·카메라·셰이크 포함) — 스케일이 타일과 같으면 1:1 정수 픽셀 블릿 */
+  let ma = 0, mb = 0, mc = 0, md = 0, me = 0, mf = 0, ortho = false;
+  try { const mt = ctx.getTransform(); ma = mt.a; mb = mt.b; mc = mt.c; md = mt.d; me = mt.e; mf = mt.f; ortho = (Math.abs(mb) < 1e-6 && Math.abs(mc) < 1e-6 && ma > 0 && Math.abs(md - ma) < 1e-4); } catch (eT) {}
+  const exact1to1 = ortho && Math.abs(ma - S) < 0.006;
+  V569_GD_INFO.exact = exact1to1;
+  let builtNow = 0;
+  const keep = {};
+  for (let yy = ty0 - 1; yy <= ty1 + 1; yy++) for (let xx = tx0 - 1; xx <= tx1 + 1; xx++) keep[xx + ',' + yy] = 1;
+  const evictIfNeeded = () => {
+    if (G.map.size < G.MAX) return;
+    for (let i = 0; i < G.order.length && G.map.size >= G.MAX;) {
+      const k = G.order[i];
+      if (!keep[k]) { G.map.delete(k); G.order.splice(i, 1); G.evicts++; } else i++;
+    }
+    if (G.map.size >= G.MAX) {   /* 유지 창 전부 사용 중 → 뷰포트 중심에서 가장 먼 타일부터 1장씩만 제거 (전체 clear 금지) */
+      const ccx = (tx0 + tx1) / 2, ccy = (ty0 + ty1) / 2;
+      let bi = -1, bd = -1;
+      for (let i = 0; i < G.order.length; i++) {
+        const p = G.order[i].split(',');
+        const d = Math.abs(+p[0] - ccx) + Math.abs(+p[1] - ccy);
+        if (d > bd) { bd = d; bi = i; }
       }
-      ctx.drawImage(cv, tx * T, ty * T, TOT, TOT);
+      if (bi >= 0) { G.map.delete(G.order[bi]); G.order.splice(bi, 1); G.evicts++; }
+    }
+  };
+  const ensure = (tx, ty, urgent) => {
+    const key = tx + ',' + ty;
+    let rec = G.map.get(key);
+    if (!rec) {
+      if (!urgent && builtNow >= 1) return null;
+      evictIfNeeded();
+      rec = { cv: v568BuildGroundTile(tx, ty, S), S: S };
+      G.map.set(key, rec); G.order.push(key); builtNow++;
+    } else if (rec.S !== S) {
+      if (!urgent && builtNow >= 1) return rec;
+      if (urgent && builtNow >= 6) return rec;      /* 확대/축소 전환 중 프레임당 재빌드 상한 */
+      rec.cv = v568BuildGroundTile(tx, ty, S); rec.S = S; G.rebuilds++; builtNow++;
+    }
+    return rec;
+  };
+  if (exact1to1) {
+    /* 1:1 장치 픽셀 블릿 (정수 좌표) — 빌보드 스케일 리샘플 제거 */
+    const slow = [];
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    for (let ty = ty0; ty <= ty1; ty++) {
+      for (let tx = tx0; tx <= tx1; tx++) {
+        const rec = ensure(tx, ty, true);
+        if (!rec) continue;
+        if (rec.S === S) ctx.drawImage(rec.cv, Math.round(ma * tx * T + me), Math.round(ma * ty * T + mf));
+        else slow.push([tx, ty, rec]);
+        G.hits++;
+      }
+    }
+    ctx.restore();
+    for (let i = 0; i < slow.length; i++) { const sl = slow[i]; ctx.drawImage(sl[2].cv, sl[0] * T, sl[1] * T, TOT, TOT); }
+  } else {
+    for (let ty = ty0; ty <= ty1; ty++) {
+      for (let tx = tx0; tx <= tx1; tx++) {
+        const rec = ensure(tx, ty, true);
+        if (!rec) continue;
+        ctx.drawImage(rec.cv, tx * T, ty * T, TOT, TOT);
+        G.hits++;
+      }
+    }
+  }
+  /* 링 프리페치 — 가시 타일 빌드가 없던 프레임에 바깥 1링 타일 1장 미리 베이크 (경계 진입 시 프레임 스파이크 제거) */
+  if (builtNow === 0) {
+    outer:
+    for (let yy = ty0 - 1; yy <= ty1 + 1; yy++) {
+      for (let xx = tx0 - 1; xx <= tx1 + 1; xx++) {
+        if (xx >= tx0 && xx <= tx1 && yy >= ty0 && yy <= ty1) continue;
+        const rec = G.map.get(xx + ',' + yy);
+        if (!rec || rec.S !== S) { ensure(xx, yy, false); if (builtNow > 0) break outer; }
+      }
     }
   }
 }
@@ -42552,11 +42671,11 @@ function v568QuestWidgetTick(force) {
         + '.v568-xp i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#a78bfa);}'
         + '.v568-actwarn{display:block;flex:1 1 100%;font-size:10px;font-weight:800;color:#fca5a5;line-height:1.45;margin:1px 0 3px;}'
         + '#v568-questw{position:fixed;right:8px;top:150px;width:min(46vw,238px);max-width:238px;z-index:44;pointer-events:none;font-family:inherit;display:none;}'
-        + '#v568-questw .q-head{pointer-events:auto;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 9px;border-radius:9px;background:rgba(8,12,24,.72);border:1px solid rgba(253,224,71,.5);color:#fde68a;font-size:11px;font-weight:900;backdrop-filter:blur(3px);}'
+        + '#v568-questw .q-head{pointer-events:auto;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 9px;border-radius:9px;background:rgba(8,12,24,.86);border:1px solid rgba(253,224,71,.5);color:#fde68a;font-size:11px;font-weight:900;}'
         + '#v568-questw .q-head b{color:#fff;}'
         + '#v568-questw .q-tog{color:#cbd5e1;font-weight:800;font-size:10px;}'
         + '#v568-questw .q-list{margin-top:4px;display:flex;flex-direction:column;gap:4px;}'
-        + '#v568-questw .q-item{padding:5px 8px;border-radius:8px;background:rgba(8,12,24,.62);border:1px solid rgba(148,163,184,.28);color:#e2e8f0;font-size:10.5px;line-height:1.35;backdrop-filter:blur(3px);}'
+        + '#v568-questw .q-item{padding:5px 8px;border-radius:8px;background:rgba(8,12,24,.84);border:1px solid rgba(148,163,184,.28);color:#e2e8f0;font-size:10.5px;line-height:1.35;}'
         + '#v568-questw .q-item.done{border-color:rgba(74,222,128,.7);}'
         + '#v568-questw .q-t{display:flex;justify-content:space-between;gap:6px;align-items:center;font-weight:900;}'
         + '#v568-questw .q-t b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1 1 auto;}'
@@ -43165,6 +43284,351 @@ function v568StoryPlay(id) {
 })();
 try { window.__V568C = { storyScene: v568StoryScene, storyPlay: v568StoryPlay, storyGen: v568StoryGen, questDef: v568QuestDef, questProgress: v568QuestProgress, eliteRankFor: v568EliteRankFor, kindTag: v568KindTag }; } catch (eX) {}
 /* ═══ V568C-ADDON-END ═══ */
+
+/* ═══ V569-ADDON-START ═══ */
+/* ══════════════════════════════════════════════════════════════════
+ * v5.6.9 — ⚡ PC·모바일 렉 완전 제거
+ *   A. 지면 타일 캐시: 뷰포트 맞춤 동적 용량 + 최원거리 evict + 링 프리페치 + 1:1 블릿 (v568Addon 본문 교체)
+ *   B. 적응형 렌더 스케일(DPR) · 그래픽 품질(자동/성능/고화질) · 자동 경량 모드
+ *   C. 안개 캐시 · 미니맵 스로틀 · 닉네임/스프라이트 LOD · 경량 모드 시 그림자·글로우·빛웅덩이 생략
+ *   ※ 기능·세이브·v5.6.7 스토리 16편·v5.6.8 기능 무손실
+ * ══════════════════════════════════════════════════════════════════ */
+var V569 = {
+  curDpr: 0, targetDpr: 0, mode: 'auto', light: false, level: 0,
+  lastChange: -1e9, lowStreak: 0, highStreak: 0, banUntil: 0, graceUntil: 0,
+  lastT: 0, winT: 0, winN: 0, fps: 60, mmAt: 0, monLod: false, monLodN: 0
+};
+
+function v569Quality() {
+  try { var q = saved && saved.settings && saved.settings.quality; return (q === 'perf' || q === 'high') ? q : 'auto'; } catch (e) { return 'auto'; }
+}
+function v569IsMobile() {
+  try { if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return true; } catch (e) {}
+  try { if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '')) return true; } catch (e2) {}
+  return false;
+}
+function v569ComputeTarget(w, h) {
+  var dev = (window.devicePixelRatio || 1);
+  var q = v569Quality();
+  var ww = w || (typeof W === 'number' ? W : 0) || 390, hh = h || (typeof H === 'number' ? H : 0) || 844;
+  var pix = Math.max(1, ww * hh);
+  /* Chromium 은 캔버스 픽셀 수가 2^21(약 2.1M)을 넘으면 급격히 느려진다(실측: 1920×1080=2.07M 60fps → 2112×1188=2.5M 45fps).
+     그래서 자동/고화질 모두 백킹스토어 픽셀 예산으로 상한을 건다. */
+  var AREA_AUTO = 1.85e6, AREA_HIGH = 2.08e6;
+  if (q === 'perf') return 1;
+  if (v569IsMobile()) return (q === 'high') ? Math.min(dev, 2.5, Math.max(1, Math.floor(Math.sqrt(AREA_HIGH / pix) * 20) / 20)) : Math.min(dev, 1.25);   /* 모바일 자동: 1.25 (안정 시 고해상도 폰 1.5 까지) */
+  var maxD = Math.sqrt((q === 'high' ? AREA_HIGH : AREA_AUTO) / pix);
+  maxD = Math.floor(maxD * 20) / 20;
+  return Math.max(1, Math.min(dev, maxD));
+}
+function v569MaxAuto(dev) {
+  /* 자동 모드 상향 한도: 모바일 고해상도(≥2.5)는 1.5, 그 외 1.25 */
+  if (v569IsMobile()) return Math.min(dev, dev >= 2.5 ? 1.5 : 1.25);
+  var pix = Math.max(1, (W || 390) * (H || 844));
+  var maxD = Math.floor(Math.sqrt(1.85e6 / pix) * 20) / 20;
+  return Math.max(1, Math.min(dev, maxD));
+}
+function v569MinDpr(target) {
+  var q = v569Quality();
+  if (q === 'perf') return 1;
+  if (v569IsMobile()) return 1.0;
+  return Math.min(1, target);
+}
+function v569PickDpr(w, h) {   /* resize() 에서 호출 */
+  var target = v569ComputeTarget(w, h);
+  var q = v569Quality();
+  V569.targetDpr = target; V569.mode = q;
+  if (!V569.curDpr || V569.curDpr > target || V569.reset) { V569.curDpr = target; V569.reset = false; }
+  var minD = v569MinDpr(target);
+  V569.curDpr = Math.max(minD, Math.min(target, V569.curDpr));
+  if (q === 'perf') v569SetLight(true);
+  return V569.curDpr;
+}
+function v569SetLight(on) {
+  on = !!on;
+  if (V569.light === on) return;
+  V569.light = on;
+  try { document.body.classList.toggle('nsh-lite', on); } catch (e) {}
+}
+function v569ApplyQuality(q) {
+  q = (q === 'perf' || q === 'high') ? q : 'auto';
+  try { if (!saved.settings) saved.settings = {}; saved.settings.quality = q; } catch (e) {}
+  V569.curDpr = 0; V569.reset = true; V569.level = 0; V569.lowStreak = 0; V569.highStreak = 0; V569.banUntil = 0;
+  V569.lastChange = 0;
+  v569SetLight(q === 'perf');
+  try { V569_ATMO_KEY = ''; V569_ATMO_C = null; } catch (e3) {}
+  try { resize(); } catch (e4) {}
+  try { markDirty(); } catch (e5) {}
+  try { if (typeof showToast === 'function') showToast('🎨 그래픽 품질: ' + (q === 'auto' ? '자동' : q === 'perf' ? '성능' : '고화질')); } catch (e6) {}
+}
+function v569Adapt(now) {
+  try {
+    var paused = (typeof document !== 'undefined' && document.hidden);
+    try { if (!paused && typeof isSimPaused === 'function' && isSimPaused()) paused = true; } catch (eP0) {}
+    if (paused) { V569.lastT = 0; V569.winT = 0; V569.winN = 0; V569.graceUntil = (typeof performance !== 'undefined' ? performance.now() : Date.now()) + 500; return; }
+    if (!V569.lastT) { V569.lastT = now; V569.winT = now; V569.winN = 0; if (now > V569.graceUntil) V569.graceUntil = now + 500; return; }
+    var dt = now - V569.lastT; V569.lastT = now;
+    if (dt > 250 || now < V569.graceUntil) { V569.winT = now; V569.winN = 0; return; }   /* 탭 전환·로딩 직후 프레임 제외 */
+    V569.winN++;
+    if (now - V569.winT >= 800) {
+      var fps = V569.winN * 1000 / (now - V569.winT);
+      V569.fps = Math.round(fps);
+      V569.winT = now; V569.winN = 0;
+      var q = v569Quality();
+      if (q === 'perf') return;
+      if (fps < 50) {
+        V569.highStreak = 0; V569.lowStreak++;
+        if (V569.lowStreak < 2 && fps >= 30) return;      /* 2창 연속 저하 또는 30fps 미만이면 즉시 단계 전환 (목표 60fps 유지) */
+        if (q === 'high') {                  /* 고화질: 경량 모드 없이 해상도만 한 단계 낮춤 */
+          if (now - V569.lastChange > 1100 && V569.curDpr > 1.01) {
+            V569.curDpr = Math.max(1, Math.floor((V569.curDpr - 0.25) * 20) / 20);
+            V569.lastChange = now; V569.lowStreak = 0; V569.banUntil = now + 30000;
+            try { resize(); } catch (eH) {}
+          }
+          return;
+        }
+        if (!V569.light) {
+          v569SetLight(true); V569.level = 1; V569.lastChange = now; V569.lowStreak = 0; V569.banUntil = now + 30000; return;
+        }
+        if (now - V569.lastChange > 900 && V569.curDpr > v569MinDpr(V569.targetDpr) + 0.01) {
+          V569.curDpr = Math.max(v569MinDpr(V569.targetDpr), Math.floor((V569.curDpr - 0.25) * 20) / 20);
+          V569.lastChange = now; V569.lowStreak = 0; V569.banUntil = now + 30000;
+          try { resize(); } catch (e) {}
+        }
+      } else if (fps >= 54) {
+        V569.lowStreak = 0; V569.highStreak++;
+        if (V569.highStreak >= 5 && now - V569.lastChange > 6000 && now > V569.banUntil) {
+          if (V569.light) {                                  /* 안정 시 경량 모드 해제 */
+            v569SetLight(false); V569.level = 0; V569.lastChange = now; V569.highStreak = 0; V569.banUntil = now + 8000;
+            return;
+          }
+          var cap = v569MaxAuto(window.devicePixelRatio || 1);
+          if (q === 'auto' && V569.curDpr < cap - 0.01) {
+            V569.curDpr = Math.min(cap, Math.floor((V569.curDpr + 0.25) * 20) / 20);
+            V569.lastChange = now; V569.highStreak = 0;
+            try { resize(); } catch (e2) {}
+          }
+        }
+      } else { V569.lowStreak = 0; V569.highStreak = 0; }
+    }
+  } catch (eA) {}
+}
+
+/* ── raf 래핑: 프레임 시간 수집 → 적응형 품질 ─────────────────── */
+(function () {
+  if (typeof raf !== 'function') return;
+  var _raf = raf;
+  raf = function (now) {
+    try { var tn = (typeof now === 'number') ? now : ((typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now()); v569Adapt(tn); } catch (e) {}
+    return _raf(now);
+  };
+})();
+
+/* ── 경량 모드: 그림자·글로우·빛웅덩이 생략 ─────────────────────── */
+(function () {
+  try {
+    var f0 = v450GroundShadow;
+    v450GroundShadow = function () { if (V569.light) return; return f0.apply(this, arguments); };
+  } catch (e) {}
+  try {
+    var f1 = v4Glow;
+    v4Glow = function () { if (V569.light) return; return f1.apply(this, arguments); };
+  } catch (e) {}
+  try {
+    var f2 = v50DrawLightPools;
+    v50DrawLightPools = function () { if (V569.light) return; return f2.apply(this, arguments); };
+  } catch (e) {}
+  /* 미니맵 90ms 스로틀 (매 프레임 74×74 캔버스 재드로 제거) */
+  try {
+    var f3 = drawMinimap;
+    drawMinimap = function () {
+      var tn = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+      if (V569.mmAt && tn - V569.mmAt < 90) return;
+      V569.mmAt = tn;
+      return f3.apply(this, arguments);
+    };
+  } catch (e) {}
+})();
+
+/* ── 몬스터 스프라이트 LOD (많이 몰릴 때/경량 모드: 8프레임 스프라이트 캐시) ── */
+var V569_MS = { map: new Map(), order: [], max: 900, hits: 0, builds: 0, miss: 0 };
+function v569MonS() {
+  var vm = (typeof W === 'number' && W > 0 && typeof VIEW_W === 'number' && VIEW_W > 0) ? (W / VIEW_W) : 1;
+  var s = (typeof DPR === 'number' && DPR > 0 ? DPR : 1) * vm;
+  return Math.max(0.5, Math.min(3, Math.round(s * 20) / 20));
+}
+(function () {
+  if (typeof v484DrawMonsterBody !== 'function' || typeof v484Kin !== 'function') return;
+  var _origBody = v484DrawMonsterBody;
+  var _origKin = v484Kin;
+  v484Kin = function (e) { if (V569._kin && e === V569._kinE) return V569._kin; return _origKin.apply(this, arguments); };
+  v484DrawMonsterBody = function (g, e, m, r) {
+    try { return v569BodyDraw(g, e, m, r); } catch (err) { return _origBody.apply(this, arguments); }
+  };
+  function v569BodyDraw(g, e, m, r) {
+    var lod = (typeof enemies !== 'undefined' && enemies.length >= 12) || V569.light || V569.fps < 52;
+    if (!lod || e.isBoss || e.isMini || e.flash > 0 || e.stun > 0 || (e.rarity || 0) >= 3) return _origBody.apply(this, arguments);
+    var body = String((m && m.body) || 'beast');
+    if (body === 'dragon') return _origBody.apply(this, arguments);
+    var K = _origKin(e);
+    if (K.wind > 0.05) return _origBody.apply(this, arguments);   /* 예고 발광 스트로브는 실시간 */
+    var moving = K.sp > 5;
+    var frame = moving ? ((Math.floor(K.ph / TAU * 8) % 8) + 8) % 8 : (Math.floor(simTime * 2.5) % 8);
+    var atkQ = Math.min(2, Math.floor((K.atk || 0) * 3));
+    var face = K.face || 1;
+    var S = v569MonS();
+    var rr = Math.round(r * 2) / 2;
+    var key = (e.monId || m.id || body) + '|' + rr + '|' + frame + '|' + atkQ + '|' + S;
+    var cv = V569_MS.map.get(key);
+    if (!cv) {
+      var hw = 2.2 * r, top = 2.0 * r, h = 3.6 * r, w = 4.4 * r;
+      var cw = Math.max(4, Math.ceil(w * S)), ch = Math.max(4, Math.ceil(h * S));
+      cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+      var sg = cv.getContext('2d');
+      sg.setTransform(S, 0, 0, S, hw * S, top * S);
+      V569._kinE = e;
+      V569._kin = { sp: moving ? 120 : 0, ph: moving ? (frame / 8) * TAU : (e._v484Ph || 0), wind: 0, atk: atkQ === 0 ? 0 : (atkQ === 1 ? 0.45 : 0.9), t: frame * 0.25, moving: moving, face: 1 };
+      var keep = ctx; ctx = sg;
+      try {
+        _origBody.call(this, sg, e, m, r);
+        /* v5.6.9: 등급 먹선 링(정예~심연·일반 접지 링)도 같은 스프라이트에 합성 → 몬스터당 drawImage 1회 */
+        if (typeof V569_INK_ORIG === 'function' && !e.isClone) V569_INK_ORIG.call(null, e);
+      } catch (errB) { ctx = keep; V569._kin = null; V569._kinE = null; return _origBody.apply(this, arguments); }
+      ctx = keep;
+      V569._kin = null; V569._kinE = null;
+      V569_MS.builds++;
+      V569_MS.map.set(key, cv); V569_MS.order.push(key);
+      if (V569_MS.map.size > V569_MS.max) {
+        for (var i = 0; i < V569_MS.order.length && V569_MS.map.size > V569_MS.max; ) {
+          var k0 = V569_MS.order[i];
+          if (k0 !== key) { V569_MS.map.delete(k0); V569_MS.order.splice(i, 1); } else i++;
+        }
+      }
+    } else { V569_MS.hits++; }
+    g.save();
+    if (face < 0) g.scale(-1, 1);
+    g.drawImage(cv, -hw, -top, cv.width / S, cv.height / S);
+    g.restore();
+    e._v569Ink = true;   /* 먹선 링 합성 완료 → 이번 프레임 v52InkFinish 개별 호출 생략 */
+    return true;
+  }
+})();
+
+/* ── 그래픽 품질 UI ─────────────────────────────────────────────── */
+function v569QualityRowHtml(kind) {
+  var q = v569Quality();
+  var names = { auto: '자동', perf: '성능', high: '고화질' };
+  var cur = names[q] + (q === 'auto' ? ' (권장)' : '');
+  var btns = '';
+  ['auto', 'perf', 'high'].forEach(function (id) {
+    if (kind === 'title') btns += '<button class="title-btn small ' + (q === id ? 'gold' : 'purple') + '" data-v569q="' + id + '">' + names[id] + '</button>';
+    else btns += '<button class="' + (q === id ? 'on' : '') + '" data-act="v569_quality" data-id="' + id + '">' + names[id] + '</button>';
+  });
+  if (kind === 'title') return '<div class="title-tog v569-qrow"><span>🎨 그래픽 품질 <small style="opacity:.82;font-weight:700">' + cur + '</small></span><span class="v569-qbtns">' + btns + '</span></div>';
+  return '<div class="p-toggle v569-qrow"><span>🎨 그래픽 품질 <small style="opacity:.8;font-weight:700">' + cur + '</small></span><span class="v569-qbtns">' + btns + '</span></div>';
+}
+(function () {
+  try {
+    if (typeof onPanelClick !== 'function') return;
+    var prev = onPanelClick;
+    onPanelClick = function (e) {
+      try {
+        var t = e && e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+        if (t && t.getAttribute('data-act') === 'v569_quality') {
+          v569ApplyQuality(t.getAttribute('data-id'));
+          try { if (typeof panelOpen !== 'undefined' && panelOpen && typeof renderPanelContent === 'function') renderPanelContent(); } catch (e1) {}
+          return;
+        }
+      } catch (e0) {}
+      return prev.apply(this, arguments);
+    };
+  } catch (eP) {}
+  try {
+    if (typeof v41TitleRender !== 'function') return;
+    var prevT = v41TitleRender;
+    v41TitleRender = function (screen) {
+      var r = prevT.apply(this, arguments);
+      try {
+        var ov = document.getElementById('title-ov');
+        if (ov && ov.querySelectorAll) {
+          var bs = ov.querySelectorAll('[data-v569q]');
+          for (var i = 0; i < bs.length; i++) {
+            (function (b) { b.onclick = function () { v569ApplyQuality(b.getAttribute('data-v569q')); try { v41TitleRender(screen || 'settings'); } catch (eT) {} }; })(bs[i]);
+          }
+        }
+      } catch (eQ) {}
+      return r;
+    };
+  } catch (eT2) {}
+})();
+
+/* ── 등급 먹선 링(정예~심연) 스프라이트 캐시 — 매 프레임 호(arc)·핍(다이아) 다수 제거 ── */
+var V569_INK = new Map();
+var V569_INK_ORIG = (typeof v52InkFinish === 'function') ? v52InkFinish : null;
+(function () {
+  if (typeof v52InkFinish !== 'function') return;
+  var _ink = v52InkFinish;
+  V569_INK_ORIG = _ink;
+  v52InkFinish = function (e) {
+    try {
+      if (e._v569Ink) { e._v569Ink = false; return; }   /* v5.6.9: 몬스터 스프라이트 LOD 가 이미 링을 합성함 */
+      if (e.isBoss || e.isMini || e.isClone) return _ink.apply(this, arguments);
+      var rar = (typeof e.rarity === 'number') ? e.rarity : 0;
+      if (!e.monId) return _ink.apply(this, arguments);
+      var r = e.r || 20;
+      var S = v569MonS();
+      var key = rar + '|' + Math.round(r * 2) + '|' + S;
+      var sp = V569_INK.get(key);
+      if (!sp) {
+        var pad = (rar >= 1) ? 16 : 10, top = (rar >= 1) ? (1.62 * r + 14) : (r + 10);
+        var w = (r + pad) * 2, h = top + r + pad;
+        var cw = Math.ceil(w * S), ch = Math.ceil(h * S);
+        var cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+        var g = cv.getContext('2d');
+        g.setTransform(S, 0, 0, S, cw / 2, top * S);
+        var keep = ctx; ctx = g;
+        try { _ink.call(this, e); } catch (eI) {} finally { ctx = keep; }
+        sp = { cv: cv, w: w, h: h, top: top };
+        if (V569_INK.size > 60) V569_INK.clear();
+        V569_INK.set(key, sp);
+      }
+      ctx.drawImage(sp.cv, -sp.w / 2, -sp.top, sp.w, sp.h);
+      return;
+    } catch (err) { return _ink.apply(this, arguments); }
+  };
+})();
+
+/* ── 등급 라벨 텍스트 스프라이트 캐시 (fillText 글리프 래스터 제거) ── */
+var V569_LBL = new Map();
+function v569DrawRarityLabel(e, rs) {
+  var S = (typeof v569MonS === 'function') ? v569MonS() : 1;
+  var key = rs.ko + '|' + rs.color + '|' + (e.rarity >= 3 ? 1 : 0) + '|' + S;
+  var sp = V569_LBL.get(key);
+  if (!sp) {
+    var lbl = '[' + rs.ko + ']';
+    var tw = 10 + lbl.length * 10, th = 16;
+    var cv = document.createElement('canvas'); cv.width = Math.ceil(tw * S); cv.height = Math.ceil(th * S);
+    var g = cv.getContext('2d'); g.setTransform(S, 0, 0, S, 0, 0);
+    g.font = 'bold 9px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    if (e.rarity >= 3) { var tw2 = lbl.length * 8 + 6; g.fillStyle = 'rgba(6,10,20,0.78)'; g.fillRect(tw / 2 - tw2 / 2, 1, tw2, 12); }
+    g.fillStyle = rs.color; g.fillText(lbl, tw / 2, 11);
+    sp = { cv: cv, tw: tw, th: th };
+    if (V569_LBL.size > 30) V569_LBL.clear();
+    V569_LBL.set(key, sp);
+  }
+  ctx.drawImage(sp.cv, e.x - sp.tw / 2, e.y - e.r - 27, sp.tw, sp.th);
+}
+
+try {
+  window.__V569 = {
+    version: VERSION,
+    state: function () {
+      return { curDpr: V569.curDpr, targetDpr: V569.targetDpr, mode: v569Quality(), light: V569.light, fps: V569.fps, mobile: v569IsMobile(), ground: { max: V568_GD.MAX, size: V568_GD.map.size, builds: V568_GD.builds, hits: V568_GD.hits, evicts: V568_GD.evicts, rebuilds: V568_GD.rebuilds, S: V568_GD.S, info: V569_GD_INFO }, ms: { size: V569_MS.map.size, hits: V569_MS.hits, builds: V569_MS.builds, max: V569_MS.max } };
+    },
+    setQuality: v569ApplyQuality
+  };
+} catch (eV) {}
+/* ═══ V569-ADDON-END ═══ */
 
 initGame();
 </script>

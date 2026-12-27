@@ -3611,7 +3611,7 @@ body.dlg-open #v4-tip, body.dlg-open #toast, body.dlg-open #v4-cards, body.dlg-o
  * 단일 HTML/CSS/JS · Canvas 2D · 고정 스텝 루프 · 청크 월드 · v8 세이브
  * ========================================================================== */
 
-const VERSION = '5.6.12';   // v5.6.12: ✨ 동료 778명 간지 작명(고정 22인·모모 100% 보존 · 중복 0) + 🧭 기지 '탐사대 작전 테이블' — 1~5명 팀 탐사(자율 후퇴·낙오 전사·루미나 불사·핵심 4인 유품/추모) + 💰 장비 강화·장신구 제작 등급별 차등 가격 + 💬 말 걸기 → 머리 위 말풍선 + 🎁 영입 대화창 ↔ v568 퀘스트 정합  // v5.6.11: ⚖️ 전투 밸런스 재구성 — ① 동적 동료(ex_ally) 네임드 전용 kind(kairos·mecha) 복제 제거 → 일반 전투 kind(blade·guard) 매핑(외형·이름·등급은 lookKind로 100% 보존) ② 스턴 해제 후 2.5초 CC 면역(동료 연속 스턴락 차단·보스/일반/성채 공통) ③ 마법사 2발 탄환 각도 ±0.14→±0.05rad 명중 보정 ④ 🏯 야외 보스 제단/원정 포탈(정지한 분침·일곱 빛의 프리즘 등) 렌더·상호작용·안내 완전 제거 → 각 바이옴 '바이옴 성채'(RANK 1~5·100) 관문 탐험 입장만 유지 + 성채 격파 시 봉인 인장·강탈 스킬·원정 기록·계약핵 직결  // v5.6.10: 🏷 주인공 머리 위 'Lv.X 히어로' 이름표 제거(동료 이름표 유지) · 🏯 야외 보스 제단 → 기존 전용 성역(성채 아레나) 입장·전투·복귀 연결 · 제단 자리를 묵직한 성역 진입 포탈로 재디자인 + 쿨타임/제단 문구 세계관 톤  // v5.6.9: ⚡ PC·실폰 렉 완전 제거 — 오픈월드 지면 타일 캐시 뷰포트 맞춤 동적 용량(최원거리 evict·링 프리페치·1:1 블릿) + 지면 장식·마이크로 디테일 타일 베이크 + 안개 정적 레이어 캐시 + 적응형 DPR·그래픽 품질(자동/성능/고화질)·자동 경량 모드 + backdrop-filter(게임 HUD) 제거 + 미니맵 스로틀 + shadowBlur 0 + 몬스터 스프라이트 LOD  // v5.6.8: 🧹 대련·대련장 제거(대련 버튼·대련장 방·자동 대련 스케줄) + 💬 이동 중 동료 말 걸기(96px·즉시 정지·루틴 복귀) + ⚔ Lv·전투력 카드 표기 + 🏷 머리 위 Lv 이름표 + ⏳ 낚시·약초·사탕·한끼·훈련·탐험 5~10분 활동(MM:SS 카운트다운·Date.now 세이브·활동 중 출전 차단·취소 후 출전) + 📜 영입 조건 퀘스트(캐릭터별 결정론적 고유 조건) + 우측 상시 퀘스트 위젯   // v5.6.8: ⚡ 2D 렉 최적화 — 오픈월드 정적 지면(청크 바닥·바이옴 해안선·수채화 디테일) 오프스크린 타일 캐시 + 글로우·그림자·등급 링 스프라이트 캐시 + 등급 링 shadowBlur 제거 + 800명 도감 루프 정리(v3HudUpdate O(n²)·v54Data 스캔 스로틀·v562SyncIdle 배열 할당) + 저장 스로틀·무변경 쓰기 생략   // v5.6.7: 📖 메인 스토리 《네가 없는 세상에서, 다시 너와》 — 프롤로그(아크 초원 첫 만남) · RANK 1~5 · ACT 3~5 전환 컷씬 + RANK 100 ACT 6 진실 공개 · ACT 7 남은 생명(공명 핵 결속) + ACT 8 생존 4인 지원 버프 / 전사자 유품 1회성 약화 지원 분기 + 루미나 빛 희미화 + ACT 9 소멸 + EPILOGUE TRUE END 《네가 없는 세상에서, 다시 너와》 + 스토리 컷씬 갤러리(설정) + 진엔딩 영구 기록 · 보스 직전 자유 탐험 복귀 + 7막 2049 컷씬은 '오프닝 티저'로 보존   // v5.6.6: 💬 리얼 3~4턴 핑퐁 동료 대화(V566_CONVO · 66세트 · 타이핑 ··· · 20세트 중복 방지 · 말풍선 겹침 0) + 🧙 떠돌이 상인 순간이동 0 · 잡히는 종종걸음 도망(플레이어 속도 58.5%) · 잡히면 20초 거래 고정 · 대련장 방/컷씬/보스전 등장 금지 + 🎬 7막 영화급 오프닝 컷씬(V566_INTRO · SKIP ▸ · 설정 다시 보기) + 🃏 고대 제단 3열 대칭 다크 옵시디언 유물 카드(커스텀 SVG) + ✨ 신규 고유 동료 500명(ex_ally_001~500) · 신규 고유 적 500종(ex_enemy_001~500)   // v5.6.5: x   // v5.6.5: 🔒 조이스틱 위로 이동 시 브라우저 메뉴/시트·오버스크롤 차단(터치 전파 preventDefault + 조이스틱 활성 중 UI 잠금 + rot90 조이스틱 실제 가장자리 안전 여백)   // v5.6.4: ⚔️ 대련장 실시간 1:1 비살상 대련 + 전용 대형 대련장 방(즉시 XP 버튼(spar_now) 폐지 · 링 위에서 실제로 싸운 시간만큼만 XP·유대 적립 · 엄격한 1:1 단일 매치(대련 중 새 시작 차단) · calcSparPower 전투력 비율 XP 배율 · 전투력 상한 감쇠(역전 방지) · 소요시간 12+combatLv×4 · 비살상 HP 바닥 10% · 대강당에서 분리된 1320×900 대련장 방(페이드 입장/복귀 · 백그라운드 타이머)) // v5.6.3: ⚔️ 영입 퀘스트 🔥 초극한 단일 고정(난이도 선택 버튼 UI·패널 완전 제거 · 기존 세이브의 어떤 duelDiff 값이 남아 있어도 항상 'super'로 동작 · tt 20·dmgPct 22.5%·sp 284·cd 0.66·tele 0.84·guardCd 0.68·dodge 1.28·chain 0.62) // v5.6.2: 🏰 기지 간지 리디자인(오픈월드 시타델 성채 외곽+광장+성문 아치 · 실내 대강당: 석조 타일·장미 창·빛줄기·긴 식탁·시설 4곳 아트 전면 교체 · 정적 아트 오프스크린 캐시) + 겹침 정리(기지 Lv 배지→성문 아치 상단 / 퀘스트 토스트→상단 안전 칩 / 출입문 안내→문 앞에서만) + 전 모달 선택지 잘림 0·화자/초상화 매핑(떠돌이 상인 등)·딤 보강 + 출전/대기 동료 분리 + NPC 간격 120px·최근접 우선 + ⚔️ 영입 퀘스트 4단계 복원·리밸런스 // v5.6.1: 🔧 터치 고스트 클릭 완치(상호작용 [F] 알약 click 기반 통일 + 전역 모달 열림 400ms 가드 + 백드롭 pointerdown·click 이중 조건) + 컷인 서브 텍스트 사선 띠 안 정렬·이모지 SVG + 보스 타이틀 컷 중앙 딤 + v5.6: 🏰 거대 성(시타델 요새) 기지 확장 + 살아있는 동료단(수다·장난·식탁·모닥불·꿈 말풍선) + [A] 모모 + 단짝(호칭·선물·복수 출격·원수·유품·추모) + DAY N·HH:MM 고정 시계·아르케 간섭 + 컷인 사선 배너 글자 회전·정중앙 정렬 수정 + 파티 호흡 피버 + 보스 카운터 그로기 + 빈사 호위 + 7% 극적 각성(✦ 각성 배지) + 보스 50% 변신/부위 파괴/쌍둥이(10%)/0.8초 타이틀 컷/유물/바이옴 정화 + 미믹 + 무리 진형/빈사 도망/밤 흉포화 + 무기 3단계 진화 + 랜덤 날씨 + 떠돌이 상인 + 부탁 게시판 + 비밀 지하실 + 낚시/채집 + 우편함/기념 벽 + v5.5: 🖋 카툰 먹선 다크 매트 버튼·스킬·기본공격 아이콘 리디자인(전용 인라인 SVG · 기본 이모지 0 · #161a24/#1e2433 플랫 슬레이트 · #111 먹선 · 하단 입체 림) + 기본공격 먹선 스미어·칼날 잔상·히트스톱 강화 + 모바일/터치 [F] PC 키 표기 제거 + 중복 영입 NPC '요정 루미나' 제거(길잡이 요정 1명만) + 파이널 엔딩 3 「네오 서울의 새벽」 직전 대사 잔상 제거 + 합동 공격 14s→40s · 구출 16s→100s+동료별 쿨 · v5.4: 🏠 독립 기지 구역(허브) ↔ 오픈월드 전환(정문 포털·출구) + 시설 4곳(⚔️ 대련장·🏥 의무실·🔨 장비 제작소·🎯 훈련장) + 동료 집단 시스템 9종(자율 대련/훈련/휴식/산책 · 전투 Lv · 전우애 💞 · 라이벌 · 합동 공격 · 구출 · 탐험 · 승리 세리머니 · 성격 변화) · saved.v54 기본값 병합(기존 v8 필드 무손상) · v5.3: 🏰 독립 보스 성채/아레나 바이옴(오픈월드 거대 성채 파사드 + 독립 관문 아치 → 페이드·성문 연출 → 전용 성채 아레나 입장, 테마별 바닥·성벽·기둥·왕좌 배경, 보스 강림 → 격파/퇴각/패배 시 관문 앞 귀환) · 보스전 상단 HUD 세로 여백 분리(보스명/PHASE/체력바/전술 안내문) · 설정 화면 방향 토글 '가로 고정/자동 회전' 최상단 · 타이틀 버튼 글자 확대·안내문 12px · 5인 동료 체력바 가장자리 클램핑·보스 HUD 회피 · 요정 눈깜빡임 · v5.2: 🏰 타이틀 리디자인(배경 일러스트 + 우측 사선 금테 4버튼 · 처음부터 확인 모달) · 🔄 설정 탭 가로 모드 토글(html.nsh-rot90 ↔ 일반 화면, 별도 키 nsh_force_landscape) · 🏯 RANK N 보스 컨셉 전용 랜드마크 성소 바이옴(관문 아치 통과 진입 시 보스 등장 · 격파 시 RANK N+1 성소 활성화 · 미니맵 방향 마커) · 🖋 몬스터/보스 먹선 SD 마감 + 크기 위계(일반<정예<미니보스<보스) · ⏳ 자이로 크로노스 전용 시계 태엽 후광 · v5.1: 💚 동료 체력바 선명화(먹선 40×6px · 3px 간격 · 피격 잔상) · 한국어 받침 자동 조사(v501Josa) · 영입 대화창/7탭 카툰 먹선 UI 전면 개편 · 동료 전원 4모션 + 2차 물리 + 전용 무기 스미어 · 영입 퀘스트 초극한 단일 고정 + HP 0 항복 승리 · v5.0.1/v5.0:  🎨 카툰 먹선 마스터 리빌드 — 주인공 전용 벡터 SD 치비(은발·붉은 머플러·시안 눈매·위상검·금빛 점선 등급 링) · 동료·NPC 전원 벡터 먹선 치비 통일([S] 검희 세레나 기준선) · 2단 셀 음영·림 하이라이트·입체 접촉 그림자·표정(깜빡임/공격/피격) · 바이옴 안개·빛줄기·빛먼지·랜턴 빛 웅덩이 · 히트스톱 33~50ms·카메라 셰이크·먹선 히트 스파크·crisp 크리티컬 팝업 · 길잡이 말풍선 캐릭터 겹침 제거 (세이브/밸런스 보존) · v4.8.6: 🔄 강제 가로모드(90° 회전 · html.nsh-rot90 · 세로 고정 WebView 대응) · v4.8.5: 실제 이동 변위 기반 전 캐릭터 좌우 반전(facing) 통일(데드존 20px/s·예고/조준 중 타깃 우선·이름표 정방향 유지) + 주인공·동료·몬스터 stride 주파수 실이동 속도 비례 칼동기화(체감 2배 이상 경쾌) · v4.7.0: 🔮 봉인 해제·🆘 포위 구출 리밸런스(DPS 비례 수정 HP · 수호자 파동 · 반동 파동 · 재생 · 다중 웨이브 · 포박 압박 게이지 · 20초 재도전 쿨타임) + 소환 쿨타임(보스 재도전·제단·구출 재소환 무한 방지 · 45초 저장 쿨타임) · v4.6.0: ⚔️ 영입 퀘스트 리밸런스 — 난이도 3단계(보통·격전·극한) · 플레이어 화력 비례 스케일 · 전술 대응(선회·거리 좁히기·간파 가드→반격·후딜 간파 찬스·연격) · 45% 이하 2페이즈(집념) · 승리 보상 · v4.5.5: 대화창 액션 버튼 반폭(50%)·우측 배치('나중에'는 항상 우측 절반 — 좌하단 [F] 알약과 좌/우 완전 분리, [F]는 원위치 유지) + 주인공(플레이어) 필드 치비 v4.5.4 파이프라인 1:1 업그레이드(키아트 — 라벤더 롱헤어·골드 고글·골드 별핀·네이비 재킷 아크 블루 네온 파이핑·아크 코어·발광 블래스터) + 전역 버튼 쫀득 클릭 애니(눌림 scale 0.94·글로우 플래시·140ms 탄성 복귀·리플 링) · v4.5.4: 필드 2등신 치비 ↔ 대화창 바스트업 일러스트 1:1 싱크(v450Profile 단일 진실 원천 — 머리색·헤어·안경·의상 색·악세서리·아크 코어 파생 · 카이 박사 긴 청록 머리 + 사각 안경 + 흰 연구 가운 + 아크 블루 코어) · v4.5.3: '나중에' ↔ [F] 대화 관통 완치(body.dlg-open · [F] 알약 숨김 · 전체 화면 터치 차단막 #dlg-backdrop · 닫기 직후 350ms 고스트 탭 가드 · 하단 안전 여백 max(18px, 12px+safe) · 헤더 기어↔제목 알약 분리) · v4.5.2: #toast 초슬림 핫픽스(폭 ≤244px · 높이 ≤40px · 우측 일시정지·나침반·미니맵·위험 배너와 겹침 0) + 동료 영입/대화창 액션 버튼 겹침 100% 완치(세로 분리 gap 10 · 챔퍼드 clip-path 제거 · 본문만 스크롤·하단 버튼 잘림 0) · v4.5.1: 아레나 v4.3.2 Foley 3종 이식(dash·UI 차임·boss 처치) + 실기기 UI 완치 · v4.5.0: 바스트업 초상화 · 유기적 해안선 바이옴 경계 · 타이틀 키아트 · 3카드 레벨업 · 매트 다크 UI
+const VERSION = '5.6.13';   // v5.6.13: ⚔️ 800/800 고유 전투 프로필(id 해시 공속·사거리·치명타·체력·딜·이속 미세 편차) · 속성 상성(+15%/-12%) · volt 감전 표식 · healer 1:1 회복 55% 조정 · P0 전수 수정(동료 실전 XP·낚시 퀘스트·바이옴 경계·포위 구출 HUD) · 2.5초 CC 면역 일관화 · 🛏️ 수면실(침대·Zzz) · ⚔️ 대련장(동료 vs 동료) 복구 · 동료 티키타카 28세트 · 동료 이야기 전용 컷씬 배경+캐릭터 애니메이션 · 다크 옵시디언 UI 통일  // v5.6.12: ✨ 동료 778명 간지 작명(고정 22인·모모 100% 보존 · 중복 0) + 🧭 기지 '탐사대 작전 테이블' — 1~5명 팀 탐사(자율 후퇴·낙오 전사·루미나 불사·핵심 4인 유품/추모) + 💰 장비 강화·장신구 제작 등급별 차등 가격 + 💬 말 걸기 → 머리 위 말풍선 + 🎁 영입 대화창 ↔ v568 퀘스트 정합  // v5.6.11: ⚖️ 전투 밸런스 재구성 — ① 동적 동료(ex_ally) 네임드 전용 kind(kairos·mecha) 복제 제거 → 일반 전투 kind(blade·guard) 매핑(외형·이름·등급은 lookKind로 100% 보존) ② 스턴 해제 후 2.5초 CC 면역(동료 연속 스턴락 차단·보스/일반/성채 공통) ③ 마법사 2발 탄환 각도 ±0.14→±0.05rad 명중 보정 ④ 🏯 야외 보스 제단/원정 포탈(정지한 분침·일곱 빛의 프리즘 등) 렌더·상호작용·안내 완전 제거 → 각 바이옴 '바이옴 성채'(RANK 1~5·100) 관문 탐험 입장만 유지 + 성채 격파 시 봉인 인장·강탈 스킬·원정 기록·계약핵 직결  // v5.6.10: 🏷 주인공 머리 위 'Lv.X 히어로' 이름표 제거(동료 이름표 유지) · 🏯 야외 보스 제단 → 기존 전용 성역(성채 아레나) 입장·전투·복귀 연결 · 제단 자리를 묵직한 성역 진입 포탈로 재디자인 + 쿨타임/제단 문구 세계관 톤  // v5.6.9: ⚡ PC·실폰 렉 완전 제거 — 오픈월드 지면 타일 캐시 뷰포트 맞춤 동적 용량(최원거리 evict·링 프리페치·1:1 블릿) + 지면 장식·마이크로 디테일 타일 베이크 + 안개 정적 레이어 캐시 + 적응형 DPR·그래픽 품질(자동/성능/고화질)·자동 경량 모드 + backdrop-filter(게임 HUD) 제거 + 미니맵 스로틀 + shadowBlur 0 + 몬스터 스프라이트 LOD  // v5.6.8: 🧹 대련·대련장 제거(대련 버튼·대련장 방·자동 대련 스케줄) + 💬 이동 중 동료 말 걸기(96px·즉시 정지·루틴 복귀) + ⚔ Lv·전투력 카드 표기 + 🏷 머리 위 Lv 이름표 + ⏳ 낚시·약초·사탕·한끼·훈련·탐험 5~10분 활동(MM:SS 카운트다운·Date.now 세이브·활동 중 출전 차단·취소 후 출전) + 📜 영입 조건 퀘스트(캐릭터별 결정론적 고유 조건) + 우측 상시 퀘스트 위젯   // v5.6.8: ⚡ 2D 렉 최적화 — 오픈월드 정적 지면(청크 바닥·바이옴 해안선·수채화 디테일) 오프스크린 타일 캐시 + 글로우·그림자·등급 링 스프라이트 캐시 + 등급 링 shadowBlur 제거 + 800명 도감 루프 정리(v3HudUpdate O(n²)·v54Data 스캔 스로틀·v562SyncIdle 배열 할당) + 저장 스로틀·무변경 쓰기 생략   // v5.6.7: 📖 메인 스토리 《네가 없는 세상에서, 다시 너와》 — 프롤로그(아크 초원 첫 만남) · RANK 1~5 · ACT 3~5 전환 컷씬 + RANK 100 ACT 6 진실 공개 · ACT 7 남은 생명(공명 핵 결속) + ACT 8 생존 4인 지원 버프 / 전사자 유품 1회성 약화 지원 분기 + 루미나 빛 희미화 + ACT 9 소멸 + EPILOGUE TRUE END 《네가 없는 세상에서, 다시 너와》 + 스토리 컷씬 갤러리(설정) + 진엔딩 영구 기록 · 보스 직전 자유 탐험 복귀 + 7막 2049 컷씬은 '오프닝 티저'로 보존   // v5.6.6: 💬 리얼 3~4턴 핑퐁 동료 대화(V566_CONVO · 66세트 · 타이핑 ··· · 20세트 중복 방지 · 말풍선 겹침 0) + 🧙 떠돌이 상인 순간이동 0 · 잡히는 종종걸음 도망(플레이어 속도 58.5%) · 잡히면 20초 거래 고정 · 대련장 방/컷씬/보스전 등장 금지 + 🎬 7막 영화급 오프닝 컷씬(V566_INTRO · SKIP ▸ · 설정 다시 보기) + 🃏 고대 제단 3열 대칭 다크 옵시디언 유물 카드(커스텀 SVG) + ✨ 신규 고유 동료 500명(ex_ally_001~500) · 신규 고유 적 500종(ex_enemy_001~500)   // v5.6.5: x   // v5.6.5: 🔒 조이스틱 위로 이동 시 브라우저 메뉴/시트·오버스크롤 차단(터치 전파 preventDefault + 조이스틱 활성 중 UI 잠금 + rot90 조이스틱 실제 가장자리 안전 여백)   // v5.6.4: ⚔️ 대련장 실시간 1:1 비살상 대련 + 전용 대형 대련장 방(즉시 XP 버튼(spar_now) 폐지 · 링 위에서 실제로 싸운 시간만큼만 XP·유대 적립 · 엄격한 1:1 단일 매치(대련 중 새 시작 차단) · calcSparPower 전투력 비율 XP 배율 · 전투력 상한 감쇠(역전 방지) · 소요시간 12+combatLv×4 · 비살상 HP 바닥 10% · 대강당에서 분리된 1320×900 대련장 방(페이드 입장/복귀 · 백그라운드 타이머)) // v5.6.3: ⚔️ 영입 퀘스트 🔥 초극한 단일 고정(난이도 선택 버튼 UI·패널 완전 제거 · 기존 세이브의 어떤 duelDiff 값이 남아 있어도 항상 'super'로 동작 · tt 20·dmgPct 22.5%·sp 284·cd 0.66·tele 0.84·guardCd 0.68·dodge 1.28·chain 0.62) // v5.6.2: 🏰 기지 간지 리디자인(오픈월드 시타델 성채 외곽+광장+성문 아치 · 실내 대강당: 석조 타일·장미 창·빛줄기·긴 식탁·시설 4곳 아트 전면 교체 · 정적 아트 오프스크린 캐시) + 겹침 정리(기지 Lv 배지→성문 아치 상단 / 퀘스트 토스트→상단 안전 칩 / 출입문 안내→문 앞에서만) + 전 모달 선택지 잘림 0·화자/초상화 매핑(떠돌이 상인 등)·딤 보강 + 출전/대기 동료 분리 + NPC 간격 120px·최근접 우선 + ⚔️ 영입 퀘스트 4단계 복원·리밸런스 // v5.6.1: 🔧 터치 고스트 클릭 완치(상호작용 [F] 알약 click 기반 통일 + 전역 모달 열림 400ms 가드 + 백드롭 pointerdown·click 이중 조건) + 컷인 서브 텍스트 사선 띠 안 정렬·이모지 SVG + 보스 타이틀 컷 중앙 딤 + v5.6: 🏰 거대 성(시타델 요새) 기지 확장 + 살아있는 동료단(수다·장난·식탁·모닥불·꿈 말풍선) + [A] 모모 + 단짝(호칭·선물·복수 출격·원수·유품·추모) + DAY N·HH:MM 고정 시계·아르케 간섭 + 컷인 사선 배너 글자 회전·정중앙 정렬 수정 + 파티 호흡 피버 + 보스 카운터 그로기 + 빈사 호위 + 7% 극적 각성(✦ 각성 배지) + 보스 50% 변신/부위 파괴/쌍둥이(10%)/0.8초 타이틀 컷/유물/바이옴 정화 + 미믹 + 무리 진형/빈사 도망/밤 흉포화 + 무기 3단계 진화 + 랜덤 날씨 + 떠돌이 상인 + 부탁 게시판 + 비밀 지하실 + 낚시/채집 + 우편함/기념 벽 + v5.5: 🖋 카툰 먹선 다크 매트 버튼·스킬·기본공격 아이콘 리디자인(전용 인라인 SVG · 기본 이모지 0 · #161a24/#1e2433 플랫 슬레이트 · #111 먹선 · 하단 입체 림) + 기본공격 먹선 스미어·칼날 잔상·히트스톱 강화 + 모바일/터치 [F] PC 키 표기 제거 + 중복 영입 NPC '요정 루미나' 제거(길잡이 요정 1명만) + 파이널 엔딩 3 「네오 서울의 새벽」 직전 대사 잔상 제거 + 합동 공격 14s→40s · 구출 16s→100s+동료별 쿨 · v5.4: 🏠 독립 기지 구역(허브) ↔ 오픈월드 전환(정문 포털·출구) + 시설 4곳(⚔️ 대련장·🏥 의무실·🔨 장비 제작소·🎯 훈련장) + 동료 집단 시스템 9종(자율 대련/훈련/휴식/산책 · 전투 Lv · 전우애 💞 · 라이벌 · 합동 공격 · 구출 · 탐험 · 승리 세리머니 · 성격 변화) · saved.v54 기본값 병합(기존 v8 필드 무손상) · v5.3: 🏰 독립 보스 성채/아레나 바이옴(오픈월드 거대 성채 파사드 + 독립 관문 아치 → 페이드·성문 연출 → 전용 성채 아레나 입장, 테마별 바닥·성벽·기둥·왕좌 배경, 보스 강림 → 격파/퇴각/패배 시 관문 앞 귀환) · 보스전 상단 HUD 세로 여백 분리(보스명/PHASE/체력바/전술 안내문) · 설정 화면 방향 토글 '가로 고정/자동 회전' 최상단 · 타이틀 버튼 글자 확대·안내문 12px · 5인 동료 체력바 가장자리 클램핑·보스 HUD 회피 · 요정 눈깜빡임 · v5.2: 🏰 타이틀 리디자인(배경 일러스트 + 우측 사선 금테 4버튼 · 처음부터 확인 모달) · 🔄 설정 탭 가로 모드 토글(html.nsh-rot90 ↔ 일반 화면, 별도 키 nsh_force_landscape) · 🏯 RANK N 보스 컨셉 전용 랜드마크 성소 바이옴(관문 아치 통과 진입 시 보스 등장 · 격파 시 RANK N+1 성소 활성화 · 미니맵 방향 마커) · 🖋 몬스터/보스 먹선 SD 마감 + 크기 위계(일반<정예<미니보스<보스) · ⏳ 자이로 크로노스 전용 시계 태엽 후광 · v5.1: 💚 동료 체력바 선명화(먹선 40×6px · 3px 간격 · 피격 잔상) · 한국어 받침 자동 조사(v501Josa) · 영입 대화창/7탭 카툰 먹선 UI 전면 개편 · 동료 전원 4모션 + 2차 물리 + 전용 무기 스미어 · 영입 퀘스트 초극한 단일 고정 + HP 0 항복 승리 · v5.0.1/v5.0:  🎨 카툰 먹선 마스터 리빌드 — 주인공 전용 벡터 SD 치비(은발·붉은 머플러·시안 눈매·위상검·금빛 점선 등급 링) · 동료·NPC 전원 벡터 먹선 치비 통일([S] 검희 세레나 기준선) · 2단 셀 음영·림 하이라이트·입체 접촉 그림자·표정(깜빡임/공격/피격) · 바이옴 안개·빛줄기·빛먼지·랜턴 빛 웅덩이 · 히트스톱 33~50ms·카메라 셰이크·먹선 히트 스파크·crisp 크리티컬 팝업 · 길잡이 말풍선 캐릭터 겹침 제거 (세이브/밸런스 보존) · v4.8.6: 🔄 강제 가로모드(90° 회전 · html.nsh-rot90 · 세로 고정 WebView 대응) · v4.8.5: 실제 이동 변위 기반 전 캐릭터 좌우 반전(facing) 통일(데드존 20px/s·예고/조준 중 타깃 우선·이름표 정방향 유지) + 주인공·동료·몬스터 stride 주파수 실이동 속도 비례 칼동기화(체감 2배 이상 경쾌) · v4.7.0: 🔮 봉인 해제·🆘 포위 구출 리밸런스(DPS 비례 수정 HP · 수호자 파동 · 반동 파동 · 재생 · 다중 웨이브 · 포박 압박 게이지 · 20초 재도전 쿨타임) + 소환 쿨타임(보스 재도전·제단·구출 재소환 무한 방지 · 45초 저장 쿨타임) · v4.6.0: ⚔️ 영입 퀘스트 리밸런스 — 난이도 3단계(보통·격전·극한) · 플레이어 화력 비례 스케일 · 전술 대응(선회·거리 좁히기·간파 가드→반격·후딜 간파 찬스·연격) · 45% 이하 2페이즈(집념) · 승리 보상 · v4.5.5: 대화창 액션 버튼 반폭(50%)·우측 배치('나중에'는 항상 우측 절반 — 좌하단 [F] 알약과 좌/우 완전 분리, [F]는 원위치 유지) + 주인공(플레이어) 필드 치비 v4.5.4 파이프라인 1:1 업그레이드(키아트 — 라벤더 롱헤어·골드 고글·골드 별핀·네이비 재킷 아크 블루 네온 파이핑·아크 코어·발광 블래스터) + 전역 버튼 쫀득 클릭 애니(눌림 scale 0.94·글로우 플래시·140ms 탄성 복귀·리플 링) · v4.5.4: 필드 2등신 치비 ↔ 대화창 바스트업 일러스트 1:1 싱크(v450Profile 단일 진실 원천 — 머리색·헤어·안경·의상 색·악세서리·아크 코어 파생 · 카이 박사 긴 청록 머리 + 사각 안경 + 흰 연구 가운 + 아크 블루 코어) · v4.5.3: '나중에' ↔ [F] 대화 관통 완치(body.dlg-open · [F] 알약 숨김 · 전체 화면 터치 차단막 #dlg-backdrop · 닫기 직후 350ms 고스트 탭 가드 · 하단 안전 여백 max(18px, 12px+safe) · 헤더 기어↔제목 알약 분리) · v4.5.2: #toast 초슬림 핫픽스(폭 ≤244px · 높이 ≤40px · 우측 일시정지·나침반·미니맵·위험 배너와 겹침 0) + 동료 영입/대화창 액션 버튼 겹침 100% 완치(세로 분리 gap 10 · 챔퍼드 clip-path 제거 · 본문만 스크롤·하단 버튼 잘림 0) · v4.5.1: 아레나 v4.3.2 Foley 3종 이식(dash·UI 차임·boss 처치) + 실기기 UI 완치 · v4.5.0: 바스트업 초상화 · 유기적 해안선 바이옴 경계 · 타이틀 키아트 · 3카드 레벨업 · 매트 다크 UI
 const SAVE_KEY_V8 = 'neo_seoul_openworld_v8';
 const SAVE_KEY_V7 = 'neo_seoul_openworld_v7';
 const SAVE_KEY_V8_BACKUP = 'neo_seoul_openworld_v8_backup';
@@ -4707,8 +4707,10 @@ function v420AllyGate(npc, px, py) {
   if (npc.free || (typeof V3_STARTER_IDS !== 'undefined' && V3_STARTER_IDS.indexOf(npc.id) >= 0)) return true;
   const hb = npc.homeBiome;
   if (!hb) return false;   /* v4.2.2: 아직 미개척 지역에 배치되지 않은 동료는 등장하지 않는다 */
-  const x = (px === undefined ? player.x : px), y = (py === undefined ? player.y : py);
-  const cur = biomeAt(x, y);
+  /* v5.6.13: 게이트를 NPC 자신의 좌표 기준으로 — 바이옴 경계를 넘어도 배치된 NPC·봉인·구출이 사라지지 않는다 */
+  const _nx = (typeof npc.x === 'number' && isFinite(npc.x) && Math.abs(npc.x) < 1e6) ? npc.x : (px === undefined ? player.x : px);
+  const _ny = (typeof npc.y === 'number' && isFinite(npc.y) && Math.abs(npc.y) < 1e6) ? npc.y : (py === undefined ? player.y : py);
+  const cur = biomeAt(_nx, _ny);
   return !!(cur && cur.id === hb);
 }
 
@@ -7069,7 +7071,7 @@ function tryGrav() {
     if (d < R + e.r) {
       e.x += (player.x - e.x) * st.gravPull; e.y += (player.y - e.y) * st.gravPull;
       damageEnemy(e, dmg, false, 'grav', player.x, player.y);
-      e.stun = Math.max(e.stun || 0, 0.8333 * st.ccMult);
+      v5613CC(e, 0.8333 * st.ccMult);   /* v5.6.13: CC 면역 일관 */
       if (st.slowPower > 0) { e.slowT = Math.max(e.slowT || 0, st.slowDur); e.slowPct = Math.max(e.slowPct || 0, st.slowPct); }
       if (hasSyn('frost')) { e.slowT = Math.max(e.slowT || 0, 1.2); e.slowPct = Math.max(e.slowPct || 0, 0.3); e.vulnT = Math.max(e.vulnT || 0, 2.0); }
       hits += 1;
@@ -7145,7 +7147,7 @@ function tryStolen() {
     const stun = 3.5 * st.ccMult;
     for (let i = enemies.length - 1; i >= 0; i--) {
       const e = enemies[i];
-      e.stun = Math.max(e.stun || 0, stun);
+      v5613CC(e, stun, 'long');   /* v5.6.13: 시간 정지 — CC 면역 존중(강타 예외) */
       damageEnemy(e, Math.round((110 + saved.lv * 12) * st.skillMult), false, 'stolen', player.x, player.y);
     }
     addSparks(player.x, player.y, '#38bdf8', 30);
@@ -7182,7 +7184,7 @@ function tryStolen() {
       const e = enemies[i];
       if (e.untargetable) continue;
       if (hyp(e.x - player.x, e.y - player.y) < R + e.r) {
-        e.stun = Math.max(e.stun || 0, stun);
+        v5613CC(e, stun, 'long');   /* v5.6.13: 거울 분신 속박 — CC 면역 일관 */
         damageEnemy(e, dmg, false, 'stolen', player.x, player.y);
       }
     }
@@ -7210,7 +7212,7 @@ function tryStolen() {
       const e = enemies[i];
       if (!e.untargetable && hyp(e.x - player.x, e.y - player.y) < R + e.r) {
         if (!e.isBoss) { e.x += (player.x - e.x) * 0.55; e.y += (player.y - e.y) * 0.55; }
-        e.stun = Math.max(e.stun || 0, 2.0 * st.ccMult);
+        v5613CC(e, 2.0 * st.ccMult);   /* v5.6.13: CC 면역 일관 */
         damageEnemy(e, dmg, true, 'stolen', player.x, player.y);
       }
     }
@@ -7370,7 +7372,7 @@ function damagePlayer(amount) {
     player.invT += 0.3;
     for (let i = 0; i < enemies.length; i++) {
       const e = enemies[i];
-      if (!e.untargetable && hyp(e.x - player.x, e.y - player.y) < 140 + e.r) e.stun = Math.max(e.stun || 0, 0.8 * st.ccMult);
+      if (!e.untargetable && hyp(e.x - player.x, e.y - player.y) < 140 + e.r) v5613CC(e, 0.8 * st.ccMult);   /* v5.6.13: CC 면역 일관 */
     }
   }
   if (typeof v3OnPlayerHit === 'function') v3OnPlayerHit();
@@ -8100,7 +8102,7 @@ function updatePlayerBullets(dt) {
       if (segCircle(b.px, b.py, b.x, b.y, e.x, e.y, e.r + b.r)) {
         if (b.hit && b.hit.indexOf(e) >= 0) continue;
         const isAllyBullet = !!b.ally;
-        const critChance = isAllyBullet ? 0.22 : Math.min(0.95, (saved.crit || 0.15) + (b.bs || 0) * 0.22);   // v2.5 청색 편이 고주파 치명타 보너스
+        const critChance = isAllyBullet ? ((typeof b.v5613Crit === 'number') ? b.v5613Crit : 0.22) : Math.min(0.95, (saved.crit || 0.15) + (b.bs || 0) * 0.22);   /* v5.6.13: 동료 개별 치명타 확률 */   // v2.5 청색 편이 고주파 치명타 보너스
         const isCrit = Math.random() < critChance;
         const dmg = isCrit ? Math.round(b.dmg * (isAllyBullet ? 1.5 : 1.8)) : b.dmg;
         damageEnemy(e, dmg, isCrit, isAllyBullet ? 'ally_bullet' : 'bullet', b.px, b.py);
@@ -8365,7 +8367,7 @@ function dischargeInduction() {
     const e = enemies[i];
     if (e.untargetable || e.removeMe || e.isClone) continue;
     if (hyp(e.x - player.x, e.y - player.y) < R + e.r) {
-      e.stun = Math.max(e.stun || 0, e.isBoss ? 0.25 : 0.7);
+      v5613CC(e, e.isBoss ? 0.25 : 0.7, 'raw');   /* v5.6.13: CC 면역 일관 */
       damageEnemy(e, dmg, false, 'bolt', player.x, player.y);
     }
   }
@@ -10963,7 +10965,7 @@ function updateAllies(dt) {
       if (v3tact === 'rally') prefRange *= 0.55;
       else if (v3tact === 'retreat') prefRange *= 1.35;
       else if (v3tact === 'spread') prefRange *= 1.08;
-      let spd = rcfg.spd * (cautious && role !== 'tank' ? 1.05 : 1);
+      let spd = rcfg.spd * (cautious && role !== 'tank' ? 1.05 : 1) * v5613Prof(a.id).spd;   /* v5.6.13: 고유 이속 편차 */
       // 추격 보정: 사거리 밖으로 멀어지면 스트레이프를 접고 전력 질주로 합류
       const farChase = dist > prefRange * 1.15;
       const needRetreat = dist < prefRange * 0.72;
@@ -11135,7 +11137,7 @@ function updateAllies(dt) {
           const emergency = lowR <= 0.30;
           a.healCd = emergency ? 3.0 : 4.0;
           const power = 0.6 + Math.sqrt(td ? td.mult : 1) * 0.4;
-          const healPct = (emergency ? 14 : 8) * power;
+          const healPct = (emergency ? 14 : 8) * power * ((typeof v5613HealMul === 'function') ? v5613HealMul(a) : 1);   /* v5.6.13: 1:1 55% · 파티 115% */
           const targets = [low];
           if (emergency) { for (let j = 0; j < allyEntities.length; j++) if (allyEntities[j].hp > 0 && targets.indexOf(allyEntities[j]) < 0) targets.push(allyEntities[j]); }
           const hpHeroBefore = low === 'player' ? player.hp : low.hp;
@@ -11169,16 +11171,17 @@ function updateAllies(dt) {
       if (a.atkCd <= 0 && v3tact !== 'retreat') {
         a.castT = 0.3; a.castDur = 0.3;
         const tm = (a.tierDef && a.tierDef.mult) ? a.tierDef.mult : 1.0;
-        const sc = allyDmgScale * tm * allyLvScale * partyTune * (focusOn ? 1.15 : 1);
+        const sc = allyDmgScale * tm * allyLvScale * partyTune * (focusOn ? 1.15 : 1) * v5613Prof(a.id).dmg * v5613AffMul(a, tgt);   /* v5.6.13: 고유 딜 편차 + 속성 상성 */
+        try { window.__v5613ShotCrit = v5613Prof(a.id).crit; } catch (eCr13) {}
         if (a.id === 'kai' || a.kind === 'volt') {
           if (dist <= 320) {
-            a.atkCd = 1.45;
+            a.atkCd = (1.45) * v5613Cd(a);
             damageEnemy(tgt, Math.max(4, Math.round(16 * sc)), false, 'ally_volt');
-            applyStun(tgt, 0.40);
+            v5613VoltStrike(a, tgt, sc);   /* v5.6.13: 스턴 가능하면 스턴 · CC 면역/스턴 중이면 감전 표식 + 추가 피해 */
             allyFx.push({ kind: 'bolt', x1: a.x, y1: a.y, x2: tgt.x, y2: tgt.y, col: '#38bdf8', t: 0.22, maxT: 0.22 });
           }
         } else if (a.kind === 'blade' && dist <= 78) {
-          a.atkCd = 0.85;
+          a.atkCd = (0.85) * v5613Cd(a);
           const sdmg = Math.max(6, Math.round(26 * sc));
           for (let j = 0; j < enemies.length; j++) {
             const e = enemies[j];
@@ -11188,7 +11191,7 @@ function updateAllies(dt) {
           }
           allyFx.push({ kind: 'slash', x: a.x, y: a.y, ang: Math.atan2(dy, dx), col: '#c084fc', t: 0.24, maxT: 0.24 });
         } else if (a.kind === 'mage' && dist <= 310) {
-          a.atkCd = 1.2;
+          a.atkCd = (1.2) * v5613Cd(a);
           const ba = Math.atan2(dy, dx);
           const mdmg = Math.max(4, Math.round(17 * sc));
           [-0.05, 0.05].forEach(off => {   /* v5.6.11: ±0.14→±0.05rad — 200px(±10px)·300px(±15px) 모두 명중 반경(14+5px) 안 */
@@ -11196,7 +11199,7 @@ function updateAllies(dt) {
           });
           allyFx.push({ kind: 'ring', x: a.x, y: a.y, r: 22, col: '#fbbf24', t: 0.2, maxT: 0.2 });
         } else if (a.kind === 'alch' && dist <= 310) {
-          a.atkCd = 1.65;
+          a.atkCd = (1.65) * v5613Cd(a);
           const admg = Math.max(5, Math.round(22 * sc));
           for (let j = 0; j < enemies.length; j++) {
             const e = enemies[j];
@@ -11212,17 +11215,17 @@ function updateAllies(dt) {
           if (!anyHurt) for (let j = 0; j < allyEntities.length; j++) { const o = allyEntities[j]; if (o.hp > 0 && o.hp < o.maxHp * 0.85) { anyHurt = true; break; } }
           if (a.healCd <= 0 && anyHurt) {
             a.healCd = 4.2;
-            const pHeal = Math.max(3, Math.round(7 * (0.6 + (td ? Math.sqrt(td.mult) : 1) * 0.4)));
+            const pHeal = Math.max(2, Math.round(7 * (0.6 + (td ? Math.sqrt(td.mult) : 1) * 0.4) * ((typeof v5613HealMul === 'function') ? v5613HealMul(a) : 1)));   /* v5.6.13: 1:1 55% */
             if (player.hp < player.maxHp) {
               player.hp = Math.min(player.maxHp, player.hp + pHeal);
               addPop(player.x, player.y - 26, `+${pHeal}💚`, '#fde047', 11);
             }
-            const allyRatio = Math.min(0.45, 0.16 + (td ? Math.log2(Math.max(1, td.mult)) * 0.055 : 0));
+            const allyRatio = Math.min(0.45, (0.16 + (td ? Math.log2(Math.max(1, td.mult)) * 0.055 : 0)) * ((typeof v5613HealMul === 'function') ? v5613HealMul(a) : 1));   /* v5.6.13: 1:1 55% */
             if (typeof healAllies === 'function') healAllies(allyRatio, '✨');
             allyFx.push({ kind: 'ring', x: a.x, y: a.y, r: 120, col: '#fde047', t: 0.38, maxT: 0.38 });
           }
           if (dist <= 340) {
-            a.atkCd = 1.15;
+            a.atkCd = (1.15) * v5613Cd(a);
             const ba = Math.atan2(dy, dx);
             const hdmg = Math.max(4, Math.round(14 * sc));
             spawnPlayerBullet(a.x, a.y, Math.cos(ba) * 430, Math.sin(ba) * 430, hdmg, '#fde047', 5, 0.95, false, false);
@@ -11230,7 +11233,7 @@ function updateAllies(dt) {
         } else if (a.kind === 'miya') {
           // 미야 (SS급 하트 마녀): 하트 매혹탄 · 보라빛 집착 파동 · 사랑의 저주 폭발
           a.patIdx = ((a.patIdx || 0) + 1) % 3;
-          a.atkCd = 0.78;
+          a.atkCd = (0.78) * v5613Cd(a);
           const ba = Math.atan2(dy, dx);
           if (a.patIdx === 0) {
             const md = Math.max(8, Math.round(18 * sc));
@@ -11250,7 +11253,7 @@ function updateAllies(dt) {
         } else if (a.kind === 'kuro') {
           // 쿠로 (S급 적흑 고양이): 붉은 부적 3연탄 · 그림자 할퀴기
           a.patIdx = ((a.patIdx || 0) + 1) % 2;
-          a.atkCd = 0.78;
+          a.atkCd = (0.78) * v5613Cd(a);
           const ba = Math.atan2(dy, dx);
           if (a.patIdx === 0) {
             const kd = Math.max(7, Math.round(16 * sc));
@@ -11264,7 +11267,7 @@ function updateAllies(dt) {
         } else if (a.kind === 'nekonokami') {
           // 네코노카미 (SSS급 푸른 가면): 노란 안광 레이저 · 영혼 5연탄 · 가면의 저주 · 강림 탄막 소거
           a.patIdx = ((a.patIdx || 0) + 1) % 4;
-          a.atkCd = 0.72;
+          a.atkCd = (0.72) * v5613Cd(a);
           const ba = Math.atan2(dy, dx);
           if (a.patIdx === 0) {
             damageEnemy(tgt, Math.max(18, Math.round(44 * sc)), true, 'ally_neko_beam');
@@ -11286,7 +11289,7 @@ function updateAllies(dt) {
         } else if (a.kind === 'reina') {
           // 레이나 (B급 바텐더): 연기 장막 감속 · 유리잔 3연탄
           a.patIdx = ((a.patIdx || 0) + 1) % 2;
-          a.atkCd = 0.85;
+          a.atkCd = (0.85) * v5613Cd(a);
           const ba = Math.atan2(dy, dx);
           if (a.patIdx === 0) {
             for (let j = 0; j < enemies.length; j++) {
@@ -11301,7 +11304,7 @@ function updateAllies(dt) {
         } else if (a.kind === 'stella') {
           // 스텔라 (S급 별빛 몽상가): 유성우 5연탄 · 별빛 구름 결계 · 몽환 최면파
           a.patIdx = ((a.patIdx || 0) + 1) % 3;
-          a.atkCd = 0.80;
+          a.atkCd = (0.80) * v5613Cd(a);
           const ba = Math.atan2(dy, dx);
           if (a.patIdx === 0) {
             const sd = Math.max(6, Math.round(13 * sc));
@@ -11320,7 +11323,7 @@ function updateAllies(dt) {
         } else if (a.kind === 'voltcat') {
           // 일렉트로닉 고양이 (A급): 연쇄 번개탄 + 정전기 방전
           a.patIdx = ((a.patIdx || 0) + 1) % 2;
-          a.atkCd = 0.76;
+          a.atkCd = (0.76) * v5613Cd(a);
           if (a.patIdx === 0) {
             const vd = Math.max(8, Math.round(20 * sc));
             applyStun(tgt, 0.55);
@@ -11338,7 +11341,7 @@ function updateAllies(dt) {
         } else if (a.kind === 'akane') {
           // 아카네 (S급 10위): 차원 절단 · 3연 검기 · 경계 붕괴
           a.patIdx = ((a.patIdx || 0) + 1) % 3;
-          a.atkCd = 0.78;
+          a.atkCd = (0.78) * v5613Cd(a);
           const ba = Math.atan2(dy, dx);
           if (a.patIdx === 0) {
             const sd = Math.max(12, Math.round(32 * sc));
@@ -11355,7 +11358,7 @@ function updateAllies(dt) {
         } else if (a.kind === 'leon') {
           // 레온 (S급 1위): 태양 섬광 · 솔라 배리어 · 태양 폭발
           a.patIdx = ((a.patIdx || 0) + 1) % 3;
-          a.atkCd = 0.80;
+          a.atkCd = (0.80) * v5613Cd(a);
           if (a.patIdx === 0) {
             const ld = Math.max(14, Math.round(34 * sc));
             damageEnemy(tgt, ld, true, 'ally_leon_lance');
@@ -11375,7 +11378,7 @@ function updateAllies(dt) {
         } else if (a.kind === 'byakuya') {
           // 백야 (SS급 고대 구미호): 여우불 9연탄 · 빙월 환술 · 신수 결계 · 백야의 축복
           a.patIdx = ((a.patIdx || 0) + 1) % 4;
-          a.atkCd = 0.78;
+          a.atkCd = (0.78) * v5613Cd(a);
           const ba = Math.atan2(dy, dx);
           if (a.patIdx === 0) {
             const fd = Math.max(5, Math.round(11 * sc));
@@ -11396,7 +11399,7 @@ function updateAllies(dt) {
         } else if (a.kind === 'bluedragon') {
           // 블루 드래곤: 4대 청룡 패턴 순환 (절대영도 브레스 · 천둥 낙뢰 · 서리 결계 · 창공의 용포)
           a.patIdx = ((a.patIdx || 0) + 1) % 4;
-          a.atkCd = 0.72;
+          a.atkCd = (0.72) * v5613Cd(a);
           const ba = Math.atan2(dy, dx);
           if (a.patIdx === 0) {
             // 1. 절대 영도 브레스 (5방향 + 3초 감속)
@@ -11438,7 +11441,7 @@ function updateAllies(dt) {
         } else if (a.kind === 'santa') {
           // 산타클로스: 선물 폭탄 + 매 5회마다 궁극기 [🦌 루돌프 돌격대 소환]
           a.ultCnt = (a.ultCnt || 0) + 1;
-          a.atkCd = 0.85;
+          a.atkCd = (0.85) * v5613Cd(a);
           if (a.ultCnt >= 5) {
             a.ultCnt = 0;
             addPop(a.x, a.y - 34, '🦌 [궁극기] 루돌프 돌격대 소환!!', '#4ade80', 14);
@@ -11466,7 +11469,7 @@ function updateAllies(dt) {
         } else if (a.kind === 'kairos') {
           // 카이로스 베인: 인과 역전 · 존재 부정 · 법칙 침식 · 세계 재정의 4대 권능 순환
           a.patIdx = ((a.patIdx || 0) + 1) % 4;
-          a.atkCd = 0.60;
+          a.atkCd = (0.60) * v5613Cd(a);
           if (a.patIdx === 0) {
             // 인과 역전: 주변 적 정지 + 고위력 붉은 참격
             const kdmg = Math.max(15, Math.round(38 * sc * 1.2));
@@ -11517,7 +11520,7 @@ function updateAllies(dt) {
             allyFx.push({ kind: 'ring', x: a.x, y: a.y, r: 190, col: '#e879f9', t: 0.45, maxT: 0.45 });
           }
           a.patIdx = ((a.patIdx || 0) + 1) % 4;
-          a.atkCd = awakened ? 0.50 : 0.62;
+          a.atkCd = (awakened ? 0.50 : 0.62) * v5613Cd(a);
           const mult = awakened ? 1.45 : 1.20;      // v3: 각성 폭주 완화 (구 1.65 × 0.42초)
           if (a.patIdx === 0) {
             const tdmg = Math.max(10, Math.round(28 * sc * mult));
@@ -11558,7 +11561,7 @@ function updateAllies(dt) {
           }
         } else if (a.kind === 'beast' && dist <= 95) {
           // 늑대왕 펜리르 (A급 탱커): 발톱 연격 + 광역 참격
-          a.atkCd = 0.72;
+          a.atkCd = (0.72) * v5613Cd(a);
           const bdmg = Math.max(6, Math.round(29 * sc));
           damageEnemy(tgt, bdmg, true, 'ally_beast');
           for (let j = 0; j < enemies.length; j++) {
@@ -11568,14 +11571,14 @@ function updateAllies(dt) {
           allyFx.push({ kind: 'slash', x: a.x, y: a.y, ang: Math.atan2(dy, dx), col: '#f97316', t: 0.22, maxT: 0.22 });
         } else if (a.kind === 'mecha' && dist <= 320) {
           // 기갑 MK-9 (S급 탱커): 이중 레이저 포격
-          a.atkCd = 1.05;
+          a.atkCd = (1.05) * v5613Cd(a);
           const md = Math.max(5, Math.round(16 * sc));
           const ba = Math.atan2(dy, dx);
           for (let k = -1; k <= 1; k += 2) spawnPlayerBullet(a.x, a.y, Math.cos(ba + k * 0.032) * 540, Math.sin(ba + k * 0.032) * 540, md, '#38bdf8', 6, 1.15, false, false);
           allyFx.push({ kind: 'bolt', x1: a.x, y1: a.y, x2: tgt.x, y2: tgt.y, col: '#38bdf8', t: 0.2, maxT: 0.2 });
         } else if (a.kind === 'dragon' && dist <= 270) {
           // 화염 아기 드래곤 이그니스 (SS급): 3방향 화염 브레스
-          a.atkCd = 1.25;
+          a.atkCd = (1.25) * v5613Cd(a);
           const ba = Math.atan2(dy, dx), dd = Math.max(8, Math.round(18 * sc));
           for (let k = -1; k <= 1; k++) spawnPlayerBullet(a.x, a.y, Math.cos(ba + k * 0.090) * 470, Math.sin(ba + k * 0.090) * 470, dd, '#fb7185', 7, 1.15, false, false);
           for (let j = 0; j < enemies.length; j++) {
@@ -11585,14 +11588,14 @@ function updateAllies(dt) {
           allyFx.push({ kind: 'ring', x: a.x, y: a.y, r: 60, col: '#fb7185', t: 0.24, maxT: 0.24 });
         } else if (a.kind === 'lich' && dist <= 310) {
           // 리치 노바 (A급): 망령 저주탄 + 짧은 속박
-          a.atkCd = 1.15;
+          a.atkCd = (1.15) * v5613Cd(a);
           const ba = Math.atan2(dy, dx);
           const ld = Math.max(6, Math.round(21 * sc));
           spawnPlayerBullet(a.x, a.y, Math.cos(ba) * 440, Math.sin(ba) * 440, ld, '#a855f7', 6, 1.2, false, false);
           applyStun(tgt, 0.35);
           allyFx.push({ kind: 'ring', x: a.x, y: a.y, r: 28, col: '#a855f7', t: 0.2, maxT: 0.2 });
         } else if (a.kind === 'guard' && dist <= 90) {
-          a.atkCd = 1.3;
+          a.atkCd = (1.3) * v5613Cd(a);
           const gdmg = Math.max(4, Math.round(18 * sc));
           for (let j = 0; j < enemies.length; j++) {
             const e = enemies[j];
@@ -11604,7 +11607,7 @@ function updateAllies(dt) {
           }
           allyFx.push({ kind: 'ring', x: a.x, y: a.y, r: 92, col: '#60a5fa', t: 0.26, maxT: 0.26 });
         } else if (a.kind === 'sniper' && dist <= 380) {
-          a.atkCd = 1.55;
+          a.atkCd = (1.55) * v5613Cd(a);
           damageEnemy(tgt, Math.max(7, Math.round(30 * sc)), true, 'ally_sniper');
           allyFx.push({ kind: 'bolt', x1: a.x, y1: a.y, x2: tgt.x, y2: tgt.y, col: '#f472b6', t: 0.2, maxT: 0.2 });
         }
@@ -12781,6 +12784,8 @@ function closeDialog() {
 window.__dlgClosedAt = -1e9;
 function v453GhostBlocked() {
   if (dialogOpen) return false;   /* 새 대화가 정상 오픈된 경우는 차단하지 않는다 */
+  /* v5.6.13: 터치 전용 고스트 가드 — 마우스 클릭·키보드(F)는 즉시 허용 */
+  try { if (window.__v5613Ptr !== 'touch' && window.__v5613Ptr !== 'pen') return false; } catch (eP) {}
   try { return (performance.now() - (window.__dlgClosedAt || -1e9)) < 350; } catch (e) { return false; }
 }
 (function v453InstallDlgGhostGuard() {
@@ -16827,7 +16832,8 @@ function bindInputs() {
       return;
     }
     else if (code === 'Escape') {
-      if (panelOpen) closePanel();
+      if (typeof V54 !== 'undefined' && V54 && V54.panelOpen) { try { v54ClosePanel(); } catch (eV54esc) {} }
+      else if (panelOpen) closePanel();
       else if (dialogOpen) closeDialog();
       else togglePause();
     }
@@ -16960,7 +16966,8 @@ function step(dt) {
   cdUiT += dt;
   if (cdUiT >= 0.1) { cdUiT = 0; updateCdUI(); }
   hudT += dt;
-  if (hudT >= 0.1) { hudT = 0; updateHud(); updateEventsPrompt(); updateChestsAndPois(); }
+  if (hudT >= 0.1) { hudT = 0; updateHud(); updateChestsAndPois(); }
+  if (typeof updateEventsPrompt === 'function') updateEventsPrompt();   /* v5.6.13: 프롬프트 10Hz 스테일 제거 — 매 프레임 즉석 갱신 */
   updateHudTimers(dt);
 
   if (!introShown) {
@@ -19234,29 +19241,7 @@ function v3AltarCheck(id) {
   }
   return { ok: missing.length === 0, missing: missing };
 }
-function v3AltarInteract(id) {
-  const def = V3_BOSS_EXP[id]; if (!def) return false;
-  if (v3InExpedition()) return false;
-  if (saved.v3._altarBusy) return false;
-  const s = v3State();
-  const chk = v3AltarCheck(id);
-  if (!chk.ok) {
-    queueDialog({ title: `🏯 ${def.altarName} — 성역 봉인`, body: `${def.icon} ${def.name} · 「${def.dim}」\n성역의 문이 아직 열리지 않았습니다.\n\n봉인 조건:\n• ${chk.missing.join('\n• ')}`, options: [{ label: '알겠어요', cls: 'prim', fn: () => {} }] });
-    return true;
-  }
-  if (findActiveBoss()) { showToast('⚠️ 진행 중인 보스 교전을 마친 뒤 제단을 여세요.'); return true; }
-  const entered = !!s.exp.entered[id];
-  saved.v3._altarBusy = true;
-  queueDialog({
-    title: `🏯 ${def.altarName}`, body: `${def.icon} ${def.name}\n성역: 「${def.dim}」\n${def.desc}\n\n${entered ? '첫 입장 재료는 이미 소모되었습니다. 재도전은 무료입니다.' : '성역의 문이 빛납니다 — 입장 재료를 소모하고 보스가 봉인된 성역 안으로 들어갑니다.'}\n⚠️ 성역 안에서만 교전 · 승리/패배/철수 시 원래 자리로 귀환 · 철수 시 핵심 보상 없음`,
-    required: true,
-    options: [
-      { label: `🌀 성역 개방 — 「${def.dim}」으로 입장`, cls: 'perk', fn: () => { saved.v3._altarBusy = false; v3StartExpedition(id); } },
-      { label: '나중에', fn: () => { saved.v3._altarBusy = false; } }
-    ]
-  });
-  return true;
-}
+/* v5.6.13 정리: 미사용 dead code 제거 (v3AltarInteract) */
 function v3StartExpedition(id) {
   const def = V3_BOSS_EXP[id]; if (!def) return false;
   const s = v3State(); const ex = s.exp;
@@ -20221,7 +20206,7 @@ function v3RecruitSearch(q) {
 }
 function v3RenderRecruitTab() {
   const s = v3State();
-  let h = `<div class="p-note">🎁 <b style="color:#fde047">동료 도감 v4.2.2 — 총 ${V3_RECRUIT_IDS.length}명</b> · 초반 동료 3명(카이·레이나·피코)은 조건 없이 대화로 합류!<br>📍 <b>서식 바이옴 0~5명</b>(빈 구역 포함) — 동료는 각자의 서식 지구 안에서만 등장합니다. 아직 배치되지 않은 동료는 <b>📍 [바이옴명] · 미개척 지역</b>으로 표시되며, 신대륙을 개척할 때마다 결정론적 해시로 0~5명씩 새 서식지가 드러납니다!<br>🤝 영입 조건: 📜 동료별 영입 퀘스트(처치 · 채집 · 납품 · 고용 · 봉인 · 구출 · 정예/보스 처치) · 등급 <b>B 90 · A 80 · S 60 · SS 40 · SSS 22 · EX 8</b></div>`;
+  let h = `<div class="p-note">🎁 <b style="color:#fde047">동료 도감 — 총 ${V3_RECRUIT_IDS.length}명</b> · 초반 동료 3명(카이·레이나·피코)은 조건 없이 대화로 합류!<br>📍 <b>서식 바이옴 0~5명</b>(빈 구역 포함) — 동료는 각자의 서식 지구 안에서만 등장합니다. 아직 배치되지 않은 동료는 <b>📍 [바이옴명] · 미개척 지역</b>으로 표시되며, 신대륙을 개척할 때마다 결정론적 해시로 0~5명씩 새 서식지가 드러납니다!<br>🤝 영입 조건: 📜 동료별 영입 퀘스트(처치 · 채집 · 납품 · 고용 · 봉인 · 구출 · 정예/보스 처치) · 등급 <b>B 90 · A 80 · S 60 · SS 40 · SSS 22 · EX 8</b></div>`;
   let nOwn = 0, nReady = 0;
   const tierCount = { B: 0, A: 0, S: 0, SS: 0, SSS: 0, EX: 0 };
   for (let i = 0; i < V3_RECRUIT_IDS.length; i++) {
@@ -25415,7 +25400,7 @@ function v55ComboBurst(cb, asg, cx, cy, spots, tgt) {
     for (var h = 0; h < list.length; h++) {
       var e2 = list[h]; if (!e2 || e2.removeMe) continue;
       try { damageEnemy(e2, baseDmg, h % 2 === 0, 'combo', cx, cy); } catch (e3) {}
-      if (cb.stun) e2.stun = Math.max(e2.stun || 0, cb.stun);
+      if (cb.stun) v5613CC(e2, cb.stun, 'long');   /* v5.6.13: CC 면역 일관 */
       try { addPop(e2.x, e2.y - (e2.r || 20) - 14, '✦ ' + cb.name, cb.col, 12); } catch (e4) {}
     }
     if (cb.heal) { try { player.hp = Math.min(player.maxHp, player.hp + Math.round(player.maxHp * cb.heal)); for (var a2 = 0; a2 < asg.length; a2++) asg[a2].hp = Math.min(asg[a2].maxHp, asg[a2].hp + Math.round(asg[a2].maxHp * cb.heal)); } catch (e5) {} }
@@ -25996,7 +25981,7 @@ function v56TriggerFever(auto) {
         if (typeof v55Fx === 'function') v55Fx(cx, cy, { ring: 300, col: '#fde047', lines: 26, crack: true, crackR: 190, dust: 22, dustCol: '#fef08a', flash: 18, shake: 10, dur: 0.55 });
         const dmg = boss ? Math.max(1, Math.round(boss.maxHp * 0.08)) : Math.max(40, Math.round(60 + saved.lv * 8));
         const list = []; for (let j = 0; j < enemies.length; j++) { const e = enemies[j]; if (e && !e.removeMe && !e.untargetable && Math.hypot(e.x - cx, e.y - cy) < 300 + (e.r || 20)) list.push(e); }
-        for (let j = 0; j < list.length; j++) { const e = list[j]; try { damageEnemy(e, dmg, true, 'fever', cx, cy); } catch (e1) {} if (e.isBoss) { e.staggerT = Math.max(e.staggerT || 0, 2.0); e.pat = null; } e.stun = Math.max(e.stun || 0, 1.2); }
+        for (let j = 0; j < list.length; j++) { const e = list[j]; try { damageEnemy(e, dmg, true, 'fever', cx, cy); } catch (e1) {} if (e.isBoss) { e.staggerT = Math.max(e.staggerT || 0, 2.0); e.pat = null; } v5613CC(e, 1.2, 'long'); }
         addPop(cx, cy - 80, '🔥 호흡 피버 총공격!', '#fde047', 17);
         for (let i = 0; i < allyEntities.length; i++) { const a = allyEntities[i]; if (a && a.v55Snap) a.v55Snap = null; }
         v56Toast('🔥 파티 호흡 피버 — 전원 총공격! 보스 경직 + 큰 피해');
@@ -26662,7 +26647,8 @@ const V56_CALL = {
   fenrir: { senior: '펜리르 님', mid: '펜리르', close: '펜' }, mecha: { senior: 'MK-9', mid: 'MK-9', close: 'MK' },
   lich: { senior: '노바 님', mid: '노바', close: '노바' }, dragon: { senior: '이그니스', mid: '이그니스', close: '이그니' },
   auriel: { senior: '아우리엘 님', mid: '아우리엘', close: '아우리' }, lucian: { senior: '루시안 님', mid: '루시안', close: '루시' },
-  kairos: { senior: '카이로스 님', mid: '카이로스', close: '카이로스' }
+  kairos: { senior: '카이로스 님', mid: '카이로스', close: '카이로스' },
+  hero: { senior: '용사님', mid: '용사', close: '영웅' }
 };
 function v56CallLevel(id) {
   const d = v54Data(); const b = (d && d.bond && d.bond[id]) || 0;
@@ -26675,6 +26661,7 @@ function v56Call(id) {
   const c = V56_CALL[id]; const lv = v56CallLevel(id);
   if (c) return lv === 2 ? c.close : (lv === 1 ? c.mid : c.senior);
   const nm = v54AllyName(id) || id;
+  if (/^[A-Za-z0-9_]+$/.test(String(nm))) return lv === 0 ? '용사님' : (lv === 1 ? '용사' : '영웅');   /* v5.6.13: 영문 호칭(hero 님) → 한국어 호칭 통일 */
   return lv === 2 ? (String(nm).replace(/\s.*$/, '')) : (lv === 1 ? nm : (nm + ' 님'));
 }
 function v56ToneSuffix(id) { return (id === 'momo' || v56CallLevel(id) >= 2) ? '반말' : '존댓말'; }
@@ -26788,7 +26775,12 @@ function v56HubAlliesAuto(dt) {
     }
     if (st.tick >= 1.2) {
       st.tick = 0;
-      if (st.state === 'train') { v54Xp(a.id, 6); }
+      if (st.state === 'spar') {
+        const ok = a.v54PartnerId;
+        v54Xp(a.id, (ok && d.rival[a.id] === ok) ? 7 : 5);
+        d.bond[a.id] = Math.min(100, (d.bond[a.id] || 0) + (ok ? 0.25 : 0.1));
+        if (ok) { try { v55PracticePair(a.id, ok); v56AddBestPoints(a.id, ok, 1); } catch (e0) {} }
+      } else if (st.state === 'train') { v54Xp(a.id, 6); }
       else if (st.state === 'rest') {
         const s = (typeof v3State === 'function') ? v3State() : null;
         if (s && s.work && s.work.injury && (s.work.injury[a.id] || 0) > 0) {
@@ -26828,10 +26820,10 @@ function v56PickHubTask(a, st, i, anchors, used, v, d, phase) {
     else if (roll < 0.60) { kind = 'plaza'; next = 'chat'; hold = 4 + Math.random() * 4; }
     else if (roll < 0.74) { kind = 'watch'; next = 'watch'; }
     else if (roll < 0.88) { kind = 'garden'; next = 'sit'; }
-    else { kind = 'watch'; next = 'watch'; hold = 5 + Math.random() * 3; }
+    else { kind = 'spar'; next = 'spar'; hold = 5 + Math.random() * 3; }
   } else {
     if (roll < 0.26) { kind = 'table'; next = 'sit'; hold = 4 + Math.random() * 3; }
-    else if (roll < 0.40) { kind = 'watch'; next = 'watch'; hold = 5 + Math.random() * 3; }
+    else if (roll < 0.40) { kind = 'spar'; next = 'spar'; hold = 5 + Math.random() * 3; }
     else if (roll < 0.50) { kind = 'garden'; next = Math.random() < 0.4 ? 'chat' : 'sit'; hold = 4 + Math.random() * 4; }
     else if (roll < 0.64) { kind = 'pond'; next = 'sit'; hold = 4 + Math.random() * 4; }
     else if (roll < 0.72) { kind = 'warhall'; next = 'idle'; }
@@ -26854,6 +26846,11 @@ function v56PickHubTask(a, st, i, anchors, used, v, d, phase) {
   a.v56Speed = speed; st.partner = null; st.kind = kind;
   if (next === 'play') {
     for (let j = 0; j < allyEntities.length; j++) { const b = allyEntities[j]; if (b && b !== a && b.v54 && !b.v54.partner && !v56IsTrauma(b.id) && Math.random() < 0.8) { st.partner = b.id; b.v54.partner = a.id; b.v54.state = 'play'; b.v54.t = 5; break; } }
+  }
+  if (next === 'spar') {
+    for (let j = 0; j < allyEntities.length; j++) {
+      const b = allyEntities[j]; if (b && b !== a && b.v54 && b.v54.state === 'spar' && Math.abs(b.x - a.x) < 90) { a.v54PartnerId = b.id; break; }
+    }
   }
 }
 function v56HubChatterTick(dt, v, d) {
@@ -28300,7 +28297,7 @@ function v56PitchTent() {
   try { v56Toast('⛺ 간이 야영 텐트 — 체력 35% 회복 · 짧은 각오 대화 (바로 옆 동료들과만)'); } catch (e3) {}
   try { if (typeof addSparks === 'function') addSparks(player.x, player.y, '#fde047', 16); } catch (e4) {}
   try { sfx('heal'); } catch (e5) {}
-  if (al.length) queueDialog({ title: '⛺ 야영 텐트 — 보스전 직전 휴식', allyId: al[0].id, body: '““잘 쉬다 가자. 다음 성채는 내가 앞에 설게.””\n\n모닥불 옆에서 바로 옆 동료들과만 짧게 대화를 나눴다.\n(아르케 간섭 밖 — 멀리 있는 기지와는 무전이 닿지 않는다)', options: [{ label: '💪 출발하자!', cls: 'prim', fn: function () {} }] });
+  if (al.length) queueDialog({ title: '⛺ 야영 텐트 — 보스전 직전 휴식', allyId: al[0].id, body: '“잘 쉬다 가자. 다음 성채는 내가 앞에 설게.”\n\n모닥불 옆에서 바로 옆 동료들과만 짧게 대화를 나눴다.\n(아르케 간섭 밖 — 멀리 있는 기지와는 무전이 닿지 않는다)', options: [{ label: '💪 출발하자!', cls: 'prim', fn: function () {} }] });
 }
 
 /* ── 정화 바이옴 / 엔딩 크레딧 ──────────────────────────────────── */
@@ -29013,7 +29010,7 @@ window.v561BindInteract = function (el, fn) {
   });
   el.addEventListener('click', function (e) {
     var t = performance.now();
-    if (t - lastFire < 90) return;
+    if (t - lastFire < 35) return;   /* v5.6.13: 클릭 스로틀 90→35ms */
     lastFire = t;
     try { audioUnlock(); } catch (err) {}
     try { fn(); } catch (err2) {}
@@ -33657,90 +33654,7 @@ function v53ExpTheme(id) {
   const k = (typeof V53_EXP_THEME !== 'undefined' && V53_EXP_THEME[id]) || 'voidthrone';
   return V52_SANCH_THEMES[k] || V52_SANCH_THEMES.voidthrone;
 }
-function v53DrawExpPortal(id, def, ready, t) {
-  const th = v53ExpTheme(id), col = th.col, glow = th.glow;
-  const INKC = 'rgba(11,9,24,0.97)';
-  const ink = function (lw) { ctx.strokeStyle = INKC; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; };
-  const pulse = 0.5 + 0.5 * Math.sin(t * 2.4);
-  ctx.save();
-  ctx.scale(0.62, 0.62);   /* 전체 크기 ≈ 151px (영웅 키 ≈ 2.7배) — 모바일 가로 화면에서도 온전히 보이는 묵직한 모놀리스 */
-  /* 0) 지면 성광 + 룬 링 */
-  const base = ctx.createRadialGradient(0, 14, 6, 0, 14, 98);
-  base.addColorStop(0, v52A(ready ? glow : col, ready ? 0.44 : 0.2)); base.addColorStop(1, v52A(col, 0));
-  ctx.fillStyle = base; ctx.beginPath(); ctx.ellipse(0, 14, 98, 40, 0, 0, TAU); ctx.fill();
-  ctx.save(); ctx.translate(0, 14); ctx.scale(1, 0.42);
-  ctx.strokeStyle = v52A('#0b0918', 0.9); ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0, 0, 64, 0, TAU); ctx.stroke();
-  ctx.strokeStyle = v52A(ready ? '#fde68a' : col, 0.85); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, 64, 0, TAU); ctx.stroke();
-  ctx.setLineDash([10, 9]); ctx.strokeStyle = v52A(glow, 0.45 + 0.3 * pulse); ctx.lineWidth = 2.2;
-  ctx.beginPath(); ctx.arc(0, 0, 51, t * 0.5, t * 0.5 + TAU); ctx.stroke(); ctx.setLineDash([]);
-  ctx.restore();
-  /* 1) 석조 받침 2단 */
-  ctx.fillStyle = INKC; ctx.beginPath(); ctx.roundRect(-66, 0, 132, 20, 6); ctx.fill();
-  ctx.fillStyle = th.wall; ctx.beginPath(); ctx.roundRect(-62, 3, 124, 13, 5); ctx.fill();
-  ctx.fillStyle = th.wallHi; ctx.globalAlpha = 0.5; ctx.beginPath(); ctx.roundRect(-58, 5, 116, 3.4, 2); ctx.fill(); ctx.globalAlpha = 1;
-  ctx.fillStyle = INKC; ctx.beginPath(); ctx.roundRect(-52, -14, 104, 18, 5); ctx.fill();
-  ctx.fillStyle = th.wall; ctx.beginPath(); ctx.roundRect(-48, -12, 96, 13, 4); ctx.fill();
-  /* 2) 좌·우 모놀리스 기둥 (관문 아치 기둥 축소판) */
-  for (let sd = -1; sd <= 1; sd += 2) {
-    const px = sd * 46;
-    ctx.beginPath(); ctx.moveTo(px - 14, -10); ctx.lineTo(px - 11, -110); ctx.lineTo(px, -128); ctx.lineTo(px + 11, -110); ctx.lineTo(px + 14, -10); ctx.closePath();
-    ctx.fillStyle = th.wall; ctx.fill(); ink(7); ctx.stroke();
-    ctx.fillStyle = th.wallHi; ctx.globalAlpha = 0.38; ctx.beginPath(); ctx.moveTo(px - 11, -12); ctx.lineTo(px - 8.6, -108); ctx.lineTo(px - 2, -118); ctx.lineTo(px - 4, -12); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
-    ctx.strokeStyle = v52A(glow, 0.5 + 0.35 * pulse); ctx.lineWidth = 2.4; ctx.lineCap = 'round';
-    for (let k = 0; k < 3; k++) { const ry = -36 - k * 26; ctx.beginPath(); ctx.moveTo(px, ry); ctx.lineTo(px, ry - 12); ctx.stroke(); }
-    ctx.fillStyle = ready ? '#fde68a' : glow; ctx.beginPath(); ctx.arc(px, -117, 3.2, 0, TAU); ctx.fill(); ink(2);
-  }
-  /* 3) 상인방 아치 + 키스톤 다이아 (성역 관문과 동일 문법) */
-  ctx.strokeStyle = INKC; ctx.lineWidth = 15; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-46, -114); ctx.quadraticCurveTo(0, -166, 46, -114); ctx.stroke();
-  ctx.strokeStyle = th.wall; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(-46, -114); ctx.quadraticCurveTo(0, -166, 46, -114); ctx.stroke();
-  ctx.strokeStyle = v52A(glow, 0.7 + 0.2 * pulse); ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(-41, -119); ctx.quadraticCurveTo(0, -162, 41, -119); ctx.stroke();
-  ctx.fillStyle = INKC; ctx.beginPath(); ctx.moveTo(0, -154); ctx.lineTo(11, -139); ctx.lineTo(0, -124); ctx.lineTo(-11, -139); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = ready ? '#fde68a' : glow; ctx.beginPath(); ctx.moveTo(0, -149); ctx.lineTo(6.4, -139); ctx.lineTo(0, -129); ctx.lineTo(-6.4, -139); ctx.closePath(); ctx.fill();
-  /* 4) 성역 차원문 — 어두운 아치 + 안쪽 발광/소용돌이(개방) 또는 철제 봉인 격자(봉인) */
-  ctx.save();
-  ctx.beginPath(); ctx.moveTo(-29, -10); ctx.lineTo(-29, -72); ctx.quadraticCurveTo(-29, -106, 0, -110); ctx.quadraticCurveTo(29, -106, 29, -72); ctx.lineTo(29, -10); ctx.closePath();
-  const pg = ctx.createLinearGradient(0, -110, 0, -10);
-  pg.addColorStop(0, ready ? v52A(glow, 0.92) : v52A(col, 0.42)); pg.addColorStop(0.55, ready ? v52A(col, 0.6) : '#0a0d1c'); pg.addColorStop(1, '#04060e');
-  ctx.fillStyle = pg; ctx.fill(); ink(6.5); ctx.stroke();
-  if (ready) {
-    ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    const inG = ctx.createRadialGradient(0, -54, 4, 0, -54, 48); inG.addColorStop(0, v52A('#fff7e0', 0.5 + 0.22 * pulse)); inG.addColorStop(1, v52A(glow, 0));
-    ctx.fillStyle = inG; ctx.beginPath(); ctx.arc(0, -54, 48, 0, TAU); ctx.fill();
-    ctx.restore();
-    ctx.save(); ctx.beginPath(); ctx.moveTo(-29, -10); ctx.lineTo(-29, -72); ctx.quadraticCurveTo(-29, -106, 0, -110); ctx.quadraticCurveTo(29, -106, 29, -72); ctx.lineTo(29, -10); ctx.closePath(); ctx.clip();
-    ctx.strokeStyle = v52A('#fff7e0', 0.5 + 0.25 * pulse); ctx.lineWidth = 2.2; ctx.setLineDash([7, 8]);
-    ctx.beginPath(); ctx.arc(0, -54, 27 + Math.sin(t * 3) * 3, t * 1.4, t * 1.4 + TAU); ctx.stroke();
-    ctx.beginPath(); ctx.arc(0, -54, 13, -t * 1.9, -t * 1.9 + TAU); ctx.stroke(); ctx.setLineDash([]);
-    ctx.restore();
-    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.26 + 0.12 * pulse;
-    const bg2 = ctx.createLinearGradient(0, -196, 0, -10); bg2.addColorStop(0, v52A(glow, 0)); bg2.addColorStop(1, v52A(glow, 0.55));
-    ctx.fillStyle = bg2; ctx.beginPath(); ctx.moveTo(-23, -110); ctx.lineTo(-34, -200); ctx.lineTo(34, -200); ctx.lineTo(23, -110); ctx.closePath(); ctx.fill();
-    ctx.restore();
-  } else {
-    ctx.strokeStyle = 'rgba(148,163,184,0.8)'; ctx.lineWidth = 2.6; ctx.lineCap = 'butt';
-    for (let x = -18; x <= 18; x += 12) { ctx.beginPath(); ctx.moveTo(x, -102); ctx.lineTo(x, -12); ctx.stroke(); }
-    ctx.beginPath(); ctx.moveTo(-27, -58); ctx.lineTo(27, -58); ctx.stroke();
-    ctx.fillStyle = 'rgba(8,10,22,0.9)'; ctx.beginPath(); ctx.roundRect(-9, -66, 18, 16, 4); ctx.fill();
-    ctx.strokeStyle = v52A(glow, 0.8); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, -68, 4.6, Math.PI, 0); ctx.stroke();
-  }
-  ctx.restore();
-  /* 5) 보스 문장 (아치 안 상단) */
-  ctx.save(); ctx.font = '15px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.globalAlpha = ready ? 1 : 0.75;
-  ctx.fillStyle = ready ? '#fff7e0' : col; ctx.fillText(def.icon, 0, -138); ctx.restore();
-  ctx.restore();
-  /* 6) 명판 — 성역 이름 (스케일 밖: 또렷한 글자 크기 유지) */
-  ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const label = (ready ? '🏯 ' : '🔒 ') + def.altarName;
-  const lw2 = Math.max(78, ctx.measureText(label).width + 22);
-  v4Pill(-lw2 / 2, -146, lw2, 19, 'rgba(8,5,20,0.92)', 2, ready ? '#fde68a' : '#c4b5fd');
-  ctx.fillStyle = ready ? '#fef9c3' : '#ddd6fe'; ctx.fillText(label, 0, -136);
-  /* 7) 상태 문구 */
-  ctx.font = 'bold 10px sans-serif';
-  const sub = ready ? '✦ 성역 개방 — 상호작용' : '봉인 — 조건 확인';
-  ctx.lineWidth = 4.5; ctx.lineJoin = 'round'; ctx.strokeStyle = INKC; ctx.strokeText(sub, 0, -162);
-  ctx.fillStyle = ready ? '#fde68a' : '#c4b5fd'; ctx.fillText(sub, 0, -162);
-  ctx.restore();
-}
+/* v5.6.13 정리: 미사용 dead code 제거 (v53DrawExpPortal) */
 
 /* ── 오픈월드 성채 외관 총괄 ──────────────────────────────────── */
 function v53DrawCastleExterior(camX, camY, vw, vh) {
@@ -34197,7 +34111,9 @@ const V54_PORTAL = { x: 1200, y: 1452, r: 40 };          /* 오픈월드 기지 
 const V54 = { active: false, phase: 'idle', t: 0, fadeTarget: 0, returnX: 1200, returnY: 1516, entranceX: 1200, entranceY: 1500,
   nearFac: null, panelFac: null, panelOpen: false, jointCd: 6, rescueCd: 4, rescueById: {}, comboCd: {}, comboGap: 0, portalHintAt: -99, exitHintAt: -99, lastLog: '', spawnAt: 'hub', reviveCount: 0 };
 const V54_FACS = [
-  /* v5.6.8: ⚔️ 대련장(대련) 시설 제거 — 시설은 의무실·장비 제작소·훈련장 3곳 */
+  /* v5.6.13: ⚔️ 대련장(동료 vs 동료 전용) 복구 · 🛏️ 수면실 신설 */
+  { id: 'spar',  name: '대련장',     icon: '⚔️', x: V54_HUB.x - 252, y: V54_HUB.y - 86, col: '#fb7185' },
+  { id: 'sleep', name: '수면실',     icon: '🛏️', x: V54_HUB.x - 706, y: V54_HUB.y + 64, col: '#fbbf24' },
   { id: 'infirm', name: '의무실',    icon: '🏥', x: V54_HUB.x + 252, y: V54_HUB.y - 86, col: '#4ade80' },
   { id: 'forge', name: '장비 제작소', icon: '🔨', x: V54_HUB.x - 232, y: V54_HUB.y + 118, col: '#fbbf24' },
   { id: 'train', name: '훈련장',     icon: '🎯', x: V54_HUB.x + 232, y: V54_HUB.y + 118, col: '#38bdf8' },
@@ -34453,7 +34369,22 @@ function v54PickTask(a, st, i) {
   else { choice = 'stroll'; slot = [V54_HUB.x + (Math.random() - 0.5) * 300, V54_HUB.y + 60 + Math.random() * 120]; }
   st.state = 'go'; st.next = (choice === 'stroll') ? 'idle' : choice; st.tx = slot[0]; st.ty = slot[1]; st.hold = 3 + Math.random() * 3; st.partner = null; a.v54PartnerId = null;
 }
-function v54CheckSparPairs() { /* v5.6.8: 자동 대련 제거 */ }
+function v54CheckSparPairs() {
+  /* v5.6.13: ⚔️ 대련장 자동 대련 복구 — 근접한 두 동료를 라이벌 짝으로 */
+  const d = v54Data(); if (!d) return;
+  for (let i = 0; i < allyEntities.length; i++) {
+    const a = allyEntities[i]; if (!a || !a.v54) continue;
+    if (a.v54.state === 'spar') {
+      let mate = null;
+      for (let k = 0; k < allyEntities.length; k++) { const b = allyEntities[k]; if (!b || b === a || !b.v54 || b.v54.state !== 'spar') continue; if (Math.abs(b.x - a.x) < 70) { mate = b; break; } }
+      if (mate) {
+        const fresh = a.v54PartnerId !== mate.id;
+        a.v54PartnerId = mate.id; mate.v54PartnerId = a.id;
+        if (fresh) { d.rival[a.id] = mate.id; d.rival[mate.id] = a.id; v54Log('⚔️ ' + v54AllyName(a.id) + ' ↔ ' + v54AllyName(mate.id) + ' 라이벌 대련 시작'); }
+      }
+    } else a.v54PartnerId = null;
+  }
+}
 
 /* ── 전투 연계: 전우애 · 합동 공격 · 구출 ───────────────────────── */
 function v54OnVictory(b) {
@@ -36773,7 +36704,7 @@ const ROOM = { x: HUB.x, y: HUB.y + 4200, rx: 660, ry: 450 };            /* 전�
 const RING = { x: ROOM.x, y: ROOM.y - 26, rx: 372, ry: 212 };            /* 대형 석조 링 */
 const DOOR = { x: ROOM.x, y: ROOM.y + ROOM.ry - 42 };                    /* 남쪽 '대강당으로' 문 */
 const DRUM = { x: RING.x, y: RING.y - RING.ry - 58 };                    /* 대련 접수 북 */
-const V564 = { inRoom: false, phase: 'idle', t: 0, sel: [], match: null, booted: false, cheerT: 0.7, fadeEl: null, lastResult: null, disabled: true };   /* v5.6.8: 대련장 방·1:1 대련 제거 (전투력 v564Power 등 데이터 API는 유지) */
+const V564 = { inRoom: false, phase: 'idle', t: 0, sel: [], match: null, booted: false, cheerT: 0.7, fadeEl: null, lastResult: null, disabled: false };   /* v5.6.13: ⚔️ 대련장(동료 vs 동료 전용) 복구 — 주인공 vs 동료 대련 UI 는 미포함(0건) */
 window.__V564 = V564;
 
 /* ── 1) 전투력 · XP 배율 · 역전 방지 상한 ─────────────────────────── */
@@ -37583,6 +37514,7 @@ function v564DrawRoomMinimap() {
 }
 
 /* ── 6) QA 훅 ─────────────────────────────────────────────────────── */
+window.v564AddXp = v564AddXp; window.v564Lv = v564Lv;
 V564.api = {
   state: function () {
     const m = V564.match;
@@ -38015,6 +37947,8 @@ function v566PickSet(ea, eb) {
   var aId = ea.id, bId = eb.id;
   var d = (typeof v54Data === 'function') ? v54Data() : null;
   var phase = (typeof V56 !== 'undefined' && V56.phaseNow) ? V56.phaseNow : 'day';
+  /* v5.6.13: 질문 → 맞는 답 → 반응 태그 매칭 티키타카 세트 우선 */
+  try { if (typeof window.v5613TikiPick === 'function') { var tp13 = window.v5613TikiPick(ea, eb, d, phase); if (tp13) return tp13; } } catch (eT13) {}
   var depA = !!(typeof V562 !== 'undefined' && V562.deployed && V562.deployed[aId]);
   var depB = !!(typeof V562 !== 'undefined' && V562.deployed && V562.deployed[bId]);
   var best = false, tra = false, inj = false, rival = false;
@@ -41213,6 +41147,14 @@ var V567_BG = {
   web: v567BgWeb, dragon: v567BgDragon, sanctuary: v567BgSanctuary, ruins: v567BgRuins, defense: v567BgDefense,
   record: v567BgRecord, core: v567BgCore, corebreak: v567BgCorebreak, farewell: v567BgFarewell, credits: v567BgCredits
 };
+/* v5.6.13: 동료 이야기 전용 배경(lab/archive/camp/relic) + 게임 그림체 캐릭터 애니메이션 등록 */
+try {
+  ['lab', 'archive', 'camp', 'relic'].forEach(function (k13) {
+    V567_BG[k13] = function (g, w, h, t, ap, ta, bd, opt, runT, runDur, runAp, beat, plan) {
+      try { if (window.__V5613_BG && window.__V5613_BG[k13]) window.__V5613_BG[k13](g, w, h, t, ap, ta, bd, opt, runT, runDur, runAp, beat, plan); } catch (e13) {}
+    };
+  });
+} catch (eBg13) {}
 
 function v567Draw(g, w, h, t, bi, beat, ta, bd, ap, runT, runDur, runAp, plan) {
   var c = V567_CUT;
@@ -43252,14 +43194,14 @@ function v568EliteSpawnTick() {
 /* ── 3) 동료별 스토리 컷씬 (v5.6.7 컷씬 엔진 V567_CUT 재사용) ───── */
 var V568_STORY_NAMED = {
   kai: { title: '카이 박사 — 남겨진 연구 노트', sub: '누구도 읽지 못한 마지막 장', mood: 'calm', beats: [
-    { bg: 'record:dawn', lines: [['narr', '실험실 불이 꺼진 뒤, 카이 박사는 늘 같은 노트를 펼쳤다.'], ['kai', '이 페이지… 오늘도 또 읽게 되네.']] },
-    { bg: 'record:dawn', lines: [['kai', '내가 살리지 못한 사람들의 이름이 적혀 있어. 하나도 지우지 못했어.'], ['hero', '…선생님 탓만은 아니잖아요.'], ['kai', '고마워. 하지만 잊지 않는 게 내가 할 수 있는 유일한 일이야.']] },
-    { bg: 'ruins:sunset', lines: [['kai', '네가 있어 준 덕분에, 이 노트의 끝에 처음으로 다른 문장을 쓸 수 있겠어.'], ['narr', '— 그런데, 이번엔 내가 살릴 차례다.']] }
+    { bg: 'lab:night', lines: [['narr', '실험실 불이 꺼진 뒤, 카이 박사는 늘 같은 노트를 펼쳤다.'], ['kai', '이 페이지… 오늘도 또 읽게 되네.']] },
+    { bg: 'lab:night', lines: [['kai', '내가 살리지 못한 사람들의 이름이 적혀 있어. 하나도 지우지 못했어.'], ['hero', '…선생님 탓만은 아니잖아요.'], ['kai', '고마워. 하지만 잊지 않는 게 내가 할 수 있는 유일한 일이야.']] },
+    { bg: 'lab:dawn', lines: [['kai', '네가 있어 준 덕분에, 이 노트의 끝에 처음으로 다른 문장을 쓸 수 있겠어.'], ['narr', '— 그런데, 이번엔 내가 살릴 차례다.']] }
   ] },
   momo: { title: '모모 — 사탕 하나 남겨 둔 이유', sub: '기지에서 가장 밝은 아이의 비밀', mood: 'warm', beats: [
-    { bg: 'meadow:dawn', lines: [['narr', '모모는 언제나 웃는다. 그 웃음 뒤에 누가 있었는지는 아무도 묻지 않았다.'], ['momo', '히히, 영웅! 이거 줄게! 내가 아껴 둔 거야!']] },
-    { bg: 'meadow:dawn', lines: [['hero', '모모는 왜 항상 남한테 다 주는 거야?'], ['momo', '…예전엔, 내 옆에 아무도 없었거든. 그래서 지금은 내가 다 줄 거야.']] },
-    { bg: 'sanctuary:night', lines: [['momo', '혹시 영웅이 가면… 모모는 제일 먼저 찾아올 거야?'], ['hero', '응. 항상.'], ['narr', '그 작은 약속 하나로 아이는 오늘도 웃는다.']] }
+    { bg: 'camp:night', lines: [['narr', '모모는 언제나 웃는다. 그 웃음 뒤에 누가 있었는지는 아무도 묻지 않았다.'], ['momo', '히히, 영웅! 이거 줄게! 내가 아껴 둔 거야!']] },
+    { bg: 'camp:night', lines: [['hero', '모모는 왜 항상 남한테 다 주는 거야?'], ['momo', '…예전엔, 내 옆에 아무도 없었거든. 그래서 지금은 내가 다 줄 거야.']] },
+    { bg: 'camp:dawn', lines: [['momo', '혹시 영웅이 가면… 모모는 제일 먼저 찾아올 거야?'], ['hero', '응. 항상.'], ['narr', '그 작은 약속 하나로 아이는 오늘도 웃는다.']] }
   ] },
   reina: { title: '레이나 — 식지 않은 잔', sub: '카운터 끝에 남겨 둔 한 잔', mood: 'calm', beats: [
     { bg: 'sanctuary:night', lines: [['narr', '미드나잇 바의 불이 꺼진 밤, 레이나는 텅 빈 잔 하나를 닦고 있었다.'], ['reina', '…오늘은 안 오겠지. 기다리는 건 내 특기가 아니었는데.']] },
@@ -43277,9 +43219,9 @@ var V568_STORY_NAMED = {
     { bg: 'prism:dawn', lines: [['serena', '…알겠다. 이번에는, 내 등 뒤가 아니라 네 옆에 서겠다.']] }
   ] },
   verna: { title: '서기관 베르나 — 금지된 책장', sub: '기록이 끝나지 않아서, 서사는 계속된다', mood: 'calm', beats: [
-    { bg: 'record:night', lines: [['narr', '비밀 서고의 가장 높은 책장은 언제나 잠겨 있었다. 베르나만 그 열쇠를 가졌다.'], ['verna', '여기 적힌 기록은 대부분… 지금은 세상에 없는 이름들이에요.']] },
-    { bg: 'record:night', lines: [['verna', '저는 그 사람들이 잊히지 않게 적는 게 일인 줄 알았어요. 그런데 자꾸만 그 문장들이 제 이름처럼 느껴지네요.']] },
-    { bg: 'record:dawn', lines: [['verna', '이제는 제 이름도 적어도 되겠어요? 당신 옆에 있는 사람으로서.'], ['hero', '물론이죠. 그렇게 써 주세요.']] }
+    { bg: 'archive:night', lines: [['narr', '비밀 서고의 가장 높은 책장은 언제나 잠겨 있었다. 베르나만 그 열쇠를 가졌다.'], ['verna', '여기 적힌 기록은 대부분… 지금은 세상에 없는 이름들이에요.']] },
+    { bg: 'archive:night', lines: [['verna', '저는 그 사람들이 잊히지 않게 적는 게 일인 줄 알았어요. 그런데 자꾸만 그 문장들이 제 이름처럼 느껴지네요.']] },
+    { bg: 'archive:dawn', lines: [['verna', '이제는 제 이름도 적어도 되겠어요? 당신 옆에 있는 사람으로서.'], ['hero', '물론이죠. 그렇게 써 주세요.']] }
   ] },
   fenrir: { title: '늑대왕 펜리르 — 무리 대신 고른 길', sub: '아크 야수족의 마지막 왕', mood: 'calm', beats: [
     { bg: 'meadow:night', lines: [['narr', '늑대왕은 자신의 무리가 사라진 초원을 오늘도 지키고 있다.'], ['fenrir', '크르르… 이 초원에 내 무리 냄새가 아직 남아 있다.']] },
@@ -43389,9 +43331,9 @@ function v568StoryGen(id) {
     { bg: 'meadow:dawn', lines: [[id, '그런데 당신을 보면, 다시 한번 약속해도 될 것 같은 기분이 들어요.'], ['narr', '— 이번 약속은, 혼자 지지 않아도 된다.']] }
   ];
   else if (n === 1) T = [
-    { bg: 'record:night', lines: [['narr', bio + '에서 오래된 기록 하나가 발견됐다. 이름은 지워져 있었지만, 필체는 아직 선명했다.'], [id, '…제 이름이에요. 지워진 건, 제가 지우라고 했으니까요.']] },
-    { bg: 'record:night', lines: [[id, '지워야만 계속 살 수 있다고 생각했어요. 아무도 저를 기억하지 않으면, 아무도 슬퍼하지 않을 테니까.']], },
-    { bg: 'record:dawn', lines: [[id, '…이제는, 당신은 제 이름을 기억해 주겠죠?'], ['hero', '응. 오래오래.']] }
+    { bg: 'archive:night', lines: [['narr', bio + '에서 오래된 기록 하나가 발견됐다. 이름은 지워져 있었지만, 필체는 아직 선명했다.'], [id, '…제 이름이에요. 지워진 건, 제가 지우라고 했으니까요.']] },
+    { bg: 'archive:night', lines: [[id, '지워야만 계속 살 수 있다고 생각했어요. 아무도 저를 기억하지 않으면, 아무도 슬퍼하지 않을 테니까.']], },
+    { bg: 'relic:dawn', lines: [[id, '…이제는, 당신은 제 이름을 기억해 주겠죠?'], ['hero', '응. 오래오래.']] }
   ];
   else if (n === 2) T = [
     { bg: 'prism:night', lines: [['narr', name + '의 ' + C.el + ' 속성 힘은, 한때 누군가를 지키는 데 쓰였다. 지금은 저마다의 이유로 흩어져 버렸다.'], [id, '…힘이 식어 버렸어요. 아무것도 지킬 수 없을 것 같아서요.']] },
@@ -43419,9 +43361,9 @@ function v568StoryGen(id) {
     { bg: 'defense:dawn', lines: [['hero', '이제 뒤는 내가 지킬게.'], [id, '…그 말, 믿어도 되겠네요.']] }
   ];
   else if (n === 7) T = [
-    { bg: 'record:dawn', lines: [['narr', name + '은(는) 오래된 유물과 함께 발견됐다. 유물은 빛나지만, 그 손은 아직 차갑다.'], [id, '…이 물건이 저를 찾아 주지 않았어요. 제가, 아직 놓지 못했던 거죠.']] },
-    { bg: 'record:dawn', lines: [[id, '놓으면 다 잊혀질까 봐, 계속 붙잡고 있었어요.']] },
-    { bg: 'record:sunset', lines: [[id, '이제는… 당신이 기억해 줄 거잖아요.'], ['narr', '— 그 말에, 손이 조금 따뜻해졌다.']] }
+    { bg: 'relic:dawn', lines: [['narr', name + '은(는) 오래된 유물과 함께 발견됐다. 유물은 빛나지만, 그 손은 아직 차갑다.'], [id, '…이 물건이 저를 찾아 주지 않았어요. 제가, 아직 놓지 못했던 거죠.']] },
+    { bg: 'relic:dawn', lines: [[id, '놓으면 다 잊혀질까 봐, 계속 붙잡고 있었어요.']] },
+    { bg: 'relic:frost', lines: [[id, '이제는… 당신이 기억해 줄 거잖아요.'], ['narr', '— 그 말에, 손이 조금 따뜻해졌다.']] }
   ];
   else if (n === 8) T = [
     { bg: 'meadow:dawn', lines: [['narr', name + '의 고향은 이제 지도에 없다. 그래도 그 이름을 부르면, 눈빛이 잠시 먼 곳을 본다.'], [id, '…제 고향은, 이름만 남았어요.']] },
@@ -44405,6 +44347,1668 @@ try {
   };
 } catch (eV5612) {}
 /* ═══ V5612-ADDON-END ═══ */
+
+/* ═══ V5613-ADDON-START ═══ */
+/* ══════════════════════════════════════════════════════════════════
+ * v5.6.13 — 전수 버그·밸런스·기지·연출 대수술 + 다크 옵시디언 UI 통일
+ *  1) P0-2 동료 combatLv 실전 XP (일반·정예·성채 보스·탐사대) → v564AddXp
+ *  2) P0-3 낚시(fish) 영입 퀘스트 → v568QuestEvent('fish')
+ *  3) P0-4 v420AllyGate NPC 좌표 기준 (바이옴 경계 증발 0)
+ *  4) P0-5/P1-9 포위 구출 유령 active 자동 해제 + 상시 HUD + 시작 배너 + 적 하이라이트
+ *  5) P1-3 2.5초 CC 면역 일관화 (직접 e.stun 대입 → v5613CC 경유)
+ *  6) P1-4/P1-5 밸런스: 800/800 고유 전투 프로필(id 해시 미세 편차) · volt 감전 표식 · healer 1:1 조정 ·
+ *     속성 상성(+15%/-12%) · 파티/탐사대 힐러 생존 보너스
+ *  7) P1-7 허브 패널 ESC 닫기 · P1-8 토스트 말줄임 · P2-1 상호작용 씹힘 4원인
+ *  8) 기지: 🛏️ 수면실(침대·간접등·Zzz) · ⚔️ 대련장(동료 vs 동료 전용) 복구
+ *  9) 동료 티키타카 질문→답→반응 태그 세트 24종
+ * 10) 동료 이야기 컷씬 전용 배경 + 게임 그림체 캐릭터 애니메이션 (kai/verna/momo)
+ * ══════════════════════════════════════════════════════════════════ */
+
+/* ── 0) 공통 유틸 ───────────────────────────────────────────────── */
+var V5613 = window.__V5613 = { ver: '5.6.13', build: Date.now() };
+
+function v5613Hash(str) {
+  var h = 2166136261 >>> 0; str = String(str);
+  for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return h >>> 0;
+}
+
+/* ── 1) 800/800 고유 전투 프로필 (id 해시 기반 미세 편차 · 등급 서열 보존) ── */
+var V5613_PROF = {};
+function v5613Prof(id) {
+  id = String(id || '');
+  if (V5613_PROF[id]) return V5613_PROF[id];
+  var h1 = v5613Hash('v5613p~' + id), h2 = v5613Hash('v5613q~' + id);
+  var u = [];
+  for (var i = 0; i < 6; i++) u.push((((i & 1 ? h2 : h1) >>> ((i >> 1) * 11)) & 0x7ff) / 2047);
+  var p = {
+    id: id,
+    dmg: 0.96 + u[0] * 0.08,     /* 피해 배율 0.96 ~ 1.04 */
+    cd: 0.96 + u[1] * 0.08,      /* 공격 주기 배율(클수록 느림) 0.96 ~ 1.04 → 공속 -4%~+4% */
+    crit: 0.17 + u[2] * 0.11,    /* 치명타 확률 17% ~ 28% (기본 22%) */
+    range: 0.95 + u[3] * 0.10,   /* 선호 사거리 배율 0.95 ~ 1.05 */
+    hpMul: 0.97 + u[4] * 0.06,   /* 최대 HP 배율 0.97 ~ 1.03 */
+    spd: 0.96 + u[5] * 0.08      /* 이동 속도 배율 0.96 ~ 1.04 */
+  };
+  V5613_PROF[id] = p; return p;
+}
+window.v5613Prof = v5613Prof;
+function v5613Cd(a) { try { return v5613Prof(a && a.id).cd; } catch (e) { return 1; } }
+window.v5613Cd = v5613Cd;
+
+/* ── 2) 속성 상성 (유리 +15% · 불리 -12%) ─────────────────────────── */
+var V5613_ELEM_ADV = { '홍염': '빙결', '빙결': '뇌전', '뇌전': '성운', '성운': '심연', '심연': '성광', '성광': '홍염' };
+var V5613_BIOME_ELEM = { sakura: '성광', coral: '성운', bamboo: '성운', glacier: '빙결', thunder: '뇌전', lava: '홍염', desert: '성광', swamp: '심연', crystal: '빙결', golden: '성광', star: '성운', void: '심연' };
+var V5613_THEME_ELEM = { sakura: '성광', coral: '성운', bamboo: '성운', glacier: '빙결', thunder: '뇌전', lava: '홍염', desert: '성광', swamp: '심연', crystal: '빙결', golden: '성광', star: '성운', void: '심연', meadow: '성광', forest: '성운', highland: '성광', flower: '성광', frontier: '심연', ruins: '성광', neon: '뇌전', frost: '빙결', ash: '홍염', sunset: '홍염' };
+function v5613EnemyElem(e) {
+  if (!e) return null;
+  if (e.v5613Elem) return e.v5613Elem;
+  var el = e.element || e.elem || null;
+  if (el && V5613_ELEM_ADV[el]) { e.v5613Elem = el; return el; }
+  if (e.exElement && V5613_ELEM_ADV[e.exElement]) { e.v5613Elem = e.exElement; return e.exElement; }
+  var b = null;
+  try { b = (typeof v420BiomeById === 'function') ? v420BiomeById(e.biome) : null; } catch (e1) {}
+  var out = null;
+  if (b && b.affinity && b.affinity.length) out = b.affinity[0];
+  if (!out) out = V5613_THEME_ELEM[e.biome] || null;
+  if (!out && e.biome) out = '성운';
+  e.v5613Elem = out;
+  return out;
+}
+function v5613ElemMul(atkEl, defEl) {
+  if (!atkEl || !defEl || !V5613_ELEM_ADV[atkEl] || !V5613_ELEM_ADV[defEl]) return 1;
+  if (V5613_ELEM_ADV[atkEl] === defEl) return 1.15;   /* 유리 +15% */
+  if (V5613_ELEM_ADV[defEl] === atkEl) return 0.88;   /* 불리 -12% */
+  return 1;
+}
+function v5613AffMul(a, tgt) {
+  try {
+    var el = v3ElementOf(a.id);
+    var de = v5613EnemyElem(tgt);
+    return v5613ElemMul(el, de);
+  } catch (e) { return 1; }
+}
+window.v5613ElemMul = v5613ElemMul;
+
+/* ── 3) 2.5초 CC 면역 일관화 헬퍼 ─────────────────────────────────── */
+function v5613CC(e, dur, mode) {
+  if (!e || e.hp <= 0 || e.isClone) return false;
+  if ((e.stunImmuneT || 0) > 0) return false;              /* 2.5초 CC 면역 — 모든 경로 일관 적용 */
+  if (e.isBoss) {
+    if (mode === 'raw') { e.stun = Math.max(e.stun || 0, dur); return true; }
+    var d = Math.min(0.9, dur * 0.4);
+    if ((e.stun || 0) < d) e.stun = d;
+    return true;
+  }
+  var cap = (mode === 'long') ? 4.0 : 2.2;
+  e.stun = Math.max(e.stun || 0, Math.min(cap, dur));
+  return true;
+}
+window.v5613CC = v5613CC;
+
+/* ── 4) 감전 표식 (volt — CC 면역 중 스턴 대신 표식 + 추가 피해) ─── */
+var V5613_SHOCK_BONUS = 1.30;     /* 스턴이 막힌 volt 공격의 추가 피해 배율(기본 딜 × 1.30) */
+var V5613_SHOCK_VULN = 1.12;      /* 감전 표식 대상이 받는 피해 +12% */
+var V5613_SHOCK_T = 3.5;
+function v5613VoltStrike(a, tgt, sc) {
+  if (!tgt || tgt.hp <= 0 || tgt.removeMe) return false;
+  var blocked = (tgt.stunImmuneT || 0) > 0 || (tgt.stun || 0) > 0;
+  if (!blocked) { applyStun(tgt, 0.40); return false; }
+  var bonus = Math.max(5, Math.round(16 * sc * V5613_SHOCK_BONUS));
+  damageEnemy(tgt, bonus, false, 'ally_volt_shock');
+  tgt.v5613ShockT = Math.max(tgt.v5613ShockT || 0, V5613_SHOCK_T);
+  try { addPop(tgt.x, tgt.y - (tgt.r || 20) - 12, '⚡ 감전 표식', '#7dd3fc', 11); } catch (e) {}
+  return true;
+}
+window.v5613VoltStrike = v5613VoltStrike;
+
+/* ── 5) healer 1:1 자가회복 조정 + 파티·탐사대 생존 보너스 ────────── */
+function v5613HealMul(a) {
+  try {
+    var n = (typeof allyEntities !== 'undefined' && allyEntities) ? allyEntities.length : 1;
+    if (n <= 1) return 0.55;      /* 1:1 단독 — 자가 회복 55% */
+    return 1.15;                  /* 파티(2인+) — 회복 +15% 생존 보너스 */
+  } catch (e) { return 1; }
+}
+window.v5613HealMul = v5613HealMul;
+
+/* ── 6) 기존 함수 래핑: v3AllyMaxHp(HP 미세 편차) · allyPrefRange ── */
+var _v5613AllyMaxHp = v3AllyMaxHp;
+v3AllyMaxHp = function (id) {
+  var base = _v5613AllyMaxHp.apply(this, arguments);
+  try { return Math.max(1, Math.round(base * v5613Prof(id).hpMul)); } catch (e) { return base; }
+};
+var _v5613PrefRange = allyPrefRange;
+allyPrefRange = function (a) {
+  var r = _v5613PrefRange.apply(this, arguments);
+  try { return r * v5613Prof(a && a.id).range; } catch (e) { return r; }
+};
+/* damageEnemy — 감전 표식 취약(+12%) */
+var _v5613DamageEnemy = damageEnemy;
+damageEnemy = function (e, dmg, isCrit, src, sx, sy) {
+  try {
+    if (e && (e.v5613ShockT || 0) > 0 && src !== 'ally_volt_shock' && (e.hp || 0) > 0) dmg = Math.round(dmg * V5613_SHOCK_VULN);
+  } catch (er) {}
+  return _v5613DamageEnemy.call(this, e, dmg, isCrit, src, sx, sy);
+};
+/* updateEnemies — 감전 표식 타이머 감소 */
+var _v5613UpdateEnemies = updateEnemies;
+updateEnemies = function (dt) {
+  try {
+    for (var i = 0; i < enemies.length; i++) { var e = enemies[i]; if (e && e.v5613ShockT > 0) e.v5613ShockT = Math.max(0, e.v5613ShockT - dt); }
+  } catch (er) {}
+  return _v5613UpdateEnemies.apply(this, arguments);
+};
+/* spawnPlayerBullet — 동료 탄환에 개별 치명타 확률 스탬프 */
+var _v5613SpawnPlayerBullet = spawnPlayerBullet;
+spawnPlayerBullet = function () {
+  var b = _v5613SpawnPlayerBullet.apply(this, arguments);
+  try { if (b) b.v5613Crit = (typeof window.__v5613ShotCrit === 'number') ? window.__v5613ShotCrit : 0.22; } catch (e) {}
+  return b;
+};
+
+
+/* ══════════════════════════════════════════════════════════════════
+ * 7) P0-2 동료 전투 XP — 일반·정예·성채 보스·탐사대 승리 → v564AddXp
+ * ══════════════════════════════════════════════════════════════════ */
+function v5613FieldAllyIds() {
+  var out = [];
+  try { if (typeof V54 !== 'undefined' && V54 && V54.active) return out; } catch (e0) {}
+  try { if (typeof window.__V564 !== 'undefined' && window.__V564 && window.__V564.inRoom) return out; } catch (e0b) {}
+  for (var i = 0; i < allyEntities.length; i++) { var a = allyEntities[i]; if (a && a.id && (a.hp || 0) > 0) out.push(a.id); }
+  return out;
+}
+function v5613GrantFieldXp(amt, why) {
+  amt = Math.round(amt);
+  if (!(amt > 0)) return 0;
+  var ids = v5613FieldAllyIds();
+  if (!ids.length) return 0;
+  var fn = window.v564AddXp;
+  if (typeof fn !== 'function') return 0;
+  for (var i = 0; i < ids.length; i++) { try { fn(ids[i], amt); } catch (e) {} }
+  V5613.lastXp = { ids: ids.slice(), amt: amt, why: why || '', at: (typeof simTime === 'number' ? Math.round(simTime * 100) / 100 : 0) };
+  V5613.xpEvents = (V5613.xpEvents || 0) + 1;
+  V5613.xpTotal = (V5613.xpTotal || 0) + amt * ids.length;
+  return ids.length;
+}
+window.v5613GrantFieldXp = v5613GrantFieldXp;
+
+var _v5613KillEnemy = killEnemy;
+killEnemy = function (e) {
+  var r = _v5613KillEnemy.apply(this, arguments);
+  try {
+    if (e && !e.isDuelTarget && !e.isClone) {
+      var rar = e.rarity || 0;
+      var amt, why;
+      if (e.isEliteGuardian) { amt = 110; why = 'elite_guardian'; }
+      else if (e.isMini) { amt = 70; why = 'mini'; }
+      else if (rar >= 5) { amt = 70; why = 'abyssal'; }
+      else if (rar >= 3) { amt = 45; why = 'rare'; }
+      else if (rar >= 1) { amt = 26; why = 'elite'; }
+      else { amt = 6; why = 'normal'; }
+      v5613GrantFieldXp(amt, why);
+    }
+  } catch (er) {}
+  return r;
+};
+var _v5613FinishBoss = finishBoss;
+finishBoss = function (b) {
+  var r = _v5613FinishBoss.apply(this, arguments);
+  try {
+    if (b && !b.isExpBoss) {
+      var ids = v5613FieldAllyIds();
+      var fn = window.v564AddXp;
+      if (typeof fn === 'function' && ids.length) {
+        for (var i = 0; i < ids.length; i++) {
+          var lv = 1;
+          try { var c = v54Data().combatLv[ids[i]]; lv = (c && c.lv) || 1; } catch (e1) {}
+          var amt = Math.round(60 * lv);   /* 보스 1회 = 1레벨분 (큼직하게) */
+          try { fn(ids[i], amt); } catch (e2) {}
+        }
+        V5613.lastXp = { ids: ids.slice(), amt: 'boss1lv', why: 'boss', at: (typeof simTime === 'number' ? Math.round(simTime * 100) / 100 : 0) };
+        V5613.xpEvents = (V5613.xpEvents || 0) + 1;
+        V5613.bossXp = (V5613.bossXp || 0) + 1;
+      }
+    }
+  } catch (er) {}
+  return r;
+};
+var _v5613ApplySquadResult = v5612ApplySquadResult;
+v5612ApplySquadResult = function (team, d, forced) {
+  var r = _v5613ApplySquadResult.apply(this, arguments);
+  try {
+    if (r && r.outcome === 'win' && r.members && r.members.length && typeof window.v564AddXp === 'function') {
+      var amt = (team && team.zone === 1) ? 130 : 85;
+      for (var i = 0; i < r.members.length; i++) {
+        var mm = r.members[i]; if (!mm || mm.status === 'dead' || !mm.id) continue;
+        try { window.v564AddXp(mm.id, amt); } catch (e1) {}
+      }
+      V5613.lastSquadXp = { ids: r.members.map(function (x) { return x.id; }), amt: amt, at: Date.now() };
+      V5613.squadXp = (V5613.squadXp || 0) + 1;
+    }
+  } catch (er) {}
+  return r;
+};
+/* 탐사대 힐러 생존/도주 보너스 상향 */
+var _v5613TeamInfo = v5612TeamInfo;
+v5612TeamInfo = function (ids, zone) {
+  var t = _v5613TeamInfo.apply(this, arguments);
+  try {
+    if (t && t.hasHealer) {
+      t.pFlee = Math.min(0.93, t.pFlee + 0.10);              /* 힐러 동행 — 자율 후퇴 성공 +10%p */
+      t.pDeath = (1 - t.pWin) * (1 - t.pFlee);
+      t.survival = 1 - t.pDeath;
+    }
+  } catch (e) {}
+  return t;
+};
+
+/* ══════════════════════════════════════════════════════════════════
+ * 8) P0-3 낚시(fish) 영입 퀘스트 이벤트 연결
+ * ══════════════════════════════════════════════════════════════════ */
+function v5613FishQuestEvent(src) {
+  try { if (typeof v568QuestEvent === 'function') v568QuestEvent('fish', { src: src || '' }); } catch (e) {}
+  V5613.fishEvents = (V5613.fishEvents || 0) + 1;
+}
+var _v5613V56Fish = v56Fish;
+v56Fish = function (panelMode) {
+  var v = v56D();
+  var beforeFish = v && v.items ? (v.items.fish || 0) : 0;
+  var beforeAt = V56.fishAt;
+  var r = _v5613V56Fish.apply(this, arguments);
+  try { if (V56.fishAt !== beforeAt || (v && v.items && (v.items.fish || 0) > beforeFish)) v5613FishQuestEvent('v56Fish'); } catch (e) {}
+  return r;
+};
+var _v5613CdStart = v568CdStart;
+v568CdStart = function (key) {
+  var ms = _v5613CdStart.apply(this, arguments);
+  try { if (String(key) === 'fish') v5613FishQuestEvent('base_fish'); } catch (e) {}
+  return ms;
+};
+
+/* ══════════════════════════════════════════════════════════════════
+ * 9) P0-5 + P1-9 포위 구출 — 유령 active 해제 · 상시 HUD · 시작 배너 · 적 하이라이트
+ * ══════════════════════════════════════════════════════════════════ */
+function v5613RescueEl(id, cls) {
+  var el = document.getElementById(id);
+  if (!el) {
+    try {
+      el = document.createElement('div'); el.id = id; if (cls) el.className = cls;
+      document.body.appendChild(el);
+    } catch (e) { return null; }
+  }
+  return el;
+}
+function v5613RescueNote(txt) { try { if (typeof showToast === 'function') showToast(txt); } catch (e) {} }
+
+function v5613RescueBanner(enc, id) {
+  try {
+    var npc = (enc && enc.npc) || getAllyDef(id) || { name: id };
+    var total = enc && enc.plan ? enc.plan.length : 1;
+    var b = v5613RescueEl('v5613-rescue-banner');
+    if (!b) return;
+    b.innerHTML = '<div class="v5613rb-k">🆘 포위 구출 교전 시작</div>'
+      + '<div class="v5613rb-n">' + (npc.icon || '🙂') + ' ' + String(npc.name || id) + '</div>'
+      + '<div class="v5613rb-s">1/' + total + '파 · 포박 게이지 100% 전에 포위 몬스터를 모두 처치!</div>';
+    b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
+    clearTimeout(v5613RescueBanner._t);
+    v5613RescueBanner._t = setTimeout(function () { try { b.classList.remove('on'); } catch (e) {} }, 3000);
+    try { sfx('event'); } catch (e0) {}
+    try { addPop(npc.x, npc.y - 86, '🆘 구원 교전 개시!', '#fde047', 15); } catch (e1) {}
+    V5613.rescueBanners = (V5613.rescueBanners || 0) + 1;
+  } catch (e) {}
+}
+
+function v5613RescueHud(enc) {
+  var hud = v5613RescueEl('v5613-rescue-hud');
+  if (!hud) return;
+  if (!enc) { if (hud.classList.contains('on')) hud.classList.remove('on'); return; }
+  try {
+    var npc = enc.npc || getAllyDef(enc.id) || { name: enc.id };
+    var left = 0, i;
+    for (i = 0; i < enemies.length; i++) { var e = enemies[i]; if (e && e.rescueFor === enc.id && !e.removeMe && e.hp > 0) left++; }
+    var totalWaves = enc.plan ? enc.plan.length : 1;
+    var dx = (npc.x - player.x), dy = (npc.y - player.y);
+    var dist = Math.max(0, Math.round(Math.hypot(dx, dy) / 4));
+    var ang = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+    var gauge = Math.max(0, Math.min(100, Math.round(enc.gauge || 0)));
+    var sig = [enc.id, enc.wave, totalWaves, left, dist, gauge, Math.round(ang / 12)].join('|');
+    if (hud.getAttribute('data-sig') !== sig) {
+      hud.setAttribute('data-sig', sig);
+      hud.innerHTML = '<div class="v5613rh-ico">🆘</div>'
+        + '<div class="v5613rh-main">'
+        + '<div class="v5613rh-t"><b>포위 구출</b> · ' + String(npc.name || enc.id) + ' <span class="v5613rh-w">' + (enc.wave + 1) + '/' + totalWaves + '파</span> <span class="v5613rh-e">남은 적 <b>' + left + '</b>마리</span></div>'
+        + '<div class="v5613rh-g"><i style="width:' + gauge + '%"></i></div>'
+        + '<div class="v5613rh-s">포박 게이지 ' + gauge + '% · 거리 ' + dist + 'm · <span class="v5613rh-arw" style="transform:rotate(' + Math.round(ang) + 'deg)">▲</span> 대상 방향</div>'
+        + '</div>'
+        + '<button type="button" class="v5613rh-x" id="v5613-rescue-cancel">취소</button>';
+      var btn = document.getElementById('v5613-rescue-cancel');
+      if (btn) btn.onclick = function (ev) {
+        try { ev.stopPropagation(); ev.preventDefault(); } catch (e0) {}
+        try { v470EndRescue('abort'); v5613RescueNote('🆘 포위 구출 취소 — 3초 후 다시 도전할 수 있습니다'); } catch (e1) {}
+        v5613RescueHud(null);
+      };
+    }
+    if (!hud.classList.contains('on')) hud.classList.add('on');
+  } catch (e) {}
+}
+
+function v5613RescueTick(dt) {
+  try {
+    for (var i = 0; i < enemies.length; i++) { var he = enemies[i]; if (he && he.v5613Hi > 0) he.v5613Hi = Math.max(0, he.v5613Hi - dt); }
+  } catch (e0) {}
+  var enc = (typeof v470RescueActive !== 'undefined') ? v470RescueActive : null;
+  if (!enc) { v5613RescueHud(null); return; }
+  try {
+    var npc = enc.npc || (typeof getAllyDef === 'function' ? getAllyDef(enc.id) : null);
+    if (!npc) { try { v470EndRescue('abort'); } catch (e1) {} v5613RescueHud(null); return; }
+    if ((saved.allies || []).indexOf(enc.id) >= 0) { try { v470EndRescue('abort'); } catch (e2) {} v5613RescueHud(null); return; }
+    if (typeof V54 !== 'undefined' && V54 && V54.active) { try { v470EndRescue('abort'); } catch (e3) {} v5613RescueHud(null); return; }
+    /* 바이옴 이탈 — 0.9초 그레이스 후 자동 abort (유령 active 원천 차단) */
+    var cur = (typeof biomeAt === 'function') ? biomeAt(player.x, player.y) : null;
+    var inBiome = (!cur || !npc.homeBiome || cur.id === npc.homeBiome);
+    if (inBiome) enc.v5613OutT = 0;
+    else {
+      enc.v5613OutT = (enc.v5613OutT || 0) + (dt || 0.016);
+      if (enc.v5613OutT > 0.9) {
+        try { v470EndRescue('abort'); } catch (e4) {}
+        v5613RescueNote('🏃 구역을 벗어나 포위 구출이 해제되었습니다 — 3초 후 재도전할 수 있습니다');
+        v5613RescueHud(null); return;
+      }
+    }
+    /* 대상 소멸 복구: 남은 적 0인데 2.5초 넘게 다음 파로 안 넘어가면 abort */
+    var left = 0, wsum = 0;
+    for (var j = 0; j < enemies.length; j++) { var e = enemies[j]; if (e && e.rescueFor === enc.id && !e.removeMe && e.hp > 0) { left++; wsum += 1; } }
+    if (left === 0 && enc.alive > 0 && !(enc.gapT > 0) && !(enc.doneT > 0)) {
+      enc.v5613StuckT = (enc.v5613StuckT || 0) + (dt || 0.016);
+      if (enc.v5613StuckT > 2.5) { try { v470EndRescue('abort'); } catch (e5) {} v5613RescueHud(null); return; }
+    } else enc.v5613StuckT = 0;
+    v5613RescueHud(enc);
+  } catch (e) {}
+}
+window.v5613RescueTick = v5613RescueTick;
+
+var _v5613UpdateWorld = v420UpdateWorld;
+v420UpdateWorld = function (dt) {
+  var r = _v5613UpdateWorld.apply(this, arguments);
+  try { v5613RescueTick(dt); } catch (e) {}
+  return r;
+};
+var _v5613StartRescue = v470StartRescue;
+v470StartRescue = function (id, silent) {
+  var ok = _v5613StartRescue.apply(this, arguments);
+  if (ok) {
+    try {
+      var enc = (typeof v470RescueActive !== 'undefined') ? v470RescueActive : null;
+      for (var i = 0; i < enemies.length; i++) { var e = enemies[i]; if (e && e.rescueFor === id) e.v5613Hi = 3.2; }
+      if (!silent) v5613RescueBanner(enc, id);
+      v5613RescueHud(enc);
+    } catch (er) {}
+  }
+  return ok;
+};
+var _v5613EndRescue = v470EndRescue;
+v470EndRescue = function (reason) {
+  var enc = (typeof v470RescueActive !== 'undefined') ? v470RescueActive : null;
+  var id = enc ? enc.id : null;
+  var r = _v5613EndRescue.apply(this, arguments);
+  try { if (reason === 'abort' && id) v470RescueSetCd(id, 3000); } catch (e) {}
+  try { if (typeof v470RescueActive === 'undefined' || !v470RescueActive) v5613RescueHud(null); } catch (e2) {}
+  return r;
+};
+
+/* 적 하이라이트 — v55DrawFx(월드 좌표) 래퍼 */
+function v5613DrawRescueHi() {
+  if (typeof ctx === 'undefined' || !ctx) return;
+  for (var i = 0; i < enemies.length; i++) {
+    var e = enemies[i]; if (!e || !(e.v5613Hi > 0) || e.removeMe) continue;
+    var r = (e.r || 18) + 14 + 4 * Math.sin(simTime * 7);
+    ctx.save();
+    ctx.globalAlpha = 0.55 + 0.35 * Math.sin(simTime * 9);
+    ctx.strokeStyle = '#fca5a5'; ctx.lineWidth = 3.6; ctx.setLineDash([9, 6]);
+    ctx.beginPath(); ctx.arc(e.x, e.y, r, 0, TAU); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.globalAlpha = 1; ctx.fillStyle = '#fde047'; ctx.font = '900 14px Jua, Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.strokeStyle = 'rgba(11,9,24,0.95)'; ctx.lineWidth = 4;
+    var yy = e.y - (e.r || 18) - 26 - Math.abs(Math.sin(simTime * 6)) * 5;
+    ctx.strokeText('▼', e.x, yy); ctx.fillText('▼', e.x, yy);
+    ctx.restore();
+  }
+}
+var _v5613DrawFx = v55DrawFx;
+v55DrawFx = function () {
+  _v5613DrawFx.apply(this, arguments);
+  try { v5613DrawRescueHi(); } catch (e) {}
+};
+
+/* ══════════════════════════════════════════════════════════════════
+ * 10) P2-1 상호작용 씹힘 — 터치 전용 고스트 가드 · 패널 닫기 시 즉시 재계산 · 클릭 스로틀 완화
+ * ══════════════════════════════════════════════════════════════════ */
+try {
+  window.__v5613Ptr = 'mouse';
+  window.addEventListener('pointerdown', function (ev) { try { window.__v5613Ptr = (ev && ev.pointerType) || 'mouse'; } catch (e) {} }, true);
+  window.addEventListener('keydown', function (ev) { try { if (ev && ev.key === 'f' || ev.key === 'F') window.__v5613Ptr = 'keyboard'; } catch (e) {} }, true);
+} catch (ePtr) {}
+
+/* v54ClosePanel 래퍼 — 닫는 즉시 V56.near 재계산 */
+var _v5613CloseV54Panel = v54ClosePanel;
+v54ClosePanel = function () {
+  var r = _v5613CloseV54Panel.apply(this, arguments);
+  try { if (typeof updateEventsPrompt === 'function') updateEventsPrompt(); } catch (e) {}
+  return r;
+};
+/* v54OpenPanel 래퍼 — 열 때 즉시 프롬프트 숨김 */
+var _v5613OpenV54Panel = v54OpenPanel;
+v54OpenPanel = function () {
+  var r = _v5613OpenV54Panel.apply(this, arguments);
+  try { if (dom && dom.interact) dom.interact.classList.remove('on'); } catch (e) {}
+  return r;
+};
+/* v54PanelAct 래퍼 — v5613_ 신규 액션 + 조작 후 즉시 프롬프트 재계산 */
+var _v5613PanelAct = v54PanelAct;
+v54PanelAct = function (act, id) {
+  var a = String(act || '');
+  if (a === 'v5613_cheer') { try { v5613CheerAlly(id); } catch (e0) {} return; }
+  if (a === 'v5613_sleep_tuck') { try { v5613TuckIn(id); } catch (e1) {} return; }
+  if (a === 'v5613_sleep_wake') { try { v5613WakeUp(id); } catch (e2) {} return; }
+  var r = _v5613PanelAct.apply(this, arguments);
+  try { if (typeof updateEventsPrompt === 'function') updateEventsPrompt(); } catch (e3) {}
+  return r;
+};
+
+/* ══════════════════════════════════════════════════════════════════
+ * 11) P2-6 🤝 함께 출전 독려 — 💬 말 걸기와 기능/대사 분리
+ * ══════════════════════════════════════════════════════════════════ */
+var V5613_CHEER = {
+  kai: ['출전 준비는 됐어. 데이터대로 움직이지.', '다음 성채, 같이 가자. 계산은 내가 맞춰 둘게.'],
+  serena: ['검은 빼 두었다. 다음 출격, 부르면 바로 선다.', '함께 간다면 뒤는 맡겨라.'],
+  verna: ['다음 출격, 기록해 두겠어요. 함께 가요.', '제가 뒤에서 길을 밝혀 드릴게요.'],
+  pico: ['다음 출격 때 신상 시약 챙겨 갈게! 기대해~', '나 없는 전투는 손해야. 부를 때만 불러줘, 호호.'],
+  momo: ['다음 출격도 내가 힐 해 줄게! 무섭지 마~!', '같이 가자! 모모가 응원할게!'],
+  reina: ['다음 판엔 내 칵테일 한 잔 들고 갈게. 힘내자.', '출격? 좋아, 내 잔도 챙겨 둘게.']
+};
+var V5613_CHEER_DEF = ['다음 출격, 함께 가자. 내가 옆을 지킬게.', '준비됐어. 부르면 바로 달려갈게!', '다음 성채는 함께 넘자. 무사히 돌아오자.'];
+function v5613CheerAlly(id) {
+  try {
+    if (!id) return;
+    var d = v54Data(); if (!d) return;
+    var nm = (typeof v54AllyName === 'function') ? v54AllyName(id) : id;
+    var lines = V5613_CHEER[id] || V5613_CHEER_DEF;
+    var line = lines[Math.floor(Math.random() * lines.length)];
+    if (d) d.bond[id] = Math.min(100, (d.bond[id] || 0) + 1);
+    try { v54Log('🤝 ' + nm + '에게 함께 출전 독려 — 💞 전우애 +1'); } catch (e1) {}
+    try { v56MarkDirty(); } catch (e2) {}
+    try { if (typeof v5612TalkBubble === 'function') v5612TalkBubble(id, '🤝 ' + line); } catch (e3) {}
+    try { if (typeof v56Toast === 'function') v56Toast('🤝 함께 출전 독려 — ' + nm + ' 사기 상승!'); } catch (e4) {}
+    V5613.cheers = (V5613.cheers || 0) + 1;
+  } catch (e) {}
+}
+window.v5613CheerAlly = v5613CheerAlly;
+
+/* 동료 패널 버튼 재작성(🤝 함께 출전 독려 → v5613_cheer) */
+var _v5613V56FillPanel = v56FillPanel;
+v56FillPanel = function () {
+  var r = _v5613V56FillPanel.apply(this, arguments);
+  try {
+    var p = document.getElementById('v54-panel'); if (!p) return r;
+    var kind = String(V54.panelFac || '');
+    if (kind.indexOf('ally:') !== 0) return r;
+    var body = p.querySelector('.v54-body'); if (!body) return r;
+    var btns = body.querySelectorAll('[data-v54act="v56comfort"]');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      if (String(b.textContent || '').indexOf('함께 출전 독려') >= 0) {
+        b.setAttribute('data-v54act', 'v5613_cheer');
+        b.setAttribute('title', '함께 출전 독려 — 다음 출격 의욕을 북돋아 줍니다 (전우애 +1)');
+      }
+    }
+  } catch (e) {}
+  return r;
+};
+
+/* ══════════════════════════════════════════════════════════════════
+ * 12) 🛏️ 수면실 — 침대에 누워 Zzz · 깨어나면 일상 복귀
+ * ══════════════════════════════════════════════════════════════════ */
+var V5613_SLEEP = {
+  beds: [],
+  facId: 'sleep',
+  init: function () {
+    var H = V54_HUB;
+    if (this.beds.length) return;
+    this.beds = [
+      { i: 0, x: H.x - 530, y: H.y + 26, w: 92, col: '#f97316' },
+      { i: 1, x: H.x - 464, y: H.y + 68, w: 92, col: '#38bdf8' },
+      { i: 2, x: H.x - 530, y: H.y + 110, w: 92, col: '#a78bfa' },
+      { i: 3, x: H.x - 464, y: H.y + 152, w: 92, col: '#34d399' }
+    ];
+  },
+  bedOf: function (a) {
+    var st = a && a.v54; if (!st || st.sleepBed === undefined || st.sleepBed === null) return null;
+    return this.beds[st.sleepBed] || null;
+  },
+  freeBed: function (exceptId) {
+    this.init();
+    for (var i = 0; i < this.beds.length; i++) {
+      var bed = this.beds[i], busy = false;
+      for (var j = 0; j < allyEntities.length; j++) {
+        var b = allyEntities[j]; if (!b || b.id === exceptId || !b.v54) continue;
+        var s = b.v54;
+        if ((s.state === 'sleep' || (s.state === 'go' && s.next === 'sleep')) && s.sleepBed === i) { busy = true; break; }
+      }
+      if (!busy) return bed;
+    }
+    return null;
+  }
+};
+window.V5613_SLEEP = V5613_SLEEP;
+
+/* 수면실 패널 렌더 */
+function v5613RenderSleepPanel() {
+  var p = document.getElementById('v54-panel'); if (!p) return;
+  var body = p.querySelector('.v54-body'); var tHead = p.querySelector('.v54-title');
+  if (!body) return;
+  V5613_SLEEP.init();
+  var sleeper = [], awake = [];
+  for (var i = 0; i < allyEntities.length; i++) {
+    var a = allyEntities[i]; if (!a || !a.v54) continue;
+    if (a.v54.state === 'sleep') sleeper.push(a); else awake.push(a);
+  }
+  var h = '';
+  h += '<div class="v54-note">🛏️ <b>수면실</b> — 따뜻한 간접등 아래 침대가 놓여 있습니다. 밤이 되면 동료들이 스스로 이곳 침대에 누워 잠들고(💤 <b>Zzz</b>), 깨어나면 일어나 일상으로 돌아갑니다.</div>';
+  h += '<div class="v56-sec"><div class="v56-sec-h">🛌 지금 잠자는 동료 <span class="v56-pill cyan">' + sleeper.length + ' / ' + V5613_SLEEP.beds.length + ' 침대</span></div>';
+  if (!sleeper.length) h += '<div class="v56-note">지금 잠든 동료가 없습니다. 밤이 되거나 아래에서 재워 보세요.</div>';
+  for (var s = 0; s < sleeper.length; s++) {
+    var sa = sleeper[s]; var bed = V5613_SLEEP.beds[sa.v54.sleepBed];
+    h += '<div class="v54-row"><span class="v54-nm">💤 ' + (sa.icon || '') + ' ' + sa.name + '</span><span class="v54-tag">' + (bed ? (bed.i + 1) + '번 침대 · 이불 덮고 숙면 중' : '숙면 중') + '</span><button class="v54-btn small" data-v54act="v5613_sleep_wake" data-id="' + sa.id + '">⏰ 깨우기</button></div>';
+  }
+  h += '</div>';
+  h += '<div class="v56-sec"><div class="v56-sec-h">🌙 낮잠 재우기</div><div class="v54-list">';
+  for (var k = 0; k < awake.length; k++) {
+    var aa = awake[k];
+    var asleep = aa.v54.state === 'sleep';
+    h += '<div class="v54-row"><span class="v54-nm">' + (aa.icon || '') + ' ' + aa.name + '</span><span class="v54-tag">' + (aa.v54.state === 'go' ? '이동 중' : '깨어 있음') + '</span><button class="v54-btn small" data-v54act="v5613_sleep_tuck" data-id="' + aa.id + '">🛏️ 자는 침대로</button></div>';
+  }
+  if (!awake.length) h += '<div class="v56-note">재울 수 있는 동료가 없습니다.</div>';
+  h += '</div></div>';
+  var d = v54Data();
+  h += '<div class="v54-log"><b>기지 소식</b><br>' + (d && d.log.length ? d.log.slice(0, 5).map(function (x) { return '· ' + String(x).replace(/^[0-9.]+ /, ''); }).join('<br>') : '아직 소식이 없습니다.') + '</div>';
+  if (tHead) tHead.innerHTML = '🛏️ 수면실 <small>따뜻한 간접등 · 침대 · Zzz</small>';
+  body.innerHTML = h;
+}
+function v5613TuckIn(id) {
+  try {
+    var a = (typeof v54EntityOf === 'function') ? v54EntityOf(id) : null; if (!a) return;
+    var bed = V5613_SLEEP.freeBed(id);
+    if (!bed) { try { showToast('🛏️ 빈 침대가 없습니다 — 한 명을 깨워 주세요.'); } catch (e0) {} return; }
+    a.v54 = a.v54 || { state: 'idle', t: 1, tx: a.x, ty: a.y, tick: 0, face: 1 };
+    var st = a.v54;
+    st.state = 'go'; st.next = 'sleep'; st.sleepBed = bed.i; st.tx = bed.x; st.ty = bed.y; st.t = 1; st.tick = 0; st.partner = null; st.kind = 'sleeproom'; st.hold = 30 + Math.random() * 20;   /* 침대 도착 후 30~50초 숙면 */
+    st.v5613Force = 1;
+    a.v56Speed = 150;
+    try { if (window.__V566 && window.__V566.convo && window.__V566.convo.clear) window.__V566.convo.clear(); } catch (e0) {}
+    try { v54Log('🛏️ ' + v54AllyName(id) + ' → 수면실 ' + (bed.i + 1) + '번 침대'); } catch (e1) {}
+    try { v54RenderPanel(); } catch (e2) {}
+  } catch (e) {}
+}
+function v5613WakeUp(id) {
+  try {
+    var a = (typeof v54EntityOf === 'function') ? v54EntityOf(id) : null; if (!a || !a.v54) return;
+    if (a.v54.state !== 'sleep') { a.v54.state = 'idle'; a.v54.t = 1; a.v54.sleepBed = null; a.v54.next = 'idle'; return; }
+    v5613LeaveBed(a, true);
+    try { v54Log('⏰ ' + v54AllyName(id) + ' 깨어남 — 수면실에서 일어섰습니다'); } catch (e1) {}
+    try { v54RenderPanel(); } catch (e2) {}
+  } catch (e) {}
+}
+function v5613LeaveBed(a, silent) {
+  try {
+    var st = a.v54; if (!st) return;
+    var bed = (st.sleepBed !== undefined && st.sleepBed !== null) ? V5613_SLEEP.beds[st.sleepBed] : null;
+    if (bed) { a.x = bed.x + (a.id && (a.id.charCodeAt(a.id.length - 1) % 2) ? 34 : -34); a.y = bed.y + 30; }
+    st.state = 'idle'; st.t = 0.6 + Math.random() * 0.8; st.tx = a.x; st.ty = a.y; st.tick = 0; st.sleepBed = null; st.next = 'idle';
+    if (!silent) { try { addPop(a.x, a.y - 56, '☀️ ' + (a.name || '') + ' 기상!', '#fde047', 11); } catch (e) {} }
+  } catch (e) {}
+}
+window.v5613TuckIn = v5613TuckIn; window.v5613WakeUp = v5613WakeUp;
+
+/* v56PickHubTask 래퍼 — 수면실 침대 배정 (밤/낮잠) */
+var _v5613PickHubTask = v56PickHubTask;
+v56PickHubTask = function (a, st, i, anchors, used, v, d, phase) {
+  var r = _v5613PickHubTask.apply(this, arguments);
+  try {
+    if (!st) return r;
+    var wantBed = (st.next === 'sleep' && st.state === 'go');
+    var nap = (!wantBed && phase !== 'night' && st.state === 'go' && st.next !== 'rest' && st.next !== 'trauma' && Math.random() < 0.16);
+    if (wantBed || nap) {
+      var bed = V5613_SLEEP.freeBed(a.id);
+      if (bed) {
+        st.kind = 'sleeproom'; st.next = 'sleep'; st.sleepBed = bed.i;
+        st.tx = bed.x; st.ty = bed.y; st.state = 'go'; st.t = 1; st.tick = 0; st.partner = null;
+        st.hold = 26 + Math.random() * 22;     /* 침대에서 26~48초 숙면 */
+        a.v56Speed = 132;
+      }
+    }
+  } catch (e) {}
+  return r;
+};
+/* v56HubAlliesAuto 래퍼 — 침대 Zzz 유지 · 기상 시 침대 밖으로 · 잠 시간 연장 */
+var _v5613HubAlliesAuto = v56HubAlliesAuto;
+v56HubAlliesAuto = function (dt) {
+  try { V5613_SLEEP.init(); } catch (e0) {}
+  var r = _v5613HubAlliesAuto.apply(this, arguments);
+  try {
+    for (var i = 0; i < allyEntities.length; i++) {
+      var a = allyEntities[i]; if (!a || !a.v54) continue;
+      var st = a.v54;
+      /* 재우기 강제 중에 다른 활동(잡담 등)이 state 를 덮어쓰면 침대로 복귀 */
+      if (st.v5613Force && st.state !== 'sleep' && st.state !== 'go' && st.sleepBed !== undefined && st.sleepBed !== null) {
+        var _fb = V5613_SLEEP.beds[st.sleepBed];
+        if (_fb) { st.state = 'go'; st.next = 'sleep'; st.tx = _fb.x; st.ty = _fb.y; st.t = 1; st.tick = 0; st.partner = null; }
+      }
+      if (st.state === 'sleep') st.v5613Force = 0;
+      if (st.state === 'sleep') {
+        if (st.sleepBed === undefined || st.sleepBed === null) {
+          /* 기존 가든 낮잠 → 빈 침대가 있으면 침대로 이동 */
+          var bed = (st._v5613BedTry || 0) < 1 ? V5613_SLEEP.freeBed(a.id) : null; st._v5613BedTry = (st._v5613BedTry || 0) + 1;
+          if (bed && (st.t || 0) > 0.4) { st.state = 'go'; st.next = 'sleep'; st.sleepBed = bed.i; st.tx = bed.x; st.ty = bed.y; st.t = 1; st.tick = 0; st.kind = 'sleeproom'; st.hold = 26 + Math.random() * 22; a.v56Speed = 132; }
+          continue;
+        }
+        var bd = V5613_SLEEP.beds[st.sleepBed];
+        if (bd) { a.x = bd.x; a.y = bd.y; a.vx = 0; a.vy = 0; st.face = 1; }
+        a._v5613WasSleep = 1;
+        if ((st.t || 0) > 90) st.t = 30;        /* 안전 상한 */
+      } else if (a._v5613WasSleep) {
+        a._v5613WasSleep = 0;
+        if (st.sleepBed !== undefined && st.sleepBed !== null) v5613LeaveBed(a, false);
+      }
+      /* 이동 도착 직후: sleep 상태로 바뀌면 침대 좌표에 스냅 */
+      if (st.state === 'sleep' && st.sleepBed !== undefined && st.sleepBed !== null && V5613_SLEEP.beds[st.sleepBed]) {
+        a.x = V5613_SLEEP.beds[st.sleepBed].x; a.y = V5613_SLEEP.beds[st.sleepBed].y; a.vx = 0; a.vy = 0;
+      }
+    }
+  } catch (e) {}
+  return r;
+};
+
+/* 수면실 시설 그리기 (침대 4개 + 간접등) — v54DrawHub 래퍼 */
+var _v5613DrawHub = v54DrawHub;
+function v5613DrawSleepRoom(camX, camY, vw, vh) {
+  if (!V54.active || V54.phase !== 'hub') return;
+  if (typeof window.__V564 !== 'undefined' && window.__V564 && window.__V564.inRoom) return;
+  if (typeof ctx === 'undefined' || !ctx) return;
+  V5613_SLEEP.init();
+  var t = simTime;
+  var H = V54_HUB;
+  var f = null;
+  for (var i = 0; i < V54_FACS.length; i++) if (V54_FACS[i].id === 'sleep') { f = V54_FACS[i]; break; }
+  /* 1) 따뜻한 간접등 바닥 웅덩이 */
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  var lx = f ? f.x : (H.x - 334), ly = f ? f.y : (H.y + 10);
+  var wg = ctx.createRadialGradient(lx, ly + 60, 10, lx, ly + 60, 190);
+  wg.addColorStop(0, 'rgba(253,186,116,' + (0.20 + 0.04 * Math.sin(t * 1.7)).toFixed(3) + ')');
+  wg.addColorStop(0.55, 'rgba(251,146,60,0.07)');
+  wg.addColorStop(1, 'rgba(251,146,60,0)');
+  ctx.fillStyle = wg; ctx.beginPath(); ctx.ellipse(lx, ly + 60, 200, 128, 0, 0, TAU); ctx.fill();
+  ctx.restore();
+  /* 2) 수면실 건물 (아늑한 다락방 — 따뜻한 창불빛 · 간접등 · 수면 스팀) */
+  if (f) {
+    ctx.save(); ctx.translate(f.x, f.y);
+    ctx.lineJoin = 'round';
+    /* 바닥 상호작용 링 */
+    ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(0, 44, 60, 20, 0, 0, TAU); ctx.stroke();
+    ctx.strokeStyle = f.col; ctx.globalAlpha = 0.5 + 0.25 * Math.sin(t * 3 + f.x); ctx.lineWidth = 2.6; ctx.beginPath(); ctx.ellipse(0, 44, 46, 15, 0, 0, TAU); ctx.stroke(); ctx.globalAlpha = 1;
+    /* 몸체 */
+    ctx.beginPath(); ctx.moveTo(-64, 6); ctx.lineTo(-58, -78); ctx.lineTo(58, -78); ctx.lineTo(64, 6); ctx.closePath();
+    ctx.fillStyle = '#3a2d2a'; ctx.fill(); ctx.strokeStyle = 'rgba(11,9,24,0.97)'; ctx.lineWidth = 6; ctx.stroke();
+    ctx.fillStyle = '#523c36'; ctx.beginPath(); ctx.moveTo(-64, 6); ctx.lineTo(-58, -78); ctx.lineTo(-28, -78); ctx.lineTo(-34, 6); ctx.closePath(); ctx.fill();
+    /* 지붕 */
+    ctx.beginPath(); ctx.moveTo(-74, -74); ctx.lineTo(0, -124); ctx.lineTo(74, -74); ctx.closePath(); ctx.fillStyle = '#b45309'; ctx.globalAlpha = 0.9; ctx.fill(); ctx.globalAlpha = 1; ctx.stroke();
+    /* 따뜻한 창 */
+    ctx.fillStyle = '#1b1108'; ctx.beginPath(); ctx.roundRect(-28, -58, 56, 36, 6); ctx.fill(); ctx.stroke();
+    var gl = 0.62 + 0.2 * Math.sin(t * 2.2);
+    ctx.fillStyle = 'rgba(253,186,116,' + gl.toFixed(3) + ')'; ctx.beginPath(); ctx.roundRect(-23, -53, 46, 26, 4); ctx.fill();
+    ctx.fillStyle = 'rgba(11,9,24,0.97)'; ctx.fillRect(-1, -53, 2, 26); ctx.fillRect(-23, -41, 46, 2);
+    /* 문 위 침대 표식 */
+    ctx.font = '900 20px Jua, Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🛏️', 0, -14);
+    /* 간판 */
+    ctx.font = '900 13px Jua, Pretendard, sans-serif'; ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(11,9,24,0.97)';
+    ctx.strokeText('수면실', 0, -140); ctx.fillStyle = '#fde68a'; ctx.fillText('수면실', 0, -140);
+    /* 포근한 김 (스팀) */
+    for (var s2 = 0; s2 < 4; s2++) { var ph2 = (t * 0.35 + s2 * 0.25) % 1; ctx.globalAlpha = (1 - ph2) * 0.30; ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.arc(-20 + s2 * 12 + Math.sin(t + s2) * 5, -84 - ph2 * 30, 5 + ph2 * 5, 0, TAU); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    ctx.restore();
+  }
+  /* 2-b) 대련장 표식 (무기 거치대 — 대련장 중정 입구) */
+  if (typeof V54_FACS !== 'undefined') {
+    var sp = null; for (var si = 0; si < V54_FACS.length; si++) if (V54_FACS[si].id === 'spar') { sp = V54_FACS[si]; break; }
+    if (sp && sp.x + 120 > camX && sp.x - 120 < camX + vw && sp.y + 80 > camY && sp.y - 140 < camY + vh) {
+      ctx.save(); ctx.translate(sp.x, sp.y + 48);
+      ctx.strokeStyle = 'rgba(11,9,24,0.97)'; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-26, 6); ctx.lineTo(26, -22); ctx.moveTo(26, 6); ctx.lineTo(-26, -22); ctx.stroke();
+      ctx.strokeStyle = '#fda4af'; ctx.lineWidth = 3.4; ctx.beginPath(); ctx.moveTo(-26, 6); ctx.lineTo(26, -22); ctx.moveTo(26, 6); ctx.lineTo(-26, -22); ctx.stroke();
+      ctx.font = '900 12px Jua, Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(11,9,24,0.97)';
+      ctx.strokeText('⚔️ 대련장', 0, 20); ctx.fillStyle = '#fda4af'; ctx.fillText('⚔️ 대련장', 0, 20);
+      ctx.restore();
+    }
+  }
+  /* 3) 침대 4개 */
+  for (var b = 0; b < V5613_SLEEP.beds.length; b++) {
+    var bed = V5613_SLEEP.beds[b];
+    if (bed.x + 120 < camX || bed.x - 120 > camX + vw || bed.y + 90 < camY || bed.y - 90 > camY + vh) continue;
+    var occ = null;
+    for (var j = 0; j < allyEntities.length; j++) { var a = allyEntities[j]; if (a && a.v54 && a.v54.state === 'sleep' && a.v54.sleepBed === b) { occ = a; break; } }
+    ctx.save(); ctx.translate(bed.x, bed.y);
+    /* 나무 침대 프레임 */
+    ctx.lineJoin = 'round';
+    ctx.fillStyle = '#3b2a1c'; ctx.strokeStyle = 'rgba(11,9,24,0.97)'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.roundRect(-58, -26, 116, 54, 10); ctx.fill(); ctx.stroke();
+    /* 머리판 */
+    ctx.fillStyle = '#5a3d24'; ctx.beginPath(); ctx.roundRect(-66, -34, 14, 66, 5); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(52, -30, 12, 60, 5); ctx.fill(); ctx.stroke();
+    /* 매트리스 */
+    ctx.fillStyle = '#f1e7d0'; ctx.beginPath(); ctx.roundRect(-54, -22, 108, 46, 8); ctx.fill(); ctx.stroke();
+    /* 베개 (왼쪽) */
+    ctx.fillStyle = '#fff7e6'; ctx.beginPath(); ctx.roundRect(-52, -18, 30, 28, 8); ctx.fill(); ctx.stroke();
+    /* 이불(발치 쪽 덮개 — 자는 동료 위로는 따로 그림) */
+    if (!occ) {
+      ctx.fillStyle = bed.col; ctx.globalAlpha = 0.85; ctx.beginPath(); ctx.roundRect(-16, -20, 64, 42, 8); ctx.fill(); ctx.globalAlpha = 1; ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 1.7; ctx.beginPath(); ctx.moveTo(-6, -16); ctx.lineTo(-6, 18); ctx.stroke();
+    }
+    /* 침대 번호 */
+    ctx.font = '900 9px Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(11,9,24,0.97)'; ctx.strokeStyle = 'rgba(11,9,24,0.97)'; ctx.lineWidth = 3;
+    ctx.strokeText((b + 1) + '번 침대', 0, 36 > 0 ? 36 : 0); ctx.fillStyle = '#e7c15b'; ctx.fillText((b + 1) + '번 침대', 0, 36);
+    ctx.restore();
+  }
+  /* 4) 잠든 동료의 이불·Zzz 는 drawAllyChibi 래퍼에서 캐릭터 위에 그린다 */
+}
+v54DrawHub = function (camX, camY, vw, vh) {
+  var r = _v5613DrawHub.apply(this, arguments);
+  try { v5613DrawSleepRoom(camX, camY, vw, vh); } catch (e) {}
+  return r;
+};
+
+/* 잠든 동료 그리기 — drawAllyChibi 래퍼(침대 위 누운 자세로 회전 + 베개 + 이불 위 Zzz) */
+var _v5613DrawAllyChibi = drawAllyChibi;
+drawAllyChibi = function (def, st) {
+  try {
+    if (def && def.v54 && def.v54.state === 'sleep' && def.v54.sleepBed !== undefined && def.v54.sleepBed !== null
+      && V54.active && V54.phase === 'hub' && !(typeof window.__V564 !== 'undefined' && window.__V564 && window.__V564.inRoom)) {
+      var bed = V5613_SLEEP.beds[def.v54.sleepBed];
+      if (bed) {
+        ctx.save();
+        ctx.translate(-16, 4);               /* 베개 위 머리 위치 */
+        ctx.save(); ctx.rotate(-Math.PI / 2);  /* 누운 자세 (머리 왼쪽) */
+        st = Object.assign({}, st || {}, { moving: false, speed: 0, vx: 0, vy: 0, castT: 0, recoil: 0, bob: 0, showWeapon: false });
+        try { _v5613DrawAllyChibi.call(this, def, st); } catch (e1) {}
+        ctx.restore();
+        /* 이불 덮개 (몸 아래~발) + 숨쉬는 들썩임 + Zzz — 캐릭터 위에 덧그린다 */
+        try {
+          var tt = simTime;
+          ctx.fillStyle = bed.col; ctx.globalAlpha = 0.92; ctx.strokeStyle = 'rgba(11,9,24,0.97)'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.roundRect(-8, -26, 64, 48, 9); ctx.fill(); ctx.globalAlpha = 1; ctx.stroke();
+          ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.beginPath(); ctx.roundRect(-4, -23, 56, 6, 3); ctx.fill();
+          var br = 0.5 + 0.5 * Math.sin(tt * 1.6 + (def.v54.sleepBed || 0));
+          ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(2, 8 - br * 2); ctx.quadraticCurveTo(22, 12 - br * 3, 42, 8 - br * 2); ctx.stroke();
+          for (var z = 0; z < 3; z++) {
+            var zp = ((tt * 0.42 + z * 0.33 + (def.v54.sleepBed || 0) * 0.17) % 1);
+            var zx = -34 + zp * 30 + Math.sin(tt * 2 + z) * 4, zy = -40 - zp * 38;
+            ctx.globalAlpha = Math.max(0, 1 - zp) * 0.95;
+            ctx.font = '900 ' + Math.round(12 + zp * 10) + 'px Jua, Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(11,9,24,0.95)'; ctx.strokeText('Z', zx, zy);
+            ctx.fillStyle = '#bae6fd'; ctx.fillText('Z', zx, zy);
+          }
+          ctx.globalAlpha = 1;
+        } catch (eZ) {}
+        ctx.restore();
+      } else { return _v5613DrawAllyChibi.apply(this, arguments); }
+      return;
+    }
+  } catch (e) {}
+  return _v5613DrawAllyChibi.apply(this, arguments);
+};
+
+/* ══════════════════════════════════════════════════════════════════
+ * 13) 기지 시설 패널 훅 — 수면실 패널 · 대련장 복구 보조
+ * ══════════════════════════════════════════════════════════════════ */
+var _v5613RenderPanel = v54RenderPanel;
+v54RenderPanel = function () {
+  try { if (String(V54.panelFac || '') === 'sleep') { v5613RenderSleepPanel(); return; } } catch (e) {}
+  return _v5613RenderPanel.apply(this, arguments);
+};
+var _v5613FacSub = v54FacSub;
+v54FacSub = function (id) {
+  try {
+    if (String(id) === 'sleep') {
+      var n = 0; for (var i = 0; i < allyEntities.length; i++) { var a = allyEntities[i]; if (a && a.v54 && a.v54.state === 'sleep') n++; }
+      return '수면실 · 침대 4개 · 지금 ' + n + '명 숙면 중';
+    }
+    if (String(id) === 'spar') return '동료끼리 1:1 대련 — 전투 XP · 전우애';
+  } catch (e) {}
+  return _v5613FacSub.apply(this, arguments);
+};
+
+
+/* ══════════════════════════════════════════════════════════════════
+ * 14) 동료 이야기 컷씬 — 전용 배경(lab / archive / camp / relic)
+ *     + 우리 게임 그림체 캐릭터가 걷기·돌아보기·고개 숙이기·손 내밀기
+ *     + 입자(빗줄기·불씨·눈발·먼지) 애니메이션
+ * ══════════════════════════════════════════════════════════════════ */
+function v5613P(i) { var x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); }
+function v5613Mod(a, b) { a = a % b; return a < 0 ? a + b : a; }
+function v5613CutCurLine(plan, t) {
+  if (!plan || !plan.lines) return null;
+  for (var i = 0; i < plan.lines.length; i++) { var ln = plan.lines[i]; if (t >= ln.t0 && t < ln.t1) return ln; }
+  return null;
+}
+function v5613CutAllyId(plan) {
+  if (!plan || !plan.lines) return null;
+  for (var i = 0; i < plan.lines.length; i++) { var w = plan.lines[i].who; if (w && w !== 'narr' && w !== 'hero') return w; }
+  return null;
+}
+function v5613CutSpeaker(plan, t) { var ln = v5613CutCurLine(plan, t); return ln ? ln.who : 'narr'; }
+
+/* 게임 그림체 치비를 컷씬 무대에 그린다 (ctx 를 컷씬 컨텍스트로 잠시 교체) */
+function v5613CutChar(g, def, x, y, sc, pose) {
+  if (!def || !g) return;
+  pose = pose || {};
+  var saved = null;
+  try { saved = ctx; ctx = g; } catch (e) { return; }
+  try {
+    g.save();
+    /* 접촉 그림자 */
+    g.save(); g.globalAlpha = 0.5; g.fillStyle = '#000';
+    g.beginPath(); g.ellipse(x, y + 2, 26 * sc * 0.55, 8 * sc * 0.55, 0, 0, Math.PI * 2); g.fill(); g.restore();
+    g.translate(x, y);
+    g.scale(sc * (pose.face < 0 ? -1 : 1), sc);
+    if (pose.rot) g.rotate(pose.rot);
+    g.translate(0, pose.bow || 0);
+    drawAllyChibi(def, {
+      bob: pose.bob || 0, ang: 0, idx: pose.idx || 0, showWeapon: true,
+      moving: !!pose.moving, speed: pose.speed || 0, walkT: pose.walkT || 0,
+      faceX: 1, vx: pose.moving ? 120 : 0, vy: 0,
+      castT: pose.castT || 0, castDur: 0.34, recoil: 0, deadFlag: false, glow: false
+    });
+    g.restore();
+  } catch (e2) {}
+  try { ctx = saved; } catch (e3) {}
+}
+function v5613CutHeroDef() { return { id: 'hero', name: '주인공', tier: 'S' }; }
+function v5613CutAllyDef(id) {
+  try { var d = getAllyDef(id); if (d) return d; } catch (e) {}
+  return { id: id, name: id, tier: 'B', kind: 'blade', color: '#a78bfa', hair: '#a855f7', coat: '#1e1b38', icon: '✨' };
+}
+/* 손 내밀기 이펙트 (빛 입자 + 뻗은 손 라인) */
+function v5613CutReach(g, x, y, dirX, k, t, col) {
+  if (k <= 0) return;
+  g.save();
+  g.globalCompositeOperation = 'lighter';
+  var ex = x + dirX * (26 + 26 * k), ey = y - 30 - 4 * k;
+  g.strokeStyle = col || '#7dd3fc'; g.lineWidth = 3; g.globalAlpha = 0.75 * k;
+  g.beginPath(); g.moveTo(x + dirX * 10, y - 26); g.quadraticCurveTo(x + dirX * 22, y - 30, ex, ey); g.stroke();
+  for (var i = 0; i < 6; i++) {
+    var ph = v5613Mod(t * 1.3 + i * 0.17, 1);
+    g.globalAlpha = (1 - ph) * 0.8 * k;
+    g.fillStyle = col || '#bae6fd';
+    g.beginPath(); g.arc(ex + Math.cos(i * 1.7 + t) * (6 + ph * 14), ey + Math.sin(i * 2.3 + t) * (5 + ph * 10), 2.2 + ph * 2, 0, Math.PI * 2); g.fill();
+  }
+  g.restore();
+}
+/* 공용 파티클: 먼지(위로 떠다님)·빗줄기·불씨·눈발 */
+function v5613CutDust(g, w, h, t, n, col, y0, y1, seed) {
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (var i = 0; i < n; i++) {
+    var px = v5613P(i * 3.1 + seed) * w + Math.sin(t * 0.6 + i * 1.7) * 16;
+    var py = y0 + v5613Mod(v5613P(i * 7.7 + seed) * (y1 - y0) - t * (8 + v5613P(i + seed) * 14), (y1 - y0));
+    var a = 0.18 + 0.32 * v5613P(i * 1.9 + seed) + 0.14 * Math.sin(t * 2.1 + i);
+    g.globalAlpha = Math.max(0.04, a);
+    g.fillStyle = col || '#fde68a';
+    g.beginPath(); g.arc(px, py, 1.2 + v5613P(i * 5.3) * 1.8, 0, Math.PI * 2); g.fill();
+  }
+  g.restore();
+}
+function v5613CutEmbers(g, w, h, t, ox, oy, spread, n, seed) {
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (var i = 0; i < n; i++) {
+    var ph = v5613Mod(t * (0.35 + v5613P(i + seed) * 0.45) + v5613P(i * 2.7 + seed), 1);
+    var px = ox + (v5613P(i * 4.1 + seed) - 0.5) * spread * (0.4 + ph) + Math.sin(t * 3 + i) * 8 * ph;
+    var py = oy - ph * 120;
+    g.globalAlpha = (1 - ph) * 0.9;
+    g.fillStyle = i % 3 === 0 ? '#fde047' : '#fb923c';
+    g.beginPath(); g.arc(px, py, 1.6 + (1 - ph) * 2.2, 0, Math.PI * 2); g.fill();
+  }
+  g.restore();
+}
+function v5613CutRain(g, x, y, ww, hh, t, n, seed) {
+  g.save();
+  g.beginPath(); g.rect(x, y, ww, hh); g.clip();
+  g.strokeStyle = 'rgba(186,230,253,0.42)'; g.lineWidth = 1.6; g.lineCap = 'round';
+  for (var i = 0; i < n; i++) {
+    var ph = v5613Mod(t * (1.6 + v5613P(i + seed)) + v5613P(i * 3.7 + seed), 1);
+    var px = x + v5613P(i * 5.1 + seed) * ww - 10, py = y + ph * (hh + 20);
+    var len = 10 + v5613P(i * 1.7) * 14;
+    g.globalAlpha = 0.35 + 0.45 * v5613P(i * 2.3 + seed);
+    g.beginPath(); g.moveTo(px, py); g.lineTo(px - len * 0.28, py + len); g.stroke();
+  }
+  g.restore();
+}
+function v5613CutSnow(g, w, h, t, n, seed) {
+  g.save();
+  for (var i = 0; i < n; i++) {
+    var ph = v5613Mod(t * (0.10 + v5613P(i + seed) * 0.16) + v5613P(i * 2.1 + seed), 1);
+    var px = v5613Mod(v5613P(i * 4.7 + seed) * w + Math.sin(t * 0.8 + i) * 26, w);
+    var py = ph * h;
+    g.globalAlpha = 0.35 + 0.5 * v5613P(i * 1.3 + seed);
+    g.fillStyle = '#e0f2fe';
+    g.beginPath(); g.arc(px, py, 1.4 + v5613P(i * 3.3) * 2.2, 0, Math.PI * 2); g.fill();
+  }
+  g.restore();
+}
+
+/* ── 카이 박사 — 어두운 실험실 · 책상 · 스탠드 · 연구 노트 (+ 창가 빗줄기) ── */
+function v5613BgLab(g, w, h, t, ap, ta, bd, opt, runT, runDur, runAp, beat, plan) {
+  var dawn = String(opt) === 'dawn';
+  var FEET = h * 0.79, S = Math.min(w, h) / 720 * 2.35;
+  var bg = g.createLinearGradient(0, 0, 0, h);
+  if (dawn) { bg.addColorStop(0, '#151d2b'); bg.addColorStop(0.55, '#1a2434'); bg.addColorStop(1, '#0a0e16'); }
+  else { bg.addColorStop(0, '#070c15'); bg.addColorStop(0.55, '#0b1320'); bg.addColorStop(1, '#05080e'); }
+  g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  /* 벽 패널 라인 */
+  g.strokeStyle = 'rgba(148,163,184,0.07)'; g.lineWidth = 1.5;
+  for (var vx = 0; vx < w; vx += w / 9) { g.beginPath(); g.moveTo(vx, 0); g.lineTo(vx, h * 0.66); g.stroke(); }
+  g.fillStyle = 'rgba(15,23,42,0.65)'; g.fillRect(0, h * 0.60, w, h * 0.40);
+  /* 창문 (왼쪽 벽) — 비 오는 밤/새벽 */
+  var wx = w * 0.055, wy = h * 0.20, ww = w * 0.19, wh = h * 0.34;
+  g.save();
+  g.fillStyle = dawn ? '#1b2b40' : '#0b1424'; g.beginPath(); g.roundRect(wx, wy, ww, wh, 6); g.fill();
+  g.save(); g.beginPath(); g.roundRect(wx, wy, ww, wh, 6); g.clip();
+  var wg = g.createLinearGradient(0, wy, 0, wy + wh); wg.addColorStop(0, dawn ? 'rgba(96,165,250,0.35)' : 'rgba(30,58,138,0.35)'); wg.addColorStop(1, 'rgba(8,12,22,0.2)');
+  g.fillStyle = wg; g.fillRect(wx, wy, ww, wh);
+  if (!dawn) { for (var st = 0; st < 16; st++) { g.fillStyle = 'rgba(226,232,240,' + (0.25 + 0.5 * v5613P(st) * (0.6 + 0.4 * Math.sin(t * 2 + st))).toFixed(2) + ')'; g.fillRect(wx + v5613P(st * 3.1) * ww, wy + v5613P(st * 5.7) * wh * 0.7, 2, 2); } }
+  v5613CutRain(g, wx, wy, ww, wh, t, 22, 3.7);
+  g.restore();
+  g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 5; g.beginPath(); g.roundRect(wx, wy, ww, wh, 6); g.stroke();
+  g.lineWidth = 3; g.beginPath(); g.moveTo(wx + ww / 2, wy); g.lineTo(wx + ww / 2, wy + wh); g.moveTo(wx, wy + wh / 2); g.lineTo(wx + ww, wy + wh / 2); g.stroke();
+  g.restore();
+  /* 책상 */
+  var dy = FEET - 6;
+  g.fillStyle = '#2a2016'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 4;
+  g.beginPath(); g.roundRect(w * 0.30, dy - 22, w * 0.56, 34, 8); g.fill(); g.stroke();
+  g.fillStyle = '#3a2c1d'; g.beginPath(); g.roundRect(w * 0.30, dy - 22, w * 0.56, 12, 6); g.fill();
+  g.fillStyle = '#1b140d'; g.fillRect(w * 0.33, dy + 12, 16, h * 0.13); g.fillRect(w * 0.80, dy + 12, 16, h * 0.13);
+  /* 스탠드 램프 (책상 오른쪽) + 빛 원뿔 */
+  var lx = w * 0.79, ly = dy - 22;
+  g.save();
+  g.fillStyle = '#475569'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 3;
+  g.beginPath(); g.roundRect(lx - 22, ly - 6, 44, 8, 3); g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(lx, ly - 4); g.lineTo(lx - 18, ly - 68); g.stroke();
+  g.fillStyle = dawn ? '#f59e0b' : '#eab308'; g.beginPath(); g.moveTo(lx - 40, ly - 62); g.lineTo(lx + 2, ly - 62); g.lineTo(lx - 6, ly - 96); g.lineTo(lx - 34, ly - 96); g.closePath(); g.fill(); g.stroke();
+  g.globalCompositeOperation = 'lighter';
+  var cone = g.createLinearGradient(0, ly - 80, 0, ly + 6);
+  var ca = (dawn ? 0.10 : 0.24) + 0.03 * Math.sin(t * 7);
+  cone.addColorStop(0, 'rgba(253,224,71,' + ca.toFixed(3) + ')'); cone.addColorStop(1, 'rgba(253,224,71,0)');
+  g.fillStyle = cone; g.beginPath(); g.moveTo(lx - 34, ly - 80); g.lineTo(lx - 4, ly - 80); g.lineTo(lx - 104, ly + 6); g.lineTo(lx + 62, ly + 6); g.closePath(); g.fill();
+  g.restore();
+  /* 연구 노트 (책상 위 펼친 종이 + 글씨) */
+  var nx = w * 0.50, ny = dy - 26;
+  g.save(); g.translate(nx, ny); g.rotate(-0.03);
+  g.fillStyle = '#e9dcb5'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 3;
+  g.beginPath(); g.roundRect(-62, -14, 62, 22, 4); g.fill(); g.stroke();
+  g.beginPath(); g.roundRect(0, -14, 62, 22, 4); g.fill(); g.stroke();
+  g.strokeStyle = 'rgba(80,60,30,0.55)'; g.lineWidth = 1.4;
+  for (var l = 0; l < 4; l++) { g.beginPath(); g.moveTo(-54, -9 + l * 4.6); g.lineTo(-12, -9 + l * 4.6); g.moveTo(6, -9 + l * 4.6); g.lineTo(52 - (l % 2) * 10, -9 + l * 4.6); g.stroke(); }
+  g.restore();
+  /* 유리 플라스크 */
+  g.save(); g.translate(w * 0.36, dy - 22);
+  g.fillStyle = 'rgba(56,189,248,0.28)'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(-9, -34); g.lineTo(9, -34); g.lineTo(9, -18); g.lineTo(18, 6); g.lineTo(-18, 6); g.lineTo(-9, -18); g.closePath(); g.fill(); g.stroke();
+  g.restore();
+  /* 먼지 입자 (램프 빛 원뿔 안) */
+  v5613CutDust(g, w, h, t, 26, '#fde68a', h * 0.28, h * 0.78, 1.3);
+  if (dawn) v5613CutDust(g, w, h, t, 14, '#93c5fd', h * 0.18, h * 0.6, 4.1);
+
+  /* 캐릭터 — 카이(책상 뒤) + 주인공(왼쪽에서 걸어 들어옴) */
+  var allyId = v5613CutAllyId(plan) || 'kai';
+  var kaiDef = v5613CutAllyDef(allyId), heroDef = v5613CutHeroDef();
+  var spk = v5613CutSpeaker(plan, t);
+  var bi = (beat && typeof beat.i === 'number') ? beat.i : 0;
+  var hx = w * 0.34, kx = w * 0.62;
+  var heroMoving = false, heroCast = 0, heroFace = 1, heroWalkT = t * 2.4;
+  if (bi === 0) { /* 1막: narr — 주인공이 걸어 들어오며 카이를 본다 */
+    var k0 = Math.min(1, Math.max(0, ap * 1.25));
+    hx = w * (0.13 + 0.21 * (1 - Math.pow(1 - k0, 2)));
+    heroMoving = k0 < 0.96; heroFace = 1;
+  } else if (bi >= 2) { /* 마지막 막: 주인공이 한 걸음 다가가 손을 내민다 */
+    hx = w * (0.34 + 0.05 * Math.min(1, ap * 1.4));
+    heroFace = 1; heroCast = (spk === 'hero' || spk === 'narr') ? 0.35 + 0.25 * Math.abs(Math.sin(t * 2.4)) : 0;
+  } else { heroFace = 1; }
+  var kaiBow = 0, kaiBob = 0, kaiCast = 0, kaiFace = -1;
+  if (spk === allyId) { kaiBow = 3.4 + Math.sin(t * 1.7) * 0.8; kaiBob = 1.5; }
+  else if (spk === 'hero') { kaiCast = 0.28; kaiBow = -0.6; }
+  else { kaiBow = 2.2 + Math.sin(t * 1.2) * 0.5; }
+  /* 카이(책상 뒤 — 하반신은 책상에 가림) */
+  v5613CutChar(g, kaiDef, kx, FEET - 26, S, { face: kaiFace, bob: kaiBob, bow: kaiBow, castT: kaiCast, idx: 3 });
+  /* 책상 앞면 가림(하반신 커버) */
+  g.fillStyle = '#221910';
+  g.fillRect(w * 0.30, dy - 2, w * 0.56, 30);
+  /* 주인공 */
+  v5613CutChar(g, heroDef, hx, FEET - 4, S, { face: heroFace, bob: heroMoving ? Math.abs(Math.sin(t * 8)) * 2 : Math.sin(t * 2) * 0.8, moving: heroMoving, speed: 150, walkT: heroWalkT, castT: heroCast, idx: 1 });
+  if (heroCast > 0.1) v5613CutReach(g, hx, FEET - 4, 1, Math.min(1, heroCast / 0.35), t, '#7dd3fc');
+  /* 왼쪽 위 필름 그레인 톤 */
+  g.fillStyle = 'rgba(2,6,14,0.18)'; g.fillRect(0, 0, w, h * 0.12);
+}
+
+/* ── 서기관 베르나 — 비밀 서고 · 책장 · 촛불 · 해독본 ── */
+function v5613BgArchive(g, w, h, t, ap, ta, bd, opt, runT, runDur, runAp, beat, plan) {
+  var dawn = String(opt) === 'dawn';
+  var FEET = h * 0.79, S = Math.min(w, h) / 720 * 2.35;
+  var bg = g.createLinearGradient(0, 0, 0, h);
+  if (dawn) { bg.addColorStop(0, '#1b1a24'); bg.addColorStop(0.55, '#1d1c26'); bg.addColorStop(1, '#0c0b11'); }
+  else { bg.addColorStop(0, '#0b0a12'); bg.addColorStop(0.55, '#12101a'); bg.addColorStop(1, '#08070d'); }
+  g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  /* 책장 (벽면 가득) */
+  var shelfTop = h * 0.08, shelfBot = h * 0.66, rows = 4, rh = (shelfBot - shelfTop) / rows;
+  var cols = 5, cw = w / cols;
+  for (var r = 0; r < rows; r++) {
+    var y0 = shelfTop + r * rh;
+    g.fillStyle = '#1a120c'; g.fillRect(0, y0 + rh - 10, w, 10);
+    g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, y0 + rh - 10); g.lineTo(w, y0 + rh - 10); g.stroke();
+    for (var c = 0; c < cols; c++) {
+      var bx = c * cw + 8, bw = cw - 16;
+      g.fillStyle = '#0d0a08'; g.fillRect(bx - 4, y0 + 4, bw + 8, rh - 18);
+      var x = bx + 2, k = 0;
+      while (x < bx + bw - 8) {
+        var seed = r * 37 + c * 11 + k * 7;
+        var bwd = 7 + Math.floor(v5613P(seed) * 8), bh = rh * (0.55 + v5613P(seed * 1.7) * 0.3);
+        var colsA = ['#7c2d12', '#1e3a8a', '#3f6212', '#581c87', '#9a3412', '#0f766e', '#713f12', '#4c1d95'];
+        g.fillStyle = colsA[Math.floor(v5613P(seed * 2.3) * colsA.length)];
+        g.globalAlpha = 0.82; g.fillRect(x, y0 + rh - 10 - bh, bwd, bh); g.globalAlpha = 1;
+        g.strokeStyle = 'rgba(11,9,24,0.9)'; g.lineWidth = 1.4; g.strokeRect(x, y0 + rh - 10 - bh, bwd, bh);
+        if (v5613P(seed * 3.1) > 0.55) { g.fillStyle = 'rgba(253,224,71,0.5)'; g.fillRect(x + 1, y0 + rh - 10 - bh * 0.72, bwd - 2, 2); }
+        x += bwd + 1; k++;
+      }
+    }
+  }
+  /* 책장 세로 기둥 */
+  for (var c2 = 0; c2 <= cols; c2++) { g.fillStyle = '#2a1c12'; g.fillRect(c2 * cw - 5, shelfTop, 10, shelfBot - shelfTop); }
+  /* 책상 + 펼친 해독본 */
+  var dy = FEET - 6;
+  g.fillStyle = '#241811'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 4;
+  g.beginPath(); g.roundRect(w * 0.30, dy - 24, w * 0.56, 36, 8); g.fill(); g.stroke();
+  g.fillStyle = '#3a2718'; g.beginPath(); g.roundRect(w * 0.30, dy - 24, w * 0.56, 12, 6); g.fill();
+  /* 해독본 */
+  g.save(); g.translate(w * 0.52, dy - 28);
+  g.fillStyle = '#efe2bd'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 3;
+  g.beginPath(); g.roundRect(-78, -16, 78, 26, 4); g.fill(); g.stroke();
+  g.beginPath(); g.roundRect(0, -16, 78, 26, 4); g.fill(); g.stroke();
+  g.strokeStyle = 'rgba(90,62,28,0.55)'; g.lineWidth = 1.4;
+  for (var l = 0; l < 5; l++) { g.beginPath(); g.moveTo(-70, -10 + l * 4.4); g.lineTo(-14, -10 + l * 4.4); g.moveTo(8, -10 + l * 4.4); g.lineTo(68 - (l % 3) * 9, -10 + l * 4.4); g.stroke(); }
+  g.restore();
+  /* 촛불 3개 */
+  var candles = [[w * 0.33, dy - 24], [w * 0.70, dy - 24], [w * 0.83, dy - 24]];
+  for (var ci = 0; ci < candles.length; ci++) {
+    var cx = candles[ci][0], cy = candles[ci][1];
+    g.fillStyle = '#f1e7d0'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 2.5;
+    g.beginPath(); g.roundRect(cx - 5, cy - 30, 10, 30, 2); g.fill(); g.stroke();
+    var fl = 6 + Math.sin(t * 11 + ci * 2.1) * 1.8 + Math.sin(t * 17 + ci) * 1.1;
+    g.save(); g.globalCompositeOperation = 'lighter';
+    var fg = g.createRadialGradient(cx, cy - 40, 1, cx, cy - 40, 46);
+    fg.addColorStop(0, 'rgba(255,214,140,0.65)'); fg.addColorStop(0.4, 'rgba(251,146,60,0.22)'); fg.addColorStop(1, 'rgba(251,146,60,0)');
+    g.fillStyle = fg; g.beginPath(); g.arc(cx, cy - 40, 46, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#fde68a'; g.beginPath(); g.moveTo(cx, cy - 34 - fl); g.quadraticCurveTo(cx + 6, cy - 36, cx, cy - 30); g.quadraticCurveTo(cx - 6, cy - 36, cx, cy - 34 - fl); g.fill();
+    g.restore();
+  }
+  /* 불씨 · 먼지 */
+  v5613CutEmbers(g, w, h, t, w * 0.52, dy - 70, 240, 14, 2.4);
+  v5613CutDust(g, w, h, t, 22, '#fde68a', h * 0.2, h * 0.78, 6.3);
+
+  /* 캐릭터 */
+  var allyId = v5613CutAllyId(plan) || 'verna';
+  var vDef = v5613CutAllyDef(allyId), heroDef = v5613CutHeroDef();
+  var spk = v5613CutSpeaker(plan, t);
+  var bi = (beat && typeof beat.i === 'number') ? beat.i : 0;
+  var vx = w * 0.60, hx = w * 0.36;
+  var heroCast = 0, heroFace = 1;
+  if (bi === 0) { var k0 = Math.min(1, ap * 1.3); hx = w * (0.16 + 0.20 * (1 - Math.pow(1 - k0, 2))); }
+  if (bi >= 2) { heroCast = (spk === 'hero') ? 0.35 + 0.25 * Math.abs(Math.sin(t * 2.4)) : 0; hx = w * 0.40; }
+  var vBow = (spk === allyId) ? 2.6 + Math.sin(t * 1.5) * 0.7 : 0.4, vCast = (spk === allyId) ? 0.22 : 0;
+  v5613CutChar(g, vDef, vx, FEET - 26, S, { face: -1, bob: vCast ? 1.2 : 0.5, bow: vBow, castT: vCast, idx: 5 });
+  g.fillStyle = '#1d130c'; g.fillRect(w * 0.30, dy - 2, w * 0.56, 30);
+  v5613CutChar(g, heroDef, hx, FEET - 4, S, { face: heroFace, bob: bi === 0 ? Math.abs(Math.sin(t * 8)) * 2 : Math.sin(t * 2) * 0.8, moving: bi === 0 && ap < 0.9, speed: 150, walkT: t * 2.4, castT: heroCast, idx: 1 });
+  if (heroCast > 0.1) v5613CutReach(g, hx, FEET - 4, 1, Math.min(1, heroCast / 0.35), t, '#e7c15b');
+}
+
+/* ── 모모 — 캠프 등불 · 텐트 · 사탕 병 ── */
+function v5613BgCamp(g, w, h, t, ap, ta, bd, opt, runT, runDur, runAp, beat, plan) {
+  var dawn = String(opt) === 'dawn';
+  var FEET = h * 0.80, S = Math.min(w, h) / 720 * 2.35;
+  /* 밤하늘 */
+  var sky = g.createLinearGradient(0, 0, 0, h * 0.72);
+  if (dawn) { sky.addColorStop(0, '#1e293b'); sky.addColorStop(0.6, '#3b3355'); sky.addColorStop(1, '#7c5a52'); }
+  else { sky.addColorStop(0, '#050914'); sky.addColorStop(0.55, '#0d1730'); sky.addColorStop(1, '#1a2547'); }
+  g.fillStyle = sky; g.fillRect(0, 0, w, h * 0.72);
+  /* 별 */
+  for (var s = 0; s < 70; s++) {
+    var sx = v5613P(s * 3.3) * w, sy = v5613P(s * 5.9) * h * 0.5;
+    g.globalAlpha = 0.3 + 0.6 * v5613P(s * 1.7) * (0.6 + 0.4 * Math.sin(t * 1.8 + s));
+    g.fillStyle = '#e2e8f0'; g.fillRect(sx, sy, 1.8, 1.8);
+  }
+  g.globalAlpha = 1;
+  /* 달 */
+  g.save(); g.globalCompositeOperation = 'lighter';
+  var mg = g.createRadialGradient(w * 0.82, h * 0.15, 4, w * 0.82, h * 0.15, 110);
+  mg.addColorStop(0, 'rgba(254,249,195,0.55)'); mg.addColorStop(1, 'rgba(254,249,195,0)');
+  g.fillStyle = mg; g.beginPath(); g.arc(w * 0.82, h * 0.15, 110, 0, Math.PI * 2); g.fill(); g.restore();
+  g.fillStyle = '#fef9c3'; g.beginPath(); g.arc(w * 0.82, h * 0.15, 26, 0, Math.PI * 2); g.fill();
+  /* 언덕 실루엣 */
+  g.fillStyle = '#0a1120'; g.beginPath(); g.moveTo(0, h * 0.70); g.quadraticCurveTo(w * 0.25, h * 0.56, w * 0.55, h * 0.68); g.quadraticCurveTo(w * 0.8, h * 0.6, w, h * 0.70); g.lineTo(w, h); g.lineTo(0, h); g.closePath(); g.fill();
+  /* 땅 */
+  g.fillStyle = '#10161f'; g.fillRect(0, h * 0.70, w, h * 0.30);
+  /* 텐트 (오른쪽) */
+  var tx = w * 0.80, ty = FEET - 10;
+  g.fillStyle = '#7c2d12'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 4;
+  g.beginPath(); g.moveTo(tx - 120, ty); g.lineTo(tx, ty - 140); g.lineTo(tx + 120, ty); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = '#1b1108'; g.beginPath(); g.moveTo(tx - 34, ty); g.lineTo(tx, ty - 78); g.lineTo(tx + 34, ty); g.closePath(); g.fill();
+  g.fillStyle = 'rgba(251,146,60,0.35)'; g.beginPath(); g.moveTo(tx - 26, ty); g.lineTo(tx, ty - 64); g.lineTo(tx + 26, ty); g.closePath(); g.fill();
+  /* 모닥불 (왼쪽 중앙) */
+  var fx = w * 0.42, fy = FEET - 2;
+  g.save(); g.globalCompositeOperation = 'lighter';
+  var fglow = g.createRadialGradient(fx, fy - 20, 6, fx, fy - 20, 170);
+  fglow.addColorStop(0, 'rgba(253,186,116,' + (0.42 + 0.06 * Math.sin(t * 9)).toFixed(3) + ')'); fglow.addColorStop(0.5, 'rgba(251,146,60,0.14)'); fglow.addColorStop(1, 'rgba(251,146,60,0)');
+  g.fillStyle = fglow; g.beginPath(); g.arc(fx, fy - 20, 170, 0, Math.PI * 2); g.fill(); g.restore();
+  /* 장작 */
+  g.strokeStyle = '#3a2a1c'; g.lineWidth = 9; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(fx - 34, fy); g.lineTo(fx + 34, fy - 10); g.moveTo(fx - 34, fy - 10); g.lineTo(fx + 34, fy); g.stroke();
+  /* 불꽃 (3겹) */
+  for (var f = 0; f < 3; f++) {
+    var fh = 44 - f * 12 + Math.sin(t * 10 + f * 1.7) * 6, fw = 18 - f * 4;
+    g.fillStyle = ['#f97316', '#fbbf24', '#fef08a'][f];
+    g.beginPath(); g.moveTo(fx - fw, fy - 8); g.quadraticCurveTo(fx - fw * 0.7 + Math.sin(t * 12 + f) * 4, fy - 8 - fh * 0.6, fx + Math.sin(t * 9 + f) * 3, fy - 8 - fh); g.quadraticCurveTo(fx + fw * 0.7 + Math.sin(t * 11 + f) * 4, fy - 8 - fh * 0.6, fx + fw, fy - 8); g.closePath(); g.fill();
+  }
+  /* 통나무 의자 + 사탕 병 */
+  g.fillStyle = '#4a3423'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 3;
+  g.beginPath(); g.roundRect(fx - 138, fy - 22, 64, 22, 8); g.fill(); g.stroke();
+  var jx = fx - 106, jy = fy - 22;
+  g.fillStyle = 'rgba(186,230,253,0.35)'; g.beginPath(); g.roundRect(jx - 11, jy - 34, 22, 34, 6); g.fill(); g.stroke();
+  g.fillStyle = '#f472b6'; g.beginPath(); g.roundRect(jx - 7, jy - 12, 14, 11, 3); g.fill();
+  var candies = ['#f472b6', '#fde047', '#4ade80', '#38bdf8', '#fb7185'];
+  for (var cd = 0; cd < 5; cd++) { g.fillStyle = candies[cd]; g.beginPath(); g.arc(jx - 7 + (cd % 3) * 5, jy - 20 - Math.floor(cd / 3) * 6, 2.6, 0, Math.PI * 2); g.fill(); }
+  g.fillStyle = '#a16207'; g.beginPath(); g.roundRect(jx - 8, jy - 40, 16, 7, 2); g.fill();
+  /* 불씨 (위로 떠오름) + 반딧불 */
+  v5613CutEmbers(g, w, h, t, fx, fy - 30, 60, 26, 5.5);
+  v5613CutDust(g, w, h, t, 14, '#a7f3d0', h * 0.35, h * 0.82, 9.1);
+
+  /* 캐릭터 */
+  var allyId = v5613CutAllyId(plan) || 'momo';
+  var mDef = v5613CutAllyDef(allyId), heroDef = v5613CutHeroDef();
+  var spk = v5613CutSpeaker(plan, t);
+  var bi = (beat && typeof beat.i === 'number') ? beat.i : 0;
+  var mx = w * 0.585, hx = w * 0.27;
+  var heroMoving = false, heroCast = 0;
+  if (bi === 0) { var k0 = Math.min(1, ap * 1.3); hx = w * (0.10 + 0.17 * (1 - Math.pow(1 - k0, 2))); heroMoving = k0 < 0.95; }
+  if (bi >= 1 && spk === 'momo') heroCast = 0;
+  var mJump = 0, mBob = Math.sin(t * 2.2) * 0.8;
+  if (spk === allyId) { mJump = Math.abs(Math.sin(t * 5.2)) * 3.5; mBob = -mJump; }
+  v5613CutChar(g, mDef, mx, FEET - 2, S * 0.92, { face: -1, bob: mBob, castT: (spk === allyId) ? 0.25 : 0, idx: 2 });
+  v5613CutChar(g, heroDef, hx, FEET - 4, S, { face: 1, bob: heroMoving ? Math.abs(Math.sin(t * 8)) * 2 : Math.sin(t * 2) * 0.8, moving: heroMoving, speed: 150, walkT: t * 2.4, castT: heroCast, idx: 1 });
+  if (bi >= 1 && spk === 'hero') v5613CutReach(g, hx, FEET - 4, 1, 0.9, t, '#f9a8d4');
+  /* 모모에게 사탕을 건네는 연출(마지막 막) — 사탕 모양 입자 */
+  if (bi >= 2) {
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for (var q = 0; q < 5; q++) { var ph = v5613Mod(t * 0.5 + q * 0.2, 1); g.globalAlpha = (1 - ph) * 0.8; g.fillStyle = q % 2 ? '#f9a8d4' : '#fde047'; g.beginPath(); g.arc(w * 0.34 + ph * (mx - w * 0.34), FEET - 60 - Math.sin(ph * Math.PI) * 40 + q * 5, 3.4, 0, Math.PI * 2); g.fill(); }
+    g.restore();
+  }
+}
+
+/* ── 유물 / 고대 석실 (생성 동료 템플릿 전용) ── */
+function v5613BgRelic(g, w, h, t, ap, ta, bd, opt, runT, runDur, runAp, beat, plan) {
+  var snow = String(opt) === 'snow';
+  var FEET = h * 0.79, S = Math.min(w, h) / 720 * 2.3;
+  var bg = g.createLinearGradient(0, 0, 0, h);
+  bg.addColorStop(0, '#0b1020'); bg.addColorStop(0.55, '#111a2e'); bg.addColorStop(1, '#060913');
+  g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  /* 석주 */
+  for (var p = 0; p < 4; p++) { var px = w * (0.08 + p * 0.28); g.fillStyle = '#1b2437'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 3; g.beginPath(); g.roundRect(px - 20, h * 0.12, 40, h * 0.68, 6); g.fill(); g.stroke(); g.fillStyle = '#2a3650'; g.fillRect(px - 26, h * 0.12, 52, 14); g.fillRect(px - 26, h * 0.785, 52, 12); }
+  /* 제단 + 유물 */
+  var rx = w * 0.5, ry = FEET - 12;
+  g.fillStyle = '#1e293b'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 4;
+  g.beginPath(); g.roundRect(rx - 56, ry - 44, 112, 48, 6); g.fill(); g.stroke();
+  g.save(); g.globalCompositeOperation = 'lighter';
+  var gl = g.createRadialGradient(rx, ry - 70, 4, rx, ry - 70, 130);
+  gl.addColorStop(0, 'rgba(253,224,71,' + (0.5 + 0.12 * Math.sin(t * 3)).toFixed(3) + ')'); gl.addColorStop(1, 'rgba(253,224,71,0)');
+  g.fillStyle = gl; g.beginPath(); g.arc(rx, ry - 70, 130, 0, Math.PI * 2); g.fill(); g.restore();
+  g.save(); g.translate(rx, ry - 70 + Math.sin(t * 2) * 3);
+  g.fillStyle = '#fde68a'; g.strokeStyle = 'rgba(11,9,24,0.95)'; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(0, -26); g.lineTo(18, 0); g.lineTo(0, 26); g.lineTo(-18, 0); g.closePath(); g.fill(); g.stroke();
+  g.restore();
+  if (snow) v5613CutSnow(g, w, h, t, 90, 2.2); else { v5613CutDust(g, w, h, t, 30, '#fde68a', h * 0.15, h * 0.8, 3.3); }
+  /* 캐릭터 */
+  var allyId = v5613CutAllyId(plan) || null;
+  var def = allyId ? v5613CutAllyDef(allyId) : null, heroDef = v5613CutHeroDef();
+  var spk = v5613CutSpeaker(plan, t);
+  var bi = (beat && typeof beat.i === 'number') ? beat.i : 0;
+  if (def) v5613CutChar(g, def, w * 0.62, FEET - 8, S, { face: -1, bob: spk === allyId ? 1.2 : 0.4, bow: spk === allyId ? 2.4 + Math.sin(t * 1.5) * 0.6 : 0, castT: spk === allyId ? 0.2 : 0, idx: 4 });
+  var hx = w * 0.36, heroCast = 0;
+  if (bi === 0) { var k0 = Math.min(1, ap * 1.3); hx = w * (0.15 + 0.21 * (1 - Math.pow(1 - k0, 2))); }
+  if (spk === 'hero') heroCast = 0.3 + 0.2 * Math.abs(Math.sin(t * 2.4));
+  v5613CutChar(g, heroDef, hx, FEET - 4, S, { face: 1, bob: bi === 0 && ap < 0.9 ? Math.abs(Math.sin(t * 8)) * 2 : Math.sin(t * 2) * 0.8, moving: bi === 0 && ap < 0.9, speed: 150, walkT: t * 2.4, castT: heroCast, idx: 1 });
+  if (heroCast > 0.1) v5613CutReach(g, hx, FEET - 4, 1, Math.min(1, heroCast / 0.3), t, '#fde68a');
+}
+try {
+  window.__V5613_BG = { lab: v5613BgLab, archive: v5613BgArchive, camp: v5613BgCamp, relic: v5613BgRelic };
+} catch (eBg) {}
+
+
+/* ══════════════════════════════════════════════════════════════════
+ * 15) 동료끼리 자연스러운 2~3턴 티키타카 — 질문 → 맞는 답 → 반응 세트 (태그 매칭)
+ *     · 성격 태그(냉정/열혈/장난/분석/수줍/마이웨이) + 역할 태그(탱커/근딜/원딜/힐러/서포터)
+ *     · 관계(rival/best) · 상황(night/day/deployed/idle/injury) 매칭 → 문맥 어색함 0
+ * ══════════════════════════════════════════════════════════════════ */
+var V5613_TIKI_PERSONA_BY_ID = { kai: '분석', serena: '냉정', verna: '분석', pico: '장난', reina: '장난', momo: '장난', fenrir: '마이웨이', mecha: '분석', lich: '냉정', dragon: '열혈', auriel: '수줍', lucian: '수줍', kairos: '냉정', santa: '장난', bluedragon: '냉정', akane: '냉정', leon: '열혈', byakuya: '장난', voltcat: '장난', miya: '수줍', kuro: '마이웨이', nekonokami: '마이웨이', stella: '수줍', lumina: '장난' };
+var V5613_TIKI_ROLE_KO = { tank: '탱커', melee: '근딜', ranged: '원딜', healer: '힐러', support: '서포터' };
+function v5613PersonaOf(id) {
+  try {
+    var d = getAllyDef(id) || {};
+    if (d.persona) return d.persona;
+    if (V5613_TIKI_PERSONA_BY_ID[id]) return V5613_TIKI_PERSONA_BY_ID[id];
+    var def = (typeof V3_RECRUITS !== 'undefined' && V3_RECRUITS[id]) || {};
+    if (def.persona) return def.persona;
+    return ['냉정', '열혈', '장난', '분석', '수줍', '마이웨이'][v5613Hash('per~' + id) % 6];
+  } catch (e) { return '냉정'; }
+}
+function v5613RoleTagOf(id) {
+  try {
+    var d = getAllyDef(id) || {}; var k = d.kind || 'ranged';
+    var role = (typeof ALLY_ROLE_BY_KIND !== 'undefined' && ALLY_ROLE_BY_KIND[k]) || 'ranged';
+    return V5613_TIKI_ROLE_KO[role] || '원딜';
+  } catch (e) { return '원딜'; }
+}
+
+var V5613_TIKI = [
+  /* ── 성격 대 성격 (질문 → 맞는 답 → 반응) ── */
+  { id: 't01', ask: ['분석'], ans: ['장난'], turns: [
+    ['방금 전투 기록 봤어? 우리 호흡, 수치가 꽤 올랐더라.'],
+    ['헤헤, 내가 옆에서 계속 박수 쳐 줬잖아! 그게 비결이야!'],
+    ['…박수를 수치에 넣을 수는 없지만. 나쁘지 않은데?']] },
+  { id: 't02', ask: ['분석'], ans: ['분석'], turns: [
+    ['새 몬스터 패턴, 분석해 봤어? 예고선이 평소랑 달랐어.'],
+    ['나도 봤어. 두 번째 돌진이 0.3초 빠르더라.'],
+    ['좋아. 다음 조우에선 한 박자 먼저 피하자.']] },
+  { id: 't03', ask: ['열혈'], ans: ['냉정'], turns: [
+    ['야! 다음 출격은 내가 제일 먼저 달려 나갈 거야!'],
+    ['…먼저 나가면 탄막은 누가 막지?'],
+    ['으, 음… 그, 그럼 내가 막으면서 간다!']] },
+  { id: 't04', ask: ['냉정'], ans: ['열혈'], turns: [
+    ['너 요즘 조금 흥분해 보인다. 무슨 일이지?'],
+    ['흥분이 아니야! 그냥 기분이 좋은 거지! 오늘 다 이길 수 있어!'],
+    ['그 기분, 전투에선 꽤 쓸모 있군. 잃지 마라.']] },
+  { id: 't05', ask: ['장난'], ans: ['냉정'], turns: [
+    ['야, 내가 방금 숨긴 사탕 찾았는데 안 궁금해?'],
+    ['…어디에 숨겼는데?'],
+    ['비밀이야. 맞히면 하나 줄게!']] },
+  { id: 't06', ask: ['수줍'], ans: ['열혈'], turns: [
+    ['저, 저기… 혹시 다음 출격 때 옆에 있어 줄 수 있어…?'],
+    ['당연하지! 내가 딱 붙어서 지켜 줄게! 걱정 마!'],
+    ['으, 응… 그렇게 말해 주니 마음이 놓여.']] },
+  { id: 't07', ask: ['마이웨이'], ans: ['장난'], turns: [
+    ['난 내 방식대로 움직일 거야. 그게 제일 편해.'],
+    ['알아, 알아! 근데 가끔은 내 말도 들어 보면 어때?'],
+    ['…말만은 들어 주지. 웃지 말고 들어라.']] },
+  { id: 't08', ask: ['장난'], ans: ['수줍'], turns: [
+    ['숨 쉬는 거 보니까 엄청 긴장했나 봐! 힘내 힘내~'],
+    ['아, 아 그게… 다들 앞에서라서 그런 거예요…'],
+    ['헤헤, 괜찮아! 내가 옆에서 계속 웃겨 줄게!']] },
+  { id: 't09', ask: ['열혈'], ans: ['장난'], turns: [
+    ['너, 어제 훈련장에서 나한테 이기려고 야심차게 뛰어오던데?'],
+    ['엥, 나는 그냥 추격전에서만 이기면 되는데~ 피하고 피했어?'],
+    ['못 피했지! 으아, 다음엔 네가 먼저 뛰어라!']] },
+  { id: 't10', ask: ['냉정'], ans: ['수줍'], turns: [
+    ['어제 검을 닦는 자세가 달랐다. 누가 알려 줬나?'],
+    ['아, 그, 그게… 앞에서 지켜보고 계셔서… 따라 해 봤어요…'],
+    ['…나쁘지 않았다. 계속 그렇게 해라.']] },
+  { id: 't11', ask: ['수줍'], ans: ['분석'], turns: [
+    ['혹시, 그… 아까 발밑에 뭐가 스쳐 갔는데 뭐였어…?'],
+    ['예고선이 두 겹이었어. 피할 타이밍은 한 번뿐이지.'],
+    ['그, 그랬구나… 다음엔 꼭 기억할게.']] },
+  { id: 't12', ask: ['마이웨이'], ans: ['분석'], turns: [
+    ['혼자 뚫고 나가면 빠르긴 해. 근데 그게 승률은 어떻게 되는 거야?'],
+    ['지난 기록을 보면 단독 돌격은 생환율이 낮아. 함께 움직이면 두 배는 높고.'],
+    ['…흥. 데이터라면 어쩔 수 없지. 다음엔 뒤를 봐 줄게.']] },
+  { id: 't13', ask: ['분석'], ans: ['열혈'], turns: [
+    ['네 앞에서 방패 잡는 자세, 조금만 씩씩하게 해 줄 수 있어?'],
+    ['좋아! 이렇게! 더 크게! 어때!'],
+    ['…너무 크다. 눈에 띄어도, 뭐 그 정도면 나쁘진 않네.']] },
+  { id: 't14', ask: ['장난'], ans: ['분석'], turns: [
+    ['방금 그거, 왜 그렇게 쏜 거야? 궁금해서 물어보는 거야!'],
+    ['각도를 세 번 계산했어. 탄환이 지나갈 경로가 예상 직선과 달라서.'],
+    ['우와, 진짜? 그럼 나도 한 번 알려 줘!']] },
+  { id: 't15', ask: ['수줍'], ans: ['장난'], turns: [
+    ['저, 혹시 이거 맛있어? 아까 만들어 본 건데…'],
+    ['뭐야, 이거 완전 맛있잖아?! 나도 하나 더 먹을래!'],
+    ['빠, 빨리 먹어… 더 만들어 둘게!']] },
+
+  /* ── 관계 · 상황 태그 매칭 ── */
+  { id: 't16', ask: ['열혈', '냉정'], ans: ['열혈', '냉정'], cond: 'rival', turns: [
+    ['오늘 대련, 내가 이길 것 같은데. 자세, 지난번보다 좋아졌어.'],
+    ['또 그 말? 지난번에 누가 졌더군.'],
+    ['지난번은 준비가 없었지. 이번엔 다르다.']] },
+  { id: 't17', ask: ['장난', '열혈'], ans: ['수줍', '냉정'], cond: 'best', turns: [
+    ['우리 오늘 저녁은 뭐 먹을까? 내가 찾아 왔어!'],
+    ['…저장고에 붕어빵 있더라. 함께 먹으면 좋겠는데.'],
+    ['좋아! 내가 굽는 거 도와줄게, 뒤집는 건 네가 해!']] },
+  { id: 't18', ask: ['냉정', '분석'], ans: ['장난', '수줍'], cond: 'best', turns: [
+    ['이 시간까지 깨어 있었나. 자야 내일 전투에도 힘이 나지.'],
+    ['아직 안 졸려! 오늘 별이 엄청 예쁜걸!'],
+    ['…한꺼번에 다 보지 마라. 내일도 이 하늘은 뜬다.']] },
+  { id: 't19', ask: ['장난', '열혈', '수줍', '마이웨이', '냉정', '분석'], ans: ['장난', '열혈', '수줍', '마이웨이', '냉정', '분석'], when: ['night'], turns: [
+    ['밤 공기가 차갑네. 지금 따뜻한 거 마시면 딱 좋겠다.'],
+    ['아까 모닥불에 누구 물 끓여 놨을 테니. 가져올게.'],
+    ['고맙다. 너도 한 잔 들고 와라.']] },
+  { id: 't20', ask: ['열혈'], ans: ['분석', '냉정'], who: 'deployed', turns: [
+    ['다음 성채, 전열은 내가 선다! 어때, 맡겨도 되지?'],
+    ['좋아. 대신 신호가 두 번이면 바로 물러설 것.'],
+    ['알았어! 한 번은 들어가고, 두 번은 물러선다!']] },
+  { id: 't21', ask: ['장난', '열혈', '마이웨이'], ans: ['분석', '냉정'], who: 'deployed', turns: [
+    ['아까 지도 봤어? 성채 입구가 두 개래. 나는 오른쪽 갈게.'],
+    ['안 돼. 오른쪽은 탄막이 몰려 있어. 내가 먼저 신호를 보내고 움직이고.'],
+    ['쳇, 그럼 그렇게 하자. 신호 놓치면 네 탓이야!']] },
+  { id: 't22', ask: ['장난', '열혈', '수줍', '분석', '냉정', '마이웨이'], ans: ['장난', '열혈', '수줍', '분석', '냉정', '마이웨이'], who: 'idle', turns: [
+    ['지금 이렇게 기지에 있다는 게 아직도 신기하지 않아?'],
+    ['처음엔 어땠는데 기억나? 다들 서먹서먹했잖아.'],
+    ['그랬지. 지금은 이 시끄러운 게, 좀 좋다.']] },
+  { id: 't23', ask: ['수줍', '냉정'], ans: ['열혈', '장난'], cond: 'injury', turns: [
+    ['팔은 좀 어때? 아직 붕대 감고 있잖아.'],
+    ['이 정도쯤! 금방 나아! 무리하지 말라면 안 할게!'],
+    ['…그 말이 진심이었으면 좋겠다.']] },
+  { id: 't24', ask: ['힐러'], ans: ['탱커'], turns: [
+    ['제 치유가 닿으려면 앞에 서 주셔야 해요. 너무 멀리 나가면 힘이 늦어요.'],
+    ['알겠다. 앞에 서되, 과하게 밀고 나가진 않지.'],
+    ['그게 제일 좋아요. 초록빛이 보이면 바로 들어올게요.']] },
+  { id: 't25', ask: ['탱커'], ans: ['원딜'], turns: [
+    ['뒤에서 쏘는 게 보이더라. 내 방패 뒤로만 들어와 줘.'],
+    ['고마워. 그 뒤가 다들 제일 안전하긴 해.'],
+    ['내가 막고, 네가 뚫는다. 이번엔 그걸로 가자.']] },
+  { id: 't26', ask: ['힐러'], ans: ['근딜', '원딜'], turns: [
+    ['피가 뚝뚝 떨어지면 먼저 말해 주세요. 저도 볼 수 있지만 늦을 때가 있어요.'],
+    ['응, 알았어. 아파도 참지 않고 말할게.'],
+    ['네! 그 말 믿을게요.']] },
+  { id: 't27', ask: ['장난'], ans: ['탱커', '근딜'], turns: [
+    ['방금 그 괴물, 진짜 무서웠지? 솔직히 말해 봐!'],
+    ['무서웠다. 아니… 놀랐지. 크기가 하도 커서.'],
+    ['에이, 솔직해라! 나는 무서웠다!']] },
+  { id: 't28', ask: ['원딜', '서포터'], ans: ['근딜', '탱커'], turns: [
+    ['앞으로 나갈 때, 내가 뒤에서 한 번 더 쏠 수 있게 틈을 꼭 남겨 둬.'],
+    ['한 박자 쉬고 나가라는 거구나. 이번엔 기억해 둘게.'],
+    ['좋아. 그 한 박자가 이기는 각을 만든다.']] }
+];
+
+/* ── 범용(와일드카드 '*') 세트 + 한쪽 성격 지정 세트 — 어떤 짝에도 최소 1세트 보장 ── */
+V5613_TIKI.push(
+  { id: 'g01', ask: ['*'], ans: ['*'], turns: [
+    ['다음 출격, 준비는 다 됐어?'],
+    ['응, 무기 챙겼어. 언제든 좋아.'],
+    ['좋아. 그럼 내가 앞에서 길을 열게.']] },
+  { id: 'g02', ask: ['*'], ans: ['*'], turns: [
+    ['오늘 기지 밥은 뭐가 제일 맛있었어?'],
+    ['음… 따끈한 스튜가 최고였지.'],
+    ['그거 나도 한 그릇 더 먹어야겠다.']] },
+  { id: 'g03', ask: ['*'], ans: ['*'], turns: [
+    ['지도에 표시해 둔 곳 있잖아, 거긴 조심하자.'],
+    ['알았어, 내가 옆에서 살펴볼게.'],
+    ['고마워. 이번엔 무사히 돌아오자.']] },
+  { id: 'g04', ask: ['*'], ans: ['*'], turns: [
+    ['잠깐 쉬는 것도 전술이래. 너는 좀 쉬어 봤어?'],
+    ['…그런가 봐. 잠깐 앉아 있을게.'],
+    ['좋아. 짧게 쉬고 다시 움직이자.']] },
+  { id: 'g05', ask: ['*'], ans: ['*'], turns: [
+    ['방금 별똥별 봤어?'],
+    ['못 봤지… 다시 떨어질까?'],
+    ['아쉽네. 다음엔 꼭 같이 보자.']] },
+  { id: 'g06', ask: ['*'], ans: ['*'], turns: [
+    ['우리 팀, 요즘 많이 좋아졌지 않아?'],
+    ['그렇지. 전보다 호흡이 잘 맞아.'],
+    ['그 호흡 그대로 다음 성채에 써먹자.']] },
+  { id: 't29', ask: ['분석'], ans: ['*'], turns: [
+    ['이번 조우, 기록 남겨 둘 만한데. 어디가 제일 달랐다고 봐?'],
+    ['음… 두 번째 공격이 빠르지 않았어?'],
+    ['맞아. 나도 같은 숫자였어. 잘 봤네.']] },
+  { id: 't30', ask: ['열혈'], ans: ['*'], turns: [
+    ['야! 다음 대련, 나랑 해 볼래?'],
+    ['좋아, 누가 이기든 서로 배우는 거지.'],
+    ['그래! 일정표에 박아 두자고!']] },
+  { id: 't31', ask: ['장난'], ans: ['*'], turns: [
+    ['하나만 골라 봐! 내가 제일 좋아하는 과자, 뭘까?'],
+    ['…뭐야, 그게 뭔데.'],
+    ['에이, 진짜 몰라?! 사탕이야 사탕!']] },
+  { id: 't32', ask: ['수줍'], ans: ['*'], turns: [
+    ['저, 저기… 잠깐만 같이 있어 줄 수 있어?'],
+    ['그래, 여기 앉아. 무슨 일인데?'],
+    ['그, 그냥… 옆에 누가 있으면 마음이 놓여서.']] },
+  { id: 't33', ask: ['마이웨이'], ans: ['*'], turns: [
+    ['혼자서도 할 수 있는데… 굳이 같이 갈 필요 있어?'],
+    ['있어. 뒤를 봐 줄 사람은 언제나 필요하니까.'],
+    ['…흥. 그 말도 틀린 건 아니네.']] },
+  { id: 't34', ask: ['냉정'], ans: ['*'], turns: [
+    ['지금 상태로 다음 성채에 들어가면 무리라고 본다. 어떻게 생각해?'],
+    ['조금 더 준비하고 가는 게 맞겠지.'],
+    ['그래. 보급부터 정리하자.']] },
+  { id: 't35', ask: ['*'], ans: ['냉정'], turns: [
+    ['다음 출격, 좀 불안한데 괜찮을까?'],
+    ['계획대로 하면 된다. 흔들리지 마라.'],
+    ['…응. 그 말 들으니 좀 낫네.']] },
+  { id: 't36', ask: ['*'], ans: ['열혈'], turns: [
+    ['다음 성채, 무섭지 않아?'],
+    ['무섭긴! 그래도 내가 앞에서 다 부숴 버릴 거야!'],
+    ['하하, 그 말만 듣고도 힘이 나는걸.']] },
+  { id: 't37', ask: ['*'], ans: ['장난'], turns: [
+    ['심심한데 뭐 재밌는 거 없나?'],
+    ['내가 숨긴 과자 찾기 어때? 못 찾으면 하나 내 거야!'],
+    ['좋아, 도전해 보지!']] },
+  { id: 't38', ask: ['*'], ans: ['분석'], turns: [
+    ['그 몬스터, 왜 그렇게 움직이는 걸까?'],
+    ['패턴이 세 박자야. 세 번째에 빈틈이 생겨.'],
+    ['와, 제대로 보고 있었구나.']] },
+  { id: 't39', ask: ['*'], ans: ['수줍'], turns: [
+    ['야, 너 오늘 진짜 잘 싸우던데!'],
+    ['그, 그렇게 말해 주면… 부끄러워…'],
+    ['에이, 칭찬은 칭찬으로 받아 둬!']] },
+  { id: 't40', ask: ['*'], ans: ['마이웨이'], turns: [
+    ['같이 움직이면 더 안전할 텐데, 왜 따로 다녀?'],
+    ['내 속도로 움직이는 게 제일 편하니까.'],
+    ['그것도 나름의 방식이구나. 알겠어.']] }
+);
+function v5613TagHit(arr, tags) {
+  if (!arr || !arr.length) return false;
+  if (arr.indexOf('*') >= 0) return true;
+  return arr.indexOf(tags[0]) >= 0 || arr.indexOf(tags[1]) >= 0;
+}
+
+window.V5613_TIKI = V5613_TIKI;
+
+function v5613TikiTags(id) {
+  var p = v5613PersonaOf(id), r = v5613RoleTagOf(id);
+  return { persona: p, role: r, list: [p, r] };
+}
+function v5613TikiPick(ea, eb, d, phase) {
+  try {
+    if (!ea || !eb || ea.id === eb.id) return null;
+    var convo = window.__V566_CONVO || null;
+    var recent = convo ? convo.recent : [];
+    var aId = ea.id, bId = eb.id;
+    var ta = v5613TikiTags(aId), tb = v5613TikiTags(bId);
+    var depA = !!(typeof V562 !== 'undefined' && V562.deployed && V562.deployed[aId]);
+    var depB = !!(typeof V562 !== 'undefined' && V562.deployed && V562.deployed[bId]);
+    var best = false, rival = false, inj = false;
+    try { best = (typeof v56IsBest === 'function') && v56IsBest(aId, bId); } catch (e0) {}
+    try { rival = !!(d && d.rival && (d.rival[aId] === bId || d.rival[bId] === aId)); } catch (e1) {}
+    try { inj = (typeof v566IsInjured === 'function') && (v566IsInjured(aId) || v566IsInjured(bId)); } catch (e2) {}
+    var ph = phase || 'day';
+    var cands = [];
+    for (var i = 0; i < V5613_TIKI.length; i++) {
+      var s = V5613_TIKI[i];
+      if (s.when && s.when.indexOf(ph) < 0) continue;
+      if (s.who === 'deployed' && !(depA && depB)) continue;
+      if (s.who === 'idle' && (depA || depB)) continue;
+      if (s.cond === 'rival' && !rival) continue;
+      if (s.cond === 'best' && !best) continue;
+      if (s.cond === 'injury' && !inj) continue;
+      var aAsks = v5613TagHit(s.ask, ta.list), aAns = v5613TagHit(s.ans, ta.list);
+      var bAsks = v5613TagHit(s.ask, tb.list), bAns = v5613TagHit(s.ans, tb.list);
+      if (s.ask.length === 1 && s.ask[0] === '*' && s.ans.length === 1 && s.ans[0] === '*') { aAsks = true; bAns = true; aAns = true; bAsks = true; }
+      var flip = -1;
+      if (aAsks && bAns) flip = 0; else if (bAsks && aAns) flip = 1;
+      if (flip < 0) continue;
+      var id = 'tiki_' + s.id;
+      if (recent.indexOf(id) >= 0) continue;
+      cands.push({ id: id, flip: flip, s: s });
+    }
+    if (!cands.length) return null;
+    var pick = cands[Math.floor(Math.random() * cands.length)];
+    var turns = pick.s.turns.map(function (t, k) {
+      var w = (k % 2 === 0) ? (pick.flip ? 1 : 0) : (pick.flip ? 0 : 1);
+      return { w: w, text: t[0] };
+    });
+    if (convo && convo.recent) { convo.recent.push(pick.id); if (convo.recent.length > 20) convo.recent.shift(); }
+    return { setId: pick.id, dyn: true, turns: turns };
+  } catch (e) { return null; }
+}
+window.v5613TikiPick = v5613TikiPick;
+
+
+/* ══════════════════════════════════════════════════════════════════
+ * 16) 다크 옵시디언 디자인 시스템 — 고대 제단 언어로 상호작용 모달 통일
+ *     (#dbox 대화·영입·상인·텐트·이벤트 / #v54-panel 기지 시설 패널)
+ *     + 토스트 말줄임 수정 + 포위 구출 HUD/배너 CSS
+ * ══════════════════════════════════════════════════════════════════ */
+function v5613InjectCss() {
+  if (document.getElementById('v5613-style')) return;
+  try {
+    var st = document.createElement('style'); st.id = 'v5613-style';
+    st.textContent = ''
+      /* ── 토큰 ── */
+      + ':root{--ob-c1:#e7c15b;--ob-c2:#f6dc8a;--ob-glow:rgba(231,193,91,.16);--ob-bg1:#161d2b;--ob-bg2:#0f141e;--ob-bg3:#0b0f17;--ob-line:rgba(255,255,255,.10);}'
+
+      /* ── P1-8 토스트 말줄임 수정 ── */
+      + '.toast{max-width:min(400px,calc(100vw - 96px)) !important;max-height:66px !important;padding:6px 10px !important;align-items:flex-start !important;overflow:hidden !important;}'
+      + '#toast .t451-thumb{margin-top:1px;}'
+      + '#toast .t451-title{white-space:normal !important;overflow:hidden !important;text-overflow:clip !important;display:-webkit-box !important;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.28 !important;font-size:11.5px !important;word-break:keep-all;}'
+      + '#toast .t451-sub{white-space:normal !important;display:-webkit-box !important;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;text-overflow:ellipsis;}'
+      + 'body.v441-panel-open #toast{max-width:min(92vw,620px) !important;max-height:44px !important;}'
+
+      /* ── #dbox 다크 옵시디언 (대화·영입·상인·텐트·이벤트 모달 공통) — v501 먹선 테마와 같은 특이도로 덮는다 ── */
+      + '#dbox.v440-dlg:not(.v45-levelup),#dbox.dialog-box{border-radius:12px !important;border:1px solid color-mix(in srgb,var(--dlg-accent,var(--ob-c1)) 46%,#263048) !important;'
+      + 'background:linear-gradient(168deg,rgba(22,29,43,.965) 0%,rgba(15,20,30,.975) 52%,rgba(11,15,23,.985) 100%) !important;'
+      + 'box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 18px 46px rgba(0,0,0,.62) !important;}'
+      + '#dbox.v440-dlg:not(.v45-levelup)::before{content:"" !important;position:absolute !important;inset:0 !important;pointer-events:none;border-radius:inherit;opacity:1 !important;display:block !important;'
+      + 'background:linear-gradient(90deg,transparent 0%,var(--dlg-accent,var(--ob-c1)) 18%,var(--ob-c2) 50%,var(--dlg-accent,var(--ob-c1)) 82%,transparent 100%) top/100% 2px no-repeat,'
+      + 'radial-gradient(70% 46% at 50% 0%,rgba(var(--dlg-glow,var(--hero-glow)),.13),transparent 72%) !important;}'
+      + '#dbox.v440-dlg:not(.v45-levelup) .v440-dlg-inner{padding:16px 18px 16px 16px !important;gap:16px !important;}'
+      + '#dbox.v440-dlg:not(.v45-levelup) .v440-dlg-portrait{border-radius:10px !important;border:1px solid rgba(var(--dlg-glow,var(--hero-glow)),.34) !important;'
+      + 'background:linear-gradient(165deg,rgba(30,40,60,.85) 0%,rgba(14,20,32,.92) 60%,rgba(9,13,22,.96) 100%) !important;'
+      + 'box-shadow:inset 0 0 22px rgba(var(--dlg-glow,var(--hero-glow)),.10) !important;}'
+      + '#dbox.v440-dlg .v440-dlg-corner{display:none !important;}'
+      + '#dbox.v440-dlg:not(.v45-levelup) .d-title{margin-bottom:8px !important;gap:8px !important;}'
+      + '#dbox.v440-dlg:not(.v45-levelup) #d-title{display:inline-block !important;padding:2px 0 2px 10px !important;border-radius:0 !important;border:none !important;border-left:2px solid var(--dlg-accent,var(--ob-c1)) !important;'
+      + 'background:transparent !important;color:#f4f6fc !important;font-weight:900 !important;font-size:16px !important;letter-spacing:.2px !important;text-shadow:none !important;line-height:1.3 !important;}'
+      + '#dbox .d-title{color:#f4f6fc !important;}'
+      + '#dbox.v440-dlg:not(.v45-levelup) .v440-dlg-tier{background:rgba(255,255,255,.045) !important;border:1px solid rgba(255,255,255,.12) !important;border-radius:5px !important;color:var(--ob-c1) !important;font-weight:800 !important;}'
+      + '#dbox.v440-dlg:not(.v45-levelup) .d-close-btn{width:32px !important;height:32px !important;min-width:32px !important;border-radius:8px !important;background:rgba(255,255,255,.04) !important;border:1px solid rgba(255,255,255,.16) !important;color:#dfe5f2 !important;box-shadow:none !important;font-size:13px !important;font-weight:800 !important;}'
+      + '#dbox.v440-dlg:not(.v45-levelup) .d-body{color:#d5dcea !important;font-size:13px !important;line-height:1.6 !important;}'
+      + '#dbox.v440-dlg:not(.v45-levelup) .d-actions .d-btn{background:rgba(255,255,255,.035) !important;border:1px solid rgba(255,255,255,.16) !important;color:#e8edf7 !important;border-radius:8px !important;box-shadow:none !important;text-shadow:none !important;font-weight:800 !important;letter-spacing:0 !important;white-space:normal !important;text-overflow:clip !important;line-height:1.25 !important;}'
+      + '#dbox.v440-dlg:not(.v45-levelup) .d-actions .d-btn.prim{background:linear-gradient(180deg,rgba(231,193,91,.20),rgba(231,193,91,.055)) !important;border:1px solid rgba(231,193,91,.88) !important;color:#fbeec0 !important;font-weight:900 !important;}'
+      + '#dbox.v440-dlg:not(.v45-levelup) .d-actions .d-btn.perk{background:rgba(125,211,252,.07) !important;border:1px solid rgba(125,211,252,.55) !important;color:#d9f2ff !important;}'
+      + '#dbox.v440-dlg:not(.v45-levelup) .d-actions .d-btn.ghost{background:rgba(255,255,255,.02) !important;border-color:rgba(255,255,255,.10) !important;color:#9fb0c8 !important;}'
+      + '#dbox.v440-dlg:not(.v45-levelup) .d-actions .d-btn:active{transform:scale(.985) !important;box-shadow:none !important;filter:none !important;}'
+      + '@media (hover:hover){#dbox.v440-dlg:not(.v45-levelup) .d-actions .d-btn:hover{border-color:rgba(231,193,91,.72) !important;box-shadow:0 0 16px rgba(231,193,91,.16) !important;}}'
+      + '#dbox:not(.v440-dlg) .d-actions .d-btn, #dbox:not(.v440-dlg) .d-btn{background:rgba(255,255,255,.035) !important;border:1px solid rgba(255,255,255,.16) !important;color:#e8edf7 !important;border-radius:8px !important;box-shadow:none !important;text-shadow:none !important;}'
+      + '#dbox:not(.v440-dlg) .d-actions .d-btn.prim{background:linear-gradient(180deg,rgba(231,193,91,.20),rgba(231,193,91,.055)) !important;border:1px solid rgba(231,193,91,.88) !important;color:#fbeec0 !important;}'
+      + '#dbox:not(.v440-dlg) .d-actions .d-btn.perk{background:rgba(125,211,252,.07) !important;border:1px solid rgba(125,211,252,.55) !important;color:#d9f2ff !important;}'
+      + '#dbox .v484-dlg-body .v484-rule{background:rgba(255,255,255,.08) !important;height:1px !important;}'
+      + '.v484-dlg-body .v484-quote{border-left:2px solid rgba(231,193,91,.75) !important;background:rgba(231,193,91,.05) !important;border-radius:0 6px 6px 0 !important;color:#e9eef8 !important;}'
+      + '.v501-chip{background:rgba(255,255,255,.045) !important;border:1px solid rgba(255,255,255,.12) !important;box-shadow:none !important;color:#dfe5f2 !important;border-radius:6px !important;}'
+      + '.v501-chip.ok{background:rgba(125,211,252,.08) !important;border-color:rgba(125,211,252,.5) !important;color:#dff3ff !important;}'
+      + '.v501-chip.lack{background:rgba(251,113,133,.07) !important;border-color:rgba(251,113,133,.45) !important;color:#ffd9de !important;}'
+
+      /* ── #v54-panel 다크 옵시디언 (기지 시설 · 동료 대화 · 탐사대 · 대련장 · 수면실) ── */
+      + '#v54-panel{background:radial-gradient(ellipse at 50% 46%,rgba(10,13,20,.80) 0%,rgba(3,5,9,.94) 78%) !important;}'
+      + '#v54-panel .v54-box{position:relative;overflow:hidden;width:min(620px,95vw) !important;border-radius:12px !important;border:1px solid #2b3854 !important;'
+      + 'background:linear-gradient(168deg,#161d2b 0%,#0f141e 52%,#0b0f17 100%) !important;'
+      + 'box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 18px 46px rgba(0,0,0,.62) !important;color:#e6ecf7 !important;}'
+      + '#v54-panel .v54-box::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;z-index:2;pointer-events:none;'
+      + 'background:linear-gradient(90deg,transparent 0%,var(--ob-c1) 18%,var(--ob-c2) 50%,var(--ob-c1) 82%,transparent 100%);opacity:.9;}'
+      + '#v54-panel .v54-head{padding:12px 16px !important;border-bottom:1px solid rgba(255,255,255,.08) !important;}'
+      + '#v54-panel .v54-title{color:#f4f6fc !important;font-size:17px !important;letter-spacing:.2px;}'
+      + '#v54-panel .v54-title small{color:var(--ob-c1) !important;opacity:.82;font-weight:700;}'
+      + '#v54-panel .v54-close{background:rgba(255,255,255,.04) !important;border:1px solid rgba(255,255,255,.16) !important;color:#dfe5f2 !important;border-radius:8px !important;}'
+      + '#v54-panel .v54-body{padding:14px 16px 16px !important;font-size:12.5px !important;line-height:1.55 !important;}'
+      + '#v54-panel .v54-note{color:#93a1b8 !important;font-size:11.5px !important;margin-bottom:8px !important;line-height:1.55;}'
+      + '#v54-panel .v54-note b{color:#e6ecf7;}'
+      + '#v54-panel .v54-row{background:rgba(255,255,255,.028) !important;border:1px solid rgba(255,255,255,.075) !important;border-radius:8px !important;padding:7px 9px !important;}'
+      + '#v54-panel .v54-nm{color:#eef2fa !important;}'
+      + '#v54-panel .v54-tag{color:#a7b4c8 !important;}'
+      + '#v54-panel .v54-btn{background:rgba(255,255,255,.04) !important;border:1px solid rgba(255,255,255,.16) !important;color:#e8eefb !important;'
+      + 'border-radius:8px !important;box-shadow:none !important;text-shadow:none !important;font-weight:800 !important;transition:border-color .15s ease,box-shadow .15s ease,background .15s ease;}'
+      + '#v54-panel .v54-btn:hover{border-color:rgba(231,193,91,.65) !important;box-shadow:0 0 14px rgba(231,193,91,.16) !important;}'
+      + '#v54-panel .v54-btn:disabled{filter:none !important;opacity:.42 !important;}'
+      + '#v54-panel .v54-btn[data-v54act="v612_squad_go"],#v54-panel .v54-btn[data-v54act="v564start"],#v54-panel .v54-btn[data-v54act="v564room"]{background:linear-gradient(180deg,rgba(231,193,91,.18),rgba(231,193,91,.05)) !important;border-color:rgba(231,193,91,.85) !important;color:#fbeec0 !important;}'
+      + '#v54-panel .v54-btn[data-v54act="v612_squad_cancel"],#v54-panel .v54-btn[data-v54act="v564stop"],#v54-panel .v54-btn[data-v54act="healall"]{background:rgba(248,113,113,.07) !important;border-color:rgba(248,113,113,.5) !important;color:#ffd9de !important;}'
+      + '#v54-panel .v54-btn[data-v54act="v612_squad_toggle"]{background:rgba(125,211,252,.09) !important;border-color:rgba(125,211,252,.62) !important;color:#e6f6ff !important;}'
+      + '#v54-panel .v56-card{background:rgba(255,255,255,.03) !important;border:1px solid rgba(255,255,255,.09) !important;border-radius:8px !important;color:#dbe3f0 !important;}'
+      + '#v54-panel .v56-sec-h{color:var(--ob-c1) !important;letter-spacing:.2px;}'
+      + '#v54-panel .v56-pill{background:rgba(255,255,255,.05) !important;border:1px solid rgba(255,255,255,.12) !important;}'
+      + '#v54-panel .v56-pill.cyan{color:#9fe0ff !important;border-color:rgba(125,211,252,.5) !important;}'
+      + '#v54-panel .v56-pill.gold{color:#f6e2a6 !important;border-color:rgba(231,193,91,.55) !important;}'
+      + '#v54-panel .v56-pill.pink{color:#ffc4dc !important;border-color:rgba(244,114,182,.5) !important;}'
+      + '#v54-panel .v54-log{background:rgba(0,0,0,.25) !important;border:1px solid rgba(255,255,255,.06) !important;color:#9fb0c8 !important;}'
+      + '#v54-panel .v56-letter{background:rgba(255,255,255,.03) !important;border:1px solid rgba(255,255,255,.09) !important;}'
+
+      /* ── 포위 구출 HUD (상시) ── */
+      + '#v5613-rescue-hud{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 50px);transform:translateX(-50%);z-index:70;display:none;align-items:center;gap:10px;'
+      + 'padding:8px 12px 8px 12px;border-radius:10px;max-width:min(92vw,560px);box-sizing:border-box;'
+      + 'background:linear-gradient(168deg,rgba(22,29,43,.96) 0%,rgba(11,15,23,.98) 100%);border:1px solid rgba(248,113,113,.55);'
+      + 'box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 26px rgba(0,0,0,.55);color:#e8edf7;font-family:Pretendard,Jua,"Apple SD Gothic Neo",sans-serif;}'
+      + '#v5613-rescue-hud.on{display:flex;}'
+      + '#v5613-rescue-hud::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;border-radius:10px 10px 0 0;'
+      + 'background:linear-gradient(90deg,transparent,#f87171 18%,#fde68a 50%,#f87171 82%,transparent);}'
+      + '#v5613-rescue-hud{position:fixed;}'
+      + '.v5613rh-ico{font-size:18px;line-height:1;}'
+      + '.v5613rh-main{min-width:0;flex:1 1 auto;}'
+      + '.v5613rh-t{font-size:12px;font-weight:800;color:#f4f6fc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}'
+      + '.v5613rh-w{color:#fca5a5;font-weight:900;margin-left:4px;}'
+      + '.v5613rh-e{color:#fde68a;margin-left:4px;}'
+      + '.v5613rh-g{height:7px;margin-top:4px;border-radius:4px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10);overflow:hidden;}'
+      + '.v5613rh-g i{display:block;height:100%;background:linear-gradient(90deg,#fde68a,#f87171);}'
+      + '.v5613rh-s{margin-top:3px;font-size:10.5px;font-weight:700;color:#a9b6cb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}'
+      + '.v5613rh-arw{display:inline-block;color:#fde68a;font-weight:900;}'
+      + '.v5613rh-x{flex:0 0 auto;min-height:32px;padding:4px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#e8eefb;font-weight:800;font-size:11.5px;cursor:pointer;font-family:inherit;}'
+      + '.v5613rh-x:hover{border-color:rgba(231,193,91,.7);}'
+
+      /* ── 포위 구출 시작 배너 ── */
+      + '#v5613-rescue-banner{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);z-index:72;pointer-events:none;opacity:0;text-align:center;padding:16px 30px;border-radius:12px;max-width:min(90vw,620px);box-sizing:border-box;'
+      + 'background:linear-gradient(168deg,rgba(22,29,43,.95) 0%,rgba(11,15,23,.97) 100%);border:1px solid rgba(248,113,113,.55);'
+      + 'box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 18px 46px rgba(0,0,0,.6);font-family:Jua,Pretendard,sans-serif;}'
+      + '#v5613-rescue-banner.on{animation:v5613Banner 3s ease forwards;}'
+      + '@keyframes v5613Banner{0%{opacity:0;transform:translate(-50%,-50%) scale(1.08);}10%{opacity:1;transform:translate(-50%,-50%) scale(1);}80%{opacity:1;}100%{opacity:0;transform:translate(-50%,-50%) scale(.98);}}'
+      + '#v5613-rescue-banner::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:12px 12px 0 0;background:linear-gradient(90deg,transparent,#f87171 18%,#fde68a 50%,#f87171 82%,transparent);}'
+      + '.v5613rb-k{font-size:12px;letter-spacing:.28em;color:#fca5a5;font-weight:900;padding-left:.28em;}'
+      + '.v5613rb-n{font-size:21px;font-weight:900;color:#f4f6fc;margin-top:4px;}'
+      + '.v5613rb-s{font-size:11.5px;font-weight:700;color:#c3cede;margin-top:4px;font-family:Pretendard,sans-serif;}';
+    (document.head || document.documentElement).appendChild(st);
+  } catch (e) {}
+}
+try { v5613InjectCss(); } catch (eCss) {}
+
+/* ── QA / 검증 훅 ─────────────────────────────────────────────────── */
+V5613.api = {
+  prof: v5613Prof, profTable: function (ids) { var o = {}; (ids || (typeof V3_RECRUIT_IDS !== 'undefined' ? V3_RECRUIT_IDS : [])).forEach(function (id) { o[id] = v5613Prof(id); }); return o; },
+  elemMul: v5613ElemMul, affinityMul: v5613AffMul,
+  tikiPick: v5613TikiPick, tikiBank: V5613_TIKI, personaOf: v5613PersonaOf, roleTagOf: v5613RoleTagOf,
+  sleepBeds: function () { V5613_SLEEP.init(); return V5613_SLEEP.beds; }, tuck: v5613TuckIn, wake: v5613WakeUp,
+  cheer: v5613CheerAlly,
+  state: function () { return { ver: V5613.ver, xpEvents: V5613.xpEvents || 0, xpTotal: V5613.xpTotal || 0, bossXp: V5613.bossXp || 0, squadXp: V5613.squadXp || 0, fishEvents: V5613.fishEvents || 0, lastXp: V5613.lastXp || null, rescueBanners: V5613.rescueBanners || 0, cheers: V5613.cheers || 0 }; }
+};
+
+/* ═══ V5613-ADDON-END ═══ */
 
 initGame();
 </script>

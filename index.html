@@ -43479,9 +43479,9 @@ function v569MonS() {
     var S = v569MonS();
     var rr = Math.round(r * 2) / 2;
     var key = (e.monId || m.id || body) + '|' + rr + '|' + frame + '|' + atkQ + '|' + S;
+    var hw = 2.2 * r, top = 2.0 * r, h = 3.6 * r, w = 4.4 * r;   /* v5.6.9 fix: 캐시 히트 프레임에서도 좌표 계산에 사용해야 함 (var 호이스팅 함정) */
     var cv = V569_MS.map.get(key);
     if (!cv) {
-      var hw = 2.2 * r, top = 2.0 * r, h = 3.6 * r, w = 4.4 * r;
       var cw = Math.max(4, Math.ceil(w * S)), ch = Math.max(4, Math.ceil(h * S));
       cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
       var sg = cv.getContext('2d');

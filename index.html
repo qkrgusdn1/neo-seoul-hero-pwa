@@ -1815,7 +1815,7 @@
 
   /* ══════════════════════════════════════════════════════════════════
      v4.5.2 — 동료 영입/대화창 액션 버튼 겹침 100% 완치 + 하단 버튼 잘림 0
-     (나중에 ↔ 영입하기 / 영입 재시도 / 친선 대련 수락 등 2·3버튼 전부)
+     (나중에 ↔ 영입하기 / 영입 재시도 / 영입 퀘스트 수락 등 2·3버튼 전부)
      ══════════════════════════════════════════════════════════════════ */
   /* H) 액션 영역 강제 세로 분리 — 버튼은 각각 독립 박스(겹침·히트박스 침범 원천 차단) */
   #dbox.v440-dlg:not(.v45-levelup) .d-actions {
@@ -3611,7 +3611,7 @@ body.dlg-open #v4-tip, body.dlg-open #toast, body.dlg-open #v4-cards, body.dlg-o
  * 단일 HTML/CSS/JS · Canvas 2D · 고정 스텝 루프 · 청크 월드 · v8 세이브
  * ========================================================================== */
 
-const VERSION = '5.6.11';   // v5.6.11: ⚖️ 전투 밸런스 재구성 — ① 동적 동료(ex_ally) 네임드 전용 kind(kairos·mecha) 복제 제거 → 일반 전투 kind(blade·guard) 매핑(외형·이름·등급은 lookKind로 100% 보존) ② 스턴 해제 후 2.5초 CC 면역(동료 연속 스턴락 차단·보스/일반/성채 공통) ③ 마법사 2발 탄환 각도 ±0.14→±0.05rad 명중 보정 ④ 🏯 야외 보스 제단/원정 포탈(정지한 분침·일곱 빛의 프리즘 등) 렌더·상호작용·안내 완전 제거 → 각 바이옴 '바이옴 성채'(RANK 1~5·100) 관문 탐험 입장만 유지 + 성채 격파 시 봉인 인장·강탈 스킬·원정 기록·계약핵 직결  // v5.6.10: 🏷 주인공 머리 위 'Lv.X 히어로' 이름표 제거(동료 이름표 유지) · 🏯 야외 보스 제단 → 기존 전용 성역(성채 아레나) 입장·전투·복귀 연결 · 제단 자리를 묵직한 성역 진입 포탈로 재디자인 + 쿨타임/제단 문구 세계관 톤  // v5.6.9: ⚡ PC·실폰 렉 완전 제거 — 오픈월드 지면 타일 캐시 뷰포트 맞춤 동적 용량(최원거리 evict·링 프리페치·1:1 블릿) + 지면 장식·마이크로 디테일 타일 베이크 + 안개 정적 레이어 캐시 + 적응형 DPR·그래픽 품질(자동/성능/고화질)·자동 경량 모드 + backdrop-filter(게임 HUD) 제거 + 미니맵 스로틀 + shadowBlur 0 + 몬스터 스프라이트 LOD  // v5.6.8: 🧹 친선전·대련장 제거(친선전 버튼·대련장 방·자동 대련 스케줄) + 💬 이동 중 동료 말 걸기(96px·즉시 정지·루틴 복귀) + ⚔ Lv·전투력 카드 표기 + 🏷 머리 위 Lv 이름표 + ⏳ 낚시·약초·사탕·한끼·훈련·탐험 5~10분 활동(MM:SS 카운트다운·Date.now 세이브·활동 중 출전 차단·취소 후 출전) + 📜 영입 조건 퀘스트(캐릭터별 결정론적 고유 조건) + 우측 상시 퀘스트 위젯   // v5.6.8: ⚡ 2D 렉 최적화 — 오픈월드 정적 지면(청크 바닥·바이옴 해안선·수채화 디테일) 오프스크린 타일 캐시 + 글로우·그림자·등급 링 스프라이트 캐시 + 등급 링 shadowBlur 제거 + 800명 도감 루프 정리(v3HudUpdate O(n²)·v54Data 스캔 스로틀·v562SyncIdle 배열 할당) + 저장 스로틀·무변경 쓰기 생략   // v5.6.7: 📖 메인 스토리 《네가 없는 세상에서, 다시 너와》 — 프롤로그(아크 초원 첫 만남) · RANK 1~5 · ACT 3~5 전환 컷씬 + RANK 100 ACT 6 진실 공개 · ACT 7 남은 생명(공명 핵 결속) + ACT 8 생존 4인 지원 버프 / 전사자 유품 1회성 약화 지원 분기 + 루미나 빛 희미화 + ACT 9 소멸 + EPILOGUE TRUE END 《네가 없는 세상에서, 다시 너와》 + 스토리 컷씬 갤러리(설정) + 진엔딩 영구 기록 · 보스 직전 자유 탐험 복귀 + 7막 2049 컷씬은 '오프닝 티저'로 보존   // v5.6.6: 💬 리얼 3~4턴 핑퐁 동료 대화(V566_CONVO · 66세트 · 타이핑 ··· · 20세트 중복 방지 · 말풍선 겹침 0) + 🧙 떠돌이 상인 순간이동 0 · 잡히는 종종걸음 도망(플레이어 속도 58.5%) · 잡히면 20초 거래 고정 · 대련장 방/컷씬/보스전 등장 금지 + 🎬 7막 영화급 오프닝 컷씬(V566_INTRO · SKIP ▸ · 설정 다시 보기) + 🃏 고대 제단 3열 대칭 다크 옵시디언 유물 카드(커스텀 SVG) + ✨ 신규 고유 동료 500명(ex_ally_001~500) · 신규 고유 적 500종(ex_enemy_001~500)   // v5.6.5: x   // v5.6.5: 🔒 조이스틱 위로 이동 시 브라우저 메뉴/시트·오버스크롤 차단(터치 전파 preventDefault + 조이스틱 활성 중 UI 잠금 + rot90 조이스틱 실제 가장자리 안전 여백)   // v5.6.4: ⚔️ 대련장 실시간 1:1 비살상 대련 + 전용 대형 대련장 방(즉시 XP 버튼(spar_now) 폐지 · 링 위에서 실제로 싸운 시간만큼만 XP·유대 적립 · 엄격한 1:1 단일 매치(대련 중 새 시작 차단) · calcSparPower 전투력 비율 XP 배율 · 전투력 상한 감쇠(역전 방지) · 소요시간 12+combatLv×4 · 비살상 HP 바닥 10% · 대강당에서 분리된 1320×900 대련장 방(페이드 입장/복귀 · 백그라운드 타이머)) // v5.6.3: ⚔️ 친선 대련 🔥 초극한 단일 고정(난이도 선택 버튼 UI·패널 완전 제거 · 기존 세이브의 어떤 duelDiff 값이 남아 있어도 항상 'super'로 동작 · tt 20·dmgPct 22.5%·sp 284·cd 0.66·tele 0.84·guardCd 0.68·dodge 1.28·chain 0.62) // v5.6.2: 🏰 기지 간지 리디자인(오픈월드 시타델 성채 외곽+광장+성문 아치 · 실내 대강당: 석조 타일·장미 창·빛줄기·긴 식탁·시설 4곳 아트 전면 교체 · 정적 아트 오프스크린 캐시) + 겹침 정리(기지 Lv 배지→성문 아치 상단 / 퀘스트 토스트→상단 안전 칩 / 출입문 안내→문 앞에서만) + 전 모달 선택지 잘림 0·화자/초상화 매핑(떠돌이 상인 등)·딤 보강 + 출전/대기 동료 분리 + NPC 간격 120px·최근접 우선 + ⚔️ 친선 대련 4단계 복원·리밸런스 // v5.6.1: 🔧 터치 고스트 클릭 완치(상호작용 [F] 알약 click 기반 통일 + 전역 모달 열림 400ms 가드 + 백드롭 pointerdown·click 이중 조건) + 컷인 서브 텍스트 사선 띠 안 정렬·이모지 SVG + 보스 타이틀 컷 중앙 딤 + v5.6: 🏰 거대 성(시타델 요새) 기지 확장 + 살아있는 동료단(수다·장난·식탁·모닥불·꿈 말풍선) + [A] 모모 + 단짝(호칭·선물·복수 출격·원수·유품·추모) + DAY N·HH:MM 고정 시계·아르케 간섭 + 컷인 사선 배너 글자 회전·정중앙 정렬 수정 + 파티 호흡 피버 + 보스 카운터 그로기 + 빈사 호위 + 7% 극적 각성(✦ 각성 배지) + 보스 50% 변신/부위 파괴/쌍둥이(10%)/0.8초 타이틀 컷/유물/바이옴 정화 + 미믹 + 무리 진형/빈사 도망/밤 흉포화 + 무기 3단계 진화 + 랜덤 날씨 + 떠돌이 상인 + 부탁 게시판 + 비밀 지하실 + 낚시/채집 + 우편함/기념 벽 + v5.5: 🖋 카툰 먹선 다크 매트 버튼·스킬·기본공격 아이콘 리디자인(전용 인라인 SVG · 기본 이모지 0 · #161a24/#1e2433 플랫 슬레이트 · #111 먹선 · 하단 입체 림) + 기본공격 먹선 스미어·칼날 잔상·히트스톱 강화 + 모바일/터치 [F] PC 키 표기 제거 + 중복 영입 NPC '요정 루미나' 제거(길잡이 요정 1명만) + 파이널 엔딩 3 「네오 서울의 새벽」 직전 대사 잔상 제거 + 합동 공격 14s→40s · 구출 16s→100s+동료별 쿨 · v5.4: 🏠 독립 기지 구역(허브) ↔ 오픈월드 전환(정문 포털·출구) + 시설 4곳(⚔️ 대련장·🏥 의무실·🔨 장비 제작소·🎯 훈련장) + 동료 집단 시스템 9종(자율 대련/훈련/휴식/산책 · 전투 Lv · 전우애 💞 · 라이벌 · 합동 공격 · 구출 · 탐험 · 승리 세리머니 · 성격 변화) · saved.v54 기본값 병합(기존 v8 필드 무손상) · v5.3: 🏰 독립 보스 성채/아레나 바이옴(오픈월드 거대 성채 파사드 + 독립 관문 아치 → 페이드·성문 연출 → 전용 성채 아레나 입장, 테마별 바닥·성벽·기둥·왕좌 배경, 보스 강림 → 격파/퇴각/패배 시 관문 앞 귀환) · 보스전 상단 HUD 세로 여백 분리(보스명/PHASE/체력바/전술 안내문) · 설정 화면 방향 토글 '가로 고정/자동 회전' 최상단 · 타이틀 버튼 글자 확대·안내문 12px · 5인 동료 체력바 가장자리 클램핑·보스 HUD 회피 · 요정 눈깜빡임 · v5.2: 🏰 타이틀 리디자인(배경 일러스트 + 우측 사선 금테 4버튼 · 처음부터 확인 모달) · 🔄 설정 탭 가로 모드 토글(html.nsh-rot90 ↔ 일반 화면, 별도 키 nsh_force_landscape) · 🏯 RANK N 보스 컨셉 전용 랜드마크 성소 바이옴(관문 아치 통과 진입 시 보스 등장 · 격파 시 RANK N+1 성소 활성화 · 미니맵 방향 마커) · 🖋 몬스터/보스 먹선 SD 마감 + 크기 위계(일반<정예<미니보스<보스) · ⏳ 자이로 크로노스 전용 시계 태엽 후광 · v5.1: 💚 동료 체력바 선명화(먹선 40×6px · 3px 간격 · 피격 잔상) · 한국어 받침 자동 조사(v501Josa) · 영입 대화창/7탭 카툰 먹선 UI 전면 개편 · 동료 전원 4모션 + 2차 물리 + 전용 무기 스미어 · 친선 대련 초극한 단일 고정 + HP 0 항복 승리 · v5.0.1/v5.0:  🎨 카툰 먹선 마스터 리빌드 — 주인공 전용 벡터 SD 치비(은발·붉은 머플러·시안 눈매·위상검·금빛 점선 등급 링) · 동료·NPC 전원 벡터 먹선 치비 통일([S] 검희 세레나 기준선) · 2단 셀 음영·림 하이라이트·입체 접촉 그림자·표정(깜빡임/공격/피격) · 바이옴 안개·빛줄기·빛먼지·랜턴 빛 웅덩이 · 히트스톱 33~50ms·카메라 셰이크·먹선 히트 스파크·crisp 크리티컬 팝업 · 길잡이 말풍선 캐릭터 겹침 제거 (세이브/밸런스 보존) · v4.8.6: 🔄 강제 가로모드(90° 회전 · html.nsh-rot90 · 세로 고정 WebView 대응) · v4.8.5: 실제 이동 변위 기반 전 캐릭터 좌우 반전(facing) 통일(데드존 20px/s·예고/조준 중 타깃 우선·이름표 정방향 유지) + 주인공·동료·몬스터 stride 주파수 실이동 속도 비례 칼동기화(체감 2배 이상 경쾌) · v4.7.0: 🔮 봉인 해제·🆘 포위 구출 리밸런스(DPS 비례 수정 HP · 수호자 파동 · 반동 파동 · 재생 · 다중 웨이브 · 포박 압박 게이지 · 20초 재도전 쿨타임) + 소환 쿨타임(보스 재도전·제단·구출 재소환 무한 방지 · 45초 저장 쿨타임) · v4.6.0: ⚔️ 친선 대련 리밸런스 — 난이도 3단계(보통·격전·극한) · 플레이어 화력 비례 스케일 · 전술 대응(선회·거리 좁히기·간파 가드→반격·후딜 간파 찬스·연격) · 45% 이하 2페이즈(집념) · 승리 보상 · v4.5.5: 대화창 액션 버튼 반폭(50%)·우측 배치('나중에'는 항상 우측 절반 — 좌하단 [F] 알약과 좌/우 완전 분리, [F]는 원위치 유지) + 주인공(플레이어) 필드 치비 v4.5.4 파이프라인 1:1 업그레이드(키아트 — 라벤더 롱헤어·골드 고글·골드 별핀·네이비 재킷 아크 블루 네온 파이핑·아크 코어·발광 블래스터) + 전역 버튼 쫀득 클릭 애니(눌림 scale 0.94·글로우 플래시·140ms 탄성 복귀·리플 링) · v4.5.4: 필드 2등신 치비 ↔ 대화창 바스트업 일러스트 1:1 싱크(v450Profile 단일 진실 원천 — 머리색·헤어·안경·의상 색·악세서리·아크 코어 파생 · 카이 박사 긴 청록 머리 + 사각 안경 + 흰 연구 가운 + 아크 블루 코어) · v4.5.3: '나중에' ↔ [F] 대화 관통 완치(body.dlg-open · [F] 알약 숨김 · 전체 화면 터치 차단막 #dlg-backdrop · 닫기 직후 350ms 고스트 탭 가드 · 하단 안전 여백 max(18px, 12px+safe) · 헤더 기어↔제목 알약 분리) · v4.5.2: #toast 초슬림 핫픽스(폭 ≤244px · 높이 ≤40px · 우측 일시정지·나침반·미니맵·위험 배너와 겹침 0) + 동료 영입/대화창 액션 버튼 겹침 100% 완치(세로 분리 gap 10 · 챔퍼드 clip-path 제거 · 본문만 스크롤·하단 버튼 잘림 0) · v4.5.1: 아레나 v4.3.2 Foley 3종 이식(dash·UI 차임·boss 처치) + 실기기 UI 완치 · v4.5.0: 바스트업 초상화 · 유기적 해안선 바이옴 경계 · 타이틀 키아트 · 3카드 레벨업 · 매트 다크 UI
+const VERSION = '5.6.12';   // v5.6.12: ✨ 동료 778명 간지 작명(고정 22인·모모 100% 보존 · 중복 0) + 🧭 기지 '탐사대 작전 테이블' — 1~5명 팀 탐사(자율 후퇴·낙오 전사·루미나 불사·핵심 4인 유품/추모) + 💰 장비 강화·장신구 제작 등급별 차등 가격 + 💬 말 걸기 → 머리 위 말풍선 + 🎁 영입 대화창 ↔ v568 퀘스트 정합  // v5.6.11: ⚖️ 전투 밸런스 재구성 — ① 동적 동료(ex_ally) 네임드 전용 kind(kairos·mecha) 복제 제거 → 일반 전투 kind(blade·guard) 매핑(외형·이름·등급은 lookKind로 100% 보존) ② 스턴 해제 후 2.5초 CC 면역(동료 연속 스턴락 차단·보스/일반/성채 공통) ③ 마법사 2발 탄환 각도 ±0.14→±0.05rad 명중 보정 ④ 🏯 야외 보스 제단/원정 포탈(정지한 분침·일곱 빛의 프리즘 등) 렌더·상호작용·안내 완전 제거 → 각 바이옴 '바이옴 성채'(RANK 1~5·100) 관문 탐험 입장만 유지 + 성채 격파 시 봉인 인장·강탈 스킬·원정 기록·계약핵 직결  // v5.6.10: 🏷 주인공 머리 위 'Lv.X 히어로' 이름표 제거(동료 이름표 유지) · 🏯 야외 보스 제단 → 기존 전용 성역(성채 아레나) 입장·전투·복귀 연결 · 제단 자리를 묵직한 성역 진입 포탈로 재디자인 + 쿨타임/제단 문구 세계관 톤  // v5.6.9: ⚡ PC·실폰 렉 완전 제거 — 오픈월드 지면 타일 캐시 뷰포트 맞춤 동적 용량(최원거리 evict·링 프리페치·1:1 블릿) + 지면 장식·마이크로 디테일 타일 베이크 + 안개 정적 레이어 캐시 + 적응형 DPR·그래픽 품질(자동/성능/고화질)·자동 경량 모드 + backdrop-filter(게임 HUD) 제거 + 미니맵 스로틀 + shadowBlur 0 + 몬스터 스프라이트 LOD  // v5.6.8: 🧹 대련·대련장 제거(대련 버튼·대련장 방·자동 대련 스케줄) + 💬 이동 중 동료 말 걸기(96px·즉시 정지·루틴 복귀) + ⚔ Lv·전투력 카드 표기 + 🏷 머리 위 Lv 이름표 + ⏳ 낚시·약초·사탕·한끼·훈련·탐험 5~10분 활동(MM:SS 카운트다운·Date.now 세이브·활동 중 출전 차단·취소 후 출전) + 📜 영입 조건 퀘스트(캐릭터별 결정론적 고유 조건) + 우측 상시 퀘스트 위젯   // v5.6.8: ⚡ 2D 렉 최적화 — 오픈월드 정적 지면(청크 바닥·바이옴 해안선·수채화 디테일) 오프스크린 타일 캐시 + 글로우·그림자·등급 링 스프라이트 캐시 + 등급 링 shadowBlur 제거 + 800명 도감 루프 정리(v3HudUpdate O(n²)·v54Data 스캔 스로틀·v562SyncIdle 배열 할당) + 저장 스로틀·무변경 쓰기 생략   // v5.6.7: 📖 메인 스토리 《네가 없는 세상에서, 다시 너와》 — 프롤로그(아크 초원 첫 만남) · RANK 1~5 · ACT 3~5 전환 컷씬 + RANK 100 ACT 6 진실 공개 · ACT 7 남은 생명(공명 핵 결속) + ACT 8 생존 4인 지원 버프 / 전사자 유품 1회성 약화 지원 분기 + 루미나 빛 희미화 + ACT 9 소멸 + EPILOGUE TRUE END 《네가 없는 세상에서, 다시 너와》 + 스토리 컷씬 갤러리(설정) + 진엔딩 영구 기록 · 보스 직전 자유 탐험 복귀 + 7막 2049 컷씬은 '오프닝 티저'로 보존   // v5.6.6: 💬 리얼 3~4턴 핑퐁 동료 대화(V566_CONVO · 66세트 · 타이핑 ··· · 20세트 중복 방지 · 말풍선 겹침 0) + 🧙 떠돌이 상인 순간이동 0 · 잡히는 종종걸음 도망(플레이어 속도 58.5%) · 잡히면 20초 거래 고정 · 대련장 방/컷씬/보스전 등장 금지 + 🎬 7막 영화급 오프닝 컷씬(V566_INTRO · SKIP ▸ · 설정 다시 보기) + 🃏 고대 제단 3열 대칭 다크 옵시디언 유물 카드(커스텀 SVG) + ✨ 신규 고유 동료 500명(ex_ally_001~500) · 신규 고유 적 500종(ex_enemy_001~500)   // v5.6.5: x   // v5.6.5: 🔒 조이스틱 위로 이동 시 브라우저 메뉴/시트·오버스크롤 차단(터치 전파 preventDefault + 조이스틱 활성 중 UI 잠금 + rot90 조이스틱 실제 가장자리 안전 여백)   // v5.6.4: ⚔️ 대련장 실시간 1:1 비살상 대련 + 전용 대형 대련장 방(즉시 XP 버튼(spar_now) 폐지 · 링 위에서 실제로 싸운 시간만큼만 XP·유대 적립 · 엄격한 1:1 단일 매치(대련 중 새 시작 차단) · calcSparPower 전투력 비율 XP 배율 · 전투력 상한 감쇠(역전 방지) · 소요시간 12+combatLv×4 · 비살상 HP 바닥 10% · 대강당에서 분리된 1320×900 대련장 방(페이드 입장/복귀 · 백그라운드 타이머)) // v5.6.3: ⚔️ 영입 퀘스트 🔥 초극한 단일 고정(난이도 선택 버튼 UI·패널 완전 제거 · 기존 세이브의 어떤 duelDiff 값이 남아 있어도 항상 'super'로 동작 · tt 20·dmgPct 22.5%·sp 284·cd 0.66·tele 0.84·guardCd 0.68·dodge 1.28·chain 0.62) // v5.6.2: 🏰 기지 간지 리디자인(오픈월드 시타델 성채 외곽+광장+성문 아치 · 실내 대강당: 석조 타일·장미 창·빛줄기·긴 식탁·시설 4곳 아트 전면 교체 · 정적 아트 오프스크린 캐시) + 겹침 정리(기지 Lv 배지→성문 아치 상단 / 퀘스트 토스트→상단 안전 칩 / 출입문 안내→문 앞에서만) + 전 모달 선택지 잘림 0·화자/초상화 매핑(떠돌이 상인 등)·딤 보강 + 출전/대기 동료 분리 + NPC 간격 120px·최근접 우선 + ⚔️ 영입 퀘스트 4단계 복원·리밸런스 // v5.6.1: 🔧 터치 고스트 클릭 완치(상호작용 [F] 알약 click 기반 통일 + 전역 모달 열림 400ms 가드 + 백드롭 pointerdown·click 이중 조건) + 컷인 서브 텍스트 사선 띠 안 정렬·이모지 SVG + 보스 타이틀 컷 중앙 딤 + v5.6: 🏰 거대 성(시타델 요새) 기지 확장 + 살아있는 동료단(수다·장난·식탁·모닥불·꿈 말풍선) + [A] 모모 + 단짝(호칭·선물·복수 출격·원수·유품·추모) + DAY N·HH:MM 고정 시계·아르케 간섭 + 컷인 사선 배너 글자 회전·정중앙 정렬 수정 + 파티 호흡 피버 + 보스 카운터 그로기 + 빈사 호위 + 7% 극적 각성(✦ 각성 배지) + 보스 50% 변신/부위 파괴/쌍둥이(10%)/0.8초 타이틀 컷/유물/바이옴 정화 + 미믹 + 무리 진형/빈사 도망/밤 흉포화 + 무기 3단계 진화 + 랜덤 날씨 + 떠돌이 상인 + 부탁 게시판 + 비밀 지하실 + 낚시/채집 + 우편함/기념 벽 + v5.5: 🖋 카툰 먹선 다크 매트 버튼·스킬·기본공격 아이콘 리디자인(전용 인라인 SVG · 기본 이모지 0 · #161a24/#1e2433 플랫 슬레이트 · #111 먹선 · 하단 입체 림) + 기본공격 먹선 스미어·칼날 잔상·히트스톱 강화 + 모바일/터치 [F] PC 키 표기 제거 + 중복 영입 NPC '요정 루미나' 제거(길잡이 요정 1명만) + 파이널 엔딩 3 「네오 서울의 새벽」 직전 대사 잔상 제거 + 합동 공격 14s→40s · 구출 16s→100s+동료별 쿨 · v5.4: 🏠 독립 기지 구역(허브) ↔ 오픈월드 전환(정문 포털·출구) + 시설 4곳(⚔️ 대련장·🏥 의무실·🔨 장비 제작소·🎯 훈련장) + 동료 집단 시스템 9종(자율 대련/훈련/휴식/산책 · 전투 Lv · 전우애 💞 · 라이벌 · 합동 공격 · 구출 · 탐험 · 승리 세리머니 · 성격 변화) · saved.v54 기본값 병합(기존 v8 필드 무손상) · v5.3: 🏰 독립 보스 성채/아레나 바이옴(오픈월드 거대 성채 파사드 + 독립 관문 아치 → 페이드·성문 연출 → 전용 성채 아레나 입장, 테마별 바닥·성벽·기둥·왕좌 배경, 보스 강림 → 격파/퇴각/패배 시 관문 앞 귀환) · 보스전 상단 HUD 세로 여백 분리(보스명/PHASE/체력바/전술 안내문) · 설정 화면 방향 토글 '가로 고정/자동 회전' 최상단 · 타이틀 버튼 글자 확대·안내문 12px · 5인 동료 체력바 가장자리 클램핑·보스 HUD 회피 · 요정 눈깜빡임 · v5.2: 🏰 타이틀 리디자인(배경 일러스트 + 우측 사선 금테 4버튼 · 처음부터 확인 모달) · 🔄 설정 탭 가로 모드 토글(html.nsh-rot90 ↔ 일반 화면, 별도 키 nsh_force_landscape) · 🏯 RANK N 보스 컨셉 전용 랜드마크 성소 바이옴(관문 아치 통과 진입 시 보스 등장 · 격파 시 RANK N+1 성소 활성화 · 미니맵 방향 마커) · 🖋 몬스터/보스 먹선 SD 마감 + 크기 위계(일반<정예<미니보스<보스) · ⏳ 자이로 크로노스 전용 시계 태엽 후광 · v5.1: 💚 동료 체력바 선명화(먹선 40×6px · 3px 간격 · 피격 잔상) · 한국어 받침 자동 조사(v501Josa) · 영입 대화창/7탭 카툰 먹선 UI 전면 개편 · 동료 전원 4모션 + 2차 물리 + 전용 무기 스미어 · 영입 퀘스트 초극한 단일 고정 + HP 0 항복 승리 · v5.0.1/v5.0:  🎨 카툰 먹선 마스터 리빌드 — 주인공 전용 벡터 SD 치비(은발·붉은 머플러·시안 눈매·위상검·금빛 점선 등급 링) · 동료·NPC 전원 벡터 먹선 치비 통일([S] 검희 세레나 기준선) · 2단 셀 음영·림 하이라이트·입체 접촉 그림자·표정(깜빡임/공격/피격) · 바이옴 안개·빛줄기·빛먼지·랜턴 빛 웅덩이 · 히트스톱 33~50ms·카메라 셰이크·먹선 히트 스파크·crisp 크리티컬 팝업 · 길잡이 말풍선 캐릭터 겹침 제거 (세이브/밸런스 보존) · v4.8.6: 🔄 강제 가로모드(90° 회전 · html.nsh-rot90 · 세로 고정 WebView 대응) · v4.8.5: 실제 이동 변위 기반 전 캐릭터 좌우 반전(facing) 통일(데드존 20px/s·예고/조준 중 타깃 우선·이름표 정방향 유지) + 주인공·동료·몬스터 stride 주파수 실이동 속도 비례 칼동기화(체감 2배 이상 경쾌) · v4.7.0: 🔮 봉인 해제·🆘 포위 구출 리밸런스(DPS 비례 수정 HP · 수호자 파동 · 반동 파동 · 재생 · 다중 웨이브 · 포박 압박 게이지 · 20초 재도전 쿨타임) + 소환 쿨타임(보스 재도전·제단·구출 재소환 무한 방지 · 45초 저장 쿨타임) · v4.6.0: ⚔️ 영입 퀘스트 리밸런스 — 난이도 3단계(보통·격전·극한) · 플레이어 화력 비례 스케일 · 전술 대응(선회·거리 좁히기·간파 가드→반격·후딜 간파 찬스·연격) · 45% 이하 2페이즈(집념) · 승리 보상 · v4.5.5: 대화창 액션 버튼 반폭(50%)·우측 배치('나중에'는 항상 우측 절반 — 좌하단 [F] 알약과 좌/우 완전 분리, [F]는 원위치 유지) + 주인공(플레이어) 필드 치비 v4.5.4 파이프라인 1:1 업그레이드(키아트 — 라벤더 롱헤어·골드 고글·골드 별핀·네이비 재킷 아크 블루 네온 파이핑·아크 코어·발광 블래스터) + 전역 버튼 쫀득 클릭 애니(눌림 scale 0.94·글로우 플래시·140ms 탄성 복귀·리플 링) · v4.5.4: 필드 2등신 치비 ↔ 대화창 바스트업 일러스트 1:1 싱크(v450Profile 단일 진실 원천 — 머리색·헤어·안경·의상 색·악세서리·아크 코어 파생 · 카이 박사 긴 청록 머리 + 사각 안경 + 흰 연구 가운 + 아크 블루 코어) · v4.5.3: '나중에' ↔ [F] 대화 관통 완치(body.dlg-open · [F] 알약 숨김 · 전체 화면 터치 차단막 #dlg-backdrop · 닫기 직후 350ms 고스트 탭 가드 · 하단 안전 여백 max(18px, 12px+safe) · 헤더 기어↔제목 알약 분리) · v4.5.2: #toast 초슬림 핫픽스(폭 ≤244px · 높이 ≤40px · 우측 일시정지·나침반·미니맵·위험 배너와 겹침 0) + 동료 영입/대화창 액션 버튼 겹침 100% 완치(세로 분리 gap 10 · 챔퍼드 clip-path 제거 · 본문만 스크롤·하단 버튼 잘림 0) · v4.5.1: 아레나 v4.3.2 Foley 3종 이식(dash·UI 차임·boss 처치) + 실기기 UI 완치 · v4.5.0: 바스트업 초상화 · 유기적 해안선 바이옴 경계 · 타이틀 키아트 · 3카드 레벨업 · 매트 다크 UI
 const SAVE_KEY_V8 = 'neo_seoul_openworld_v8';
 const SAVE_KEY_V7 = 'neo_seoul_openworld_v7';
 const SAVE_KEY_V8_BACKUP = 'neo_seoul_openworld_v8_backup';
@@ -4633,7 +4633,7 @@ const V420_METHODS = {
   item:      { icon: '🎁', label: '맞춤 아이템 전달', action: '🎁 아이템 건네기',           short: '동료가 원하는 맞춤 아이템을 가져다 건네면 합류' },
   rescue:    { icon: '🆘', label: '몬스터 포위 구출', action: '🆘 포위 몬스터 교전 시작',   short: '몬스터 무리에게 갇힌 동료 — 포위한 적을 모두 처치하면 "살려줘서 고마워!"와 함께 즉시 합류' },
   seal:      { icon: '🔮', label: '봉인 해제',        action: '🔮 봉인 해제 (해방)',        short: '수정 봉인에 갇힌 동료 — 다가가 봉인 해제 또는 공격으로 봉인을 파괴하면 해방·합류' },
-  duel:      { icon: '⚔️', label: '친선 대련',        action: '⚔️ 친선 대련 수락',          short: '호전적인 동료 — 말을 걸어 1:1 친선 대련을 수락한 뒤 승리하면 "실력이 대단하군, 따라가겠다!"와 함께 항복·합류' },
+  duel:      { icon: '📜', label: '영입 퀘스트',      action: '📜 퀘스트 확인',            short: '동료가 제시한 영입 조건 퀘스트를 달성하면 합류' },
   trade:     { icon: '🪙', label: '골드·소재 고용',   action: '🪙 골드 지불하고 고용',      short: '용병·상인·연금술사 — 골드(코인) 또는 요청 소재로 고용' },
   boss_free: { icon: '👑', label: '정예 처치 해방',   action: '👑 정예 수호자 안내',        short: '서식 바이옴의 정예 수호자를 처치하면 속박이 풀리며 합류' }
 };
@@ -6016,7 +6016,7 @@ function normalizeV8(raw) {
     viewMode: (se.viewMode === 'pc' || se.viewMode === 'mobile' || se.viewMode === 'auto') ? se.viewMode : 'auto',
     /* v4.3: PC 휠 줌 scale 1.3~2.0 (1.3 = 제일 넓은 기본 화면 · 2.0 = 최대 확대) — 1.3 미만 값은 1.3 으로 정규화 */
     viewZoom: (function () { const z = Number(se.viewZoom); if (!isFinite(z) || z < 1.3) return 1.3; return Math.round(Math.min(2, z) * 100) / 100; })(),
-    /* v5.6.3: 친선 대련은 🔥 초극한 단일 고정 — 기존 세이브에 어떤 duelDiff 값이 남아 있어도 'super'로 정규화 */
+    /* v5.6.3: 영입 퀘스트은 🔥 초극한 단일 고정 — 기존 세이브에 어떤 duelDiff 값이 남아 있어도 'super'로 정규화 */
     duelDiff: 'super'
   };
   d.openingShown = !!(r.openingShown || d.kills > 0 || d.lv > 1 || d.ch > 0);
@@ -7651,7 +7651,7 @@ function applySlow(e, dur, pct) {
 function damageEnemy(e, dmg, isCrit, src, sx, sy) {
   if (!e || e.untargetable || e.removeMe) return 0;
   if (e.isClone) { popClone(e); return 1; }
-  if (e.isDuelTarget && src && String(src).indexOf('ally') === 0) return 0;   /* v4.2.3: 1:1 친선 대련 — 동료 공격 무효 */
+  if (e.isDuelTarget && src && String(src).indexOf('ally') === 0) return 0;   /* v4.2.3: 1:1 영입 퀘스트 — 동료 공격 무효 */
   if (e.isBoss) {
     if (e.phase === 'intro' || e.phase === 'transition' || e.phase === 'dying') return 0;
     if ((e.invulnT || 0) > 0) return 0;               // v4: BREAK 해제 반격 중 짧은 무적
@@ -7678,7 +7678,7 @@ function damageEnemy(e, dmg, isCrit, src, sx, sy) {
     }
   }
   if (e.state === 'recover' && e.vulnMult > 1) d *= e.vulnMult;
-  /* v4.6: 친선 대련 — 간파 가드(피해 85% 경감 + 첫 타격 시 반격) · 후딜 취약(간파 찬스) */
+  /* v4.6: 영입 퀘스트 — 간파 가드(피해 85% 경감 + 첫 타격 시 반격) · 후딜 취약(간파 찬스) */
   if (e.isDuelTarget) {
     if ((e.duelGuardT || 0) > 0) {
       d *= 0.15;
@@ -7695,7 +7695,7 @@ function damageEnemy(e, dmg, isCrit, src, sx, sy) {
   d = Math.max(1, Math.round(d));
   if (typeof v3PreDamage === 'function') d = v3PreDamage(e, d, src, isCrit);
   e.hp -= d;
-  /* v5.1: 친선 대련 — 실제 HP를 0까지 전부 깎아야 항복·합류 (30% 조기 승리 버그 제거 · 살해 대신 항복 연출) */
+  /* v5.1: 영입 퀘스트 — 실제 HP를 0까지 전부 깎아야 항복·합류 (30% 조기 승리 버그 제거 · 살해 대신 항복 연출) */
   if (e.isDuelTarget) {
     if (e.hp <= 0) { e.hp = 0; if (typeof v420DuelWin === 'function') v420DuelWin(e); return d; }
   }
@@ -10764,7 +10764,7 @@ function updateAllies(dt) {
     if (allyFx[i].t <= 0) allyFx.splice(i, 1);
   }
   if (player.dead > 0) return;
-  if (typeof v423InDuel === 'function' && v423InDuel()) return;   /* v4.2.3: 1:1 친선 대련 중엔 동료 개입·따라오기 중지 */
+  if (typeof v423InDuel === 'function' && v423InDuel()) return;   /* v4.2.3: 1:1 영입 퀘스트 중엔 동료 개입·따라오기 중지 */
   // 위기 상황 감지: 체력 35% 미만일 때 60초 쿨로 긴급 AI 동료(힐러·수호자 우선) 생성
   if (player.hp > 0 && player.hp <= player.maxHp * 0.35 && simTime - lastCrisisAiAt > V3_DYN_NPC_CRISIS_GAP && !(typeof v53InArena === 'function' && v53InArena()) && !(typeof v54InHub === 'function' && v54InHub()) && (!saved.dynamicNpcs || saved.dynamicNpcs.length < V3_DYN_NPC_CRISIS_CAP)) {
     lastCrisisAiAt = simTime;
@@ -11876,9 +11876,10 @@ function v420InteractLabel(n) {
   if (!n) return '💬 ' + _k + '대화';
   const m = (typeof v420MethodOf === 'function') ? v420MethodOf(n) : 'item';
   const head = `${_k}${n.icon || '💬'} ${n.name}`;
+  try { if (typeof v568QuestDef === 'function') { const _qn = v568QuestDef(n.id); if (_qn) { const _pq = (typeof v568QuestProgress === 'function') ? v568QuestProgress(_qn, (typeof v568QuestRecOf === 'function' ? v568QuestRecOf(n.id) : null) || { prog: 0 }) : { cur: 0, target: _qn.target || 1, done: false }; return (_qn.icon2 || '📜') + ' ' + head + ' — ' + (_qn.short || '영입 퀘스트') + ' (' + (_pq.cur || 0) + '/' + (_pq.target || 1) + ')' + (_pq.done ? ' ✔' : ''); } } } catch (eQG) {}
   if (m === 'free' || m === 'item') return `💬 ${head} 대화`;
   if (m === 'seal') return `🔮 ${head} — 봉인 해제`;
-  if (m === 'duel') return `⚔️ ${head} — 친선 대련`;
+  if (m === 'duel') return `⚔️ ${head} — 영입 퀘스트`;
   if (m === 'trade') return `🪙 ${head} — 고용 거래`;
   if (m === 'rescue') return `🆘 ${head} — 포위 구출`;
   if (m === 'boss_free') return `👑 ${head} — 정예 처치 해방`;
@@ -11897,6 +11898,10 @@ function v4TipForNpc(n) {
       const hbTxt = hbId ? ('📍 ' + (typeof v420HomeBiomeName === 'function' ? v420HomeBiomeName(hbId) : '')) : '';
       if (def.free) {
         v4SetTip(`${n.icon} ${n.name} [${tier}]`, '🎁 초반 동료 — 바로 영입!', '💬 [F] 대화로 합류 · ' + hbTxt, 'F');
+      } else if (typeof v568QuestDef === 'function' && v568QuestDef(n.id)) {
+        const _tq = v568QuestDef(n.id);
+        const _tp = (typeof v568QuestProgress === 'function') ? v568QuestProgress(_tq, (typeof v568QuestRecOf === 'function' ? v568QuestRecOf(n.id) : null) || { prog: 0 }) : { cur: 0, target: _tq.target || 1, done: false };
+        v4SetTip(`${n.icon} ${n.name} [${tier}]`, (_tq.icon2 || '📜') + ' ' + (_tq.short || '영입 퀘스트') + ' (' + (_tp.cur || 0) + '/' + (_tp.target || 1) + ')' + (_tp.done ? ' ✔' : ''), _tq.line + ' · ' + hbTxt, 'F');
       } else if (method === 'rescue') {
         const _ract = (typeof v470RescueActive !== 'undefined' && v470RescueActive && v470RescueActive.id === n.id) ? v470RescueActive : null;
         const _rcd = (typeof v470RescueCdLeft === 'function') ? v470RescueCdLeft(n.id) : 0;
@@ -11906,7 +11911,7 @@ function v4TipForNpc(n) {
         const _sf = (typeof v470SealFracGet === 'function') ? v470SealFracGet(n.id) : 100;
         v4SetTip(`${n.icon} ${n.name} [${tier}]`, '🔮 봉인 해제 — 수정 HP ' + _sf + '%', '[공격] 수정 파괴 · 반동 파동 주의 · ' + hbTxt, 'F');
       } else if (method === 'duel') {
-        v4SetTip(`${n.icon} ${n.name} [${tier}]`, '⚔️ 친선 대련', '[F] 대련 수락 → 승리 시 항복·합류 · ' + hbTxt, 'F');
+        v4SetTip(`${n.icon} ${n.name} [${tier}]`, '⚔️ 영입 퀘스트', '[F] 대련 수락 → 승리 시 항복·합류 · ' + hbTxt, 'F');
       } else if (method === 'trade') {
         v4SetTip(`${n.icon} ${n.name} [${tier}]`, `🪙 ${v420TradeGold(n.id)}골드 (보유 ${v420Gold()})`, '골드 또는 요청 소재로 고용 · ' + hbTxt, 'F');
       } else if (method === 'boss_free') {
@@ -15632,7 +15637,7 @@ function drawWorldNpc(n, i) {
   ctx.fillStyle = '#fff'; ctx.fillText(n.name, 0, _ny + 7.5);
   /* 영입 상태 풍선 — v4.2: 영입 방식 6종별 표시 */
   const _method = (typeof v420MethodOf === 'function') ? v420MethodOf(n) : (recDef && recDef.free ? 'free' : 'item');
-  /* v4.2 봉인 수정 우리 / 속박 사슬 / 친선 대련 표식 (치비 뒤 레이어보다 위, 이름판 아래) */
+  /* v4.2 봉인 수정 우리 / 속박 사슬 / 영입 퀘스트 표식 (치비 뒤 레이어보다 위, 이름판 아래) */
   if (recDef && (!saved.allies || saved.allies.indexOf(n.id) < 0)) {
     if (_method === 'seal') {
       const _srt = (typeof v470SealRtMap !== 'undefined') ? v470SealRtMap[n.id] : null;
@@ -15671,13 +15676,17 @@ function drawWorldNpc(n, i) {
         ctx.beginPath(); ctx.ellipse(0, bob + 12, 24, 9, 0, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
         ctx.beginPath(); ctx.arc(0, bob - 2, 30, 0.3, Math.PI - 0.3); ctx.stroke(); ctx.restore();
       }
-    } else if (_method === 'duel') {
-      ctx.save(); ctx.font = '18px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('⚔️', 0, bob + 26); ctx.restore();
     }
   }
   if (recDef && (!saved.allies || saved.allies.indexOf(n.id) < 0)) {
     let txt = '', bcol = '#f472b6';
     if (recDef.free) { txt = '💬 바로 영입!'; bcol = '#fde047'; }
+    else if ((function () { try { return !!((typeof v568QuestDef === 'function') && v568QuestDef(n.id)); } catch (eBG56) { return false; } })()) {
+      /* v5.6.12: 머리 위 배지 단일 진실 소스 — 실제 영입 퀘스트 아이콘 + 짧은 라벨 + 진행도 */
+      var _q56 = null, _qp56 = null;
+      try { _q56 = v568QuestDef(n.id); _qp56 = (typeof v568QuestProgress === 'function') ? v568QuestProgress(_q56, (typeof v568QuestRecOf === 'function' ? v568QuestRecOf(n.id) : null) || { prog: 0 }) : { cur: 0, target: _q56.target || 1, done: false }; } catch (eQ56) { _q56 = null; }
+      if (_q56) { txt = (_q56.icon2 || '📜') + ' ' + (_q56.short || _q56.line || '퀘스트') + ' (' + ((_qp56 && _qp56.cur) || 0) + '/' + ((_qp56 && _qp56.target) || 1) + ')' + ((_qp56 && _qp56.done) ? ' ✔' : ''); bcol = (_qp56 && _qp56.done) ? '#86efac' : '#fde68a'; }
+    }
     else if (_method === 'rescue') {
       const _ract = (typeof v470RescueActive !== 'undefined' && v470RescueActive && v470RescueActive.id === n.id) ? v470RescueActive : null;
       if (_ract) { txt = '🆘 포박 ' + Math.round(_ract.gauge) + '%'; bcol = _ract.gauge >= 75 ? '#fb7185' : '#fca5a5'; }
@@ -15688,7 +15697,7 @@ function drawWorldNpc(n, i) {
       txt = '🔮 봉인 ' + _p2 + '%';
       bcol = '#a5f3fc';
     } else if (_method === 'duel') {
-      txt = '⚔️ 친선 대련';
+      txt = '⚔️ 영입 퀘스트';
       bcol = '#fde047';
     } else if (_method === 'trade') {
       const cost = v420TradeGold(n.id), have = v420Gold();
@@ -17645,8 +17654,15 @@ const V41_GEN_APT = {
   alch: { alch: 3, craft: 2, farm: 2 }, guard: { guard: 4, mine: 2, lumber: 2 }, sniper: { scout: 4, guard: 2 }, healer: { heal: 4, farm: 3, alch: 1 }
 };
 const V41_GEN_ELEMENTS = ['홍염', '빙결', '뇌전', '성광', '심연', '성운'];
-const V41_GEN_EPITHETS = ['새벽의', '초원의', '이끼의', '폭풍의', '달빛의', '불꽃의', '서리결의', '별헤는', '잿빛의', '노을의', '심연의', '찬란한', '고요한', '거친', '은빛의', '황혼의', '메아리의', '안개의', '유성의', '서리바람의', '황금의', '비취의', '핏빛의', '구름의', '천둥의', '잔향의', '맹세의', '방랑하는', '철벽의', '여명의'];
-const V41_GEN_NAMES = ['도윤', '세나', '하린', '시우', '유진', '아린', '지호', '나윤', '태오', '소하', '민서', '예준', '라온', '하늘', '별이', '온유', '가람', '슬기', '다온', '채운', '한결', '아름', '도담', '해솔', '미르', '산들', '누리', '겨울', '단비', '여울', '초록', '보람', '새별', '한별', '가온', '다솜', '아라', '유담', '시온', '리안', '엘린', '카린', '세린', '하윤', '지안', '로아', '이든', '수아'];
+/* v5.6.12: 등급별 간지 작명 풀 — B/A/S/SS 는 원소별 수식어+이름, SSS/EX 는 전설·신화급 풀네임 (778명 전원 고유) */
+const V41_GEN_NAMES_V5612 = {
+  B: ['적염의 아셀', '천둥의 카인', '흑월의 데스틴', '불꽃의 라엔', '번개의 아렌', '나락의 타일런', '잿불의 아리아', '여명의 브리엔', '은하의 페르스', '설원의 시엘', '성역의 알테르', '유성의 아드린', '한설의 레녹스', '광휘의 키엘', '용암의 실피드', '섬광의 이슬라', '그림자의 솔라', '홍련의 세베르', '뇌명의 아크로', '망각의 페린', '화월의 시안', '성화의 에녹', '성계의 다엘', '빙화의 실피드', '황금의 아셀', '혜성의 리엔', '설랑의 세베르', '신광의 라엔', '적염의 루벤', '전광의 시안', '심해의 그레이', '불꽃의 솔라', '천뢰의 노아', '어둠의 아젤', '잿불의 페린', '여명의 이안', '별무리의 라엔', '동설의 아렌', '성역의 실피드', '태고의 아리아', '서설의 아테나', '광휘의 세베르', '용암의 칼렌', '천둥의 류엔', '흑월의 레녹스', '홍련의 이졸데', '번개의 루시엔', '나락의 세리아', '화월의 솔렌', '성화의 루카스', '은하의 렌', '설원의 아크로', '황금의 루벤', '유성의 로엔', '한설의 아르노', '신광의 솔라', '적염의 렌', '섬광의 시엘', '그림자의 루카스', '불꽃의 로엔', '뇌명의 레녹스', '망각의 루벤', '잿불의 페르스', '여명의 카르텐', '성계의 제피르', '빙화의 노아', '성역의 칼렌', '혜성의 카시오', '설랑의 이안', '광휘의 이졸데', '용암의 아테나', '전광의 실피드', '심해의 헤리안', '홍련의 류엔', '천뢰의 세베르', '어둠의 타렌', '화월의 루시엔', '성화의 아스트라', '별무리의 에녹', '동설의 루시엔', '황금의 렌', '태고의 아셀', '서설의 카인', '신광의 로엔', '적염의 그레이', '천둥의 아렌', '흑월의 타일런'],
+  A: ['화룡의 노아', '뇌전의 아젤', '심연의 알테르', '적화의 이안', '성광의 레녹스', '성운의 루벤', '빙결의 세이안', '헤일로의 이슬라', '고대의 솔라', '서리검의 에단', '심판의 아크로', '용화의 페린', '뇌광의 레녹스', '저승의 카스텔', '염룡의 카밀라', '뇌룡의 세리아', '암영의 카르텐', '작열의 루카스', '성좌의 데스틴', '성해의 타렌', '빙룡의 셀렌', '성검의 타일런', '은성의 그레이', '서릿달의 브리엔', '광명의 루안', '홍염의 솔렌', '전뢰의 루카스', '흑염의 벨렌', '화룡의 카스텔', '뇌성의 루벤', '심홍의 세이안', '적화의 카르텐', '성광의 카엘', '성휘의 루안', '극빙의 솔렌', '헤일로의 셀렌', '성령의 레녹스', '빙검의 카스텔', '심판의 브리엔', '용화의 페르스', '뇌검의 헤리안', '표류의 카엘', '염룡의 아드린', '뇌전의 타렌', '심연의 셀렌', '작열의 아스트라', '성좌의 아리아', '성운의 카밀라', '빙결의 아레스', '성검의 카리안', '고대의 루카스', '서리검의 벨렌', '광명의 에녹', '홍염의 루시엔', '뇌광의 타일런', '저승의 이졸데', '화룡의 카인', '뇌룡의 루안', '암영의 솔렌', '적화의 아렌', '성광의 시안', '성해의 사엘', '빙룡의 키엘', '헤일로의 노아', '은성의 헤리안', '서릿달의 카엘', '심판의 이안', '용화의 사엘', '전뢰의 페린', '흑염의 바렌', '염룡의 헤리안', '뇌성의 카밀라', '심홍의 아레스', '작열의 타렌', '성좌의 페린', '성휘의 데스틴'],
+  S: ['서리검 이슬라', '성광검 솔라', '성운검 에단', '빙화검 아크로', '여명검 페린', '홍염검 레녹스', '뇌전검 카스텔', '심연검 다엘', '화룡검 세리아', '천둥검 카르텐', '흑월검 리엔', '적염창 데스틴', '성역창 칼렌', '은하검 셀렌', '설원검 시안', '광휘검 이졸데', '유성창 브리엔', '빙룡창 노아', '헤일로검 솔렌', '불꽃검 알테르', '뇌광창 벨렌', '나락창 라엔', '홍련검 키엘', '전광검 세이안', '그림자검 아리아', '염룡검 카엘', '심판검 렌', '성계검 솔렌', '한설검 류엔', '성광검 로엔', '혜성검 카스텔', '설화검 루시엔', '여명검 페르스', '홍염검 아셀', '뇌명검 카엘', '망각검 렌', '화룡검 라엔', '섬광검 셀렌', '심해검 로엔', '적염창 아리아', '성역창 아테나', '별무리검 아레스', '서리검 시엘', '광휘검 류엔', '성운검 벨렌', '빙화검 레녹스', '헤일로검 루시엔', '불꽃검 실피드', '뇌전검 이졸데', '심연검 제피르', '홍련검 세베르', '천둥검 솔렌', '흑월검 카시오', '염룡검 시안'],
+  SS: ['성황의 바렌', '성운의 에녹', '극광의 루시엔', '천상의 아레스', '은하의 아셀', '빙하의 카인', '성좌의 벨렌', '태양의 타렌', '뇌황의 셀렌', '마황의 로엔', '작열의 그레이', '천뢰의 브리엔', '나락의 페르스', '염제의 아젤', '광휘의 카시오', '태초의 아드린', '빙제의 레녹스', '심판의 다엘', '성해의 아스트라', '서리의 이슬라', '여명의 리엔', '홍련의 에단', '뇌제의 솔렌', '심연의 카시오', '적염의 바렌', '폭뢰의 카스텔', '흑월의 다엘', '불꽃의 아레스', '성황의 시엘', '유성의 리엔', '한빙의 세베르', '천상의 레녹스', '별무리의 오르텐', '설국의 시안', '성좌의 이슬라', '태양의 제피르'],
+  SSS: ['아바돈 크로우', '벨리알 아스테리온', '세라핌 아리에타', '체루빔 발렌타인', '모르가나 이졸데', '오베론 발레리우스', '아틀라스 그레이븐', '프로메테우스 카인', '페르세우스 레이븐', '아킬레스 드라켄', '헥토르 나이트폴', '오디세우스 스톰', '발할라 아르카디아', '판테온 카디널', '타르타로스 말렉', '엘리시움 노크티스', '아발론 실베스트라', '카멜롯 듀란달', '티탄 바하무트'],
+  EX: ['아스트랄 리바이어선', '에클립스 솔라리스', '발키리 브륀힐트', '노바 아르카나', '크림슨 발레리안', '제피로스 아우렐리온'],
+};
 const V41_GEN_REGIONS = ['아크 초원 외곽', '이끼 숲 외곽길', '바람의 꽃밭 경계', '노을빛 평원 끝자락', '에메랄드 고원 너머', '서리 협곡 입구', '고대 유적 회랑', '잿빛 황원 변두리', '네온 지대 외곽', '신대륙 경계'];
 const V41_GEN_PASSIVE = {
   volt: '전격 지원 — 감전·스턴 확률 증가', blade: '검격 연계 — 근접 참격 피해 증가', mage: '룬 보조 — 마법탄 피해·쿨타임 보조',
@@ -17722,10 +17738,11 @@ function v41BuildGeneratedAllies() {
       const tier = plan.tier;
       const arch = V41_GEN_ARCHS[i % V41_GEN_ARCHS.length];
       const element = V41_GEN_ELEMENTS[(i * 2 + Math.floor(i / 7)) % V41_GEN_ELEMENTS.length];
-      /* 이름: 이명 30 × 이름 48 조합 (결정론 · 중복 0) */
+      /* v5.6.12: 등급별 간지 작명 — 결정론(등급 내 k순) · 중복 0 */
       let bump = 0;
-      let nm = V41_GEN_EPITHETS[i % V41_GEN_EPITHETS.length] + ' ' + V41_GEN_NAMES[(Math.floor(i / V41_GEN_EPITHETS.length) * 7 + bump) % V41_GEN_NAMES.length];
-      while (usedNames[nm]) { bump += 1; nm = V41_GEN_EPITHETS[i % V41_GEN_EPITHETS.length] + ' ' + V41_GEN_NAMES[(Math.floor(i / V41_GEN_EPITHETS.length) * 7 + bump) % V41_GEN_NAMES.length]; }
+      const _namePool = (V41_GEN_NAMES_V5612[tier] || V41_GEN_NAMES_V5612.B);
+      let nm = _namePool[k % _namePool.length];
+      while (usedNames[nm]) { bump += 1; nm = _namePool[(k + bump) % _namePool.length]; }
       usedNames[nm] = true;
       /* v4.2.2 지연 배치: 도감에 표시할 목적 테마만 결정(등급 후보 중 최소 배정 테마 · 원소 친화 우선)
        * — 좌표는 아직 미개척 지역(placeholder). 탐험으로 서식지가 생길 때 v422EnsureSectorZone이 배정한다. */
@@ -18569,7 +18586,7 @@ function v3AfterRecruit(id, method) {
     s.party.unshift(id);
   }
   const def = getAllyDef(id) || { name: id, icon: '🤝' };
-  const sub = method === 'capture' ? '공명 구속 성공!' : (method === 'item' ? '🎁 아이템 전달 영입!' : (method === 'free' ? '🎁 초반 동료 합류!' : (method === 'rescue' ? '🆘 포위 구출 완료!' : (method === 'seal' ? '🔮 봉인 해제 완료!' : (method === 'duel' ? '⚔️ 친선 대련 승리!' : (method === 'trade' ? '🪙 고용 거래 성사!' : (method === 'boss_free' ? '👑 정예 처치 해방!' : '영입 조건 달성!')))))));
+  const sub = method === 'capture' ? '공명 구속 성공!' : (method === 'item' ? '🎁 아이템 전달 영입!' : (method === 'free' ? '🎁 초반 동료 합류!' : (method === 'rescue' ? '🆘 포위 구출 완료!' : (method === 'seal' ? '🔮 봉인 해제 완료!' : (method === 'duel' ? '⚔️ 영입 퀘스트 승리!' : (method === 'trade' ? '🪙 고용 거래 성사!' : (method === 'boss_free' ? '👑 정예 처치 해방!' : '영입 조건 달성!')))))));
   addPop(player.x, player.y - 56, `✨ ${def.name} 영입 완료 — ${sub}`, '#fde047', 14);
   {
     const _por = (typeof v450PortraitSVG === 'function') ? v450PortraitSVG(id, 'tt' + (++v451PortraitSeq)) : '';
@@ -20204,7 +20221,7 @@ function v3RecruitSearch(q) {
 }
 function v3RenderRecruitTab() {
   const s = v3State();
-  let h = `<div class="p-note">🎁 <b style="color:#fde047">동료 도감 v4.2.2 — 총 ${V3_RECRUIT_IDS.length}명</b> · 초반 동료 3명(카이·레이나·피코)은 조건 없이 대화로 합류!<br>📍 <b>서식 바이옴 0~5명</b>(빈 구역 포함) — 동료는 각자의 서식 지구 안에서만 등장합니다. 아직 배치되지 않은 동료는 <b>📍 [바이옴명] · 미개척 지역</b>으로 표시되며, 신대륙을 개척할 때마다 결정론적 해시로 0~5명씩 새 서식지가 드러납니다!<br>🤝 영입 방식 6종: 🆘 몬스터 포위 구출 · 🔮 봉인 해제 · ⚔️ 친선 대련 · 🎁 맞춤 아이템 · 🪙 골드·소재 고용 · 👑 정예 처치 해방 · 등급 <b>B 90 · A 80 · S 60 · SS 40 · SSS 22 · EX 8</b></div>`;
+  let h = `<div class="p-note">🎁 <b style="color:#fde047">동료 도감 v4.2.2 — 총 ${V3_RECRUIT_IDS.length}명</b> · 초반 동료 3명(카이·레이나·피코)은 조건 없이 대화로 합류!<br>📍 <b>서식 바이옴 0~5명</b>(빈 구역 포함) — 동료는 각자의 서식 지구 안에서만 등장합니다. 아직 배치되지 않은 동료는 <b>📍 [바이옴명] · 미개척 지역</b>으로 표시되며, 신대륙을 개척할 때마다 결정론적 해시로 0~5명씩 새 서식지가 드러납니다!<br>🤝 영입 조건: 📜 동료별 영입 퀘스트(처치 · 채집 · 납품 · 고용 · 봉인 · 구출 · 정예/보스 처치) · 등급 <b>B 90 · A 80 · S 60 · SS 40 · SSS 22 · EX 8</b></div>`;
   let nOwn = 0, nReady = 0;
   const tierCount = { B: 0, A: 0, S: 0, SS: 0, SSS: 0, EX: 0 };
   for (let i = 0; i < V3_RECRUIT_IDS.length; i++) {
@@ -20219,7 +20236,7 @@ function v3RenderRecruitTab() {
   h += '<div class="p-acts" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px">';
   filters.forEach(f => { h += `<button class="p-btn ${v41RecruitFilter === f[0] ? 'on' : ''}" data-act="v3_rfilter" data-id="${f[0]}">${f[1]}</button>`; });
   h += '</div>';
-  h += `<input id="v3-rsearch" type="search" value="${esc(v41RecruitQuery)}" oninput="v3RecruitSearch(this.value)" placeholder="🔍 이름·직업 검색 (예: 새벽의 도윤, 검사)" style="width:100%;min-height:44px;border-radius:12px;border:2.5px solid var(--ink);background:#141022;color:#fff;font-size:12.5px;font-weight:700;padding:8px 12px;margin-bottom:7px;box-shadow:inset 0 2px 0 rgba(255,255,255,.08)">`;
+  h += `<input id="v3-rsearch" type="search" value="${esc(v41RecruitQuery)}" oninput="v3RecruitSearch(this.value)" placeholder="🔍 이름·직업 검색 (예: 아바돈 크로우, 검사)" style="width:100%;min-height:44px;border-radius:12px;border:2.5px solid var(--ink);background:#141022;color:#fff;font-size:12.5px;font-weight:700;padding:8px 12px;margin-bottom:7px;box-shadow:inset 0 2px 0 rgba(255,255,255,.08)">`;
   const ids = v3RecruitFilteredIds();
   const total = ids.length;
   const pages = Math.max(1, Math.ceil(total / V41_RECRUIT_PAGE_SIZE));
@@ -20238,10 +20255,11 @@ function v3RenderRecruitTab() {
     const cls = st === 4 ? 'active' : (st === 3 ? 'seen' : 'locked');
     const nm = `<span style="color:${td.col}">[${esc(npc.tier || '?')}]</span> ${esc(npc.name)}`;
     const _mbadge = v420MethodBadge(id), _hbadge = v420HomeBadge(id);
+    let _q5c = null, _qp5c = null;
+    try { if (typeof v568QuestDef === 'function') { _q5c = v568QuestDef(id); if (_q5c) _qp5c = v568QuestProgress(_q5c, (typeof v568QuestRecOf === 'function' ? v568QuestRecOf(id) : null) || { prog: 0 }); } } catch (eQ5c) { _q5c = null; }
     let body = `<div class="p-desc">📍 위치 힌트: ${esc(def.hint)} · 요소 ${V3_ELEMENTS[def.element].icon}${esc(def.element)}</div>`
       + `<div class="p-tag" style="color:#fde68a">📍 서식 바이옴: <b>${esc(_hbadge)}</b></div>`
-      + `<div class="p-tag" style="color:#93c5fd">🤝 영입 방식: <b>${esc(_mbadge)}</b></div>`
-      + `<div class="p-desc">${esc((V420_METHODS[v420MethodOf(id)] || V420_METHODS.item).short)}</div>`;
+      + (_q5c ? (`<div class="p-tag" style="color:#93c5fd">📜 영입 조건: <b>${esc((_q5c.icon2 || '📜') + ' ' + (_q5c.short || ''))} (${(_qp5c && _qp5c.cur) || 0}/${(_qp5c && _qp5c.target) || 1})</b></div><div class="p-desc">${esc(_q5c.line || '')}</div>`) : (`<div class="p-tag" style="color:#93c5fd">🤝 영입 방식: <b>${esc(_mbadge)}</b></div><div class="p-desc">${esc((V420_METHODS[v420MethodOf(id)] || V420_METHODS.item).short)}</div>`));
     let rq = '<div style="margin-top:5px">';
     if (def.free) rq += `<span class="p-req ok">🎁 초반 동료 — 아이템 없이 대화로 바로 영입</span>`;
     else {
@@ -20259,8 +20277,8 @@ function v3RenderRecruitTab() {
       + `<span class="dl ok"><b>수락</b>${esc(lines.accept || '')}</span>`
       + `</div>`;
     const _mm = def.free ? 'free' : (def.recruitMethod || 'item');
-    const _statusTxt = st === 4 ? '🤝 파티 합류 완료' : (def.free ? '💬 말 걸면 바로 합류' : ((_mm === 'item' || _mm === 'trade') ? (st === 3 ? '✨ 지금 건네면 합류!' : '📦 아이템을 모아 대화') : ((V420_METHODS[_mm] || V420_METHODS.item).icon + ' 서식 바이옴에서 현장 영입')));
-    body += `<div class="p-tag">${def.free ? '🎁 무료 합류' : '🤝 ' + esc(v420MethodBadge(id))} · ${_statusTxt}</div>`;
+    const _statusTxt = st === 4 ? '🤝 파티 합류 완료' : (def.free ? '💬 말 걸면 바로 합류' : (_q5c ? ((_qp5c && _qp5c.done) ? '✅ 퀘스트 완료 — 영입 가능!' : '📜 퀘스트 진행 중') : ((_mm === 'item' || _mm === 'trade') ? (st === 3 ? '✨ 지금 건네면 합류!' : '📦 아이템을 모아 대화') : ((V420_METHODS[_mm] || V420_METHODS.item).icon + ' 서식 바이옴에서 현장 영입'))));
+    body += `<div class="p-tag">${def.free ? '🎁 무료 합류' : (_q5c ? '📜 ' + esc((_q5c.icon2 || '') + ' ' + (_q5c.short || '영입 퀘스트')) : '🤝 ' + esc(v420MethodBadge(id)))} · ${_statusTxt}</div>`;
     body += `<div class="p-tag">작업 적성: ${esc(v3JobsTag(id))}</div>`;
     body += `<div class="p-tag">고유 패시브: ${esc(def.passive)}</div>`;
     const por = (typeof v41AllyPortraitSVG === 'function') ? v41AllyPortraitSVG(npc) : '';
@@ -20733,6 +20751,9 @@ function v3NpcGate(npc) {
   const itemStats = keys.map(k => `${V3_MATS[k].icon}${V3_MATS[k].name} ${v3MatCount(k)}/${items[k]}`).join(' · ');
   const method = def.free ? 'free' : (def.recruitMethod || 'item');
   const minfo = V420_METHODS[method] || V420_METHODS.item;
+  /* v5.6.12: 영입 조건 퀘스트(v568QuestDef) 정합 — 아이템 납품(kind 'mat') 외에는 아이템 건네기로 합류 불가 */
+  let _q5 = null, _qp5 = null, _qMode5 = false;
+  try { if (typeof v568QuestDef === 'function') { _q5 = v568QuestDef(id); if (_q5 && _q5.kind !== 'mat') { _qMode5 = true; _qp5 = (typeof v568QuestProgress === 'function') ? v568QuestProgress(_q5, (typeof v568QuestRecOf === 'function' ? v568QuestRecOf(id) : null) || { prog: 0 }) : { cur: 0, target: _q5.target || 1, done: false }; } } } catch (eQ5) { _q5 = null; _qMode5 = false; }
   const hbId = (npc && npc.homeBiome) || def.homeBiome || null;
   const hbTxt = hbId ? ('\n📍 서식 바이옴: ' + v420HomeBiomeName(hbId)) : '';
   if (def.free) {
@@ -20749,29 +20770,47 @@ function v3NpcGate(npc) {
     });
     return true;
   }
-  const methodLine = `\n\n🤝 주 영입 방식: ${minfo.icon} ${minfo.label} — ${minfo.short}${hbTxt}`;
-  const _itemPath = (method === 'item' || method === 'trade');   /* v4.7: 봉인·포위·대련·속박은 아이템 건네기 우회 불가 */
+  const methodLine = _qMode5 ? (`\n\n📜 영입 조건 퀘스트: ${_q5.line} (${(_qp5 && _qp5.cur) || 0}/${(_qp5 && _qp5.target) || 1})${hbTxt}`) : `\n\n🤝 주 영입 방식: ${minfo.icon} ${minfo.label} — ${minfo.short}${hbTxt}`;
+  const _baseItemPath = (method === 'item' || method === 'trade');   /* v4.7: 봉인·포위·대련·속박은 아이템 건네기 우회 불가 */
+  const _itemPath = _baseItemPath && !_qMode5;   /* v5.6.12: 퀘스트(kind !== 'mat')면 아이템 건네기 경로 제거 */
   const opts = [];
-  if (_itemPath) {
-    if (miss.length) {
-      opts.push({ label: '영입 재시도', cls: 'prim', fn: () => { v3TryRecruit(id); } });
+  if (_qMode5) {
+    /* v5.6.12: 퀘스트 단일 진실 소스 — 완료 시 '✅ 퀘스트 완료 — 영입하기', 미완료 시 '📜 퀘스트 진행 중 (cur/target)' */
+    if (method === 'seal' || method === 'rescue') {
+      const mo = v420MethodOption(id, method, npc);
+      if (mo) opts.push(mo);
+    } else if (_qp5 && _qp5.done) {
+      opts.push({ label: '✅ 퀘스트 완료 — 영입하기', cls: 'prim', fn: () => { try { v5612QuestRecruitClick(id); } catch (eQC) {} } });
     } else {
-      opts.push({ label: '🎁 아이템 건네고 영입', cls: 'prim', fn: () => { v3TryRecruit(id); } });
+      opts.push({ label: '📜 퀘스트 진행 중 (' + ((_qp5 && _qp5.cur) || 0) + '/' + ((_qp5 && _qp5.target) || 1) + ')', cls: 'perk', fn: () => { try { v5612QuestInfoClick(id); } catch (eQI) {} } });
+    }
+  } else {
+    if (_itemPath) {
+      if (miss.length) {
+        opts.push({ label: '영입 재시도', cls: 'prim', fn: () => { v3TryRecruit(id); } });
+      } else {
+        opts.push({ label: '🎁 아이템 건네고 영입', cls: 'prim', fn: () => { v3TryRecruit(id); } });
+      }
+    }
+    if (method !== 'item' && method !== 'free') {
+      const mo = v420MethodOption(id, method, npc);
+      if (mo) { try { mo.label = String(mo.label || '').replace(/^[^0-9A-Za-z가-힣(\[]+/, ''); } catch (eM) {} opts.push(mo); }
     }
   }
-  if (method !== 'item' && method !== 'free') {
-    const mo = v420MethodOption(id, method, npc);
-    if (mo) { try { mo.label = String(mo.label || '').replace(/^[^0-9A-Za-z가-힣(\[]+/, ''); } catch (eM) {} opts.push(mo); }
-  }
   opts.push({ label: '나중에', cls: 'ghost', fn: () => {} });
-  const _itemBlock = `\n\n${miss.length ? '💢 "' + lines.reject + '"\n\n' : ''}🎁 요청 아이템: ${itemStats || '—'}${miss.length ? '\n⬜ 아직 부족합니다 — 아이템을 가져와 다시 말을 걸어 주세요.' : '\n✨ 아이템을 건네면 바로 합류합니다!'}`;
-  const body = `${lines.greet}${methodLine}` + (_itemPath ? _itemBlock : '');
+  const _questBlock5 = _qMode5 ? (`\n\n${_q5.icon2 || '📜'} 영입 조건 퀘스트: ${_q5.line} (${(_qp5 && _qp5.cur) || 0}/${(_qp5 && _qp5.target) || 1})` + ((_qp5 && _qp5.done) ? '\n✅ 조건 달성 — 지금 바로 영입할 수 있습니다!' : '\n📜 아직 진행 중 — 아이템 건네기로는 합류하지 않습니다.')) : '';
+  const _itemBlock = _qMode5 ? _questBlock5 : (`\n\n${miss.length ? '💢 "' + lines.reject + '"\n\n' : ''}🎁 요청 아이템: ${itemStats || '—'}${miss.length ? '\n⬜ 아직 부족합니다 — 아이템을 가져와 다시 말을 걸어 주세요.' : '\n✨ 아이템을 건네면 바로 합류합니다!'}`);
+  const body = `${lines.greet}${methodLine}` + ((_qMode5 || _itemPath) ? _itemBlock : '');
   /* v5.0.1: 카툰 먹선 대화 카드 — 핵심 대사 → 권장 레벨 배지 → 영입 방식·서식지 → 요청 아이템 칩(획득처 힌트) */
   let _bh = `<div class="v484-dlg-body v501-dlg-body"><div class="v484-lead">${esc(lines.greet || '')}</div><div class="v484-rule"></div>`;
   if (typeof v501LevelBadgeHtml === 'function') { try { _bh += v501LevelBadgeHtml((def && def.tier) || (npc && npc.tier) || (getAllyDef(id) || {}).tier || 'C', method); } catch (eLB) {} }
-  _bh += `<div class="v484-row"><span class="v484-k">영입 방식</span><span class="v484-v">${esc(minfo.label)} — ${esc(minfo.short)}</span></div>`;
+  _bh += _qMode5 ? `<div class="v484-row"><span class="v484-k">영입 조건</span><span class="v484-v">${esc((_q5.icon2 || '📜') + ' ' + (_q5.short || '영입 퀘스트'))}</span></div>` : `<div class="v484-row"><span class="v484-k">영입 방식</span><span class="v484-v">${esc(minfo.label)} — ${esc(minfo.short)}</span></div>`;
   if (hbId) _bh += `<div class="v484-row"><span class="v484-k">서식지</span><span class="v484-v">${esc(v420HomeBiomeName(hbId))}</span></div>`;
-  if (_itemPath && keys.length) {
+  if (_qMode5) {
+    _bh += `<div class="v501-req-row"><span class="v501-req-lab">영입 조건</span><span class="v501-chips"><span class="v501-chip ${(_qp5 && _qp5.done) ? 'ok' : 'lack'}"><span class="v501-chip-ico">${esc(_q5.icon2 || '📜')}</span>${esc(_q5.short || _q5.line || '')} <b>${(_qp5 && _qp5.cur) || 0}/${(_qp5 && _qp5.target) || 1}</b></span></span></div>`;
+    _bh += `<div class="v501-src-hint">${esc(_q5.line || '')}</div>`;
+    _bh += (_qp5 && _qp5.done) ? `<div class="v484-note">✅ 퀘스트 완료 — 아래 버튼으로 영입하세요.</div>` : `<div class="v484-note">📜 퀘스트 진행 중 — 조건을 달성해야 합류합니다. (아이템 건네기로는 합류하지 않습니다)</div>`;
+  } else if (_itemPath && keys.length) {
     _bh += `<div class="v501-req-row"><span class="v501-req-lab">요청 아이템</span><span class="v501-chips">${keys.map(k => { const _h = v3MatCount(k), _n = items[k]; const _ok = _h >= _n; return `<span class="v501-chip ${_ok ? 'ok' : 'lack'}"><span class="v501-chip-ico">${esc((V3_MATS[k] || {}).icon || '📦')}</span>${esc((V3_MATS[k] || {}).name || k)} <b>${_h}/${_n}</b></span>`; }).join('')}</span></div>`;
     if (typeof v501SourceHintText === 'function') { const _srch = v501SourceHintText(keys, (def && def.tier) || (npc && npc.tier) || (getAllyDef(id) || {}).tier || 'C'); if (_srch) _bh += `<div class="v501-src-hint">🧭 획득처: ${_srch}</div>`; }
   }
@@ -20779,6 +20818,7 @@ function v3NpcGate(npc) {
     if (miss.length) { _bh += `<div class="v484-quote">${esc(lines.reject || '')}</div><div class="v484-note">아이템을 모아 다시 말을 걸어 주세요.</div>`; }
     else { _bh += `<div class="v484-note">✨ 조건 충족 — 아이템을 건네면 바로 합류합니다.</div>`; }
   }
+  _bh += `<div id="v5612-dlg-msg" class="v484-note" style="min-height:1em;color:#fca5a5"></div>`;
   _bh += `</div>`;
   queueDialog({
     title: `${npc.name} — 영입 대화`,
@@ -20811,7 +20851,7 @@ function v420HomeBadge(id) {
 const V423_ARENA = { x: 36000, y: 36000, r: 460 };
 const V423_DUEL_PATTERNS = ['dash', 'fan', 'slam'];
 /* ══════════════════════════════════════════════════════════════════
-   v4.6.0 — ⚔️ 친선 대련 리밸런스
+   v4.6.0 — ⚔️ 영입 퀘스트 리밸런스
    · v5.1: 난이도는 🔥 초극한 단일 고정(전환 불가 하드 락) — 과거 저장값 normal/fierce/extreme 도 전부 무시
    · 상대 HP = 플레이어 실전 화력(DPS) × 난이도 목표 시간 ÷ 0.70(승리선까지) × 동료 등급(B~EX) 보정
    · 상대 피해 = 플레이어 최대 HP 비율(난이도별 10.5% / 13.5% / 16.5%) × 등급 보정 — 레벨·장비가 올라도 긴장감 유지
@@ -20819,7 +20859,7 @@ const V423_DUEL_PATTERNS = ['dash', 'fan', 'slam'];
    · 체력 45% 이하 → 2페이즈(집념): 소량 회복 + 공세 강화(대검 강타·연격·회피↑·2페이즈 탄막 5발)
    · 승리: 합류 성사 + 난이도·등급 비례 XP·골드 1회 보상 (기권·패배 보상 없음)
    ══════════════════════════════════════════════════════════════════ */
-/* v5.1 — ⚔️ 친선 대련은 🔥 '초극한' 단일 난이도로 하드 락 (전환 불가 · 과거 세이브의 normal/fierce/extreme 값도 전부 무시) */
+/* v5.1 — ⚔️ 영입 퀘스트은 🔥 '초극한' 단일 난이도로 하드 락 (전환 불가 · 과거 세이브의 normal/fierce/extreme 값도 전부 무시) */
 const V460_SUPER = { id: 'super', ko: '', ico: '🔥', col: '#fb7185', desc: '최속·최강 템포 — 간파 반격 · 연격 콤보 · 2페이즈 광폭화, 체력 0까지 깎아야 항복',
              tt: 22, dmgPct: 0.155, sp: 268, cd: 0.76, tele: 0.86, guardCd: 0.70, guardT: 1.10, dodge: 1.25, dodgeCd: 0.74, chain: 0.60, p2Heal: 0.075, reward: 2.4 };
 const V460_DIFF_IDS = ['super'];
@@ -20985,7 +21025,7 @@ function v423EnterDuel(id, npc, def) {
   e.duelNpc = npc; e.duelTier = npc.tier || 'B';
   e.duelPatIdx = 0; e.duelPat = null; e.duelPhase = 'chase'; e.duelStateT = 0; e.duelPatLog = []; e.duelPatTimes = [];
   e.duelSlamX = 0; e.duelSlamY = 0; e.duelSlamR = 150; e.duelAim = 0;
-  e.name = '⚔️ 친선 대련 · ' + (npc.name || id); e.col = (getTierDef(npc.tier || 'B') || {}).col || '#c084fc'; e.icon = '⚔️';
+  e.name = '⚔️ 영입 퀘스트 · ' + (npc.name || id); e.col = (getTierDef(npc.tier || 'B') || {}).col || '#c084fc'; e.icon = '⚔️';
   /* v4.6: 난이도 3단계 + 플레이어 화력 비례 스케일 (구: lv*52 선형 HP · dmgMult 0.85~1.0 고정 → 1초 내 승리) */
   e.duelDiff = v460DuelDiff();
   e.duelPhase2 = false; e.duelQueue = []; e.duelVulnMult = 1; e.duelHeavyCount = 0;
@@ -21001,8 +21041,8 @@ function v423EnterDuel(id, npc, def) {
   v423SyncArenaUi();
   const _dt0 = V460_SUPER;
   addTele({ kind: 'ring', x: e.x, y: e.y, r: 90, dur: 0.6, col: e.col });
-  addPop(e.x, e.y - 52, _dt0.ico + ' ' + (npc.name || id) + ' 친선 대련 시작!', '#fde047', 12);
-  showToast(_dt0.ico + ' ' + (npc.name || id) + ' 친선 대련 시작 — 패배·🚪 나가기 시 원래 자리로 복귀합니다.');
+  addPop(e.x, e.y - 52, _dt0.ico + ' ' + (npc.name || id) + ' 영입 퀘스트 시작!', '#fde047', 12);
+  showToast(_dt0.ico + ' ' + (npc.name || id) + ' 영입 퀘스트 시작 — 패배·🚪 나가기 시 원래 자리로 복귀합니다.');
   sfx('boss');
   markDirty();
   return true;
@@ -21074,7 +21114,7 @@ function v423UpdateDuel(dt) {
   }
   v423SyncArenaUi();
 }
-/* ── v4.6: 친선 대련 상대 — 전술 대응 (거리 좁히기 · 선회 · 간파 가드→반격 · 후딜 간파 찬스 · 연격 · 2페이즈) ── */
+/* ── v4.6: 영입 퀘스트 상대 — 전술 대응 (거리 좁히기 · 선회 · 간파 가드→반격 · 후딜 간파 찬스 · 연격 · 2페이즈) ── */
 function v460DuelEnterRecover(e, dur, vuln) {
   e.duelPhase = 'recover'; e.duelStateT = dur; e.duelVulnMult = vuln || 1.25; e.duelPat = null;
 }
@@ -21883,7 +21923,7 @@ function v421BindUi() {
     const qbtn = document.getElementById('v423-duel-quit');
     if (qbtn) qbtn.onclick = () => { if (typeof v423ForfeitDuel === 'function') v423ForfeitDuel(); };
   } catch (e) {}
-  /* v5.1: ⚔️ 친선 대련 난이도는 초극한 고정 — 전환 핸들러 없음(하드 락) */
+  /* v5.1: ⚔️ 영입 퀘스트 난이도는 초극한 고정 — 전환 핸들러 없음(하드 락) */
   /* 일시정지 화면 모드 3종 버튼 */
   try {
     ['auto', 'pc', 'mobile'].forEach(m => {
@@ -26694,6 +26734,7 @@ function v56HubAlliesAuto(dt) {
   }
   /* 탐험 귀환 (기존 유지) */
   if (v && d.exped && d.exped.length) {
+    try { if (typeof v5612ResolveExped === 'function') v5612ResolveExped(d); } catch (eSQ0) {}   /* v5.6.12: 탐사대 팀 정산(자율 후퇴/낙오 전사) */
     const now = Date.now();
     for (let i = d.exped.length - 1; i >= 0; i--) {
       const e = d.exped[i]; if (!e) continue;
@@ -26960,12 +27001,15 @@ function v56AppendFacExtra() {
     h += stg < 3 ? '<button class="v54-btn small" data-v54act="v56wpn" data-id="' + cost + '">🔨 무기 강화 🪙' + cost + ' → ' + (stg + 1) + '단계</button>' : '<span class="v56-pill gold">MAX — 각성 무기</span>';
     h += '</div>';
     h += '<div class="v56-sec"><div class="v56-sec-h">💍 동료 전용 장신구 제작 <span class="v56-pill cyan">장착 시 카드 아이콘 + 고유 효과</span></div>';
-    const accs = [['cloak', '🧥 망토', 50, '최대 HP +15%'], ['ring', '💍 반지', 60, '공격 피해 +10%'], ['charm', '🧿 부적', 70, '초당 HP 재생 +1%']];
+    /* v5.6.12: 장신구 가격 등급별 차등 (C 35 · B 50 · A 70 · S 100 · SS 150 · SSS 225 · EX 350) — 각 행에 [등급] 배지 + 실제 가격 */
+    h += '<div class="v56-note">등급별 차등 가격 — C 🪙35 · B 🪙50 · A 🪙70 · S 🪙100 · SS 🪙150 · SSS 🪙225 · EX 🪙350</div>';
+    const accs = [['cloak', '🧥 망토', 0, '최대 HP +15%'], ['ring', '💍 반지', 0, '공격 피해 +10%'], ['charm', '🧿 부적', 0, '초당 HP 재생 +1%']];
     for (const id of owned) {
       const cur = (v.accessory && v.accessory[id]) || '';
-      h += '<div class="v54-row"><span class="v54-nm">' + v54AllyIcon(id) + ' ' + v54AllyName(id) + '</span>' + (cur ? '<span class="v56-pill gold">' + (accs.find(function (x) { return x[0] === cur; }) || ['', cur])[1] + '</span>' : '<span class="v56-pill dim">없음</span>');
+      const _atr = (typeof v5612TierOf === 'function') ? v5612TierOf(id) : 'C'; const _acost = (typeof v5612AccCost === 'function') ? v5612AccCost(id) : 50;
+      h += '<div class="v54-row"><span class="v54-nm">' + v54AllyIcon(id) + ' ' + v54AllyName(id) + ' <span class="v56-pill cyan">[' + _atr + ']</span></span>' + (cur ? '<span class="v56-pill gold">' + (accs.find(function (x) { return x[0] === cur; }) || ['', cur])[1] + '</span>' : '<span class="v56-pill dim">없음</span>');
       const nx = accs.find(function (x) { return x[0] !== cur; });
-      h += '<button class="v54-btn small" data-v54act="v56acc" data-id="' + id + ':' + nx[0] + ':' + nx[2] + '">' + nx[1] + ' 제작 🪙' + nx[2] + '</button></div>';
+      h += '<button class="v54-btn small" data-v54act="v56acc" data-id="' + id + ':' + nx[0] + ':' + _acost + '">' + nx[1] + ' 제작 🪙' + _acost + '</button></div>';
     }
     h += '<div class="v56-note">보유 골드 🪙 ' + gold + '</div></div>';
   } else if (kind === 'infirm') {
@@ -27164,16 +27208,17 @@ function v56PanelAct(act, id) {
 
 /* ── 동료 교류: 위로 · 선물 · 유품 · 호칭 ─────────────────────────── */
 function v56Comfort(id) {
-  const v = v56D(); const d = v54Data(); const a = v54EntityOf(id);
+  const v = v56D(); const d = v54Data();
   const m = v56Mental(id);
-  if (m.trauma) { m.trauma = 0; m.overcome = 1; m.awake = 1; V56.panelMsg = '🌱 ' + v54AllyName(id) + '의 마음의 짙은 안개가 걷혔다… “고마워요… 다시, 앞을 볼 수 있을 것 같아요.” — 극복 → ✦ 각성!'; try { v56AddMail(id, '아까는 다 큰 상처라서 그랬어. 이제 괜찮아졌어. 고마워.'); } catch (e) {} v56Toast('🌱 ' + v54AllyName(id) + ' 극복 → ✦ 각성'); v56MarkDirty(); return; }
-  if (id === 'momo') { V56.panelMsg = '🍬 모모: “오늘도 다 같이 웃자! 내가 있잖아~” '; }
-  else {
-    const lines = { default: ['힘내! 다음엔 꼭 이기자.', '네가 있어서 든든해.', '오늘도 수고 많았어!'] };
-    V56.panelMsg = v54AllyIcon(id) + ' ' + v54AllyName(id) + ': “' + (d && d.bond[id] > 40 ? '고마워, ' + v56Call('hero') + '. 흐흐.' : ['고맙습니다. 힘이 나네요.', '네, 함께라면 해낼 수 있어요!', '평안한 하루가 되길 빕니다.'][Math.floor(Math.random() * 3)]) + '”';
-  }
+  /* v5.6.12: 💬 말 걸기 → 모달을 즉시 닫고 해당 동료 머리 위에 말풍선으로 대사 표시(3.6초) + 주인공 응답 */
+  if (m.trauma) { m.trauma = 0; m.overcome = 1; m.awake = 1; try { v56AddMail(id, '아까는 다 큰 상처라서 그랬어. 이제 괜찮아졌어. 고마워.'); } catch (e) {} v56Toast('🌱 ' + v54AllyName(id) + ' 극복 → ✦ 각성'); v56MarkDirty(); try { v5612TalkBubble(id, '고마워요… 다시, 앞을 볼 수 있을 것 같아요. ✦'); } catch (eT) {} return; }
+  let _line = '';
+  if (id === 'momo') { _line = '오늘도 다 같이 웃자! 내가 있잖아~'; }
+  else { _line = (d && d.bond[id] > 40) ? ('고마워, ' + v56Call('hero') + '. ' + (id === 'kai' ? '흐흐.' : '기운이 나네요.')) : ['고맙습니다. 힘이 나네요.', '네, 함께라면 해낼 수 있어요!', '평안한 하루가 되길 빕니다.'][Math.floor(Math.random() * 3)]; }
   if (d) { d.bond[id] = Math.min(100, (d.bond[id] || 0) + 1); }
-  v56MarkDirty(); v56FillPanel();
+  try { v54Log('💬 ' + v54AllyName(id) + '와 대화 — 💞 전우애 +1'); } catch (eL) {}
+  v56MarkDirty();
+  try { v5612TalkBubble(id, _line); } catch (eT) { v56FillPanel(); }
 }
 function v56GiveGift(id) {
   const v = v56D(); const d = v54Data(); const s = (typeof v3State === 'function') ? v3State() : null;
@@ -27257,8 +27302,8 @@ function v56AddRelic(b) {
   v56MarkDirty();
 }
 
-/* ── 1:1 친선전 (섹션 13) — 허브 링 안 미니 시퀀스 ───────────────── */
-/* v5.6.8: 1:1 친선전(v56StartFriendDuel·v56DuelTick) 완전 제거 */
+/* ── 1:1 대련 (섹션 13) — 허브 링 안 미니 시퀀스 ───────────────── */
+/* v5.6.8: 1:1 대련(v56StartFriendDuel·v56DuelTick) 완전 제거 */
 
 /* ── 귀환 발표 · 야간 단짝 복수 출격 알림 시퀀스 ─────────────────── */
 function v56StartFallenSeq(list) {
@@ -28721,7 +28766,7 @@ function v56WorldPromptOverride() {
 }
 function v56InstallWorldPrompt() { /* v56WorldPromptOverride + tryInteract wrapper are installed inline in v56InstallHooks */ }
 
-/* ── 허브 틱: 마스코트 · 연속 이벤트 · 친선전 · 작전 의논 ─────────── */
+/* ── 허브 틱: 마스코트 · 연속 이벤트 · 대련 · 작전 의논 ─────────── */
 function v56HubTick(dt) {
   const v = v56D(); if (!v) return;
   V56.hubT += dt;
@@ -34152,10 +34197,12 @@ const V54_PORTAL = { x: 1200, y: 1452, r: 40 };          /* 오픈월드 기지 
 const V54 = { active: false, phase: 'idle', t: 0, fadeTarget: 0, returnX: 1200, returnY: 1516, entranceX: 1200, entranceY: 1500,
   nearFac: null, panelFac: null, panelOpen: false, jointCd: 6, rescueCd: 4, rescueById: {}, comboCd: {}, comboGap: 0, portalHintAt: -99, exitHintAt: -99, lastLog: '', spawnAt: 'hub', reviveCount: 0 };
 const V54_FACS = [
-  /* v5.6.8: ⚔️ 대련장(친선전) 시설 제거 — 시설은 의무실·장비 제작소·훈련장 3곳 */
+  /* v5.6.8: ⚔️ 대련장(대련) 시설 제거 — 시설은 의무실·장비 제작소·훈련장 3곳 */
   { id: 'infirm', name: '의무실',    icon: '🏥', x: V54_HUB.x + 252, y: V54_HUB.y - 86, col: '#4ade80' },
   { id: 'forge', name: '장비 제작소', icon: '🔨', x: V54_HUB.x - 232, y: V54_HUB.y + 118, col: '#fbbf24' },
-  { id: 'train', name: '훈련장',     icon: '🎯', x: V54_HUB.x + 232, y: V54_HUB.y + 118, col: '#38bdf8' }
+  { id: 'train', name: '훈련장',     icon: '🎯', x: V54_HUB.x + 232, y: V54_HUB.y + 118, col: '#38bdf8' },
+  /* v5.6.12: 🧭 탐사대 작전 테이블 — 기지 허브 안 1~5명 팀 탐사 편성 시설 */
+  { id: 'squad', name: '탐사대 작전 테이블', icon: '🧭', x: V54_HUB.x + 40, y: V54_HUB.y - 250, col: '#7dd3fc' }
 ];
 const V54_CEREMONY = { kai: '⚡ 히어로, 이겼다!', reina: '🎀 역시 우리가 최고야~', serena: '⚔️ 검을 거두지 않겠다.', verna: '🔥 불꽃이 아직 뜨겁다!', pico: '🛒 오늘은 서비스야!', lumina: '🌟 축하해요!' };
 
@@ -34368,6 +34415,7 @@ function v54AlliesAuto(dt) {
   v54CheckSparPairs();
   /* 탐험 귀환 */
   if (d && d.exped.length) {
+    try { if (typeof v5612ResolveExped === 'function') v5612ResolveExped(d); } catch (eSQ1) {}   /* v5.6.12: 탐사대 팀 정산 */
     const now = Date.now();
     for (let i = d.exped.length - 1; i >= 0; i--) {
       const e = d.exped[i]; if (!e) continue;
@@ -34491,6 +34539,7 @@ function v54FacSub(id) {
   if (id === 'infirm') { let n = 0; if (s && s.work && s.work.injury) for (const k in s.work.injury) if (s.work.injury[k] > 0) n++; return n ? '부상 ' + n + '명 대기' : '부상 없음 · 휴식'; }
   if (id === 'forge') return '동료 장비 강화 (🪙 ' + ((s && s.recruit && s.recruit.gold) || 0) + ')';
   if (id === 'train') return '능력치·기술 훈련 (훈련 Lv)';
+  if (id === 'squad') return '탐사대 편성 · 1~5명 팀 탐사 (5~10분 · 자율 후퇴)';
   return '동료끼리 대련 · 전투 Lv · 유대';
 }
 function v54TryInteract() {
@@ -34528,9 +34577,13 @@ function v54RenderPanel() {
     if (!any) h += '<div class="v54-row">소유 동료가 없습니다.</div>';
     h += '</div><button class="v54-btn" data-v54act="healall">🏥 전원 치료</button>';
   } else if (fac.id === 'forge') {
-    h += '<div class="v54-note">골드(🪙 ' + gold + ')로 동료 장비를 강화합니다. 장비 Lv.1당 최대체력 +8%.</div><div class="v54-list">';
-    for (const id of owned) { const g = d.gear[id] || 0; const cost = 6 + g * 6; h += '<div class="v54-row"><span class="v54-nm">' + v54AllyIcon(id) + ' ' + v54AllyName(id) + '</span><span class="v54-tag">🔨 장비 Lv.' + g + '/5 · 최대HP +' + (g * 8) + '%</span>' + (g < 5 ? '<button class="v54-btn small" data-v54act="gear" data-id="' + id + '">강화 🪙' + cost + '</button>' : '<span class="v54-tag">MAX</span>') + '</div>'; }
+    /* v5.6.12: 등급별 차등 가격 (C×0.7 ~ EX×7) — 각 행에 등급 배지 + 실제 강화 가격 */
+    h += '<div class="v54-note">골드(🪙 ' + gold + ')로 동료 장비를 강화합니다. 장비 Lv.1당 최대체력 +8% · <b>등급별 차등 가격 (C×0.7 ~ EX×7)</b></div><div class="v54-list">';
+    for (const id of owned) { const g = d.gear[id] || 0; const cost = (typeof v5612GearCost === 'function') ? v5612GearCost(id, g) : (6 + g * 6); const _tr = (typeof v5612TierOf === 'function') ? v5612TierOf(id) : 'C'; h += '<div class="v54-row"><span class="v54-nm">' + v54AllyIcon(id) + ' ' + v54AllyName(id) + ' <span class="v56-pill cyan">[' + _tr + ']</span></span><span class="v54-tag">🔨 장비 Lv.' + g + '/5 · 최대HP +' + (g * 8) + '%</span>' + (g < 5 ? '<button class="v54-btn small" data-v54act="gear" data-id="' + id + '">강화 🪙' + cost + '</button>' : '<span class="v54-tag">MAX</span>') + '</div>'; }
     h += '</div>';
+  } else if (fac.id === 'squad') {
+    /* v5.6.12: 🧭 탐사대 편성 모달 (1~5명 팀 · 작전 테이블) */
+    h += (typeof v5612SquadPanelHtml === 'function') ? v5612SquadPanelHtml() : '';
   } else if (fac.id === 'train') {
     h += '<div class="v54-note">동료를 훈련시켜 훈련 Lv(최대 5)와 전투 XP +30. 훈련 Lv.1당 최대체력 +4%. (활동 5~10분 · 진행 중 출전 불가 · 취소 시 진행·보상 0)</div><div class="v54-list">';
     for (const id of owned) h += v568TrainRowHtml(id, d);
@@ -34542,10 +34595,11 @@ function v54RenderPanel() {
 function v54PanelAct(act, id) {
   const d = v54Data(); const s = (typeof v3State === 'function') ? v3State() : null;
   if (act === 'close') { v54ClosePanel(); return; }
+  if (String(act || '').indexOf('v612_') === 0) { try { if (typeof v5612PanelAct === 'function') v5612PanelAct(String(act), id || ''); } catch (eV12) {} try { v54RenderPanel(); } catch (eV12b) {} return; }
   if (act === 'spar_now') { for (const k of (saved.allies || [])) { v54Xp(k, 15); d.bond[k] = Math.min(100, (d.bond[k] || 0) + 0.5); } for (const a of allyEntities) if (a && a.v54) { a.v54.state = 'idle'; a.v54.t = 0.05; } if (typeof v55PracticeAll === 'function') v55PracticeAll(); /* v5.5: 전원 대련 → 전 조합 연습 +2 */ v54Log('⚔️ 지휘 대련 — 전원 전투 XP +15'); try { showToast('⚔️ 지휘 대련 — 전원 전투 XP +15 · 유대 +0.5 · 연계기 연습 +2'); } catch (e) {} }
   if (act === 'heal' && id) { if (s && s.work) { s.work.injury[id] = 0; } const a = v54EntityOf(id); if (a) { a.hp = a.maxHp; try { addPop(a.x, a.y - 60, '🏥 치료 완료!', '#4ade80', 12); } catch (e) {} } v54Log('🏥 ' + v54AllyName(id) + ' 치료 완료'); }
   if (act === 'healall') { if (s && s.work && s.work.injury) for (const id2 of (saved.allies || [])) s.work.injury[id2] = 0; for (const a of allyEntities) if (a) a.hp = a.maxHp; v54Log('🏥 전원 치료 완료'); try { showToast('🏥 전원 치료 완료 — 모든 부상 회복'); } catch (e2) {} }
-  if (act === 'gear' && id) { const g = d.gear[id] || 0; const cost = 6 + g * 6; if (g >= 5) return; if (!s || !s.recruit) return; if ((s.recruit.gold || 0) < cost) { try { showToast('🪙 골드 부족 ( ' + (s.recruit.gold || 0) + '/' + cost + ' )'); } catch (e3) {} return; } s.recruit.gold -= cost; d.gear[id] = g + 1; v54Log('🔨 ' + v54AllyName(id) + ' 장비 강화 → Lv.' + (g + 1) + ' (🪙 -' + cost + ')'); try { showToast('🔨 ' + v54AllyIcon(id) + ' ' + v54AllyName(id) + ' 장비 Lv.' + (g + 1) + ' — 최대체력 +8%'); } catch (e4) {} }
+  if (act === 'gear' && id) { const g = d.gear[id] || 0; const cost = (typeof v5612GearCost === 'function') ? v5612GearCost(id, g) : (6 + g * 6); if (g >= 5) return; if (!s || !s.recruit) return; if ((s.recruit.gold || 0) < cost) { try { showToast('🪙 골드 부족 ( ' + (s.recruit.gold || 0) + '/' + cost + ' · [' + ((typeof v5612TierOf === 'function') ? v5612TierOf(id) : '?') + '] 등급 가격)'); } catch (e3) {} return; } s.recruit.gold -= cost; d.gear[id] = g + 1; v54Log('🔨 ' + v54AllyName(id) + ' 장비 강화 → Lv.' + (g + 1) + ' (🪙 -' + cost + ' · [' + ((typeof v5612TierOf === 'function') ? v5612TierOf(id) : '?') + '])'); try { showToast('🔨 ' + v54AllyIcon(id) + ' ' + v54AllyName(id) + ' 장비 Lv.' + (g + 1) + ' — 최대체력 +8% (🪙 -' + cost + ')'); } catch (e4) {} }
   if (act === 'train' && id) { const tr = d.train[id] || 0; const now = (typeof simTime === 'number') ? simTime : 0; if (tr >= 5 || (now - (d.trainAt[id] || -99)) < 20) return; d.trainAt[id] = now; d.train[id] = tr + 1; v54Xp(id, 30); v54Log('🎯 ' + v54AllyName(id) + ' 훈련 Lv.' + (tr + 1) + ' (전투 XP +30)'); v54BumpPersona(id); try { showToast('🎯 ' + v54AllyIcon(id) + ' ' + v54AllyName(id) + ' 훈련 Lv.' + (tr + 1) + ' — 최대체력 +4%'); } catch (e5) {} }
   if (act === 'exped' && id) { if (v54ExpedOf(id)) return; const rw = 10 + Math.floor(Math.random() * 15); const notes = ['보물 상자 발견', '적 정찰 보고', '약초 채집', '옛 기록 발굴']; d.exped.push({ id: id, until: Date.now() + 60000, reward: rw, note: notes[Math.floor(Math.random() * notes.length)] }); v54Log('🧭 ' + v54AllyName(id) + ' 탐험 출발 (60초)'); }
   markDirty();
@@ -36496,7 +36550,9 @@ function v562SyncIdle() {
   const owned = saved.allies || [];
   const party = V562.deployed;
   const wait = [];
-  for (let _wi = 0; _wi < owned.length && wait.length < 6; _wi++) { const _wid = owned[_wi]; if (_wid && _wid !== 'lumina' && !party[_wid]) wait.push(_wid); }
+  /* v5.6.12: 탐사대 대원은 기지 대기 목록에 우선 포함(한 무리로 이동) */
+  try { if (typeof v5612SquadPrioritize === 'function') v5612SquadPrioritize(owned, party, wait); } catch (eSQ2) {}
+  for (let _wi = 0; _wi < owned.length && wait.length < 6; _wi++) { const _wid = owned[_wi]; if (_wid && _wid !== 'lumina' && !party[_wid] && wait.indexOf(_wid) < 0) wait.push(_wid); }
   for (let i = V562.idle.length - 1; i >= 0; i--) { if (wait.indexOf(V562.idle[i].id) < 0) V562.idle.splice(i, 1); }
   const H = V54_HUB;
   const spots = [[H.x - 250, H.y + 210], [H.x + 150, H.y + 150], [H.x + 320, H.y + 250], [H.x - 430, H.y + 80], [H.x - 700, H.y + 300], [H.x - 660, H.y - 300], [H.x + 560, H.y - 260], [H.x + 60, H.y + 330]];
@@ -36521,6 +36577,8 @@ function v562IdleTick(dt) {
   const arx = H.rx - 76, ary = H.ry - 70;
   for (let i = 0; i < V562.idle.length; i++) {
     const a = V562.idle[i]; const st = a.v54;
+    /* v5.6.12: 탐사대 대원 — 리더+포메이션으로 뭉쳐 이동(출발→귀환까지 한 무리) */
+    try { if (v54ExpedOf(a.id) && typeof v5612SquadFormationMove === 'function' && v5612SquadFormationMove(a, st, dt)) continue; } catch (eSQ3) {}
     if (st.state === 'idle') {
       st.t -= dt;
       if (st.t <= 0) {
@@ -36603,7 +36661,7 @@ v55DrawFx = function () {
 
 
 /* ──────────────────────────────────────────────────────────────────
- * F. ⚔️ 친선 대련 — 🔥 초극한 단일 고정 (v5.6.3)
+ * F. ⚔️ 영입 퀘스트 — 🔥 초극한 단일 고정 (v5.6.3)
  *    난이도 선택 버튼 UI 제거 · 과거 세이브에 어떤 duelDiff 값이 남아 있어도
  *    에러 없이 항상 'super'(초극한)로 동작한다.
  *    수치: tt 20 · dmgPct 22.5% · sp 284 · cd 0.66 · tele 0.84 · guardCd 0.68 · dodge 1.28 · chain 0.62
@@ -36676,7 +36734,7 @@ const _v562DuelEnter = v423EnterDuel;
 v423EnterDuel = function (id, npc, def) {
   const r = _v562DuelEnter.apply(this, arguments);
   try {
-    const e = v423Duel && v423Duel.enemy; if (e) { const t = v562TierOf(e); addPop(e.x, e.y - 52, t.ico + ' ' + t.ko + ' · ' + (npc && npc.name || id) + ' 친선 대련 시작!', '#fde047', 12); showToast(t.ico + ' ' + t.ko + ' — ' + (npc && npc.name || id) + ' 친선 대련 시작 — ' + t.desc); }
+    const e = v423Duel && v423Duel.enemy; if (e) { const t = v562TierOf(e); addPop(e.x, e.y - 52, t.ico + ' ' + t.ko + ' · ' + (npc && npc.name || id) + ' 영입 퀘스트 시작!', '#fde047', 12); showToast(t.ico + ' ' + t.ko + ' — ' + (npc && npc.name || id) + ' 영입 퀘스트 시작 — ' + t.desc); }
   } catch (e0) {}
   return r;
 };
@@ -39530,8 +39588,9 @@ function v566CardPick(idx) {
 var V566_EX = { allies: [], allyById: {}, allyIds: [], enemies: [], enemyById: {}, enemyIds: [], built: false, stats: {} };
 window.__V566_EX = V566_EX;
 
-var V566_EX_ALIAS = ['청람', '흑요', '백야', '적류', '은설', '금성', '창뢰', '자하', '단운', '벽호'];
-var V566_EX_PERSON = ['서준', '하윤', '도윤', '시우', '지호', '예린', '수아', '민재', '지우', '하은', '유준', '은서', '서연', '준서', '다은', '건우', '나윤', '유찬', '소율', '재윤', '시은', '연우', '하린', '도현', '채원', '지온', '수빈', '민준', '서아', '이준', '가온', '윤서', '태윤', '아린', '정우', '예준', '하율', '승우', '지민', '은율', '현서', '도겸', '소윤', '유하', '서율', '다현', '준영', '예성', '하준', '규민'];
+/* v5.6.12: 간지 풀네임 — [이름 50] + [성 10] 조합(500명 전원 고유) */
+var V566_EX_ALIAS = ['발렌하임', '블랙웰', '아우스터', '솔라이트', '드라코니아', '발트슈타인', '노르드윈', '세인트클레어', '라이겐', '아르젠트'];
+var V566_EX_PERSON = ['아셀', '카엘', '제논', '레이븐', '아스텔', '루안', '시엘', '카인', '렌', '녹스', '베가', '알테르', '세베르', '카리안', '에단', '리엔', '데스틴', '벨리온', '스칼렌', '카시오', '루시엔', '아스트라', '이졸데', '브리엔', '세리아', '카밀라', '실피드', '아리아', '이슬라', '아젤', '루카스', '세이렌', '오르페', '제피르', '솔렌', '아레스', '헤리안', '아테나', '페르스', '카르텐', '바렌', '사엘', '아렌', '로엔', '카스텔', '루벤', '시안', '에녹', '키엘', '타일런'];
 var V566_EX_ROLES = [
   { ko: '검사', kind: 'blade', icon: '⚔️', color: '#c084fc', hair: '#a855f7', coat: '#3b0764', skill: '섬광 연참', passive: '연격 호흡 — 연속 참격 피해 증가' },
   { ko: '저격수', kind: 'sniper', icon: '🎯', color: '#f472b6', hair: '#ec4899', coat: '#831843', skill: '초장거리 저격', passive: '집중 조준 — 원거리 치명타 확률 증가' },
@@ -39570,9 +39629,9 @@ function v566BuildExAllies() {
   var nameCount = 0;
   for (var n = 0; n < 500; n++) {
     var id = 'ex_ally_' + String(n + 1).padStart(3, '0');
-    var alias = V566_EX_ALIAS[Math.floor(n / 50) % V566_EX_ALIAS.length];
-    var person = V566_EX_PERSON[n % V566_EX_PERSON.length];
-    var nm = alias + ' ' + person;
+    var alias = V566_EX_ALIAS[Math.floor(n / 50) % V566_EX_ALIAS.length];   /* v5.6.12: 성(姓) */
+    var person = V566_EX_PERSON[n % V566_EX_PERSON.length];                  /* v5.6.12: 이름 */
+    var nm = person + ' ' + alias;                                           /* v5.6.12: 이름 + 성 — 간지 풀네임 */
     if (usedNames[nm]) { var k = 2; while (usedNames[nm + ' ' + k]) k++; nm = nm + ' ' + k; }
     usedNames[nm] = 1; nameCount++;
     var tier = tiers[n];
@@ -42562,6 +42621,7 @@ function v568ActBadgeText(id) { var a = v568ActOf(id); return a ? (v568ActLabel(
 function v568InParty(id) { try { return v3PartyList().indexOf(id) >= 0; } catch (e) { return false; } }
 function v568CancelAct(id) {
   var st = v568ActStore(); var d = v54Data(); if (!st) return false;
+  try { if (typeof v5612CancelTeamOf === 'function' && v5612CancelTeamOf(id)) return true; } catch (eSQ4) {}   /* v5.6.12: 탐사대원이면 팀 전체 귀환(보상 0) */
   var had = !!st[id] || !!(d && d.exped && v54ExpedOf(id));
   if (st[id]) delete st[id];
   if (d && d.exped) for (var i = d.exped.length - 1; i >= 0; i--) if (d.exped[i] && d.exped[i].id === id) d.exped.splice(i, 1);
@@ -42634,7 +42694,7 @@ function v568TrainRowHtml(id, d) {
   if (a && a.kind === 'exped') html += '<span class="v54-tag">🧭 탐험 중 · <span data-v568-until="' + a.until + '" data-v568-pre="">' + v568Fmt(a.until - Date.now()) + '</span></span>';
   else if (a && a.kind === 'train') html += '';
   else if (inParty) html += '<button class="v54-btn small" disabled>🧭 탐험 불가 (출전 중)</button>';
-  else html += '<button class="v54-btn small" data-v54act="exped" data-id="' + id + '">🧭 탐험 보내기 (5~10분)</button>';
+  else html += '<button class="v54-btn small" data-v54act="v612_squad_open" data-id="' + id + '">🧭 탐사대 편성 →</button>';
   html += '</div>';
   return html;
 }
@@ -42722,7 +42782,7 @@ function v568QuestDef(id) {
   else if (method === 'rescue') { kind = 'rescue'; target = 1; icon2 = '🆘'; short = '포위 구출'; line = '「' + bioPlain + '」 포위 몬스터 전부 처치 · 구출'; }
   else if (method === 'boss_free') { kind = 'elite'; target = 1; icon2 = '👑'; short = '정예 수호자 처치'; line = '「' + bioPlain + '」 정예 수호자 처치'; }
   else {
-    /* duel 포함 그 외 전원 → 결정론적 6종 분배 (친선전 조건 금지) */
+    /* duel 포함 그 외 전원 → 결정론적 6종 분배 (대련 조건 금지) */
     var pool = ['kill_biome', 'night_kill', 'mat', 'gold', 'fish', 'collect'];
     kind = pool[h % pool.length];
     if (kind === 'kill_biome') { target = 4 + tierIdx + (h >>> 3) % 4; icon2 = '⚔️'; short = bioPlain + ' 적 ' + target + '마리 처치'; line = '「' + bioPlain + '」에서 적 ' + target + '마리 처치'; }
@@ -43805,6 +43865,546 @@ try {
   };
 } catch (eV) {}
 /* ═══ V569-ADDON-END ═══ */
+
+
+/* ═══ V5612-ADDON-START ═══ */
+/* ══════════════════════════════════════════════════════════════════
+ * v5.6.12 신규 기능 — (기존 전투·밸런스·스토리 코드 무변경)
+ *   A. 💰 등급별 차등 가격: 장비 강화(기준가 × C0.7 ~ EX7.0) · 장신구 제작(C35 ~ EX350)
+ *   B. 🧭 탐사대 작전 테이블 — 기지 허브 물리 시설 · 1~5명 팀 편성 모달
+ *      · 5~10분 활동(MM:SS) · 팀 합산 전투력·역할 시너지 vs 구역 위험도 자동 판정
+ *      · 우세 → 무사 귀환+보상 / 위기 → 자율 후퇴(도주 성공: 부상·보상 0 / 도주 실패: 1~2명 낙오 영구 전사)
+ *      · 루미나 불사 · 핵심 4인 유품/추모 분기(v5.6.7) 그대로 연결
+ *      · 팀원은 기지에서 리더+포메이션으로 뭉쳐 이동 (플레이어 동행 파티 AI 무변경)
+ *   C. 💬 말 걸기 → 모달 닫고 동료 머리 위 말풍선(3.6초) + 주인공 응답
+ *   D. 🎁 영입 퀘스트 대화창 정합(심연의 미라 등) — 모달 안내 메시지
+ * ══════════════════════════════════════════════════════════════════ */
+var V5612 = { squadBubbles: {}, panelZone: 0 };
+
+/* ── A. 등급별 가격 ─────────────────────────────────────────────── */
+var V5612_TIER_GEAR = { C: 0.7, B: 1.0, A: 1.4, S: 2.0, SS: 3.0, SSS: 4.5, EX: 7.0 };
+var V5612_TIER_ACC = { C: 35, B: 50, A: 70, S: 100, SS: 150, SSS: 225, EX: 350 };
+function v5612TierOf(id) { try { var d = getAllyDef(id); return (d && d.tier) || 'C'; } catch (e) { return 'C'; } }
+function v5612GearCost(id, g) { var m = V5612_TIER_GEAR[v5612TierOf(id)]; if (!m) m = 1; return Math.max(1, Math.round((6 + (g || 0) * 6) * m)); }
+function v5612AccCost(id) { return V5612_TIER_ACC[v5612TierOf(id)] || 50; }
+
+/* ── C. 💬 말 걸기 말풍선 ───────────────────────────────────────── */
+function v5612TalkBubble(id, text) {
+  var nm = (typeof v54AllyName === 'function') ? v54AllyName(id) : id;
+  try {
+    V56.bubbles.push({ aid: id, text: String(text || '…'), t: 0, dur: 3.6, col: '#111', bg: '#fffaf3', tc: '#1a1020' });
+    if (V56.bubbles.length > 8) V56.bubbles.shift();
+  } catch (e) {}
+  /* 모달 닫기 — 말풍선이 모달에 가리지 않도록 */
+  try { if (typeof v54ClosePanel === 'function') v54ClosePanel(); } catch (e2) {}
+  /* 1초 뒤 주인공 응답 말풍선 (짧게) */
+  try {
+    setTimeout(function () {
+      try {
+        V56.bubbles.push({ x: player.x, y: player.y - 62, text: ['응, 나도 힘내!', '고마워!', '같이 가자!'][Math.floor(Math.random() * 3)], t: 0, dur: 2.2, col: '#111', bg: '#fef3c7', tc: '#1a1020' });
+      } catch (e3) {}
+    }, 950);
+  } catch (e4) {}
+  try { v56MarkDirty(); } catch (e5) {}
+  try { if (typeof v56Toast === 'function') v56Toast('💬 ' + nm + '와 대화 — 머리 위 말풍선'); } catch (e6) {}
+}
+
+/* ── D. 영입 퀘스트 대화창 안내 (모달 본문 내 표시) ──────────────── */
+function v5612DlgMsg(text, col) {
+  try { var el = document.getElementById('v5612-dlg-msg'); if (el) { el.textContent = text; el.style.color = col || '#fca5a5'; } } catch (e) {}
+  try { if (typeof showToast === 'function') showToast(text); } catch (e2) {}
+}
+function v5612QuestInfoClick(id) {
+  try {
+    var q = (typeof v568QuestDef === 'function') ? v568QuestDef(id) : null; if (!q) return;
+    if (typeof v568QuestActivate === 'function') v568QuestActivate(id, false);
+    var rec = (typeof v568QuestRecOf === 'function') ? v568QuestRecOf(id) : null;
+    var p = (typeof v568QuestProgress === 'function') ? v568QuestProgress(q, rec || { prog: 0 }) : { cur: 0, target: q.target || 1, done: false };
+    if (p.done) v5612DlgMsg('✅ ' + (q.icon2 || '📜') + ' 조건 달성 — 이제 영입할 수 있습니다!', '#86efac');
+    else v5612DlgMsg('📜 아직 조건 미달 — ' + q.line + ' (' + p.cur + '/' + p.target + ') · 아이템 납품으로는 합류하지 않습니다.', '#fde68a');
+    try { v56Toast('📜 영입 퀘스트 — ' + q.line + ' (' + p.cur + '/' + p.target + ') · 우측 퀘스트 위젯에 표시됩니다'); } catch (e1) {}
+    try { sfx('block'); } catch (e2) {}
+  } catch (e) {}
+}
+function v5612QuestRecruitClick(id) {
+  try {
+    var q = (typeof v568QuestDef === 'function') ? v568QuestDef(id) : null; if (!q) return;
+    var lim = (typeof v3OwnedLimit === 'function') ? v3OwnedLimit() : 9999;
+    if ((saved.allies || []).length >= lim) { v5612DlgMsg('⚠️ 동료 보유 한도(' + lim + '명)가 가득 찼습니다. 기지 침상실을 업그레이드하세요.', '#fca5a5'); try { sfx('block'); } catch (e0) {} return; }
+    var ok = false;
+    try { ok = v568QuestRecruit(id); } catch (e1) { ok = false; }
+    if (!ok) {
+      var rec = (typeof v568QuestRecOf === 'function') ? v568QuestRecOf(id) : null;
+      var p = (typeof v568QuestProgress === 'function') ? v568QuestProgress(q, rec || { prog: 0 }) : { cur: 0, target: q.target || 1, done: false };
+      if (!p.done) v5612DlgMsg('📜 아직 조건 미달 — ' + q.line + ' (' + p.cur + '/' + p.target + ')', '#fde68a');
+      else v5612DlgMsg('⚠️ 영입 실패 — 보유 한도 또는 조건을 확인하세요.', '#fca5a5');
+      try { sfx('block'); } catch (e2) {}
+      return;
+    }
+    try { if (typeof closeDialogNow === 'function') closeDialogNow(); } catch (e3) {}
+  } catch (e) {}
+}
+
+/* ── B. 🧭 탐사대 (1~5명 팀) ─────────────────────────────────────── */
+function v5612Teams(d) { d = d || v54Data(); if (!d) return []; if (!Array.isArray(d.expedTeams)) d.expedTeams = []; return d.expedTeams; }
+function v5612ExpedLogStore(d) { d = d || v54Data(); if (!d) return []; if (!Array.isArray(d.expedLog)) d.expedLog = []; return d.expedLog; }
+function v5612ActiveTeam() { var ts = v5612Teams(); var now = Date.now(); for (var i = ts.length - 1; i >= 0; i--) { if (ts[i] && (ts[i].until || 0) > now) return ts[i]; } return null; }
+function v5612FindTeamOf(id) { var ts = v5612Teams(); for (var i = ts.length - 1; i >= 0; i--) if (ts[i] && ts[i].members && ts[i].members.indexOf(id) >= 0) return ts[i]; return null; }
+function v5612SquadSet() { var t = v5612ActiveTeam(); if (!t) return null; var o = {}; for (var i = 0; i < t.members.length; i++) o[t.members[i]] = 1; return o; }
+function v5612SquadPrioritize(owned, party, wait) {
+  var t = v5612ActiveTeam(); if (!t) return;
+  for (var i = 0; i < t.members.length && wait.length < 6; i++) { var id = t.members[i]; if (owned.indexOf(id) >= 0 && !party[id] && wait.indexOf(id) < 0) wait.push(id); }
+}
+
+/* 구역 위험도 — 게임 진행도(보스 랭크·확장·챕터·방문 바이옴) 기반 */
+function v5612ZoneBase() {
+  var br = (saved && saved.bossRank) || 1;
+  var ex = (saved && saved.expansions) || 0;
+  var ch = (typeof v3ChDone === 'function') ? v3ChDone() : 0;
+  var vb = (saved && saved.visitedBiomes) ? saved.visitedBiomes.length : 1;
+  return 1 + Math.min(18, Math.max(0, br - 1) * 0.7 + ex * 0.5 + ch * 0.35 + Math.max(0, vb - 1) * 0.2);
+}
+function v5612ZoneInfo(zone) {
+  zone = (zone === 1) ? 1 : 0;
+  var base = v5612ZoneBase();
+  var lvl = base + (zone === 1 ? 2.0 : 0);
+  var threat = Math.round((90 + 70 * (lvl - 1)) * (zone === 1 ? 1.25 : 1));
+  return { zone: zone, lvl: Math.round(lvl * 10) / 10, threat: threat, rewardMul: zone === 1 ? 2.2 : 1.0, name: zone === 1 ? '심층 탐사' : '근교 탐사' };
+}
+function v5612TeamInfo(ids, zone) {
+  ids = ids || [];
+  var power = 0, hasHealer = false, hasTank = false, hasSupport = false, list = [];
+  for (var i = 0; i < ids.length; i++) {
+    var id = ids[i]; var def = (typeof getAllyDef === 'function' ? getAllyDef(id) : null) || {};
+    var pw = (typeof v568PowerOf === 'function') ? v568PowerOf(id) : 100;
+    var kind = def.kind || '';
+    var role = 'ranged';
+    try { role = (typeof ALLY_ROLE_BY_KIND !== 'undefined' && ALLY_ROLE_BY_KIND[kind]) || 'ranged'; } catch (e) {}
+    if (role === 'healer') hasHealer = true; else if (role === 'tank') hasTank = true; else if (role === 'support') hasSupport = true;
+    power += pw; list.push({ id: id, power: pw, tier: def.tier || 'C', role: role, name: def.name || id });
+  }
+  var synergy = 1 + (hasHealer ? 0.12 : 0) + (hasTank ? 0.08 : 0) + (hasSupport ? 0.05 : 0);
+  var effPower = Math.round(power * synergy);
+  var zi = v5612ZoneInfo(zone);
+  var ratio = effPower / Math.max(1, zi.threat);
+  var pWin = 1 / (1 + Math.exp(-3.2 * (ratio - 1)));
+  pWin = Math.max(0.03, Math.min(0.97, pWin));
+  var pFlee = 0.35 + 0.45 * Math.min(1, ratio);
+  if (hasTank) pFlee += 0.10;
+  if (hasHealer) pFlee += 0.06;
+  pFlee = Math.max(0.15, Math.min(0.90, pFlee));
+  var pDeath = (1 - pWin) * (1 - pFlee);
+  var survival = 1 - pDeath;
+  var odds = ratio >= 1.6 ? '낮음' : (ratio >= 1.15 ? '보통' : (ratio >= 0.85 ? '높음' : '매우 높음'));
+  return { power: power, effPower: effPower, synergy: Math.round(synergy * 100) / 100, hasHealer: hasHealer, hasTank: hasTank, hasSupport: hasSupport,
+    zone: zi, ratio: Math.round(ratio * 100) / 100, pWin: pWin, pFlee: pFlee, pDeath: pDeath, survival: survival, odds: odds, list: list };
+}
+function v5612EligibleReason(id) {
+  if (!id) return '없음';
+  try { if (typeof v568InParty === 'function' && v568InParty(id)) return '출전 중'; } catch (e) {}
+  try { if (typeof v568ActOf === 'function' && v568ActOf(id)) return '활동 중'; } catch (e1) {}
+  try { var d = v54Data(); if (d && d.exped) for (var i = 0; i < d.exped.length; i++) if (d.exped[i] && d.exped[i].id === id) return '활동 중'; } catch (e2) {}
+  try { var v = v56D(); if (v && v.flags && v.flags.fallen && v.flags.fallen[id] && v.flags.fallen[id].dead) return '전사'; } catch (e3) {}
+  try { if (saved.deadAllies && saved.deadAllies.indexOf(id) >= 0) return '전사'; } catch (e4) {}
+  return '';
+}
+
+/* ── 탐사대 편성 모달 HTML ──────────────────────────────────────── */
+function v5612SquadPanelHtml() {
+  var d = v54Data(); if (!d) return '';
+  if (!Array.isArray(V568B.squad)) V568B.squad = [];
+  if (V568B.squadZone !== 1) V568B.squadZone = 0;
+  /* 보유 목록에서 사라진(전사 등) 선택 정리 */
+  for (var i = V568B.squad.length - 1; i >= 0; i--) { if ((saved.allies || []).indexOf(V568B.squad[i]) < 0 || v5612EligibleReason(V568B.squad[i])) V568B.squad.splice(i, 1); }
+  var h = '';
+  var team = v5612ActiveTeam();
+  if (team) {
+    var left = Math.max(0, team.until - Date.now());
+    var zi = v5612ZoneInfo(team.zone);
+    h += '<div class="v56-sec"><div class="v56-sec-h">🚩 탐사대 파견 중 <span class="v56-pill cyan">' + (zi.name) + '</span></div>';
+    h += '<div class="v54-note">남은 시간 <b><span data-v568-until="' + team.until + '" data-v568-pre="">' + v568Fmt(left) + '</span></b> · 팀 전투력 Σ ' + team.power + ' · 파견 중 팀원 전원 출전 불가</div>';
+    h += '<div class="v54-list">';
+    for (var m = 0; m < team.members.length; m++) {
+      var mid = team.members[m]; var mdef = getAllyDef(mid) || {};
+      h += '<div class="v54-row"><span class="v54-nm">' + v54AllyIcon(mid) + ' ' + v54AllyName(mid) + ' <span class="v56-pill cyan">[' + (mdef.tier || 'C') + ']</span></span><span class="v54-tag">Lv.' + ((typeof v568LvOf === 'function') ? v568LvOf(mid) : 1) + ' · ⚔ ' + ((typeof v568PowerOf === 'function') ? v568PowerOf(mid) : 0) + (m === 0 ? ' · 🚩 리더' : '') + '</span></div>';
+    }
+    h += '</div>';
+    h += '<div class="v56-btnrow"><button class="v54-btn small" style="background:#7f1d1d;border-color:#ef4444;color:#fff" data-v54act="v612_squad_cancel">🏃 강제 귀환 (보상 0)</button></div>';
+    h += '<div class="v54-note">⚠️ 탐사 중 불리한 조우가 나오면 대원들이 <b>스스로 판단해 후퇴</b>합니다. 도주에 실패한 대원은 낙오해 전사할 수 있습니다.</div></div>';
+  } else {
+    var z = V568B.squadZone; var zi0 = v5612ZoneInfo(0), zi1 = v5612ZoneInfo(1);
+    h += '<div class="v56-sec"><div class="v56-sec-h">🧭 탐사대 편성 <span class="v56-pill cyan">선택 ' + V568B.squad.length + '/5</span></div>';
+    h += '<div class="v54-note">기지에서 대기 중인 동료를 <b>1~5명</b> 골라 <b>5~10분</b> 탐사를 보냅니다. 구역 위험도보다 팀 전투력이 우세하면 무사 귀환 + 보상, 불리하면 대원들이 <b>알아서 후퇴</b>합니다. 도주 성공 시 부상·보상 0, 도주 실패 시 1~2명이 낙오해 <b>영구 전사</b>할 수 있습니다. (루미나 불사 · 핵심 4인 유품/추모 규칙 동일)</div>';
+    h += '<div class="v56-btnrow">';
+    h += '<button class="v54-btn small" data-v54act="v612_zone" data-id="0" style="' + (z === 0 ? 'border-color:#7dd3fc;color:#7dd3fc' : '') + '">🌿 근교 탐사 · 위험도 ' + zi0.lvl + ' · 보상 ×1.0</button>';
+    h += '<button class="v54-btn small" data-v54act="v612_zone" data-id="1" style="' + (z === 1 ? 'border-color:#fb7185;color:#fb7185' : '') + '">☠️ 심층 탐사 · 위험도 ' + zi1.lvl + ' · 보상 ×2.2</button>';
+    h += '</div>';
+    /* 선택 요약 */
+    var info = v5612TeamInfo(V568B.squad, z);
+    h += '<div class="v56-card" id="v5612-squad-sum"><b>선택 ' + V568B.squad.length + '/5</b> · 팀 전투력 Σ <b>' + info.power + '</b>' + (V568B.squad.length ? (' (시너지 ×' + info.synergy + ' → ' + info.effPower + ')') : '') + ' · 구역 위협 ' + info.zone.threat + '<br>'
+      + (V568B.squad.length ? ('예상 위험도: <b>' + info.odds + '</b> · 생존율 <b>' + Math.round(info.survival * 100) + '%</b> · 무사 귀환 ' + Math.round(info.pWin * 100) + '% · 자율 후퇴 성공 ' + Math.round((1 - info.pWin) * info.pFlee * 100) + '% · 낙오 전사 ' + (info.pDeath * 100).toFixed(1) + '%') : '동료를 1~5명 선택하세요.')
+      + '</div>';
+    var owned = (saved.allies || []).slice();
+    var elig = [], dis = [];
+    for (var k = 0; k < owned.length; k++) { var oid = owned[k]; var rsn = v5612EligibleReason(oid); if (rsn) dis.push({ id: oid, reason: rsn }); else elig.push(oid); }
+    elig.sort(function (a, b) { return ((typeof v568PowerOf === 'function') ? v568PowerOf(b) : 0) - ((typeof v568PowerOf === 'function') ? v568PowerOf(a) : 0); });
+    h += '<div class="v54-list">';
+    var CAP = 120;
+    for (var e = 0; e < Math.min(elig.length, CAP); e++) {
+      var id = elig[e]; var tr = v5612TierOf(id); var sel = V568B.squad.indexOf(id) >= 0;
+      h += '<div class="v54-row"><span class="v54-nm">' + v54AllyIcon(id) + ' ' + v54AllyName(id) + ' <span class="v56-pill cyan">[' + tr + ']</span></span><span class="v54-tag">Lv.' + ((typeof v568LvOf === 'function') ? v568LvOf(id) : 1) + ' · ⚔ ' + ((typeof v568PowerOf === 'function') ? v568PowerOf(id) : 0) + '</span>'
+        + (sel ? '<button class="v54-btn small" style="border-color:#7dd3fc;color:#7dd3fc" data-v54act="v612_squad_toggle" data-id="' + id + '">✓ 선택됨 (빼기)</button>'
+          : (V568B.squad.length >= 5 ? '<button class="v54-btn small" disabled>5명 가득</button>' : '<button class="v54-btn small" data-v54act="v612_squad_toggle" data-id="' + id + '">➕ 선택</button>'))
+        + '</div>';
+    }
+    if (elig.length > CAP) h += '<div class="v54-note">… 강한 순 상위 ' + CAP + '명만 표시 (대기 중 총 ' + elig.length + '명)</div>';
+    if (!elig.length) h += '<div class="v54-note">지금 탐사대를 편성할 수 있는 대기 동료가 없습니다.</div>';
+    var dc = 0; var dcap = 20;
+    for (var q = 0; q < dis.length && dc < dcap; q++) { var did = dis[q].id; dc++; h += '<div class="v54-row" style="opacity:0.55"><span class="v54-nm">' + v54AllyIcon(did) + ' ' + v54AllyName(did) + ' <span class="v56-pill dim">[' + v5612TierOf(did) + ']</span></span><span class="v54-tag">' + dis[q].reason + '</span><button class="v54-btn small" disabled>' + dis[q].reason + '</button></div>'; }
+    if (dis.length > dcap) h += '<div class="v54-note">… ' + dis.length + '명은 출전 중/활동 중/전사 상태입니다.</div>';
+    h += '</div>';
+    h += '<div class="v56-btnrow"><button class="v54-btn" data-v54act="v612_squad_go" ' + (V568B.squad.length ? '' : 'disabled') + ' style="' + (V568B.squad.length ? '' : 'opacity:0.5') + '">🧭 탐사대 출발 (5~10분)</button>' + (V568B.squad.length ? '<button class="v54-btn small" data-v54act="v612_squad_clear">🔄 선택 초기화</button>' : '') + '</div>';
+    h += '</div>';
+  }
+  /* 최근 탐사대 결과 로그 */
+  var lg = v5612ExpedLogStore(d);
+  h += '<div class="v56-sec"><div class="v56-sec-h">📜 최근 탐사대 결과</div>';
+  if (!lg.length) h += '<div class="v54-note">아직 탐사대 결과 기록이 없습니다.</div>';
+  for (var li = 0; li < Math.min(6, lg.length); li++) {
+    var L = lg[li]; if (!L) continue;
+    var col = L.outcome === 'win' ? '#86efac' : (L.outcome === 'flee' ? '#fde68a' : '#fca5a5');
+    h += '<div class="v56-card" style="border-color:' + col + '"><div style="color:' + col + ';font-weight:900">' + (L.title || '') + '</div>';
+    if (L.members && L.members.length) {
+      h += '<div class="v54-note">';
+      for (var lm = 0; lm < L.members.length; lm++) { var mm = L.members[lm]; h += (lm ? ' · ' : '') + (mm.status === 'dead' ? '💀 ' : (mm.status === 'injured' ? '🩹 ' : '✅ ')) + mm.name + ' [' + mm.tier + ']'; }
+      h += '</div>';
+    }
+    h += '<div class="v54-note">' + (L.text || '') + '</div></div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+/* ── 모달 액션 ─────────────────────────────────────────────────── */
+function v5612PanelAct(act, id) {
+  if (!Array.isArray(V568B.squad)) V568B.squad = [];
+  if (act === 'v612_squad_open') {
+    try { if (String(V54.panelFac || '') !== 'squad') { V54.panelFac = 'squad'; V54.panelOpen = true; } } catch (e0) {}
+    return;
+  }
+  if (act === 'v612_zone') { V568B.squadZone = (String(id) === '1') ? 1 : 0; try { v5612ClickSfx(); } catch (e1) {} return; }
+  if (act === 'v612_squad_toggle') {
+    if (v5612EligibleReason(id)) { try { showToast('⚠️ ' + v54AllyName(id) + ' — ' + v5612EligibleReason(id) + ' 상태라 선택할 수 없습니다.'); } catch (e2) {} return; }
+    var ix = V568B.squad.indexOf(id);
+    if (ix >= 0) V568B.squad.splice(ix, 1);
+    else if (V568B.squad.length >= 5) { try { showToast('⚠️ 탐사대는 최대 5명까지 편성할 수 있습니다.'); } catch (e3) {} return; }
+    else if ((saved.allies || []).indexOf(id) < 0) { try { showToast('⚠️ 보유하지 않은 동료입니다.'); } catch (e4) {} return; }
+    else V568B.squad.push(id);
+    return;
+  }
+  if (act === 'v612_squad_clear') { V568B.squad = []; return; }
+  if (act === 'v612_squad_go') { v5612StartSquad(V568B.squad.slice(), V568B.squadZone === 1 ? 1 : 0); return; }
+  if (act === 'v612_squad_cancel') { var t = v5612ActiveTeam(); if (t) v5612CancelSquad(t.tid); return; }
+}
+function v5612ClickSfx() { try { sfx('click'); } catch (e) {} }
+
+/* ── 탐사대 출발 ───────────────────────────────────────────────── */
+function v5612StartSquad(ids, zone) {
+  var d = v54Data(); if (!d) return false;
+  if (v5612ActiveTeam()) { try { showToast('⏳ 이미 탐사대가 파견 중입니다 — 먼저 귀환시키세요.'); } catch (e0) {} return false; }
+  var mem = []; var seen = {};
+  for (var i = 0; i < (ids || []).length; i++) { var id = ids[i]; if (!id || seen[id]) continue; seen[id] = 1; if ((saved.allies || []).indexOf(id) < 0) continue; if (v5612EligibleReason(id)) continue; mem.push(id); if (mem.length >= 5) break; }
+  if (!mem.length) { try { showToast('⚠️ 탐사대에 보낼 수 있는 대기 동료가 없습니다.'); } catch (e1) {} return false; }
+  var zoneN = (zone === 1) ? 1 : 0;
+  var info = v5612TeamInfo(mem, zoneN);
+  var now = Date.now(); var ms = v568RandActMs(5, 10); var until = now + ms;
+  var tid = 'sq' + now.toString(36) + Math.floor(Math.random() * 100000).toString(36);
+  var baseSum = 0; for (var b = 0; b < mem.length; b++) baseSum += 10 + Math.floor(Math.random() * 15);
+  var reward = Math.round(baseSum * info.zone.rewardMul * (1 + 0.1 * (mem.length - 1)));
+  var team = { tid: tid, members: mem, leader: mem[0], until: until, startedAt: now, zone: zoneN, zoneName: info.zone.name, power: info.power, effPower: info.effPower, synergy: info.synergy, pWin: Math.round(info.pWin * 1000) / 1000, reward: reward };
+  v5612Teams(d).push(team);
+  var st = v568ActStore();
+  for (var m = 0; m < mem.length; m++) {
+    d.exped.push({ id: mem[m], until: until, reward: 0, note: '탐사대 · ' + info.zone.name, tid: tid });
+    if (st) st[mem[m]] = { kind: 'exped', until: until, startedAt: now, tid: tid };
+  }
+  V568B.squad = [];
+  var names = mem.map(function (x) { return v54AllyName(x); }).join(', ');
+  try { v54Log('🧭 탐사대 출발 — ' + names + ' (' + mem.length + '명 · ' + info.zone.name + ' · ' + Math.round(ms / 60000) + '분)'); } catch (e2) {}
+  try { v56Toast('🧭 탐사대 출발 — ' + mem.length + '명 · ' + info.zone.name + ' · ' + v568Fmt(ms) + ' 후 귀환 예정'); } catch (e3) {}
+  try { markDirty(); } catch (e4) {}
+  try { if (V54.panelOpen && V54.panelFac === 'squad') v54RenderPanel(); } catch (e5) {}
+  return true;
+}
+
+/* ── 귀환/취소 ─────────────────────────────────────────────────── */
+function v5612RemoveTeamArtifacts(d, team) {
+  if (!d) return;
+  if (d.exped) for (var i = d.exped.length - 1; i >= 0; i--) { var e = d.exped[i]; if (e && (e.tid === team.tid || (e.id && team.members.indexOf(e.id) >= 0))) d.exped.splice(i, 1); }
+  var st = v568ActStore();
+  if (st) for (var k = 0; k < team.members.length; k++) { var m = team.members[k]; if (st[m] && st[m].kind === 'exped') delete st[m]; }
+  try { if (V5612.squadBubbles[team.tid]) { var bub = V5612.squadBubbles[team.tid]; var bi = V56.bubbles.indexOf(bub); if (bi >= 0) V56.bubbles.splice(bi, 1); delete V5612.squadBubbles[team.tid]; } } catch (e1) {}
+  try { if (typeof v562SyncIdle === 'function') {} } catch (e2) {}
+}
+function v5612CancelSquad(tid) {
+  var d = v54Data(); var ts = v5612Teams(d); var idx = -1;
+  for (var i = 0; i < ts.length; i++) if (ts[i] && ts[i].tid === tid) { idx = i; break; }
+  if (idx < 0) return false;
+  var team = ts[idx]; ts.splice(idx, 1);
+  v5612RemoveTeamArtifacts(d, team);
+  var names = team.members.map(function (x) { return v54AllyName(x); }).join(', ');
+  try { v54Log('🏃 탐사대 강제 귀환 — ' + names + ' 기지 복귀 (보상 0)'); } catch (e0) {}
+  try { v56Toast('🏃 탐사대 강제 귀환 — ' + team.members.length + '명 기지 복귀 (보상 0)'); } catch (e1) {}
+  try { markDirty(); } catch (e2) {}
+  try { if (V54.panelOpen && V54.panelFac === 'squad') v54RenderPanel(); } catch (e3) {}
+  return true;
+}
+function v5612CancelTeamOf(id) {
+  var t = v5612FindTeamOf(id); if (!t) return false;
+  return v5612CancelSquad(t.tid);
+}
+
+/* ── 영구 전사 처리 (v5.6.7 규칙: fallen dead=1 · 유품 · 추모 · 단짝 트라우마) ── */
+function v5612KillAlly(id) {
+  var v = v56D(); var s = (typeof v3State === 'function') ? v3State() : null;
+  var nm = v54AllyName(id);
+  if (id === 'lumina') { /* 루미나 불사 — 절대 사망 X, 간신히 생환 */ if (s && s.work && s.work.injury) s.work.injury[id] = Math.max(s.work.injury[id] || 0, 8); return false; }
+  try { if (Array.isArray(saved.allies)) { var ix = saved.allies.indexOf(id); if (ix >= 0) saved.allies.splice(ix, 1); } } catch (e0) {}
+  try { if (!Array.isArray(saved.deadAllies)) saved.deadAllies = []; if (saved.deadAllies.indexOf(id) < 0) saved.deadAllies.push(id); } catch (e1) {}
+  try { if (saved.v3 && Array.isArray(saved.v3.party)) saved.v3.party = saved.v3.party.filter(function (x) { return x !== id; }); } catch (e2) {}
+  try { if (s && s.party) s.party = s.party.filter(function (x) { return x !== id; }); } catch (e3) {}
+  try { if (s && s.work && s.work.injury) s.work.injury[id] = 9999; } catch (e4) {}
+  try { if (v) { v.flags.fallen = v.flags.fallen || {}; v.flags.fallen[id] = { name: nm, day: v.clock.day || 1, dead: 1 }; } } catch (e5) {}
+  /* 유품 — 핵심 4인(카이·세레나·베르나·피코)·모모는 v5.6.7 전용 유품 */
+  try {
+    if (v) {
+      var KEEP = { momo: ['🎀 핑크 리본 · 막대사탕', '🎀'], kai: ['👓 깨진 안경', '👓'], serena: ['🗡️ 부러진 목검', '🗡️'], reina: ['🥃 반짝이는 유리잔 조각', '🥃'], verna: ['📜 찢어진 기록 한 장', '📜'], pico: ['🧪 빈 약병', '🧪'] };
+      var kp = KEEP[id] || ['💍 낡은 반지', '💍'];
+      if (!v.keepsakes) v.keepsakes = { held: [], placed: [], drops: [] };
+      if (!Array.isArray(v.keepsakes.held)) v.keepsakes.held = [];
+      if (!v.keepsakes.held.some(function (k) { return k && k.fromId === id; })) v.keepsakes.held.push({ fromId: id, name: kp[0], icon: kp[1], day: (v.clock && v.clock.day) || 1 });
+    }
+  } catch (e6) {}
+  /* 단짝 깊은 상처 */
+  try { for (var i = 0; i < allyEntities.length; i++) { var o = allyEntities[i]; if (!o || o.id === id) continue; if (typeof v56IsBest === 'function' && v56IsBest(o.id, id)) { var mm = v56Mental(o.id); mm.trauma = 1; } } } catch (e7) {}
+  try { v56AddGallery('🕯 ' + nm, nm + '이(가) 탐사대 후퇴 중 낙오해 전사했다. 기지 정원 추모 공간에 이름이 새겨졌다.', 'fallen'); } catch (e8) {}
+  try { if (typeof syncAllyEntities === 'function') syncAllyEntities(); } catch (e9) {}
+  try { if (typeof v54EntityOf === 'function') { var ent = v54EntityOf(id); if (ent) ent.hp = 0; } } catch (e10) {}
+  return true;
+}
+
+/* ── 자율 판정 & 정산 ──────────────────────────────────────────── */
+function v5612Josa(name, a, b) { try { if (typeof v501JosaWord === 'function') return name + v501JosaWord(name, a, b); } catch (e) {} return name + a + '(' + b + ')'; }
+function v5612ApplySquadResult(team, d, forced) {
+  var s = (typeof v3State === 'function') ? v3State() : null;
+  var v = v56D();
+  var info = v5612TeamInfo(team.members, team.zone);
+  var roll = Math.random();
+  var outcome;
+  if (forced === 'win' || forced === 'flee' || forced === 'fell') outcome = forced;
+  else if (roll < info.pWin) outcome = 'win';
+  else if (roll < info.pWin + (1 - info.pWin) * info.pFlee) outcome = 'flee';
+  else outcome = 'fell';
+  var mem = team.members.slice();
+  var status = {}; for (var i = 0; i < mem.length; i++) status[mem[i]] = 'ok';
+  var reward = 0; var deadIds = []; var injIds = [];
+  var zoneName = info.zone.name;
+  if (outcome === 'win') {
+    reward = team.reward || 0;
+  } else if (outcome === 'flee') {
+    reward = 0;
+    for (var f = 0; f < mem.length; f++) { status[mem[f]] = 'injured'; injIds.push(mem[f]); }
+  } else {
+    /* 도주 실패 — 후미를 막거나 낙오한 1명(최악 2명) 영구 전사 */
+    reward = 0;
+    var pool = mem.filter(function (x) { return x !== 'lumina'; });
+    var nCas = (mem.length >= 3 && info.ratio < 0.55) ? 2 : 1;
+    pool.sort(function (a, b) { var pa = (typeof v568PowerOf === 'function') ? v568PowerOf(a) : 100, pb = (typeof v568PowerOf === 'function') ? v568PowerOf(b) : 100; return pa - pb; });
+    nCas = Math.min(nCas, Math.max(0, pool.length - 0));
+    for (var c = 0; c < nCas; c++) deadIds.push(pool[c]);
+    for (var k = 0; k < mem.length; k++) { var mid = mem[k]; if (deadIds.indexOf(mid) >= 0) { status[mid] = 'dead'; } else { status[mid] = 'injured'; injIds.push(mid); } }
+  }
+  /* 부상 처리 (생존자) */
+  if (s && s.work && s.work.injury) for (var j = 0; j < injIds.length; j++) { if (injIds[j] === 'lumina') continue; s.work.injury[injIds[j]] = Math.max(s.work.injury[injIds[j]] || 0, outcome === 'flee' ? 6 : 10); }
+  /* 전사 처리 */
+  for (var dI = 0; dI < deadIds.length; dI++) { try { v5612KillAlly(deadIds[dI]); } catch (eK) {} }
+  /* 보상 지급 */
+  if (reward > 0 && s && s.recruit) { s.recruit.gold = (s.recruit.gold || 0) + reward; }
+  /* 결과 문구 */
+  var mres = mem.map(function (id) { return { id: id, name: v54AllyName(id), tier: v5612TierOf(id), power: (typeof v568PowerOf === 'function') ? v568PowerOf(id) : 0, status: status[id] || 'ok' }; });
+  var winNames = mres.filter(function (x) { return x.status !== 'dead'; }).map(function (x) { return x.name; }).join(', ');
+  var deadNames = mres.filter(function (x) { return x.status === 'dead'; }).map(function (x) { return x.name; }).join(', ');
+  var title = '', text = '', shortLog = '';
+  if (outcome === 'win') {
+    title = '🧭 탐사대 무사 귀환 — [ ' + zoneName + ' ]';
+    text = (mem.length === 1 ? (v5612Josa(winNames, '이', '가') + ' 탐사를 마치고 무사 귀환했습니다!') : (winNames + ' ' + mem.length + '명이 탐사를 마치고 무사 귀환했습니다!')) + ' 🪙 보상 +' + reward;
+    shortLog = '🧭 탐사대 무사 귀환 — ' + winNames + ' (' + mem.length + '명 · ' + zoneName + ') · 🪙 +' + reward;
+  } else if (outcome === 'flee') {
+    title = '💨 자율 후퇴 성공 — 간신히 생환 [ ' + zoneName + ' ]';
+    text = (mem.length === 1 ? (v5612Josa(winNames, '이', '가') + ' 불리한 전투에서 간신히 도주해 귀환했습니다!') : (winNames + ' ' + mem.length + '명이 불리한 조우에서 알아서 후퇴해 간신히 생환했습니다!')) + ' (부상 · 보상 0)';
+    shortLog = '💨 ' + winNames + (mem.length > 1 ? ' (' + mem.length + '명)' : '') + ' — 불리한 조우에서 자율 후퇴·간신히 생환 (부상 · 보상 0)';
+  } else if (deadIds.length) {
+    title = '💀 자율 후퇴 실패 — 낙오 전사 [ ' + zoneName + ' ]';
+    text = (deadIds.length === 1 ? (v5612Josa(deadNames, '이', '가') + ' 탐사 중 후퇴하다 적에게 붙잡혀 전사했습니다...') : (deadNames + ' ' + deadIds.length + '명이 탐사 중 후퇴하다 적에게 붙잡혀 전사했습니다...')) + (winNames ? ' — ' + v5612Josa(winNames, '은', '는') + ' 간신히 생환 (부상 · 보상 0)' : '');
+    shortLog = '💀 ' + deadNames + ' — 탐사 중 후퇴하다 낙오·전사' + (winNames ? ' / 생환: ' + winNames : '');
+  } else {
+    title = '💨 자율 후퇴 성공 — 루미나 불사 [ ' + zoneName + ' ]';
+    text = '루미나가 마지막까지 빛을 짚어주며 간신히 생환했습니다! (부상 · 보상 0)';
+    shortLog = '💨 루미나 — 불사 규칙으로 간신히 생환';
+  }
+  /* 로그/토스트/갤러리 */
+  try { v54Log(shortLog); } catch (eL0) {}
+  try { v56Toast(title); } catch (eL1) {}
+  try { v56AddGallery(title, text, 'exped'); } catch (eL2) {}
+  /* 결과 기록 */
+  var entry = { at: Date.now(), outcome: outcome, zone: info.zone.zone, zoneName: zoneName, reward: reward, title: title, text: text, members: mres };
+  try { var lg = v5612ExpedLogStore(d); lg.unshift(entry); if (lg.length > 12) lg.length = 12; } catch (eL3) {}
+  try { if (d && d.stats) d.stats.expedRuns = (d.stats.expedRuns || 0) + 1; } catch (eL4) {}
+  return entry;
+}
+
+function v5612ResolveExped(d) {
+  d = d || v54Data(); if (!d) return false;
+  var ts = v5612Teams(d); if (!ts.length) return false;
+  var now = Date.now(); var changed = false;
+  for (var i = ts.length - 1; i >= 0; i--) {
+    var t = ts[i]; if (!t || (t.until || 0) > now) continue;
+    ts.splice(i, 1);
+    try { v5612ApplySquadResult(t, d); } catch (e0) { try { console.error('v5612ResolveExped', e0); } catch (e00) {} }
+    v5612RemoveTeamArtifacts(d, t);
+    changed = true;
+  }
+  if (changed) {
+    try { markDirty(); } catch (e1) {}
+    try { if (typeof saveNow === 'function') saveNow(false); } catch (e2) {}
+    try { if (V54.panelOpen && V54.panelFac === 'squad' && typeof v54RenderPanel === 'function') v54RenderPanel(); } catch (e3) {}
+  }
+  return changed;
+}
+
+/* ── B-2. 기지에서 팀이 함께 이동 (리더 + 포메이션) ─────────────── */
+var V5612_SLOT = [[0, 0], [-42, 28], [42, 28], [-84, 54], [84, 54]];
+function v5612SquadBubble(team) {
+  try {
+    if (!team) return;
+    var b = V5612.squadBubbles[team.tid];
+    var left = Math.max(0, team.until - Date.now());
+    var txt = '🧭 탐사대 탐사 중 · ' + team.members.length + '명 · ' + v568Fmt(left);
+    if (!b) {
+      b = { aid: team.leader, text: txt, t: 0, dur: 9999, col: '#7dd3fc', bg: '#0b1626', tc: '#bae6fd', _v5612: team.tid };
+      V5612.squadBubbles[team.tid] = b; V56.bubbles.push(b);
+      if (V56.bubbles.length > 8) V56.bubbles.shift();
+    } else { b.aid = team.leader; b.text = txt; }
+  } catch (e) {}
+}
+function v5612SquadFormationMove(a, st, dt) {
+  var team = v5612FindTeamOf(a.id); if (!team) return false;
+  var idx = team.members.indexOf(a.id); if (idx < 0) return false;
+  var H = V54_HUB;
+  var baseX = H.x + 150, baseY = H.y + H.ry - 190;
+  var off = V5612_SLOT[idx] || [0, 30 + idx * 20];
+  var tx = baseX + off[0], ty = baseY + off[1];
+  var dx = tx - a.x, dy = ty - a.y, dd = Math.hypot(dx, dy);
+  var spd = (idx === 0) ? 116 : 132;
+  if (dd > 4) { var sp = Math.min(dd, spd * dt); a.x += dx / dd * sp; a.y += dy / dd * sp; a.vx = dx / dd * spd; a.vy = dy / dd * spd; st.face = dx < 0 ? -1 : 1; }
+  else { a.vx = 0; a.vy = 0; }
+  st.state = 'go'; st.tx = tx; st.ty = ty; st.next = 'idle'; st.hold = 4;
+  var ax = a.x - H.x, ay = a.y - H.y; var arx = H.rx - 86, ary = H.ry - 86; var q = ax * ax / (arx * arx) + ay * ay / (ary * ary);
+  if (q > 1) { var k = 1 / Math.sqrt(q); a.x = H.x + ax * k; a.y = H.y + ay * k; }
+  v5612SquadBubble(team);
+  return true;
+}
+
+/* ── B-3. 기지 허브 '🧭 탐사대 작전 테이블' 그리기 (동적 소품) ──── */
+function v5612DrawSquadStation(camX, camY, vw, vh) {
+  var H = V54_HUB; var f = null;
+  for (var i = 0; i < V54_FACS.length; i++) if (V54_FACS[i].id === 'squad') { f = V54_FACS[i]; break; }
+  if (!f) return;
+  if (typeof ctx === 'undefined' || !ctx) return;
+  var x = f.x, y = f.y; var t = simTime;
+  if (x + 220 < camX || x - 220 > camX + vw || y + 220 < camY || y - 240 > camY + vh) return;
+  var team = v5612ActiveTeam();
+  ctx.save(); ctx.translate(x, y);
+  /* 바닥 상호작용 링 */
+  ctx.strokeStyle = 'rgba(125,211,252,0.22)'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.ellipse(0, 38, 104, 30, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = '#7dd3fc'; ctx.globalAlpha = 0.55 + 0.25 * Math.sin(t * 3 + 1.2); ctx.lineWidth = 2.6; ctx.beginPath(); ctx.ellipse(0, 38, 88, 24, 0, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
+  /* 테이블 다리 */
+  ctx.fillStyle = '#2a2118'; ctx.strokeStyle = 'rgba(11,9,24,0.97)'; ctx.lineWidth = 3.4; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.roundRect(-78, 6, 18, 34, 4); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(60, 6, 18, 34, 4); ctx.fill(); ctx.stroke();
+  /* 테이블 상판 (나무) */
+  var g = ctx.createLinearGradient(0, -34, 0, 22); g.addColorStop(0, '#5c4328'); g.addColorStop(1, '#3a2a19');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(-104, -34, 208, 52, 9); ctx.fill(); ctx.stroke();
+  /* 테두리 금장 */
+  ctx.strokeStyle = 'rgba(253,224,71,0.55)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-92, 16); ctx.lineTo(92, 16); ctx.stroke();
+  /* 펼쳐진 작전 지도 (양피지) */
+  ctx.save(); ctx.translate(0, -16); ctx.rotate(-0.035);
+  ctx.fillStyle = '#e9d8a6'; ctx.beginPath(); ctx.roundRect(-86, -22, 172, 36, 4); ctx.fill(); ctx.strokeStyle = 'rgba(11,9,24,0.97)'; ctx.lineWidth = 2.6; ctx.stroke();
+  /* 지도 격자 */
+  ctx.strokeStyle = 'rgba(120,90,40,0.45)'; ctx.lineWidth = 1;
+  for (var gx = -70; gx <= 70; gx += 14) { ctx.beginPath(); ctx.moveTo(gx, -20); ctx.lineTo(gx, 12); ctx.stroke(); }
+  for (var gy = -16; gy <= 8; gy += 8) { ctx.beginPath(); ctx.moveTo(-84, gy); ctx.lineTo(84, gy); ctx.stroke(); }
+  /* 해안선/등고선 */
+  ctx.strokeStyle = '#8a6d3b'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(-70, 6); ctx.bezierCurveTo(-46, -8, -30, 6, -8, -6); ctx.bezierCurveTo(10, -16, 34, -2, 56, -10); ctx.stroke();
+  ctx.strokeStyle = 'rgba(56,189,248,0.75)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(-76, -2); ctx.bezierCurveTo(-52, 10, -30, -2, -6, 8); ctx.bezierCurveTo(16, 14, 36, 2, 60, 10); ctx.lineTo(78, 8); ctx.stroke();
+  /* 붉은 깃발 핀 2개 · 푸른 깃발 핀 1개 (작전 표시) */
+  var pins = [[-48, -8, '#ef4444'], [28, -4, '#ef4444'], [58, 2, '#38bdf8']];
+  for (var p = 0; p < pins.length; p++) {
+    var px = pins[p][0], py = pins[p][1];
+    ctx.strokeStyle = '#1a1208'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, py - 13); ctx.stroke();
+    ctx.fillStyle = pins[p][2]; ctx.beginPath(); ctx.moveTo(px, py - 13); ctx.lineTo(px + 10, py - 9); ctx.lineTo(px, py - 5); ctx.closePath(); ctx.fill();
+  }
+  /* 나침반 (원 + 8각 별) */
+  ctx.save(); ctx.translate(0, -4); ctx.strokeStyle = '#7c2d12'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(0, 0, 8.5, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.moveTo(0, -8); ctx.lineTo(2.2, 0); ctx.lineTo(0, 8); ctx.lineTo(-2.2, 0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#1d4ed8'; ctx.beginPath(); ctx.moveTo(-8, 0); ctx.lineTo(0, 2); ctx.lineTo(8, 0); ctx.lineTo(0, -2); ctx.closePath(); ctx.fill(); ctx.restore();
+  ctx.restore();
+  /* 대형 깃발 (테이블 왼쪽) */
+  ctx.strokeStyle = 'rgba(11,9,24,0.97)'; ctx.lineWidth = 3.4; ctx.beginPath(); ctx.moveTo(-104, 8); ctx.lineTo(-104, -92); ctx.stroke();
+  ctx.fillStyle = '#7dd3fc'; ctx.beginPath(); ctx.moveTo(-102, -90); ctx.lineTo(-64, -78 + Math.sin(t * 3) * 2); ctx.lineTo(-102, -62); ctx.closePath(); ctx.fill(); ctx.stroke();
+  /* 테이블 오른쪽: 말뚝 깃발 + 탐사 가방 */
+  ctx.fillStyle = '#5b4636'; ctx.beginPath(); ctx.roundRect(86, -2, 26, 22, 5); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.roundRect(90, 4, 18, 5, 2); ctx.fill();
+  /* 라벨 */
+  ctx.font = '900 13px Jua, Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.lineWidth = 4.5; ctx.strokeStyle = 'rgba(11,9,24,0.97)';
+  ctx.strokeText('🧭 탐사대 편성', 0, -136); ctx.fillStyle = '#7dd3fc'; ctx.fillText('🧭 탐사대 편성', 0, -136);
+  ctx.font = '900 10px Jua, Pretendard, sans-serif';
+  if (team) {
+    var left = Math.max(0, Math.ceil((team.until - Date.now()) / 1000));
+    var mm = Math.floor(left / 60), ss = left % 60;
+    var txt = '🚩 탐사 중 · ' + team.members.length + '명 · ' + (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss;
+    ctx.strokeText(txt, 0, -118); ctx.fillStyle = '#fde68a'; ctx.fillText(txt, 0, -118);
+  } else {
+    var txt2 = '🖐 근처에서 [F] 상호작용 — 1~5명 팀 편성';
+    ctx.strokeText(txt2, 0, -118); ctx.fillStyle = '#bae6fd'; ctx.fillText(txt2, 0, -118);
+  }
+  ctx.restore();
+}
+try {
+  var _v5612DrawHub = v54DrawHub;
+  v54DrawHub = function (camX, camY, vw, vh) { var r = _v5612DrawHub.apply(this, arguments); try { v5612DrawSquadStation(camX, camY, vw, vh); } catch (eD0) {} return r; };
+} catch (eWrapHub) {}
+
+/* ── QA 훅 ─────────────────────────────────────────────────────── */
+try {
+  window.__V5612 = {
+    state: function () {
+      var ts = v5612Teams(); var d = v54Data();
+      return { version: (typeof VERSION !== 'undefined') ? VERSION : null, teams: ts.map(function (t) { return { tid: t.tid, members: t.members.slice(), until: t.until, zone: t.zone, zoneName: t.zoneName, power: t.power, reward: t.reward }; }), squad: (V568B.squad || []).slice(), zone: V568B.squadZone || 0, logCount: (d && d.expedLog) ? d.expedLog.length : 0, lastLog: (d && d.expedLog && d.expedLog[0]) ? d.expedLog[0] : null };
+    },
+    zoneBase: v5612ZoneBase, zoneInfo: v5612ZoneInfo, teamInfo: v5612TeamInfo, eligibleReason: v5612EligibleReason,
+    start: v5612StartSquad, cancelActive: function () { var t = v5612ActiveTeam(); return t ? v5612CancelSquad(t.tid) : false; },
+    resolveNow: function () { var ts = v5612Teams(); for (var i = 0; i < ts.length; i++) ts[i].until = Date.now() - 1; return v5612ResolveExped(v54Data()); },
+    forceResolve: function (forced) { var d = v54Data(); var ts = v5612Teams(d); if (!ts.length) return null; var t = ts.shift(); var r = v5612ApplySquadResult(t, d, forced); v5612RemoveTeamArtifacts(d, t); try { markDirty(); } catch (e) {} try { if (V54.panelOpen && V54.panelFac === 'squad' && typeof v54RenderPanel === 'function') v54RenderPanel(); } catch (e2) {} return r; },
+    gearCost: v5612GearCost, accCost: v5612AccCost, tierOf: v5612TierOf,
+    talk: function (id) { return v56Comfort(id); },
+    killAlly: v5612KillAlly,
+    activeTeam: v5612ActiveTeam,
+    drawStation: v5612DrawSquadStation
+  };
+} catch (eV5612) {}
+/* ═══ V5612-ADDON-END ═══ */
 
 initGame();
 </script>

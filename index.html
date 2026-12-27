@@ -3611,7 +3611,7 @@ body.dlg-open #v4-tip, body.dlg-open #toast, body.dlg-open #v4-cards, body.dlg-o
  * 단일 HTML/CSS/JS · Canvas 2D · 고정 스텝 루프 · 청크 월드 · v8 세이브
  * ========================================================================== */
 
-const VERSION = '5.6.9';   // v5.6.9: ⚡ PC·실폰 렉 완전 제거 — 오픈월드 지면 타일 캐시 뷰포트 맞춤 동적 용량(최원거리 evict·링 프리페치·1:1 블릿) + 지면 장식·마이크로 디테일 타일 베이크 + 안개 정적 레이어 캐시 + 적응형 DPR·그래픽 품질(자동/성능/고화질)·자동 경량 모드 + backdrop-filter(게임 HUD) 제거 + 미니맵 스로틀 + shadowBlur 0 + 몬스터 스프라이트 LOD  // v5.6.8: 🧹 친선전·대련장 제거(친선전 버튼·대련장 방·자동 대련 스케줄) + 💬 이동 중 동료 말 걸기(96px·즉시 정지·루틴 복귀) + ⚔ Lv·전투력 카드 표기 + 🏷 머리 위 Lv 이름표 + ⏳ 낚시·약초·사탕·한끼·훈련·탐험 5~10분 활동(MM:SS 카운트다운·Date.now 세이브·활동 중 출전 차단·취소 후 출전) + 📜 영입 조건 퀘스트(캐릭터별 결정론적 고유 조건) + 우측 상시 퀘스트 위젯   // v5.6.8: ⚡ 2D 렉 최적화 — 오픈월드 정적 지면(청크 바닥·바이옴 해안선·수채화 디테일) 오프스크린 타일 캐시 + 글로우·그림자·등급 링 스프라이트 캐시 + 등급 링 shadowBlur 제거 + 800명 도감 루프 정리(v3HudUpdate O(n²)·v54Data 스캔 스로틀·v562SyncIdle 배열 할당) + 저장 스로틀·무변경 쓰기 생략   // v5.6.7: 📖 메인 스토리 《네가 없는 세상에서, 다시 너와》 — 프롤로그(아크 초원 첫 만남) · RANK 1~5 · ACT 3~5 전환 컷씬 + RANK 100 ACT 6 진실 공개 · ACT 7 남은 생명(공명 핵 결속) + ACT 8 생존 4인 지원 버프 / 전사자 유품 1회성 약화 지원 분기 + 루미나 빛 희미화 + ACT 9 소멸 + EPILOGUE TRUE END 《네가 없는 세상에서, 다시 너와》 + 스토리 컷씬 갤러리(설정) + 진엔딩 영구 기록 · 보스 직전 자유 탐험 복귀 + 7막 2049 컷씬은 '오프닝 티저'로 보존   // v5.6.6: 💬 리얼 3~4턴 핑퐁 동료 대화(V566_CONVO · 66세트 · 타이핑 ··· · 20세트 중복 방지 · 말풍선 겹침 0) + 🧙 떠돌이 상인 순간이동 0 · 잡히는 종종걸음 도망(플레이어 속도 58.5%) · 잡히면 20초 거래 고정 · 대련장 방/컷씬/보스전 등장 금지 + 🎬 7막 영화급 오프닝 컷씬(V566_INTRO · SKIP ▸ · 설정 다시 보기) + 🃏 고대 제단 3열 대칭 다크 옵시디언 유물 카드(커스텀 SVG) + ✨ 신규 고유 동료 500명(ex_ally_001~500) · 신규 고유 적 500종(ex_enemy_001~500)   // v5.6.5: x   // v5.6.5: 🔒 조이스틱 위로 이동 시 브라우저 메뉴/시트·오버스크롤 차단(터치 전파 preventDefault + 조이스틱 활성 중 UI 잠금 + rot90 조이스틱 실제 가장자리 안전 여백)   // v5.6.4: ⚔️ 대련장 실시간 1:1 비살상 대련 + 전용 대형 대련장 방(즉시 XP 버튼(spar_now) 폐지 · 링 위에서 실제로 싸운 시간만큼만 XP·유대 적립 · 엄격한 1:1 단일 매치(대련 중 새 시작 차단) · calcSparPower 전투력 비율 XP 배율 · 전투력 상한 감쇠(역전 방지) · 소요시간 12+combatLv×4 · 비살상 HP 바닥 10% · 대강당에서 분리된 1320×900 대련장 방(페이드 입장/복귀 · 백그라운드 타이머)) // v5.6.3: ⚔️ 친선 대련 🔥 초극한 단일 고정(난이도 선택 버튼 UI·패널 완전 제거 · 기존 세이브의 어떤 duelDiff 값이 남아 있어도 항상 'super'로 동작 · tt 20·dmgPct 22.5%·sp 284·cd 0.66·tele 0.84·guardCd 0.68·dodge 1.28·chain 0.62) // v5.6.2: 🏰 기지 간지 리디자인(오픈월드 시타델 성채 외곽+광장+성문 아치 · 실내 대강당: 석조 타일·장미 창·빛줄기·긴 식탁·시설 4곳 아트 전면 교체 · 정적 아트 오프스크린 캐시) + 겹침 정리(기지 Lv 배지→성문 아치 상단 / 퀘스트 토스트→상단 안전 칩 / 출입문 안내→문 앞에서만) + 전 모달 선택지 잘림 0·화자/초상화 매핑(떠돌이 상인 등)·딤 보강 + 출전/대기 동료 분리 + NPC 간격 120px·최근접 우선 + ⚔️ 친선 대련 4단계 복원·리밸런스 // v5.6.1: 🔧 터치 고스트 클릭 완치(상호작용 [F] 알약 click 기반 통일 + 전역 모달 열림 400ms 가드 + 백드롭 pointerdown·click 이중 조건) + 컷인 서브 텍스트 사선 띠 안 정렬·이모지 SVG + 보스 타이틀 컷 중앙 딤 + v5.6: 🏰 거대 성(시타델 요새) 기지 확장 + 살아있는 동료단(수다·장난·식탁·모닥불·꿈 말풍선) + [A] 모모 + 단짝(호칭·선물·복수 출격·원수·유품·추모) + DAY N·HH:MM 고정 시계·아르케 간섭 + 컷인 사선 배너 글자 회전·정중앙 정렬 수정 + 파티 호흡 피버 + 보스 카운터 그로기 + 빈사 호위 + 7% 극적 각성(✦ 각성 배지) + 보스 50% 변신/부위 파괴/쌍둥이(10%)/0.8초 타이틀 컷/유물/바이옴 정화 + 미믹 + 무리 진형/빈사 도망/밤 흉포화 + 무기 3단계 진화 + 랜덤 날씨 + 떠돌이 상인 + 부탁 게시판 + 비밀 지하실 + 낚시/채집 + 우편함/기념 벽 + v5.5: 🖋 카툰 먹선 다크 매트 버튼·스킬·기본공격 아이콘 리디자인(전용 인라인 SVG · 기본 이모지 0 · #161a24/#1e2433 플랫 슬레이트 · #111 먹선 · 하단 입체 림) + 기본공격 먹선 스미어·칼날 잔상·히트스톱 강화 + 모바일/터치 [F] PC 키 표기 제거 + 중복 영입 NPC '요정 루미나' 제거(길잡이 요정 1명만) + 파이널 엔딩 3 「네오 서울의 새벽」 직전 대사 잔상 제거 + 합동 공격 14s→40s · 구출 16s→100s+동료별 쿨 · v5.4: 🏠 독립 기지 구역(허브) ↔ 오픈월드 전환(정문 포털·출구) + 시설 4곳(⚔️ 대련장·🏥 의무실·🔨 장비 제작소·🎯 훈련장) + 동료 집단 시스템 9종(자율 대련/훈련/휴식/산책 · 전투 Lv · 전우애 💞 · 라이벌 · 합동 공격 · 구출 · 탐험 · 승리 세리머니 · 성격 변화) · saved.v54 기본값 병합(기존 v8 필드 무손상) · v5.3: 🏰 독립 보스 성채/아레나 바이옴(오픈월드 거대 성채 파사드 + 독립 관문 아치 → 페이드·성문 연출 → 전용 성채 아레나 입장, 테마별 바닥·성벽·기둥·왕좌 배경, 보스 강림 → 격파/퇴각/패배 시 관문 앞 귀환) · 보스전 상단 HUD 세로 여백 분리(보스명/PHASE/체력바/전술 안내문) · 설정 화면 방향 토글 '가로 고정/자동 회전' 최상단 · 타이틀 버튼 글자 확대·안내문 12px · 5인 동료 체력바 가장자리 클램핑·보스 HUD 회피 · 요정 눈깜빡임 · v5.2: 🏰 타이틀 리디자인(배경 일러스트 + 우측 사선 금테 4버튼 · 처음부터 확인 모달) · 🔄 설정 탭 가로 모드 토글(html.nsh-rot90 ↔ 일반 화면, 별도 키 nsh_force_landscape) · 🏯 RANK N 보스 컨셉 전용 랜드마크 성소 바이옴(관문 아치 통과 진입 시 보스 등장 · 격파 시 RANK N+1 성소 활성화 · 미니맵 방향 마커) · 🖋 몬스터/보스 먹선 SD 마감 + 크기 위계(일반<정예<미니보스<보스) · ⏳ 자이로 크로노스 전용 시계 태엽 후광 · v5.1: 💚 동료 체력바 선명화(먹선 40×6px · 3px 간격 · 피격 잔상) · 한국어 받침 자동 조사(v501Josa) · 영입 대화창/7탭 카툰 먹선 UI 전면 개편 · 동료 전원 4모션 + 2차 물리 + 전용 무기 스미어 · 친선 대련 초극한 단일 고정 + HP 0 항복 승리 · v5.0.1/v5.0:  🎨 카툰 먹선 마스터 리빌드 — 주인공 전용 벡터 SD 치비(은발·붉은 머플러·시안 눈매·위상검·금빛 점선 등급 링) · 동료·NPC 전원 벡터 먹선 치비 통일([S] 검희 세레나 기준선) · 2단 셀 음영·림 하이라이트·입체 접촉 그림자·표정(깜빡임/공격/피격) · 바이옴 안개·빛줄기·빛먼지·랜턴 빛 웅덩이 · 히트스톱 33~50ms·카메라 셰이크·먹선 히트 스파크·crisp 크리티컬 팝업 · 길잡이 말풍선 캐릭터 겹침 제거 (세이브/밸런스 보존) · v4.8.6: 🔄 강제 가로모드(90° 회전 · html.nsh-rot90 · 세로 고정 WebView 대응) · v4.8.5: 실제 이동 변위 기반 전 캐릭터 좌우 반전(facing) 통일(데드존 20px/s·예고/조준 중 타깃 우선·이름표 정방향 유지) + 주인공·동료·몬스터 stride 주파수 실이동 속도 비례 칼동기화(체감 2배 이상 경쾌) · v4.7.0: 🔮 봉인 해제·🆘 포위 구출 리밸런스(DPS 비례 수정 HP · 수호자 파동 · 반동 파동 · 재생 · 다중 웨이브 · 포박 압박 게이지 · 20초 재도전 쿨타임) + 소환 쿨타임(보스 재도전·제단·구출 재소환 무한 방지 · 45초 저장 쿨타임) · v4.6.0: ⚔️ 친선 대련 리밸런스 — 난이도 3단계(보통·격전·극한) · 플레이어 화력 비례 스케일 · 전술 대응(선회·거리 좁히기·간파 가드→반격·후딜 간파 찬스·연격) · 45% 이하 2페이즈(집념) · 승리 보상 · v4.5.5: 대화창 액션 버튼 반폭(50%)·우측 배치('나중에'는 항상 우측 절반 — 좌하단 [F] 알약과 좌/우 완전 분리, [F]는 원위치 유지) + 주인공(플레이어) 필드 치비 v4.5.4 파이프라인 1:1 업그레이드(키아트 — 라벤더 롱헤어·골드 고글·골드 별핀·네이비 재킷 아크 블루 네온 파이핑·아크 코어·발광 블래스터) + 전역 버튼 쫀득 클릭 애니(눌림 scale 0.94·글로우 플래시·140ms 탄성 복귀·리플 링) · v4.5.4: 필드 2등신 치비 ↔ 대화창 바스트업 일러스트 1:1 싱크(v450Profile 단일 진실 원천 — 머리색·헤어·안경·의상 색·악세서리·아크 코어 파생 · 카이 박사 긴 청록 머리 + 사각 안경 + 흰 연구 가운 + 아크 블루 코어) · v4.5.3: '나중에' ↔ [F] 대화 관통 완치(body.dlg-open · [F] 알약 숨김 · 전체 화면 터치 차단막 #dlg-backdrop · 닫기 직후 350ms 고스트 탭 가드 · 하단 안전 여백 max(18px, 12px+safe) · 헤더 기어↔제목 알약 분리) · v4.5.2: #toast 초슬림 핫픽스(폭 ≤244px · 높이 ≤40px · 우측 일시정지·나침반·미니맵·위험 배너와 겹침 0) + 동료 영입/대화창 액션 버튼 겹침 100% 완치(세로 분리 gap 10 · 챔퍼드 clip-path 제거 · 본문만 스크롤·하단 버튼 잘림 0) · v4.5.1: 아레나 v4.3.2 Foley 3종 이식(dash·UI 차임·boss 처치) + 실기기 UI 완치 · v4.5.0: 바스트업 초상화 · 유기적 해안선 바이옴 경계 · 타이틀 키아트 · 3카드 레벨업 · 매트 다크 UI
+const VERSION = '5.6.10';   // v5.6.10: 🏷 주인공 머리 위 'Lv.X 히어로' 이름표 제거(동료 이름표 유지) · 🏯 야외 보스 제단 → 기존 전용 성역(성채 아레나) 입장·전투·복귀 연결 · 제단 자리를 묵직한 성역 진입 포탈로 재디자인 + 쿨타임/제단 문구 세계관 톤  // v5.6.9: ⚡ PC·실폰 렉 완전 제거 — 오픈월드 지면 타일 캐시 뷰포트 맞춤 동적 용량(최원거리 evict·링 프리페치·1:1 블릿) + 지면 장식·마이크로 디테일 타일 베이크 + 안개 정적 레이어 캐시 + 적응형 DPR·그래픽 품질(자동/성능/고화질)·자동 경량 모드 + backdrop-filter(게임 HUD) 제거 + 미니맵 스로틀 + shadowBlur 0 + 몬스터 스프라이트 LOD  // v5.6.8: 🧹 친선전·대련장 제거(친선전 버튼·대련장 방·자동 대련 스케줄) + 💬 이동 중 동료 말 걸기(96px·즉시 정지·루틴 복귀) + ⚔ Lv·전투력 카드 표기 + 🏷 머리 위 Lv 이름표 + ⏳ 낚시·약초·사탕·한끼·훈련·탐험 5~10분 활동(MM:SS 카운트다운·Date.now 세이브·활동 중 출전 차단·취소 후 출전) + 📜 영입 조건 퀘스트(캐릭터별 결정론적 고유 조건) + 우측 상시 퀘스트 위젯   // v5.6.8: ⚡ 2D 렉 최적화 — 오픈월드 정적 지면(청크 바닥·바이옴 해안선·수채화 디테일) 오프스크린 타일 캐시 + 글로우·그림자·등급 링 스프라이트 캐시 + 등급 링 shadowBlur 제거 + 800명 도감 루프 정리(v3HudUpdate O(n²)·v54Data 스캔 스로틀·v562SyncIdle 배열 할당) + 저장 스로틀·무변경 쓰기 생략   // v5.6.7: 📖 메인 스토리 《네가 없는 세상에서, 다시 너와》 — 프롤로그(아크 초원 첫 만남) · RANK 1~5 · ACT 3~5 전환 컷씬 + RANK 100 ACT 6 진실 공개 · ACT 7 남은 생명(공명 핵 결속) + ACT 8 생존 4인 지원 버프 / 전사자 유품 1회성 약화 지원 분기 + 루미나 빛 희미화 + ACT 9 소멸 + EPILOGUE TRUE END 《네가 없는 세상에서, 다시 너와》 + 스토리 컷씬 갤러리(설정) + 진엔딩 영구 기록 · 보스 직전 자유 탐험 복귀 + 7막 2049 컷씬은 '오프닝 티저'로 보존   // v5.6.6: 💬 리얼 3~4턴 핑퐁 동료 대화(V566_CONVO · 66세트 · 타이핑 ··· · 20세트 중복 방지 · 말풍선 겹침 0) + 🧙 떠돌이 상인 순간이동 0 · 잡히는 종종걸음 도망(플레이어 속도 58.5%) · 잡히면 20초 거래 고정 · 대련장 방/컷씬/보스전 등장 금지 + 🎬 7막 영화급 오프닝 컷씬(V566_INTRO · SKIP ▸ · 설정 다시 보기) + 🃏 고대 제단 3열 대칭 다크 옵시디언 유물 카드(커스텀 SVG) + ✨ 신규 고유 동료 500명(ex_ally_001~500) · 신규 고유 적 500종(ex_enemy_001~500)   // v5.6.5: x   // v5.6.5: 🔒 조이스틱 위로 이동 시 브라우저 메뉴/시트·오버스크롤 차단(터치 전파 preventDefault + 조이스틱 활성 중 UI 잠금 + rot90 조이스틱 실제 가장자리 안전 여백)   // v5.6.4: ⚔️ 대련장 실시간 1:1 비살상 대련 + 전용 대형 대련장 방(즉시 XP 버튼(spar_now) 폐지 · 링 위에서 실제로 싸운 시간만큼만 XP·유대 적립 · 엄격한 1:1 단일 매치(대련 중 새 시작 차단) · calcSparPower 전투력 비율 XP 배율 · 전투력 상한 감쇠(역전 방지) · 소요시간 12+combatLv×4 · 비살상 HP 바닥 10% · 대강당에서 분리된 1320×900 대련장 방(페이드 입장/복귀 · 백그라운드 타이머)) // v5.6.3: ⚔️ 친선 대련 🔥 초극한 단일 고정(난이도 선택 버튼 UI·패널 완전 제거 · 기존 세이브의 어떤 duelDiff 값이 남아 있어도 항상 'super'로 동작 · tt 20·dmgPct 22.5%·sp 284·cd 0.66·tele 0.84·guardCd 0.68·dodge 1.28·chain 0.62) // v5.6.2: 🏰 기지 간지 리디자인(오픈월드 시타델 성채 외곽+광장+성문 아치 · 실내 대강당: 석조 타일·장미 창·빛줄기·긴 식탁·시설 4곳 아트 전면 교체 · 정적 아트 오프스크린 캐시) + 겹침 정리(기지 Lv 배지→성문 아치 상단 / 퀘스트 토스트→상단 안전 칩 / 출입문 안내→문 앞에서만) + 전 모달 선택지 잘림 0·화자/초상화 매핑(떠돌이 상인 등)·딤 보강 + 출전/대기 동료 분리 + NPC 간격 120px·최근접 우선 + ⚔️ 친선 대련 4단계 복원·리밸런스 // v5.6.1: 🔧 터치 고스트 클릭 완치(상호작용 [F] 알약 click 기반 통일 + 전역 모달 열림 400ms 가드 + 백드롭 pointerdown·click 이중 조건) + 컷인 서브 텍스트 사선 띠 안 정렬·이모지 SVG + 보스 타이틀 컷 중앙 딤 + v5.6: 🏰 거대 성(시타델 요새) 기지 확장 + 살아있는 동료단(수다·장난·식탁·모닥불·꿈 말풍선) + [A] 모모 + 단짝(호칭·선물·복수 출격·원수·유품·추모) + DAY N·HH:MM 고정 시계·아르케 간섭 + 컷인 사선 배너 글자 회전·정중앙 정렬 수정 + 파티 호흡 피버 + 보스 카운터 그로기 + 빈사 호위 + 7% 극적 각성(✦ 각성 배지) + 보스 50% 변신/부위 파괴/쌍둥이(10%)/0.8초 타이틀 컷/유물/바이옴 정화 + 미믹 + 무리 진형/빈사 도망/밤 흉포화 + 무기 3단계 진화 + 랜덤 날씨 + 떠돌이 상인 + 부탁 게시판 + 비밀 지하실 + 낚시/채집 + 우편함/기념 벽 + v5.5: 🖋 카툰 먹선 다크 매트 버튼·스킬·기본공격 아이콘 리디자인(전용 인라인 SVG · 기본 이모지 0 · #161a24/#1e2433 플랫 슬레이트 · #111 먹선 · 하단 입체 림) + 기본공격 먹선 스미어·칼날 잔상·히트스톱 강화 + 모바일/터치 [F] PC 키 표기 제거 + 중복 영입 NPC '요정 루미나' 제거(길잡이 요정 1명만) + 파이널 엔딩 3 「네오 서울의 새벽」 직전 대사 잔상 제거 + 합동 공격 14s→40s · 구출 16s→100s+동료별 쿨 · v5.4: 🏠 독립 기지 구역(허브) ↔ 오픈월드 전환(정문 포털·출구) + 시설 4곳(⚔️ 대련장·🏥 의무실·🔨 장비 제작소·🎯 훈련장) + 동료 집단 시스템 9종(자율 대련/훈련/휴식/산책 · 전투 Lv · 전우애 💞 · 라이벌 · 합동 공격 · 구출 · 탐험 · 승리 세리머니 · 성격 변화) · saved.v54 기본값 병합(기존 v8 필드 무손상) · v5.3: 🏰 독립 보스 성채/아레나 바이옴(오픈월드 거대 성채 파사드 + 독립 관문 아치 → 페이드·성문 연출 → 전용 성채 아레나 입장, 테마별 바닥·성벽·기둥·왕좌 배경, 보스 강림 → 격파/퇴각/패배 시 관문 앞 귀환) · 보스전 상단 HUD 세로 여백 분리(보스명/PHASE/체력바/전술 안내문) · 설정 화면 방향 토글 '가로 고정/자동 회전' 최상단 · 타이틀 버튼 글자 확대·안내문 12px · 5인 동료 체력바 가장자리 클램핑·보스 HUD 회피 · 요정 눈깜빡임 · v5.2: 🏰 타이틀 리디자인(배경 일러스트 + 우측 사선 금테 4버튼 · 처음부터 확인 모달) · 🔄 설정 탭 가로 모드 토글(html.nsh-rot90 ↔ 일반 화면, 별도 키 nsh_force_landscape) · 🏯 RANK N 보스 컨셉 전용 랜드마크 성소 바이옴(관문 아치 통과 진입 시 보스 등장 · 격파 시 RANK N+1 성소 활성화 · 미니맵 방향 마커) · 🖋 몬스터/보스 먹선 SD 마감 + 크기 위계(일반<정예<미니보스<보스) · ⏳ 자이로 크로노스 전용 시계 태엽 후광 · v5.1: 💚 동료 체력바 선명화(먹선 40×6px · 3px 간격 · 피격 잔상) · 한국어 받침 자동 조사(v501Josa) · 영입 대화창/7탭 카툰 먹선 UI 전면 개편 · 동료 전원 4모션 + 2차 물리 + 전용 무기 스미어 · 친선 대련 초극한 단일 고정 + HP 0 항복 승리 · v5.0.1/v5.0:  🎨 카툰 먹선 마스터 리빌드 — 주인공 전용 벡터 SD 치비(은발·붉은 머플러·시안 눈매·위상검·금빛 점선 등급 링) · 동료·NPC 전원 벡터 먹선 치비 통일([S] 검희 세레나 기준선) · 2단 셀 음영·림 하이라이트·입체 접촉 그림자·표정(깜빡임/공격/피격) · 바이옴 안개·빛줄기·빛먼지·랜턴 빛 웅덩이 · 히트스톱 33~50ms·카메라 셰이크·먹선 히트 스파크·crisp 크리티컬 팝업 · 길잡이 말풍선 캐릭터 겹침 제거 (세이브/밸런스 보존) · v4.8.6: 🔄 강제 가로모드(90° 회전 · html.nsh-rot90 · 세로 고정 WebView 대응) · v4.8.5: 실제 이동 변위 기반 전 캐릭터 좌우 반전(facing) 통일(데드존 20px/s·예고/조준 중 타깃 우선·이름표 정방향 유지) + 주인공·동료·몬스터 stride 주파수 실이동 속도 비례 칼동기화(체감 2배 이상 경쾌) · v4.7.0: 🔮 봉인 해제·🆘 포위 구출 리밸런스(DPS 비례 수정 HP · 수호자 파동 · 반동 파동 · 재생 · 다중 웨이브 · 포박 압박 게이지 · 20초 재도전 쿨타임) + 소환 쿨타임(보스 재도전·제단·구출 재소환 무한 방지 · 45초 저장 쿨타임) · v4.6.0: ⚔️ 친선 대련 리밸런스 — 난이도 3단계(보통·격전·극한) · 플레이어 화력 비례 스케일 · 전술 대응(선회·거리 좁히기·간파 가드→반격·후딜 간파 찬스·연격) · 45% 이하 2페이즈(집념) · 승리 보상 · v4.5.5: 대화창 액션 버튼 반폭(50%)·우측 배치('나중에'는 항상 우측 절반 — 좌하단 [F] 알약과 좌/우 완전 분리, [F]는 원위치 유지) + 주인공(플레이어) 필드 치비 v4.5.4 파이프라인 1:1 업그레이드(키아트 — 라벤더 롱헤어·골드 고글·골드 별핀·네이비 재킷 아크 블루 네온 파이핑·아크 코어·발광 블래스터) + 전역 버튼 쫀득 클릭 애니(눌림 scale 0.94·글로우 플래시·140ms 탄성 복귀·리플 링) · v4.5.4: 필드 2등신 치비 ↔ 대화창 바스트업 일러스트 1:1 싱크(v450Profile 단일 진실 원천 — 머리색·헤어·안경·의상 색·악세서리·아크 코어 파생 · 카이 박사 긴 청록 머리 + 사각 안경 + 흰 연구 가운 + 아크 블루 코어) · v4.5.3: '나중에' ↔ [F] 대화 관통 완치(body.dlg-open · [F] 알약 숨김 · 전체 화면 터치 차단막 #dlg-backdrop · 닫기 직후 350ms 고스트 탭 가드 · 하단 안전 여백 max(18px, 12px+safe) · 헤더 기어↔제목 알약 분리) · v4.5.2: #toast 초슬림 핫픽스(폭 ≤244px · 높이 ≤40px · 우측 일시정지·나침반·미니맵·위험 배너와 겹침 0) + 동료 영입/대화창 액션 버튼 겹침 100% 완치(세로 분리 gap 10 · 챔퍼드 clip-path 제거 · 본문만 스크롤·하단 버튼 잘림 0) · v4.5.1: 아레나 v4.3.2 Foley 3종 이식(dash·UI 차임·boss 처치) + 실기기 UI 완치 · v4.5.0: 바스트업 초상화 · 유기적 해안선 바이옴 경계 · 타이틀 키아트 · 3카드 레벨업 · 매트 다크 UI
 const SAVE_KEY_V8 = 'neo_seoul_openworld_v8';
 const SAVE_KEY_V7 = 'neo_seoul_openworld_v7';
 const SAVE_KEY_V8_BACKUP = 'neo_seoul_openworld_v8_backup';
@@ -8720,7 +8720,7 @@ function v41BossChallengeInfo(rank) {
   if (rr === cur && saved.kills < 15) return { ok: false, reason: `보스 봉인 — 몬스터 15마리 처치 후 도전 가능 (${saved.kills}/15)` };
   if (rr === cur && saved.bossRespawnAtKill > saved.kills) return { ok: false, reason: `쿨타임 — 몬스터 ${saved.bossRespawnAtKill - saved.kills}마리 더 처치하면 도전 가능` };
   const _cd = (typeof v470BossSummonLeft === 'function') ? v470BossSummonLeft() : 0;
-  if (_cd > 0) return { ok: false, reason: `보스 소환 쿨타임 — ${_cd}초 후 도전 가능` };
+  if (_cd > 0) return { ok: false, reason: `성역 잔향이 가시지 않음 — ${_cd}초 후 재개방` };   /* v5.6.10: 쿨타임 문구 세계관 톤 */
   return { ok: true, reason: '도전 가능!' };
 }
 function v411ChallengeBoss(rank) {
@@ -11865,7 +11865,7 @@ function v4TipForV3(v) {
       v4SetTip('🏰 기지 관리', `기지 Lv.${v3State().base.lv}`, '안전 구역 성소', 'F');
     } else if (v.kind === 'altar') {
       const def = V3_BOSS_EXP[v.id]; const chk = v3AltarCheck(v.id);
-      v4SetTip(`⛩️ ${def.altarName}`, `${def.icon} ${def.name}`, chk.ok ? '✨ 차원 개방 준비 완료' : ('⬜ ' + (chk.missing[0] || '조건 미충족')), 'F');
+      v4SetTip(`🏯 ${def.altarName}`, `${def.icon} ${def.name}`, chk.ok ? '✨ 성역 개방 준비 완료' : ('🔒 ' + (chk.missing[0] || '조건 미충족')), 'F');
     } else if (v.kind === 'capture') {
       const npc = getAllyDef(v.id) || { name: '' };
       v4SetTip(`🔮 ${npc.icon || ''} ${npc.name}`, '공명 구속 준비 완료!', '약화 30% 이하', 'F');
@@ -14047,8 +14047,6 @@ function drawHero(x, y, f, moving) {
     /* v5.0 — 히어로 벡터 치비 전용 상태 (표정·참격 스미어·시전 봉인진·사망) */
     atkK: player.atkAnimT > 0 ? Math.max(0, player.atkAnimT / 0.16) : 0, atkAng: ang, deadFlag: player.dead > 0, chrono: (player.chronoBoostT || 0) > 0,
     castT: player.castT || 0, castDur: player.castDur || 0.45, castKind: player.castKind || '' });
-  /* v5.6.8: 영웅 머리 위 이름표 (Lv.X 히어로) */
-  try { if (player.dead <= 0) { ctx.save(); ctx.font = 'bold 9px sans-serif'; const _hl = 'Lv.' + (saved.lv || 1) + ' 히어로'; const _hw = ctx.measureText(_hl).width + 12; v4Pill(-_hw / 2, -58 + hbob, _hw, 13, 'rgba(8,5,20,0.82)', 1.8, '#7dd3fc'); ctx.fillStyle = '#e0f2fe'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(_hl, 0, -58 + hbob + 6.8); ctx.restore(); } } catch (eHTag) {}
   const _v50Hero = (typeof V50_CARTOON !== 'undefined' && V50_CARTOON);
   /* v4.5.5: 무기는 동료 치비의 'gun' 파츠를 그대로 쓰되, 머리(2등신)에 가리지 않게 +7px 아래 가슴 높이에서 발사 (v5.0: 전용 위상검으로 대체) */
   if (!_v50Hero && !v480CharSpriteOn('hero')) { ctx.save(); ctx.translate(0, 7); v41DrawChibiWeapon(hst, 0, ang, false, null); ctx.restore(); }
@@ -19209,7 +19207,7 @@ function v3AltarCheck(id) {
   if (def.reqBase && s.base.lv < def.reqBase) missing.push(`기지 Lv.${def.reqBase} (현재 ${s.base.lv})`);
   if (def.reqEngine && v3FacLv('engine') < def.reqEngine) missing.push(`차원 엔진 Lv.${def.reqEngine} (현재 ${v3FacLv('engine')})`);
   const _bcd = (typeof v470BossSummonLeft === 'function') ? v470BossSummonLeft() : 0;
-  if (_bcd > 0) missing.push(`보스 소환 쿨타임 — ${_bcd}초 후 재도전 가능`);
+  if (_bcd > 0) missing.push(`성역 잔향이 가시지 않음 — ${_bcd}초 후 재개방`);   /* v5.6.10: 쿨타임 문구 세계관 톤 */
   if (def.reqSPlus) {
     const n = v3PartyList().filter(id2 => { const d = getAllyDef(id2); const t = d && d.tier; return t === 'S' || t === 'SS' || t === 'SSS' || t === 'EX'; }).length;
     if (n < def.reqSPlus) missing.push(`파티 내 S 이상 동료 ${n}/${def.reqSPlus}`);
@@ -19229,17 +19227,17 @@ function v3AltarInteract(id) {
   const s = v3State();
   const chk = v3AltarCheck(id);
   if (!chk.ok) {
-    queueDialog({ title: `⛩️ ${def.altarName} — 조건 미충족`, body: `${def.icon} ${def.name} · ${def.dim}\n제단이 아직 열리지 않았습니다.\n\n부족한 조건:\n• ${chk.missing.join('\n• ')}`, options: [{ label: '알겠어요', cls: 'prim', fn: () => {} }] });
+    queueDialog({ title: `🏯 ${def.altarName} — 성역 봉인`, body: `${def.icon} ${def.name} · 「${def.dim}」\n성역의 문이 아직 열리지 않았습니다.\n\n봉인 조건:\n• ${chk.missing.join('\n• ')}`, options: [{ label: '알겠어요', cls: 'prim', fn: () => {} }] });
     return true;
   }
   if (findActiveBoss()) { showToast('⚠️ 진행 중인 보스 교전을 마친 뒤 제단을 여세요.'); return true; }
   const entered = !!s.exp.entered[id];
   saved.v3._altarBusy = true;
   queueDialog({
-    title: `⛩️ ${def.altarName}`, body: `${def.icon} ${def.name}\n전용 차원: 「${def.dim}」\n${def.desc}\n\n${entered ? '첫 입장 재료는 이미 소모되었습니다. 재도전은 무료입니다.' : '제단이 빛납니다 — 입장 재료를 소모하고 보스가 봉인된 전용 차원으로 이동합니다.'}\n⚠️ 패배 시 5초 후 자동 귀환 · 철수 시 핵심 보상 없음`,
+    title: `🏯 ${def.altarName}`, body: `${def.icon} ${def.name}\n성역: 「${def.dim}」\n${def.desc}\n\n${entered ? '첫 입장 재료는 이미 소모되었습니다. 재도전은 무료입니다.' : '성역의 문이 빛납니다 — 입장 재료를 소모하고 보스가 봉인된 성역 안으로 들어갑니다.'}\n⚠️ 성역 안에서만 교전 · 승리/패배/철수 시 원래 자리로 귀환 · 철수 시 핵심 보상 없음`,
     required: true,
     options: [
-      { label: `🌀 차원 개방 — 「${def.dim}」으로 이동`, cls: 'perk', fn: () => { saved.v3._altarBusy = false; v3StartExpedition(id); } },
+      { label: `🌀 성역 개방 — 「${def.dim}」으로 입장`, cls: 'perk', fn: () => { saved.v3._altarBusy = false; v3StartExpedition(id); } },
       { label: '나중에', fn: () => { saved.v3._altarBusy = false; } }
     ]
   });
@@ -19259,7 +19257,10 @@ function v3StartExpedition(id) {
     ex.entered[id] = true;
   }
   ex.returnPos = { x: Math.round(player.x), y: Math.round(player.y) };
-  const ac = v3ArenaCenter(id);
+  const rank = Math.max(1, saved.bossRank || 1);
+  /* v5.6.10: 야외 필드 한가운데(구 600000 좌표) 대신 기존 전용 성역(성채 아레나 V53_ARENA)으로 입장 —
+     성역 비주얼·경계·연출·미니맵·복귀 로직을 그대로 재사용(잡몹·도로·나무·NPC 0). */
+  const ac = { x: V53_ARENA.x, y: V53_ARENA.y };
   enemies.length = 0; v41ClearAllCombatFx();
   activeEncounter = null; gravWell = null; timeField = null; bossFight.active = false; bossFight.hit = false; aip.reset();
   ex.active = { id: id, t: 0, arenaX: ac.x, arenaY: ac.y, attempts: (ex.attempts[id] || 0) + 1 };
@@ -19267,18 +19268,15 @@ function v3StartExpedition(id) {
   ex.totalDmg[id] = 0;
   if (!ex.bestPhase[id]) ex.bestPhase[id] = 0;
   ex.alert = (ex.retreatStreak || 0) >= 3; ex.alertUsed = false;
-  player.x = ac.x; player.y = ac.y - 170; player.vx = 0; player.vy = 0; player.invT = 1.6; player.graceT = 0; player.dead = 0;
   if (typeof healAllies === 'function') healAllies(0.35, null);
-  chunks.clear();
-  const rank = Math.max(1, saved.bossRank || 1);
-  const b = spawnBoss(id, rank, ac.x, ac.y - 110, '차원 원정', null, { explicit: true });   // v4.1.1: 제단 [차원 개방] 명시적 수락 시에만
-  if (b) {
-    b.isExpBoss = true; b.expId = id; b.homeX = ac.x; b.homeY = ac.y - 110; saved.pendingBoss = null;
-    if (ex.alert) b.alertStart = true;
+  if (typeof v53EnterExpedition !== 'function' || !v53EnterExpedition(id, rank, ex.returnPos.x, ex.returnPos.y)) {
+    ex.active = null;
+    showToast('⚠️ 성역 입장에 실패했습니다. 잠시 후 다시 시도하세요.');
+    return false;
   }
-  showAiBadge(`✨ 차원 원정 — 「${def.dim}」`);
-  showBossBanner(`원정 · ${def.dim}`, def.name, `⛩️ ${def.altarName} 차원 개방`);
-  addPop(player.x, player.y - 40, `🌀 「${def.dim}」 진입!`, '#c4b5fd', 14);
+  showAiBadge(`✨ 성역 원정 — 「${def.dim}」`);
+  showBossBanner(`원정 · ${def.dim}`, def.name, `🏯 ${def.altarName} 성역 개방`);
+  addPop(player.x, player.y - 40, `🌀 「${def.dim}」 성역 입장!`, '#c4b5fd', 14);
   if (ex.alert) showToast('⚠️ 연속 철수 3회 — 보스가 [경계] 상태로 시작합니다 (첫 패턴 전조 -0.5초).');
   markDirty(); saveNow(false);
   return true;
@@ -19288,6 +19286,8 @@ function v3ClearArena() {
   activeEncounter = null; gravWell = null; timeField = null; bossFight.active = false; aip.reset();
 }
 function v3ReturnFromExpedition(save) {
+  /* v5.6.10: 성역 아레나(제단 원정)에서는 즉시 텔레포트하지 않고 기존 성역 퇴장 연출(페이드 → 제단 자리 귀환)에 맡긴다 */
+  if (typeof V53 !== 'undefined' && V53.active && V53.expId) { return v53StartExit('flee'); }
   const s = v3State(); const ex = s.exp;
   const rp = ex.returnPos || { x: V3_BASE_MARK.x, y: V3_BASE_MARK.y + 40 };
   v3ClearArena();
@@ -19330,7 +19330,12 @@ function v3OnExpBossDefeated(b) {
   v470SetBossSummonCd();   /* v4.7: 원정 보스 재소환 쿨타임 */
   v3PartyList().forEach(id2 => v3AddBond(id2, 6, true));
   const bx = b.x, by = b.y, bcol = b.col;
-  v3ReturnFromExpedition(false);
+  /* v5.6.10: 성역 아레나 승리 — 보상 대화를 닫으면 기존 성역 승리 연출(v53Update 'victory')이 제단 자리로 귀환시킨다 */
+  if (typeof V53 !== 'undefined' && V53.active && V53.expId === id) {
+    V53.phase = 'victory'; V53.t = 0; V53.result = 'victory'; V53.boss = null;
+    try { eBullets.clear(); hazes.clear(); waves.clear(); teles.clear(); } catch (eC) {}
+    try { addPop(V53_ARENA.x, V53_ARENA.y - 30, '🏆 「' + def.dim + '」 ' + def.name + ' 격파!', '#fde047', 15); } catch (eP) {}
+  } else v3ReturnFromExpedition(false);
   addSparks(bx, by, bcol, 44); shake = Math.max(shake, 12); sfx('kill');
   try { v451Sfx('boss'); } catch (eS451) {}   /* v4.5.1: 원정 보스 격파 Foley */
   const sealM = V3_MATS[def.seal];
@@ -19341,6 +19346,16 @@ function v3OnExpBossDefeated(b) {
   });
   addXp(260);
   markDirty(); saveNow(false); checkAchievements();
+}
+/* v5.6.10: 성역 아레나에서 패배 — 기존 원정 실패 처리(보스 퇴장·재소환 쿨타임)만 하고, 귀환은 성역 퇴장 연출이 제단 자리로 처리 */
+function v3ExpArenaFail() {
+  const s = saved && saved.v3; if (!s || !s.exp || !s.exp.active) return false;
+  const ex = s.exp;
+  ex.active = null; ex.alert = false; ex.alertUsed = false;
+  const b = findActiveBoss(); if (b) b.removeMe = true;
+  if (typeof v470SetBossSummonCd === 'function') v470SetBossSummonCd();
+  markDirty();
+  return true;
 }
 function v3OnRevive() {
   const s = saved && saved.v3; if (!s || !s.exp || !s.exp.active) return false;
@@ -19761,7 +19776,7 @@ function v3DoNormalRetreat() {
   ex.active = null;
   v3ReturnFromExpedition(false);
   addPop(player.x, player.y - 42, `🚪 일반 철수 — 「${def.dim}」 이탈 (일반 자원 유지 · 핵심 보상 없음)`, '#7dd3fc', 13);
-  showToast(`🚪 일반 철수 완료 — 「${def.dim}」에서 기지로 귀환했습니다.${ex.retreatStreak >= 3 ? ' ⚠️ 연속 철수 3회 — 다음 도전은 보스가 [경계] 상태로 시작합니다.' : ''}`);
+  showToast(`🚪 일반 철수 완료 — 「${def.dim}」 성역에서 제단 자리로 귀환했습니다.${ex.retreatStreak >= 3 ? ' ⚠️ 연속 철수 3회 — 다음 도전은 보스가 [경계] 상태로 시작합니다.' : ''}`);
   markDirty(); saveNow(false);
   return true;
 }
@@ -19771,9 +19786,9 @@ function v3ConfirmNormalRetreat() {
   const def = V3_BOSS_EXP[ex.active.id];
   queueDialog({
     title: '🚪 일반 철수 — ⚓ 앵커 없음',
-    body: `비상 차원 앵커가 없습니다.\n\n지금 바로 철수하면 「${def.dim}」에서 즉시 기지로 귀환합니다.\n· 일반 자원은 유지 · 핵심 보상(봉인·보스 잔향·차원 파편) 없음\n· 도전 횟수 +1 · 연속 철수 기록 +1`,
+    body: `비상 차원 앵커가 없습니다.\n\n지금 바로 철수하면 「${def.dim}」 성역에서 즉시 제단 자리로 귀환합니다.\n· 일반 자원은 유지 · 핵심 보상(봉인·보스 잔향·차원 파편) 없음\n· 도전 횟수 +1 · 연속 철수 기록 +1`,
     options: [
-      { label: '🚪 지금 철수 (기지 귀환)', cls: 'prim', fn: () => { v3DoNormalRetreat(); } },
+      { label: '🚪 지금 철수 (제단 귀환)', cls: 'prim', fn: () => { v3DoNormalRetreat(); } },
       { label: '계속 싸운다', fn: () => {} }
     ]
   });
@@ -20024,28 +20039,14 @@ function drawV3World(camX, camY) {
       }
       /* v4.0: 발자국/흔적 마커 없음 (맞춤 아이템 + 대화 영입) */
       /* v4.1.1: 보스 원정 흔적 마커 제거 — 제단(⛩️)만 표시 */
+      /* v5.6.10: 초라한 소품(⛩️) 대신 기존 성역 관문과 같은 먹선·석조·발광 룬 문법의 '성역 진입 포탈' 모놀리스 */
       for (let e = 0; e < V3_EXP_IDS.length; e++) {
         const id = V3_EXP_IDS[e]; const def = V3_BOSS_EXP[id];
         const ax = def.altar[0], ay = def.altar[1];
-        if (ax > camX - 60 && ax < camX + __vw + 60 && ay > camY - 60 && ay < camY + __vh + 60) {
+        if (ax > camX - 96 && ax < camX + __vw + 96 && ay > camY - 80 && ay < camY + __vh + 250) {
           const ready = v3AltarCheck(id).ok;
           ctx.save(); ctx.translate(ax, ay);
-          v4ShadowEllipse(2, 22, 26, 9, 0.5);
-          if (ready) v4Glow(0, -4, 54, 'rgba(253,224,71,0.75)', 0.85); else v4Glow(0, -4, 44, 'rgba(168,85,247,0.55)', 0.7);
-          ctx.beginPath(); ctx.arc(0, 0, 30 + Math.sin(t * 3 + e) * 3, 0, TAU);
-          ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.stroke();
-          ctx.strokeStyle = ready ? '#fde047' : '#a78bfa'; ctx.lineWidth = 3; ctx.stroke();
-          /* 제단 받침 (잉크 석대) */
-          ctx.fillStyle = INK; ctx.beginPath(); ctx.roundRect(-22, 8, 44, 18, 5); ctx.fill();
-          ctx.fillStyle = '#5b21b6'; ctx.beginPath(); ctx.roundRect(-18, 11, 36, 12, 3); ctx.fill();
-          ctx.fillStyle = '#8b5cf6'; ctx.beginPath(); ctx.roundRect(-18, 11, 36, 5, 2.5); ctx.fill();
-          ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.roundRect(-8, 20, 16, 3, 1.5); ctx.fill();
-          ctx.font = '22px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText('⛩️', 0, -4);
-          ctx.font = 'bold 10px sans-serif';
-          const altW = Math.max(62, ctx.measureText(def.altarName).width + 16);
-          v4Pill(-altW / 2, -48, altW, 16, 'rgba(8,5,20,0.88)', 2, ready ? '#fde047' : '#c4b5fd');
-          ctx.fillStyle = '#fef9c3'; ctx.fillText(def.altarName, 0, -40);
+          if (typeof v53DrawExpPortal === 'function') v53DrawExpPortal(id, def, ready, t);
           ctx.restore();
         }
       }
@@ -20067,8 +20068,8 @@ function drawV3World(camX, camY) {
       }
       ctx.restore();
     }
-    /* 원정 전용 차원 아레나 */
-    if (s.exp.active) {
+    /* 원정 전용 차원 아레나 (v5.6.10: 성역 아레나 V53.active 가 그리므로 구 필드 링은 생략) */
+    if (s.exp.active && !(typeof v53InArena === 'function' && v53InArena())) {
       const act = s.exp.active; const def = V3_BOSS_EXP[act.id];
       const cx = act.arenaX, cy = act.arenaY;
       ctx.save();
@@ -20432,16 +20433,16 @@ function qtyOwned(rid) {
 }
 function v3RenderExpeditionTab() {
   const s = v3State(); const ex = s.exp;
-  let h = `<div class="p-note">보스는 지도에 바로 나타나지 않습니다. ⛩️ 제단에 가서 상호작용하거나 아래 [⚔️ 도전] 버튼을 눌러 조건을 확인한 뒤 전용 차원으로 입장하세요.<br>지도에서 ⛩️(제단) 마커를 찾으면 됩니다.</div>`;
+  let h = `<div class="p-note">보스는 지도에 바로 나타나지 않습니다. 🏯 성역 포탈에 가서 상호작용하거나 아래 [⚔️ 도전] 버튼을 눌러 조건을 확인한 뒤 성역 안으로 입장하세요.<br>지도에서 🏯(성역 포탈) 마커를 찾으면 됩니다.</div>`;
   if (ex.active) h += `<div class="p-row active"><div class="p-ico">🌀</div><div class="p-main"><div class="p-name">원정 진행 중 — ${esc(V3_BOSS_EXP[ex.active.id].dim)}</div><div class="p-desc">보스 격파 / 패배(자동 귀환) / 철수 중 선택하세요.</div></div></div>`;
   V3_EXP_IDS.forEach(id => {
     const def = V3_BOSS_EXP[id];
     const chk = v3AltarCheck(id);
     const done = s.inv.seals[id] === 1;
-    const missingHtml = chk.ok ? '<span style="color:#86efac">✨ 입장 조건 충족 — 제단에서 상호작용 또는 아래 [⚔️ 도전]</span>' : chk.missing.map(m => `<span style="color:#fca5a5">⬜ ${esc(m)}</span>`).join('<br>');
+    const missingHtml = chk.ok ? '<span style="color:#86efac">✨ 입장 조건 충족 — 성역 포탈에서 상호작용 또는 아래 [⚔️ 도전]</span>' : chk.missing.map(m => `<span style="color:#fca5a5">⬜ ${esc(m)}</span>`).join('<br>');
     h += `<div class="p-row ${done ? 'active' : ''}"><div class="p-ico">${def.icon}</div><div class="p-main">`
       + `<div class="p-name">${esc(def.name)}<small class="cx-state">${done ? '🏆 격파 완료' : (ex.entered[id] ? '재도전 무료' : '미격파')}</small></div>`
-      + `<div class="p-desc">전용 차원 「${esc(def.dim)}」 · 제단 ${esc(def.altarName)} (${def.altar[0]}, ${def.altar[1]}) — ${esc(def.altarHint)}<br>${esc(def.desc)}</div>`
+      + `<div class="p-desc">성역 「${esc(def.dim)}」 · 진입 포탈 ${esc(def.altarName)} (${def.altar[0]}, ${def.altar[1]}) — ${esc(def.altarHint)}<br>${esc(def.desc)}</div>`
       + `<div class="p-tag">보상 ${V3_MATS[def.seal].icon}${V3_MATS[def.seal].name} + 강탈 스킬 ${BOSS_SKILLS[def.skill].icon}${BOSS_SKILLS[def.skill].name}</div>`
       + `<div class="p-desc" style="margin-top:3px;line-height:1.6">${missingHtml}</div>`
       + `<div class="p-tag">도감 기록: 최고 페이즈 P${ex.bestPhase[id] || 0} · 누적 피해 ${Math.round(ex.totalDmg[id] || 0)} · 도전 ${ex.attempts[id] || 0}회${ex.retreatStreak >= 3 && ex.entered[id] ? ' · ⚠️ 연속 철수 ' + ex.retreatStreak + '회 (경계 상태 시작)' : ''}</div>`
@@ -20642,7 +20643,7 @@ function v3FindNearInteract() {
     const id = V3_EXP_IDS[i]; const def = V3_BOSS_EXP[id];
     if (hyp(player.x - def.altar[0], player.y - def.altar[1]) < 80) {
       const chk = v3AltarCheck(id);
-      return { kind: 'altar', id: id, label: `⛩️ ${(typeof v55F === 'function') ? v55F() : '[F] '}${def.altarName} ${chk.ok ? '— 차원 개방' : '— 조건 확인'}` };
+      return { kind: 'altar', id: id, label: `🏯 ${(typeof v55F === 'function') ? v55F() : '[F] '}${def.altarName} ${chk.ok ? '— 성역 개방' : '— 봉인 확인'}` };
     }
   }
   let bestNode = null, bestD = 58;
@@ -28423,8 +28424,7 @@ function v56InstallHooks() {
         if (b) {
           v56OnArenaBossSpawn(b);
           v56BossTitleCut((V53.bossName || b.name || 'BOSS'), 'RANK ' + V53.rank + ' — ' + (V53.name || '성채의 주인'), V53.icon);
-          v56SpawnParts(b);
-          v56MakeTwin(b);
+          if (!V53.expId) { v56SpawnParts(b); v56MakeTwin(b); }   /* v5.6.10: 제단 원정 보스는 기존 원정 규칙 그대로 — 성채 전용 부위/쌍둥이 변형 없음 */
         }
       } catch (e) {}
       return b;
@@ -28435,10 +28435,11 @@ function v56InstallHooks() {
     const _oldRet = v53ReturnToWorld;
     v53ReturnToWorld = function () {
       const wasVictory = (V53.exitReason === 'victory');
+      const _wasExp = !!V53.expId;   /* v5.6.10: 제단 원정 승리는 기존 원정 보상만 — 성채 전용 바이옴 정화 보너스는 적용하지 않는다 */
       const r = _oldRet();
       try {
         v56OnArenaExit();
-        if (wasVictory) {
+        if (wasVictory && !_wasExp) {
           const v = v56D(); const b = (typeof biomeAt === 'function') ? biomeAt(player.x, player.y) : null;
           if (v && b && b.id) { v.purified[b.id] = v.clock.day || 1; v.stats.purify = (v.stats.purify || 0) + 1; v56MarkDirty(); try { v56Toast('🌸 바이옴 정화 — ' + (b.name || b.id) + '이(가) 영구히 밝아졌다! 따뜻한 햇살과 꽃잎이 내린다.'); } catch (e1) {} try { v56AddGallery('🌸 바이옴 정화', (b.name || b.id) + '을(를) 어둠에서 되찾았다.', 'purify'); } catch (e2) {} }
         }
@@ -32920,7 +32921,8 @@ const V53 = {
   active: false, phase: 'idle', t: 0, introDur: 2.55,
   rank: 0, kind: '', theme: null, icon: '', name: '', bossName: '', bossShort: '', element: '',
   returnX: 0, returnY: 0, gateAng: Math.PI / 2, tier: 0,
-  bossSpawned: false, boss: null, result: null, exitReason: null, fadeTarget: 0
+  bossSpawned: false, boss: null, result: null, exitReason: null, fadeTarget: 0,
+  expId: null   /* v5.6.10: 제단 원정 보스전 — 기존 성역 아레나를 빌려 쓰는 모드(값: V3_BOSS_EXP id) */
 };
 let __v53GateHintAt = -99, __v53SealMsgAt = -99;
 let __v53LastCamX = 0, __v53LastCamY = 0;
@@ -32954,10 +32956,14 @@ function v53BindExit() {
 function v53SyncFade() {
   const d = v53Dom();
   try { if (d.f) d.f.classList.toggle('on', V53.fadeTarget > 0.5); } catch (e) {}
-  try { if (d.x) d.x.classList.toggle('on', V53.active && (V53.phase === 'intro' || V53.phase === 'combat' || V53.phase === 'victory')); } catch (e2) {}
+  try { if (d.x) d.x.classList.toggle('on', V53.active && !V53.expId && (V53.phase === 'intro' || V53.phase === 'combat' || V53.phase === 'victory')); } catch (e2) {}   /* v5.6.10: 제단 원정은 원정 철수 버튼(앵커·확인 규칙)만 사용 */
 }
 function v53RequestLeave() {
   if (!V53.active) return false;
+  if (V53.expId) {   /* v5.6.10: 제단 원정 — 성역 퇴각도 기존 원정 철수 규칙(앵커 채널링 / 확인 후 즉시 철수)을 따른다 */
+    if (V53.phase === 'intro' || V53.phase === 'combat') { try { if (typeof v3HudRetreatTap === 'function') { v3HudRetreatTap(); return true; } } catch (eR) {} v53StartExit('flee'); return true; }
+    return false;
+  }
   if (V53.phase === 'intro' || V53.phase === 'combat') { v53StartExit('flee'); return true; }
   return false;
 }
@@ -33029,6 +33035,31 @@ function v53EnterSanctuary(s) {
   try { addPop(player.x, player.y - 54, '🏰 ' + s.icon + ' ' + s.name + ' — 성채 입장', s.col, 14); } catch (e1) {}
   return true;
 }
+/* v5.6.10 — 🏯 야외 보스 제단(차원 원정) → 기존 성역(성채 아레나) 입장.
+   새 아레나를 또 만들지 않고 v53 성채 아레나의 상태·연출·경계·미니맵·복귀 로직을 그대로 빌려 쓴다.
+   테마는 기존 V52_SANCH_THEMES(성소 10종) 중 원정 보스에 1:1 매칭되는 것만 고른다. */
+var V53_EXP_THEME = { chrono: 'clocktower', seraph: 'cathedral', nocturne: 'organhall', spider: 'mirrorcourt', reddragon: 'volcanofort', primordial: 'voidthrone' };
+function v53EnterExpedition(id, rank, rx, ry) {
+  if (V53.active) return false;
+  const def = (typeof V3_BOSS_EXP !== 'undefined') ? V3_BOSS_EXP[id] : null; if (!def) return false;
+  const kind = V53_EXP_THEME[id] || 'voidthrone';
+  const th = V52_SANCH_THEMES[kind] || V52_SANCH_THEMES.voidthrone;
+  V53.expId = id;
+  V53.rank = Math.max(1, Math.round(rank || 1));
+  V53.kind = kind; V53.theme = th; V53.icon = def.icon; V53.name = def.dim;
+  V53.bossName = def.name; V53.bossShort = def.name; V53.element = '';
+  V53.tier = v53TierAt(rx, ry);
+  V53.gateAng = Math.PI / 2;
+  V53.returnX = rx; V53.returnY = ry;
+  V53.active = true; V53.phase = 'enter'; V53.t = 0; V53.introDur = 2.55;
+  V53.bossSpawned = false; V53.boss = null; V53.result = null; V53.exitReason = null;
+  V53.fadeTarget = 1;
+  try { __v53WideCur = 1; __v53CamBias = 0; if (typeof v421ViewTargets === 'function') v421ViewTargets(); } catch (eW) {}
+  v53SyncFade();
+  try { sfx('dash'); } catch (e0) {}
+  try { addPop(player.x, player.y - 54, '🌀 ' + def.icon + ' ' + def.altarName + ' — 성역 입장', th.col, 14); } catch (e1) {}
+  return true;
+}
 function v53PlaceAllies(cx, cy) {
   const n = allyEntities.length;
   for (let i = 0; i < n; i++) {
@@ -33055,14 +33086,20 @@ function v53TeleportToArena() {
 }
 function v53SpawnArenaBoss() {
   const A = V53_ARENA;
-  const kind = v41BossKindForRank(V53.rank);
+  const expId = V53.expId;
+  const kind = expId || v41BossKindForRank(V53.rank);   /* v5.6.10: 제단 원정 보스(자이로 크로노스·세라프 0호…)는 kind=원정 id */
   const bx = A.x, by = A.y - 150;
-  const b = spawnBoss(kind, V53.rank, bx, by, '성소의 수호자', 'v53_arena', { explicit: true });
+  const b = spawnBoss(kind, V53.rank, bx, by, expId ? '차원 원정' : '성소의 수호자', 'v53_arena', { explicit: true });
   V53.bossSpawned = true;
   if (b) {
     V53.boss = b;
     b.v53Desc = { fromY: A.y - 150, toY: A.y - 66 };
     b.x = bx; b.y = by; b.homeX = bx; b.homeY = A.y - 66;
+    if (expId) {   /* 원정 규칙 100% 동일 — isExpBoss/expId/alertStart */
+      b.isExpBoss = true; b.expId = expId;
+      try { saved.pendingBoss = null; } catch (ePB) {}
+      try { const ex = saved && saved.v3 && saved.v3.exp; if (ex && ex.alert) b.alertStart = true; } catch (eAL) {}
+    }
   }
   return b;
 }
@@ -33093,6 +33130,7 @@ function v53OnPlayerDeath() {
   if (!V53.active) return false;
   if (V53.phase === 'exit') { player.dead = 0; return true; }
   if (V53.phase === 'victory' || V53.phase === 'enter') { player.dead = 0; player.hp = Math.max(1, player.hp); return true; }
+  if (V53.expId) { try { if (typeof v3ExpArenaFail === 'function') v3ExpArenaFail(); } catch (eEF) {} }   /* v5.6.10: 제단 원정 — 기존 원정 실패 보상/쿨타임 규칙 그대로 */
   player.hp = player.maxHp; player.invT = 2.2;
   v53StartExit('death');
   return true;
@@ -33109,6 +33147,7 @@ function v53StartExit(reason) {
 }
 function v53ReturnToWorld() {
   const reason = V53.exitReason || 'flee', rank = V53.rank, nm = V53.name, icon = V53.icon;
+  const _expId = V53.expId || null;   /* v5.6.10: 제단 원정 — returnX/returnY(원래 제단 좌표)로 복귀 */
   for (let i = enemies.length - 1; i >= 0; i--) { if (enemies[i]) swapRemove(enemies, i); }
   try { eBullets.clear(); hazes.clear(); waves.clear(); teles.clear(); bullets.clear(); slashes.clear(); } catch (e) {}
   try { gravWell = null; timeField = null; } catch (e2) {}
@@ -33123,6 +33162,28 @@ function v53ReturnToWorld() {
   try { const _b = (typeof biomeAt === 'function') ? biomeAt(player.x, player.y) : null; if (_b && _b.id) lastBiomeId = _b.id; } catch (e5) {}
   try { updateChunks(); updateDiscoveredBounds(); } catch (e6) {}
   v53SyncFade();
+  if (_expId) {
+    V53.expId = null;
+    try { const s3 = v3State(); if (s3 && s3.exp) { s3.exp.active = null; s3.exp.returnPos = null; } } catch (eE0) {}
+    try { if (typeof v3ApplyBaseSeal === 'function') v3ApplyBaseSeal(); } catch (eE1) {}
+    try { chunks.clear(); updateDiscoveredBounds(); updateChunks(); } catch (eE2) {}
+    try {
+      const d3 = V3_BOSS_EXP[_expId] || { dim: nm, icon: icon, altarName: nm };
+      if (reason === 'victory') {
+        addPop(player.x, player.y - 48, '🏆 「' + d3.dim + '」 정복 — ' + d3.altarName + ' 성역 포탈로 귀환!', '#fde047', 13);
+        showToast('🏆 「' + d3.dim + '」 격파 — ' + d3.icon + ' ' + d3.altarName + ' 성역 포탈로 귀환했습니다.');
+      } else if (reason === 'death') {
+        addPop(player.x, player.y - 48, '💀 성역에서 패배 — ' + d3.altarName + ' 성역 포탈로 자동 귀환 · HP 100%', '#fca5a5', 13);
+        showToast('💀 성역에서 쓰러졌습니다 — HP 100% 회복 후 ' + d3.icon + ' ' + d3.altarName + ' 성역 포탈로 자동 귀환했습니다.');
+      } else {
+        addPop(player.x, player.y - 48, '🚪 성역 퇴각 — ' + d3.altarName + ' 성역 포탈로 귀환', '#7dd3fc', 13);
+        showToast('🚪 성역에서 퇴각했습니다 — 보스 HP가 초기화되고 ' + d3.icon + ' ' + d3.altarName + ' 성역 포탈로 귀환했습니다.');
+      }
+    } catch (eE3) {}
+    try { sfx(reason === 'victory' ? 'level' : 'dash'); } catch (eE4) {}
+    markDirty(); saveNow(false);
+    return true;
+  }
   try {
     if (reason === 'victory') {
       __v52PulseUntil = simTime + 14;
@@ -33520,6 +33581,101 @@ function v53FacadeCrown(kind, cx, cy, t, th, ink) {
     ctx.strokeStyle = v52A(glow, 0.85); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-38, -32); ctx.lineTo(-38, -76); ctx.stroke();
     ctx.fillStyle = th.wall; ctx.beginPath(); ctx.roundRect(-74, -16, 148, 18, 5); ctx.fill(); ink(6); ctx.stroke();
   }
+  ctx.restore();
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+ * v5.6.10 — 🏯 야외 보스 제단 → 성역 진입 포탈(모놀리스 게이트)
+ *   기존 성역 관문(v53DrawCastleExterior)의 먹선·석조·발광 룬 문법을
+ *   원정 보스 테마(V52_SANCH_THEMES)로 축소 재사용한 '성역의 입구'.
+ * ══════════════════════════════════════════════════════════════════ */
+function v53ExpTheme(id) {
+  const k = (typeof V53_EXP_THEME !== 'undefined' && V53_EXP_THEME[id]) || 'voidthrone';
+  return V52_SANCH_THEMES[k] || V52_SANCH_THEMES.voidthrone;
+}
+function v53DrawExpPortal(id, def, ready, t) {
+  const th = v53ExpTheme(id), col = th.col, glow = th.glow;
+  const INKC = 'rgba(11,9,24,0.97)';
+  const ink = function (lw) { ctx.strokeStyle = INKC; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; };
+  const pulse = 0.5 + 0.5 * Math.sin(t * 2.4);
+  ctx.save();
+  ctx.scale(0.62, 0.62);   /* 전체 크기 ≈ 151px (영웅 키 ≈ 2.7배) — 모바일 가로 화면에서도 온전히 보이는 묵직한 모놀리스 */
+  /* 0) 지면 성광 + 룬 링 */
+  const base = ctx.createRadialGradient(0, 14, 6, 0, 14, 98);
+  base.addColorStop(0, v52A(ready ? glow : col, ready ? 0.44 : 0.2)); base.addColorStop(1, v52A(col, 0));
+  ctx.fillStyle = base; ctx.beginPath(); ctx.ellipse(0, 14, 98, 40, 0, 0, TAU); ctx.fill();
+  ctx.save(); ctx.translate(0, 14); ctx.scale(1, 0.42);
+  ctx.strokeStyle = v52A('#0b0918', 0.9); ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0, 0, 64, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = v52A(ready ? '#fde68a' : col, 0.85); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, 64, 0, TAU); ctx.stroke();
+  ctx.setLineDash([10, 9]); ctx.strokeStyle = v52A(glow, 0.45 + 0.3 * pulse); ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.arc(0, 0, 51, t * 0.5, t * 0.5 + TAU); ctx.stroke(); ctx.setLineDash([]);
+  ctx.restore();
+  /* 1) 석조 받침 2단 */
+  ctx.fillStyle = INKC; ctx.beginPath(); ctx.roundRect(-66, 0, 132, 20, 6); ctx.fill();
+  ctx.fillStyle = th.wall; ctx.beginPath(); ctx.roundRect(-62, 3, 124, 13, 5); ctx.fill();
+  ctx.fillStyle = th.wallHi; ctx.globalAlpha = 0.5; ctx.beginPath(); ctx.roundRect(-58, 5, 116, 3.4, 2); ctx.fill(); ctx.globalAlpha = 1;
+  ctx.fillStyle = INKC; ctx.beginPath(); ctx.roundRect(-52, -14, 104, 18, 5); ctx.fill();
+  ctx.fillStyle = th.wall; ctx.beginPath(); ctx.roundRect(-48, -12, 96, 13, 4); ctx.fill();
+  /* 2) 좌·우 모놀리스 기둥 (관문 아치 기둥 축소판) */
+  for (let sd = -1; sd <= 1; sd += 2) {
+    const px = sd * 46;
+    ctx.beginPath(); ctx.moveTo(px - 14, -10); ctx.lineTo(px - 11, -110); ctx.lineTo(px, -128); ctx.lineTo(px + 11, -110); ctx.lineTo(px + 14, -10); ctx.closePath();
+    ctx.fillStyle = th.wall; ctx.fill(); ink(7); ctx.stroke();
+    ctx.fillStyle = th.wallHi; ctx.globalAlpha = 0.38; ctx.beginPath(); ctx.moveTo(px - 11, -12); ctx.lineTo(px - 8.6, -108); ctx.lineTo(px - 2, -118); ctx.lineTo(px - 4, -12); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+    ctx.strokeStyle = v52A(glow, 0.5 + 0.35 * pulse); ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+    for (let k = 0; k < 3; k++) { const ry = -36 - k * 26; ctx.beginPath(); ctx.moveTo(px, ry); ctx.lineTo(px, ry - 12); ctx.stroke(); }
+    ctx.fillStyle = ready ? '#fde68a' : glow; ctx.beginPath(); ctx.arc(px, -117, 3.2, 0, TAU); ctx.fill(); ink(2);
+  }
+  /* 3) 상인방 아치 + 키스톤 다이아 (성역 관문과 동일 문법) */
+  ctx.strokeStyle = INKC; ctx.lineWidth = 15; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-46, -114); ctx.quadraticCurveTo(0, -166, 46, -114); ctx.stroke();
+  ctx.strokeStyle = th.wall; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(-46, -114); ctx.quadraticCurveTo(0, -166, 46, -114); ctx.stroke();
+  ctx.strokeStyle = v52A(glow, 0.7 + 0.2 * pulse); ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(-41, -119); ctx.quadraticCurveTo(0, -162, 41, -119); ctx.stroke();
+  ctx.fillStyle = INKC; ctx.beginPath(); ctx.moveTo(0, -154); ctx.lineTo(11, -139); ctx.lineTo(0, -124); ctx.lineTo(-11, -139); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = ready ? '#fde68a' : glow; ctx.beginPath(); ctx.moveTo(0, -149); ctx.lineTo(6.4, -139); ctx.lineTo(0, -129); ctx.lineTo(-6.4, -139); ctx.closePath(); ctx.fill();
+  /* 4) 성역 차원문 — 어두운 아치 + 안쪽 발광/소용돌이(개방) 또는 철제 봉인 격자(봉인) */
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(-29, -10); ctx.lineTo(-29, -72); ctx.quadraticCurveTo(-29, -106, 0, -110); ctx.quadraticCurveTo(29, -106, 29, -72); ctx.lineTo(29, -10); ctx.closePath();
+  const pg = ctx.createLinearGradient(0, -110, 0, -10);
+  pg.addColorStop(0, ready ? v52A(glow, 0.92) : v52A(col, 0.42)); pg.addColorStop(0.55, ready ? v52A(col, 0.6) : '#0a0d1c'); pg.addColorStop(1, '#04060e');
+  ctx.fillStyle = pg; ctx.fill(); ink(6.5); ctx.stroke();
+  if (ready) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const inG = ctx.createRadialGradient(0, -54, 4, 0, -54, 48); inG.addColorStop(0, v52A('#fff7e0', 0.5 + 0.22 * pulse)); inG.addColorStop(1, v52A(glow, 0));
+    ctx.fillStyle = inG; ctx.beginPath(); ctx.arc(0, -54, 48, 0, TAU); ctx.fill();
+    ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.moveTo(-29, -10); ctx.lineTo(-29, -72); ctx.quadraticCurveTo(-29, -106, 0, -110); ctx.quadraticCurveTo(29, -106, 29, -72); ctx.lineTo(29, -10); ctx.closePath(); ctx.clip();
+    ctx.strokeStyle = v52A('#fff7e0', 0.5 + 0.25 * pulse); ctx.lineWidth = 2.2; ctx.setLineDash([7, 8]);
+    ctx.beginPath(); ctx.arc(0, -54, 27 + Math.sin(t * 3) * 3, t * 1.4, t * 1.4 + TAU); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, -54, 13, -t * 1.9, -t * 1.9 + TAU); ctx.stroke(); ctx.setLineDash([]);
+    ctx.restore();
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.26 + 0.12 * pulse;
+    const bg2 = ctx.createLinearGradient(0, -196, 0, -10); bg2.addColorStop(0, v52A(glow, 0)); bg2.addColorStop(1, v52A(glow, 0.55));
+    ctx.fillStyle = bg2; ctx.beginPath(); ctx.moveTo(-23, -110); ctx.lineTo(-34, -200); ctx.lineTo(34, -200); ctx.lineTo(23, -110); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  } else {
+    ctx.strokeStyle = 'rgba(148,163,184,0.8)'; ctx.lineWidth = 2.6; ctx.lineCap = 'butt';
+    for (let x = -18; x <= 18; x += 12) { ctx.beginPath(); ctx.moveTo(x, -102); ctx.lineTo(x, -12); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(-27, -58); ctx.lineTo(27, -58); ctx.stroke();
+    ctx.fillStyle = 'rgba(8,10,22,0.9)'; ctx.beginPath(); ctx.roundRect(-9, -66, 18, 16, 4); ctx.fill();
+    ctx.strokeStyle = v52A(glow, 0.8); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, -68, 4.6, Math.PI, 0); ctx.stroke();
+  }
+  ctx.restore();
+  /* 5) 보스 문장 (아치 안 상단) */
+  ctx.save(); ctx.font = '15px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.globalAlpha = ready ? 1 : 0.75;
+  ctx.fillStyle = ready ? '#fff7e0' : col; ctx.fillText(def.icon, 0, -138); ctx.restore();
+  ctx.restore();
+  /* 6) 명판 — 성역 이름 (스케일 밖: 또렷한 글자 크기 유지) */
+  ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const label = (ready ? '🏯 ' : '🔒 ') + def.altarName;
+  const lw2 = Math.max(78, ctx.measureText(label).width + 22);
+  v4Pill(-lw2 / 2, -146, lw2, 19, 'rgba(8,5,20,0.92)', 2, ready ? '#fde68a' : '#c4b5fd');
+  ctx.fillStyle = ready ? '#fef9c3' : '#ddd6fe'; ctx.fillText(label, 0, -136);
+  /* 7) 상태 문구 */
+  ctx.font = 'bold 10px sans-serif';
+  const sub = ready ? '✦ 성역 개방 — 상호작용' : '봉인 — 조건 확인';
+  ctx.lineWidth = 4.5; ctx.lineJoin = 'round'; ctx.strokeStyle = INKC; ctx.strokeText(sub, 0, -162);
+  ctx.fillStyle = ready ? '#fde68a' : '#c4b5fd'; ctx.fillText(sub, 0, -162);
   ctx.restore();
 }
 
@@ -33947,7 +34103,9 @@ try {
     on: true, state: v53State, inArena: v53InArena, arena: function () { return V53_ARENA; },
     leave: v53RequestLeave, enter: function (r) { const s = (typeof v52SanctuaryForRank === 'function') ? v52SanctuaryForRank(r || 1) : null; return s ? v53EnterSanctuary(s) : false; },
     teleportArena: function (x, y) { player.x = V53_ARENA.x + (x || 0); player.y = V53_ARENA.y + (y || 0); return true; },
-    gateTick: v53GateTick, wideK: function () { return v53WideK(); }
+    gateTick: v53GateTick, wideK: function () { return v53WideK(); },
+    enterExp: function (id, rank, rx, ry) { return v53EnterExpedition(id || 'chrono', rank || ((typeof saved !== 'undefined' && saved) ? (saved.bossRank || 1) : 1), rx || player.x, ry || player.y); },
+    expId: function () { return V53.expId; }
   };
   if (window.__NSH) {
     window.__NSH.v53 = {

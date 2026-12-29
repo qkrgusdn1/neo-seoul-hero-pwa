@@ -2,7 +2,7 @@
  * Strategy: network-first. Online players always receive the latest files from GitHub Pages;
  * the cache is only a fallback so the game still opens when the device is offline.
  */
-const CACHE_NAME = 'nsh-pwa-v1';
+const CACHE_NAME = 'nsh-pwa-v5-6-16';
 
 const APP_SHELL = [
   './',

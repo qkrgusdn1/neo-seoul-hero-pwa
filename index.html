@@ -3611,7 +3611,7 @@ body.dlg-open #v4-tip, body.dlg-open #toast, body.dlg-open #v4-cards, body.dlg-o
  * 단일 HTML/CSS/JS · Canvas 2D · 고정 스텝 루프 · 청크 월드 · v8 세이브
  * ========================================================================== */
 
-const VERSION = '5.6.15';   // v5.6.15: 🎬 동료 800명 전원 고유 스토리 컷씬 — 수제 23인 보존 + 동적 778명 개별화(고유 컷씬 합성기: 오브젝트 50×사건 40×맹세 32×감정선 24, 제목/대사/무대·시간·소품·감정선 중복 0) · 무대 19종×시간대 5종(dawn/dusk/night/storm/ember) 조명 팔레트×부유 파티클 12종×소품 1~2종 40종 · 전원 allyDrawn+주인공 제자리 idle · 800/800 전수 자동 검증  // v5.6.14: 💬 말풍선 꼬리 실시간 화자 추적·길이 상한(≤34px)+연결 점(아군·고양이·NPC) / 적·보스는 고정 짧은 꼬리 · 겹침 회피 rect 프레임 초기화(긴 꼬리 창 근본 수정) · 🎬 동료 이야기 23인+템플릿 12종 전용 무대·게임 그림체 캐릭터(달려 들어오기 0·제자리 idle·발밑 링 숨김·책상 레이어 정리·레이나 미드나잇 바 신설) · 🛏️ 수면실 수면 HP 회복 + 주인공 낮잠 · 🏥 의무실 유료 치유(등급별 C14~EX140 🪙)  // v5.6.13: ⚔️ 800/800 고유 전투 프로필(id 해시 공속·사거리·치명타·체력·딜·이속 미세 편차) · 속성 상성(+15%/-12%) · volt 감전 표식 · healer 1:1 회복 55% 조정 · P0 전수 수정(동료 실전 XP·낚시 퀘스트·바이옴 경계·포위 구출 HUD) · 2.5초 CC 면역 일관화 · 🛏️ 수면실(침대·Zzz) · ⚔️ 대련장(동료 vs 동료) 복구 · 동료 티키타카 28세트 · 동료 이야기 전용 컷씬 배경+캐릭터 애니메이션 · 다크 옵시디언 UI 통일  // v5.6.12: ✨ 동료 778명 간지 작명(고정 22인·모모 100% 보존 · 중복 0) + 🧭 기지 '탐사대 작전 테이블' — 1~5명 팀 탐사(자율 후퇴·낙오 전사·루미나 불사·핵심 4인 유품/추모) + 💰 장비 강화·장신구 제작 등급별 차등 가격 + 💬 말 걸기 → 머리 위 말풍선 + 🎁 영입 대화창 ↔ v568 퀘스트 정합  // v5.6.11: ⚖️ 전투 밸런스 재구성 — ① 동적 동료(ex_ally) 네임드 전용 kind(kairos·mecha) 복제 제거 → 일반 전투 kind(blade·guard) 매핑(외형·이름·등급은 lookKind로 100% 보존) ② 스턴 해제 후 2.5초 CC 면역(동료 연속 스턴락 차단·보스/일반/성채 공통) ③ 마법사 2발 탄환 각도 ±0.14→±0.05rad 명중 보정 ④ 🏯 야외 보스 제단/원정 포탈(정지한 분침·일곱 빛의 프리즘 등) 렌더·상호작용·안내 완전 제거 → 각 바이옴 '바이옴 성채'(RANK 1~5·100) 관문 탐험 입장만 유지 + 성채 격파 시 봉인 인장·강탈 스킬·원정 기록·계약핵 직결  // v5.6.10: 🏷 주인공 머리 위 'Lv.X 히어로' 이름표 제거(동료 이름표 유지) · 🏯 야외 보스 제단 → 기존 전용 성역(성채 아레나) 입장·전투·복귀 연결 · 제단 자리를 묵직한 성역 진입 포탈로 재디자인 + 쿨타임/제단 문구 세계관 톤  // v5.6.9: ⚡ PC·실폰 렉 완전 제거 — 오픈월드 지면 타일 캐시 뷰포트 맞춤 동적 용량(최원거리 evict·링 프리페치·1:1 블릿) + 지면 장식·마이크로 디테일 타일 베이크 + 안개 정적 레이어 캐시 + 적응형 DPR·그래픽 품질(자동/성능/고화질)·자동 경량 모드 + backdrop-filter(게임 HUD) 제거 + 미니맵 스로틀 + shadowBlur 0 + 몬스터 스프라이트 LOD  // v5.6.8: 🧹 대련·대련장 제거(대련 버튼·대련장 방·자동 대련 스케줄) + 💬 이동 중 동료 말 걸기(96px·즉시 정지·루틴 복귀) + ⚔ Lv·전투력 카드 표기 + 🏷 머리 위 Lv 이름표 + ⏳ 낚시·약초·사탕·한끼·훈련·탐험 5~10분 활동(MM:SS 카운트다운·Date.now 세이브·활동 중 출전 차단·취소 후 출전) + 📜 영입 조건 퀘스트(캐릭터별 결정론적 고유 조건) + 우측 상시 퀘스트 위젯   // v5.6.8: ⚡ 2D 렉 최적화 — 오픈월드 정적 지면(청크 바닥·바이옴 해안선·수채화 디테일) 오프스크린 타일 캐시 + 글로우·그림자·등급 링 스프라이트 캐시 + 등급 링 shadowBlur 제거 + 800명 도감 루프 정리(v3HudUpdate O(n²)·v54Data 스캔 스로틀·v562SyncIdle 배열 할당) + 저장 스로틀·무변경 쓰기 생략   // v5.6.7: 📖 메인 스토리 《네가 없는 세상에서, 다시 너와》 — 프롤로그(아크 초원 첫 만남) · RANK 1~5 · ACT 3~5 전환 컷씬 + RANK 100 ACT 6 진실 공개 · ACT 7 남은 생명(공명 핵 결속) + ACT 8 생존 4인 지원 버프 / 전사자 유품 1회성 약화 지원 분기 + 루미나 빛 희미화 + ACT 9 소멸 + EPILOGUE TRUE END 《네가 없는 세상에서, 다시 너와》 + 스토리 컷씬 갤러리(설정) + 진엔딩 영구 기록 · 보스 직전 자유 탐험 복귀 + 7막 2049 컷씬은 '오프닝 티저'로 보존   // v5.6.6: 💬 리얼 3~4턴 핑퐁 동료 대화(V566_CONVO · 66세트 · 타이핑 ··· · 20세트 중복 방지 · 말풍선 겹침 0) + 🧙 떠돌이 상인 순간이동 0 · 잡히는 종종걸음 도망(플레이어 속도 58.5%) · 잡히면 20초 거래 고정 · 대련장 방/컷씬/보스전 등장 금지 + 🎬 7막 영화급 오프닝 컷씬(V566_INTRO · SKIP ▸ · 설정 다시 보기) + 🃏 고대 제단 3열 대칭 다크 옵시디언 유물 카드(커스텀 SVG) + ✨ 신규 고유 동료 500명(ex_ally_001~500) · 신규 고유 적 500종(ex_enemy_001~500)   // v5.6.5: x   // v5.6.5: 🔒 조이스틱 위로 이동 시 브라우저 메뉴/시트·오버스크롤 차단(터치 전파 preventDefault + 조이스틱 활성 중 UI 잠금 + rot90 조이스틱 실제 가장자리 안전 여백)   // v5.6.4: ⚔️ 대련장 실시간 1:1 비살상 대련 + 전용 대형 대련장 방(즉시 XP 버튼(spar_now) 폐지 · 링 위에서 실제로 싸운 시간만큼만 XP·유대 적립 · 엄격한 1:1 단일 매치(대련 중 새 시작 차단) · calcSparPower 전투력 비율 XP 배율 · 전투력 상한 감쇠(역전 방지) · 소요시간 12+combatLv×4 · 비살상 HP 바닥 10% · 대강당에서 분리된 1320×900 대련장 방(페이드 입장/복귀 · 백그라운드 타이머)) // v5.6.3: ⚔️ 영입 퀘스트 🔥 초극한 단일 고정(난이도 선택 버튼 UI·패널 완전 제거 · 기존 세이브의 어떤 duelDiff 값이 남아 있어도 항상 'super'로 동작 · tt 20·dmgPct 22.5%·sp 284·cd 0.66·tele 0.84·guardCd 0.68·dodge 1.28·chain 0.62) // v5.6.2: 🏰 기지 간지 리디자인(오픈월드 시타델 성채 외곽+광장+성문 아치 · 실내 대강당: 석조 타일·장미 창·빛줄기·긴 식탁·시설 4곳 아트 전면 교체 · 정적 아트 오프스크린 캐시) + 겹침 정리(기지 Lv 배지→성문 아치 상단 / 퀘스트 토스트→상단 안전 칩 / 출입문 안내→문 앞에서만) + 전 모달 선택지 잘림 0·화자/초상화 매핑(떠돌이 상인 등)·딤 보강 + 출전/대기 동료 분리 + NPC 간격 120px·최근접 우선 + ⚔️ 영입 퀘스트 4단계 복원·리밸런스 // v5.6.1: 🔧 터치 고스트 클릭 완치(상호작용 [F] 알약 click 기반 통일 + 전역 모달 열림 400ms 가드 + 백드롭 pointerdown·click 이중 조건) + 컷인 서브 텍스트 사선 띠 안 정렬·이모지 SVG + 보스 타이틀 컷 중앙 딤 + v5.6: 🏰 거대 성(시타델 요새) 기지 확장 + 살아있는 동료단(수다·장난·식탁·모닥불·꿈 말풍선) + [A] 모모 + 단짝(호칭·선물·복수 출격·원수·유품·추모) + DAY N·HH:MM 고정 시계·아르케 간섭 + 컷인 사선 배너 글자 회전·정중앙 정렬 수정 + 파티 호흡 피버 + 보스 카운터 그로기 + 빈사 호위 + 7% 극적 각성(✦ 각성 배지) + 보스 50% 변신/부위 파괴/쌍둥이(10%)/0.8초 타이틀 컷/유물/바이옴 정화 + 미믹 + 무리 진형/빈사 도망/밤 흉포화 + 무기 3단계 진화 + 랜덤 날씨 + 떠돌이 상인 + 부탁 게시판 + 비밀 지하실 + 낚시/채집 + 우편함/기념 벽 + v5.5: 🖋 카툰 먹선 다크 매트 버튼·스킬·기본공격 아이콘 리디자인(전용 인라인 SVG · 기본 이모지 0 · #161a24/#1e2433 플랫 슬레이트 · #111 먹선 · 하단 입체 림) + 기본공격 먹선 스미어·칼날 잔상·히트스톱 강화 + 모바일/터치 [F] PC 키 표기 제거 + 중복 영입 NPC '요정 루미나' 제거(길잡이 요정 1명만) + 파이널 엔딩 3 「네오 서울의 새벽」 직전 대사 잔상 제거 + 합동 공격 14s→40s · 구출 16s→100s+동료별 쿨 · v5.4: 🏠 독립 기지 구역(허브) ↔ 오픈월드 전환(정문 포털·출구) + 시설 4곳(⚔️ 대련장·🏥 의무실·🔨 장비 제작소·🎯 훈련장) + 동료 집단 시스템 9종(자율 대련/훈련/휴식/산책 · 전투 Lv · 전우애 💞 · 라이벌 · 합동 공격 · 구출 · 탐험 · 승리 세리머니 · 성격 변화) · saved.v54 기본값 병합(기존 v8 필드 무손상) · v5.3: 🏰 독립 보스 성채/아레나 바이옴(오픈월드 거대 성채 파사드 + 독립 관문 아치 → 페이드·성문 연출 → 전용 성채 아레나 입장, 테마별 바닥·성벽·기둥·왕좌 배경, 보스 강림 → 격파/퇴각/패배 시 관문 앞 귀환) · 보스전 상단 HUD 세로 여백 분리(보스명/PHASE/체력바/전술 안내문) · 설정 화면 방향 토글 '가로 고정/자동 회전' 최상단 · 타이틀 버튼 글자 확대·안내문 12px · 5인 동료 체력바 가장자리 클램핑·보스 HUD 회피 · 요정 눈깜빡임 · v5.2: 🏰 타이틀 리디자인(배경 일러스트 + 우측 사선 금테 4버튼 · 처음부터 확인 모달) · 🔄 설정 탭 가로 모드 토글(html.nsh-rot90 ↔ 일반 화면, 별도 키 nsh_force_landscape) · 🏯 RANK N 보스 컨셉 전용 랜드마크 성소 바이옴(관문 아치 통과 진입 시 보스 등장 · 격파 시 RANK N+1 성소 활성화 · 미니맵 방향 마커) · 🖋 몬스터/보스 먹선 SD 마감 + 크기 위계(일반<정예<미니보스<보스) · ⏳ 자이로 크로노스 전용 시계 태엽 후광 · v5.1: 💚 동료 체력바 선명화(먹선 40×6px · 3px 간격 · 피격 잔상) · 한국어 받침 자동 조사(v501Josa) · 영입 대화창/7탭 카툰 먹선 UI 전면 개편 · 동료 전원 4모션 + 2차 물리 + 전용 무기 스미어 · 영입 퀘스트 초극한 단일 고정 + HP 0 항복 승리 · v5.0.1/v5.0:  🎨 카툰 먹선 마스터 리빌드 — 주인공 전용 벡터 SD 치비(은발·붉은 머플러·시안 눈매·위상검·금빛 점선 등급 링) · 동료·NPC 전원 벡터 먹선 치비 통일([S] 검희 세레나 기준선) · 2단 셀 음영·림 하이라이트·입체 접촉 그림자·표정(깜빡임/공격/피격) · 바이옴 안개·빛줄기·빛먼지·랜턴 빛 웅덩이 · 히트스톱 33~50ms·카메라 셰이크·먹선 히트 스파크·crisp 크리티컬 팝업 · 길잡이 말풍선 캐릭터 겹침 제거 (세이브/밸런스 보존) · v4.8.6: 🔄 강제 가로모드(90° 회전 · html.nsh-rot90 · 세로 고정 WebView 대응) · v4.8.5: 실제 이동 변위 기반 전 캐릭터 좌우 반전(facing) 통일(데드존 20px/s·예고/조준 중 타깃 우선·이름표 정방향 유지) + 주인공·동료·몬스터 stride 주파수 실이동 속도 비례 칼동기화(체감 2배 이상 경쾌) · v4.7.0: 🔮 봉인 해제·🆘 포위 구출 리밸런스(DPS 비례 수정 HP · 수호자 파동 · 반동 파동 · 재생 · 다중 웨이브 · 포박 압박 게이지 · 20초 재도전 쿨타임) + 소환 쿨타임(보스 재도전·제단·구출 재소환 무한 방지 · 45초 저장 쿨타임) · v4.6.0: ⚔️ 영입 퀘스트 리밸런스 — 난이도 3단계(보통·격전·극한) · 플레이어 화력 비례 스케일 · 전술 대응(선회·거리 좁히기·간파 가드→반격·후딜 간파 찬스·연격) · 45% 이하 2페이즈(집념) · 승리 보상 · v4.5.5: 대화창 액션 버튼 반폭(50%)·우측 배치('나중에'는 항상 우측 절반 — 좌하단 [F] 알약과 좌/우 완전 분리, [F]는 원위치 유지) + 주인공(플레이어) 필드 치비 v4.5.4 파이프라인 1:1 업그레이드(키아트 — 라벤더 롱헤어·골드 고글·골드 별핀·네이비 재킷 아크 블루 네온 파이핑·아크 코어·발광 블래스터) + 전역 버튼 쫀득 클릭 애니(눌림 scale 0.94·글로우 플래시·140ms 탄성 복귀·리플 링) · v4.5.4: 필드 2등신 치비 ↔ 대화창 바스트업 일러스트 1:1 싱크(v450Profile 단일 진실 원천 — 머리색·헤어·안경·의상 색·악세서리·아크 코어 파생 · 카이 박사 긴 청록 머리 + 사각 안경 + 흰 연구 가운 + 아크 블루 코어) · v4.5.3: '나중에' ↔ [F] 대화 관통 완치(body.dlg-open · [F] 알약 숨김 · 전체 화면 터치 차단막 #dlg-backdrop · 닫기 직후 350ms 고스트 탭 가드 · 하단 안전 여백 max(18px, 12px+safe) · 헤더 기어↔제목 알약 분리) · v4.5.2: #toast 초슬림 핫픽스(폭 ≤244px · 높이 ≤40px · 우측 일시정지·나침반·미니맵·위험 배너와 겹침 0) + 동료 영입/대화창 액션 버튼 겹침 100% 완치(세로 분리 gap 10 · 챔퍼드 clip-path 제거 · 본문만 스크롤·하단 버튼 잘림 0) · v4.5.1: 아레나 v4.3.2 Foley 3종 이식(dash·UI 차임·boss 처치) + 실기기 UI 완치 · v4.5.0: 바스트업 초상화 · 유기적 해안선 바이옴 경계 · 타이틀 키아트 · 3카드 레벨업 · 매트 다크 UI
+const VERSION = '5.6.16';   // v5.6.16: 🎮 영입 퀘스트 [수락] 게이트 · 체크포인트 미발견 잠금(방문 갱신 해금)+좌표 중복 제거 · 전 바이옴 전투 밸런스(권장레벨 기준 HP/ATK + 레벨 격차 벽) · 호흡 피버 연출·버튼 겹침·이동 수정 · 「지역」 플레이스홀더 실제 바이옴 치환 · 골드 경제 재조정  // v5.6.15: 🎬 동료 800명 전원 고유 스토리 컷씬 — 수제 23인 보존 + 동적 778명 개별화(고유 컷씬 합성기: 오브젝트 50×사건 40×맹세 32×감정선 24, 제목/대사/무대·시간·소품·감정선 중복 0) · 무대 19종×시간대 5종(dawn/dusk/night/storm/ember) 조명 팔레트×부유 파티클 12종×소품 1~2종 40종 · 전원 allyDrawn+주인공 제자리 idle · 800/800 전수 자동 검증  // v5.6.14: 💬 말풍선 꼬리 실시간 화자 추적·길이 상한(≤34px)+연결 점(아군·고양이·NPC) / 적·보스는 고정 짧은 꼬리 · 겹침 회피 rect 프레임 초기화(긴 꼬리 창 근본 수정) · 🎬 동료 이야기 23인+템플릿 12종 전용 무대·게임 그림체 캐릭터(달려 들어오기 0·제자리 idle·발밑 링 숨김·책상 레이어 정리·레이나 미드나잇 바 신설) · 🛏️ 수면실 수면 HP 회복 + 주인공 낮잠 · 🏥 의무실 유료 치유(등급별 C14~EX140 🪙)  // v5.6.13: ⚔️ 800/800 고유 전투 프로필(id 해시 공속·사거리·치명타·체력·딜·이속 미세 편차) · 속성 상성(+15%/-12%) · volt 감전 표식 · healer 1:1 회복 55% 조정 · P0 전수 수정(동료 실전 XP·낚시 퀘스트·바이옴 경계·포위 구출 HUD) · 2.5초 CC 면역 일관화 · 🛏️ 수면실(침대·Zzz) · ⚔️ 대련장(동료 vs 동료) 복구 · 동료 티키타카 28세트 · 동료 이야기 전용 컷씬 배경+캐릭터 애니메이션 · 다크 옵시디언 UI 통일  // v5.6.12: ✨ 동료 778명 간지 작명(고정 22인·모모 100% 보존 · 중복 0) + 🧭 기지 '탐사대 작전 테이블' — 1~5명 팀 탐사(자율 후퇴·낙오 전사·루미나 불사·핵심 4인 유품/추모) + 💰 장비 강화·장신구 제작 등급별 차등 가격 + 💬 말 걸기 → 머리 위 말풍선 + 🎁 영입 대화창 ↔ v568 퀘스트 정합  // v5.6.11: ⚖️ 전투 밸런스 재구성 — ① 동적 동료(ex_ally) 네임드 전용 kind(kairos·mecha) 복제 제거 → 일반 전투 kind(blade·guard) 매핑(외형·이름·등급은 lookKind로 100% 보존) ② 스턴 해제 후 2.5초 CC 면역(동료 연속 스턴락 차단·보스/일반/성채 공통) ③ 마법사 2발 탄환 각도 ±0.14→±0.05rad 명중 보정 ④ 🏯 야외 보스 제단/원정 포탈(정지한 분침·일곱 빛의 프리즘 등) 렌더·상호작용·안내 완전 제거 → 각 바이옴 '바이옴 성채'(RANK 1~5·100) 관문 탐험 입장만 유지 + 성채 격파 시 봉인 인장·강탈 스킬·원정 기록·계약핵 직결  // v5.6.10: 🏷 주인공 머리 위 'Lv.X 히어로' 이름표 제거(동료 이름표 유지) · 🏯 야외 보스 제단 → 기존 전용 성역(성채 아레나) 입장·전투·복귀 연결 · 제단 자리를 묵직한 성역 진입 포탈로 재디자인 + 쿨타임/제단 문구 세계관 톤  // v5.6.9: ⚡ PC·실폰 렉 완전 제거 — 오픈월드 지면 타일 캐시 뷰포트 맞춤 동적 용량(최원거리 evict·링 프리페치·1:1 블릿) + 지면 장식·마이크로 디테일 타일 베이크 + 안개 정적 레이어 캐시 + 적응형 DPR·그래픽 품질(자동/성능/고화질)·자동 경량 모드 + backdrop-filter(게임 HUD) 제거 + 미니맵 스로틀 + shadowBlur 0 + 몬스터 스프라이트 LOD  // v5.6.8: 🧹 대련·대련장 제거(대련 버튼·대련장 방·자동 대련 스케줄) + 💬 이동 중 동료 말 걸기(96px·즉시 정지·루틴 복귀) + ⚔ Lv·전투력 카드 표기 + 🏷 머리 위 Lv 이름표 + ⏳ 낚시·약초·사탕·한끼·훈련·탐험 5~10분 활동(MM:SS 카운트다운·Date.now 세이브·활동 중 출전 차단·취소 후 출전) + 📜 영입 조건 퀘스트(캐릭터별 결정론적 고유 조건) + 우측 상시 퀘스트 위젯   // v5.6.8: ⚡ 2D 렉 최적화 — 오픈월드 정적 지면(청크 바닥·바이옴 해안선·수채화 디테일) 오프스크린 타일 캐시 + 글로우·그림자·등급 링 스프라이트 캐시 + 등급 링 shadowBlur 제거 + 800명 도감 루프 정리(v3HudUpdate O(n²)·v54Data 스캔 스로틀·v562SyncIdle 배열 할당) + 저장 스로틀·무변경 쓰기 생략   // v5.6.7: 📖 메인 스토리 《네가 없는 세상에서, 다시 너와》 — 프롤로그(아크 초원 첫 만남) · RANK 1~5 · ACT 3~5 전환 컷씬 + RANK 100 ACT 6 진실 공개 · ACT 7 남은 생명(공명 핵 결속) + ACT 8 생존 4인 지원 버프 / 전사자 유품 1회성 약화 지원 분기 + 루미나 빛 희미화 + ACT 9 소멸 + EPILOGUE TRUE END 《네가 없는 세상에서, 다시 너와》 + 스토리 컷씬 갤러리(설정) + 진엔딩 영구 기록 · 보스 직전 자유 탐험 복귀 + 7막 2049 컷씬은 '오프닝 티저'로 보존   // v5.6.6: 💬 리얼 3~4턴 핑퐁 동료 대화(V566_CONVO · 66세트 · 타이핑 ··· · 20세트 중복 방지 · 말풍선 겹침 0) + 🧙 떠돌이 상인 순간이동 0 · 잡히는 종종걸음 도망(플레이어 속도 58.5%) · 잡히면 20초 거래 고정 · 대련장 방/컷씬/보스전 등장 금지 + 🎬 7막 영화급 오프닝 컷씬(V566_INTRO · SKIP ▸ · 설정 다시 보기) + 🃏 고대 제단 3열 대칭 다크 옵시디언 유물 카드(커스텀 SVG) + ✨ 신규 고유 동료 500명(ex_ally_001~500) · 신규 고유 적 500종(ex_enemy_001~500)   // v5.6.5: x   // v5.6.5: 🔒 조이스틱 위로 이동 시 브라우저 메뉴/시트·오버스크롤 차단(터치 전파 preventDefault + 조이스틱 활성 중 UI 잠금 + rot90 조이스틱 실제 가장자리 안전 여백)   // v5.6.4: ⚔️ 대련장 실시간 1:1 비살상 대련 + 전용 대형 대련장 방(즉시 XP 버튼(spar_now) 폐지 · 링 위에서 실제로 싸운 시간만큼만 XP·유대 적립 · 엄격한 1:1 단일 매치(대련 중 새 시작 차단) · calcSparPower 전투력 비율 XP 배율 · 전투력 상한 감쇠(역전 방지) · 소요시간 12+combatLv×4 · 비살상 HP 바닥 10% · 대강당에서 분리된 1320×900 대련장 방(페이드 입장/복귀 · 백그라운드 타이머)) // v5.6.3: ⚔️ 영입 퀘스트 🔥 초극한 단일 고정(난이도 선택 버튼 UI·패널 완전 제거 · 기존 세이브의 어떤 duelDiff 값이 남아 있어도 항상 'super'로 동작 · tt 20·dmgPct 22.5%·sp 284·cd 0.66·tele 0.84·guardCd 0.68·dodge 1.28·chain 0.62) // v5.6.2: 🏰 기지 간지 리디자인(오픈월드 시타델 성채 외곽+광장+성문 아치 · 실내 대강당: 석조 타일·장미 창·빛줄기·긴 식탁·시설 4곳 아트 전면 교체 · 정적 아트 오프스크린 캐시) + 겹침 정리(기지 Lv 배지→성문 아치 상단 / 퀘스트 토스트→상단 안전 칩 / 출입문 안내→문 앞에서만) + 전 모달 선택지 잘림 0·화자/초상화 매핑(떠돌이 상인 등)·딤 보강 + 출전/대기 동료 분리 + NPC 간격 120px·최근접 우선 + ⚔️ 영입 퀘스트 4단계 복원·리밸런스 // v5.6.1: 🔧 터치 고스트 클릭 완치(상호작용 [F] 알약 click 기반 통일 + 전역 모달 열림 400ms 가드 + 백드롭 pointerdown·click 이중 조건) + 컷인 서브 텍스트 사선 띠 안 정렬·이모지 SVG + 보스 타이틀 컷 중앙 딤 + v5.6: 🏰 거대 성(시타델 요새) 기지 확장 + 살아있는 동료단(수다·장난·식탁·모닥불·꿈 말풍선) + [A] 모모 + 단짝(호칭·선물·복수 출격·원수·유품·추모) + DAY N·HH:MM 고정 시계·아르케 간섭 + 컷인 사선 배너 글자 회전·정중앙 정렬 수정 + 파티 호흡 피버 + 보스 카운터 그로기 + 빈사 호위 + 7% 극적 각성(✦ 각성 배지) + 보스 50% 변신/부위 파괴/쌍둥이(10%)/0.8초 타이틀 컷/유물/바이옴 정화 + 미믹 + 무리 진형/빈사 도망/밤 흉포화 + 무기 3단계 진화 + 랜덤 날씨 + 떠돌이 상인 + 부탁 게시판 + 비밀 지하실 + 낚시/채집 + 우편함/기념 벽 + v5.5: 🖋 카툰 먹선 다크 매트 버튼·스킬·기본공격 아이콘 리디자인(전용 인라인 SVG · 기본 이모지 0 · #161a24/#1e2433 플랫 슬레이트 · #111 먹선 · 하단 입체 림) + 기본공격 먹선 스미어·칼날 잔상·히트스톱 강화 + 모바일/터치 [F] PC 키 표기 제거 + 중복 영입 NPC '요정 루미나' 제거(길잡이 요정 1명만) + 파이널 엔딩 3 「네오 서울의 새벽」 직전 대사 잔상 제거 + 합동 공격 14s→40s · 구출 16s→100s+동료별 쿨 · v5.4: 🏠 독립 기지 구역(허브) ↔ 오픈월드 전환(정문 포털·출구) + 시설 4곳(⚔️ 대련장·🏥 의무실·🔨 장비 제작소·🎯 훈련장) + 동료 집단 시스템 9종(자율 대련/훈련/휴식/산책 · 전투 Lv · 전우애 💞 · 라이벌 · 합동 공격 · 구출 · 탐험 · 승리 세리머니 · 성격 변화) · saved.v54 기본값 병합(기존 v8 필드 무손상) · v5.3: 🏰 독립 보스 성채/아레나 바이옴(오픈월드 거대 성채 파사드 + 독립 관문 아치 → 페이드·성문 연출 → 전용 성채 아레나 입장, 테마별 바닥·성벽·기둥·왕좌 배경, 보스 강림 → 격파/퇴각/패배 시 관문 앞 귀환) · 보스전 상단 HUD 세로 여백 분리(보스명/PHASE/체력바/전술 안내문) · 설정 화면 방향 토글 '가로 고정/자동 회전' 최상단 · 타이틀 버튼 글자 확대·안내문 12px · 5인 동료 체력바 가장자리 클램핑·보스 HUD 회피 · 요정 눈깜빡임 · v5.2: 🏰 타이틀 리디자인(배경 일러스트 + 우측 사선 금테 4버튼 · 처음부터 확인 모달) · 🔄 설정 탭 가로 모드 토글(html.nsh-rot90 ↔ 일반 화면, 별도 키 nsh_force_landscape) · 🏯 RANK N 보스 컨셉 전용 랜드마크 성소 바이옴(관문 아치 통과 진입 시 보스 등장 · 격파 시 RANK N+1 성소 활성화 · 미니맵 방향 마커) · 🖋 몬스터/보스 먹선 SD 마감 + 크기 위계(일반<정예<미니보스<보스) · ⏳ 자이로 크로노스 전용 시계 태엽 후광 · v5.1: 💚 동료 체력바 선명화(먹선 40×6px · 3px 간격 · 피격 잔상) · 한국어 받침 자동 조사(v501Josa) · 영입 대화창/7탭 카툰 먹선 UI 전면 개편 · 동료 전원 4모션 + 2차 물리 + 전용 무기 스미어 · 영입 퀘스트 초극한 단일 고정 + HP 0 항복 승리 · v5.0.1/v5.0:  🎨 카툰 먹선 마스터 리빌드 — 주인공 전용 벡터 SD 치비(은발·붉은 머플러·시안 눈매·위상검·금빛 점선 등급 링) · 동료·NPC 전원 벡터 먹선 치비 통일([S] 검희 세레나 기준선) · 2단 셀 음영·림 하이라이트·입체 접촉 그림자·표정(깜빡임/공격/피격) · 바이옴 안개·빛줄기·빛먼지·랜턴 빛 웅덩이 · 히트스톱 33~50ms·카메라 셰이크·먹선 히트 스파크·crisp 크리티컬 팝업 · 길잡이 말풍선 캐릭터 겹침 제거 (세이브/밸런스 보존) · v4.8.6: 🔄 강제 가로모드(90° 회전 · html.nsh-rot90 · 세로 고정 WebView 대응) · v4.8.5: 실제 이동 변위 기반 전 캐릭터 좌우 반전(facing) 통일(데드존 20px/s·예고/조준 중 타깃 우선·이름표 정방향 유지) + 주인공·동료·몬스터 stride 주파수 실이동 속도 비례 칼동기화(체감 2배 이상 경쾌) · v4.7.0: 🔮 봉인 해제·🆘 포위 구출 리밸런스(DPS 비례 수정 HP · 수호자 파동 · 반동 파동 · 재생 · 다중 웨이브 · 포박 압박 게이지 · 20초 재도전 쿨타임) + 소환 쿨타임(보스 재도전·제단·구출 재소환 무한 방지 · 45초 저장 쿨타임) · v4.6.0: ⚔️ 영입 퀘스트 리밸런스 — 난이도 3단계(보통·격전·극한) · 플레이어 화력 비례 스케일 · 전술 대응(선회·거리 좁히기·간파 가드→반격·후딜 간파 찬스·연격) · 45% 이하 2페이즈(집념) · 승리 보상 · v4.5.5: 대화창 액션 버튼 반폭(50%)·우측 배치('나중에'는 항상 우측 절반 — 좌하단 [F] 알약과 좌/우 완전 분리, [F]는 원위치 유지) + 주인공(플레이어) 필드 치비 v4.5.4 파이프라인 1:1 업그레이드(키아트 — 라벤더 롱헤어·골드 고글·골드 별핀·네이비 재킷 아크 블루 네온 파이핑·아크 코어·발광 블래스터) + 전역 버튼 쫀득 클릭 애니(눌림 scale 0.94·글로우 플래시·140ms 탄성 복귀·리플 링) · v4.5.4: 필드 2등신 치비 ↔ 대화창 바스트업 일러스트 1:1 싱크(v450Profile 단일 진실 원천 — 머리색·헤어·안경·의상 색·악세서리·아크 코어 파생 · 카이 박사 긴 청록 머리 + 사각 안경 + 흰 연구 가운 + 아크 블루 코어) · v4.5.3: '나중에' ↔ [F] 대화 관통 완치(body.dlg-open · [F] 알약 숨김 · 전체 화면 터치 차단막 #dlg-backdrop · 닫기 직후 350ms 고스트 탭 가드 · 하단 안전 여백 max(18px, 12px+safe) · 헤더 기어↔제목 알약 분리) · v4.5.2: #toast 초슬림 핫픽스(폭 ≤244px · 높이 ≤40px · 우측 일시정지·나침반·미니맵·위험 배너와 겹침 0) + 동료 영입/대화창 액션 버튼 겹침 100% 완치(세로 분리 gap 10 · 챔퍼드 clip-path 제거 · 본문만 스크롤·하단 버튼 잘림 0) · v4.5.1: 아레나 v4.3.2 Foley 3종 이식(dash·UI 차임·boss 처치) + 실기기 UI 완치 · v4.5.0: 바스트업 초상화 · 유기적 해안선 바이옴 경계 · 타이틀 키아트 · 3카드 레벨업 · 매트 다크 UI
 const SAVE_KEY_V8 = 'neo_seoul_openworld_v8';
 const SAVE_KEY_V7 = 'neo_seoul_openworld_v7';
 const SAVE_KEY_V8_BACKUP = 'neo_seoul_openworld_v8_backup';
@@ -6043,6 +6043,15 @@ function normalizeV8(raw) {
   d.v3 = normalizeV3(r.v3);
   d.v54 = _obj(r.v54);   /* v5.5: saved.v54(기지·동료·연계기 sparPairs/comboSeen) 리로드 시에도 보존 — 기본값은 v54Data()가 병합, v8 필드 무손상 */
   d.v567 = _obj(r.v567);   /* v5.6.7: 메인 스토리 진행·컷씬 감상 기록 */
+  /* v5.6.16: 영입 퀘스트 상태(saved.quests) 보존 — 기존 normalizeV8가 버려 재접속 시 진행도가 사라지던 버그 수정.
+     수락 필드가 없는 구 세이브 record(accepted undefined)는 '이미 수락됨'으로 취급해 진행도 손실 0 */
+  if (r.quests && typeof r.quests === 'object') {
+    const _rq = r.quests, _qa = _obj(_rq.active), _qd = _obj(_rq.done);
+    const _act = {}, _done = {};
+    Object.keys(_qa).forEach(k => { const it = _qa[k]; if (it && typeof it === 'object') _act[k] = { id: k, prog: _int(it.prog, 0, 0, 9999), since: _num(it.since, 0, 0, 9e15), accepted: it.accepted !== false }; });
+    Object.keys(_qd).forEach(k => { _done[k] = _num(_qd[k], 0, 0, 9e15); });
+    d.quests = { v: 1, active: _act, done: _done, collapsed: _rq.collapsed ? 1 : 0 };
+  }
   /* v8 → v9 마이그레이션: 기존 보유 동료를 필드 파티에 반영 (v5.1: 최초 1회만 — 사용자가 뺀 파티를 다시 채우지 않는다) */
   if (!d.v3._partyInit) {
     if ((!d.v3.party || !d.v3.party.length) && d.allies.length) d.v3.party = d.allies.slice(0, d.v3.partyLimit || 4);
@@ -7413,7 +7422,9 @@ let lastBiomeId = 'arc';
 function recordCheckpointSpot(id, name, x, y, silent) {
   if (!saved.checkpoints) saved.checkpoints = [];
   const rx = Math.round(x), ry = Math.round(y);
-  const existing = saved.checkpoints.find(c => c.id === id);
+  /* v5.6.16: 같은 자리(±80px) 체크포인트는 새로 만들지 않고 하나로 병합 — (1200,1200) 중복 같은 좌표 겹침 원천 차단 */
+  let existing = saved.checkpoints.find(c => c.id === id);
+  if (!existing) existing = saved.checkpoints.find(c => Math.abs(c.x - rx) < 80 && Math.abs(c.y - ry) < 80);
   if (existing) {
     existing.x = rx; existing.y = ry; existing.name = name;
   } else {
@@ -7432,14 +7443,12 @@ function recordCheckpointSpot(id, name, x, y, silent) {
 function checkBiomeAutoCheckpoint() {
   if (!gameReady || player.dead > 0 || typeof biomeAt !== 'function') return;
   const b = biomeAt(player.x, player.y);
-  if (!b || !b.id || b.id === lastBiomeId) return;
-  lastBiomeId = b.id;
-  if (typeof showBiomeBanner === 'function') showBiomeBanner(b);   // v4.2: 진입 시 🌍 [바이옴명] 컴팩트 배너
-  const ab = typeof findActiveBoss === 'function' ? findActiveBoss() : null;
-  if (ab && hyp(player.x - ab.x, player.y - ab.y) < 280) return;
-  const cx = (typeof b.centerX === 'number') ? b.centerX : player.x;
-  const cy = (typeof b.centerY === 'number') ? b.centerY : player.y;
-  recordCheckpointSpot(b.id, b.name, cx, cy, false);
+  if (b && b.id && b.id !== lastBiomeId) {
+    lastBiomeId = b.id;
+    if (typeof showBiomeBanner === 'function') showBiomeBanner(b);   // v4.2: 진입 시 🌍 [바이옴명] 컴팩트 배너
+  }
+  /* v5.6.16: 체크포인트는 바이옴에 발을 걸친 것만으로 열리지 않는다 — 실제 체크포인트 자리에 다가가 '갱신'해야 해금 */
+  if (typeof v5616CheckpointTick === 'function') v5616CheckpointTick();
 }
 
 function setCheckpoint() {
@@ -7451,7 +7460,7 @@ function setCheckpoint() {
     return;
   }
   const b = typeof biomeAt === 'function' ? biomeAt(player.x, player.y) : null;
-  const bname = b && b.name ? b.name : '모험 거점';
+  const bname = (typeof v5616PlaceNameAt === 'function') ? v5616PlaceNameAt(player.x, player.y) : (b && b.name ? b.name : '모험 거점');
   const bid = (b && b.id ? b.id : 'spot') + '_' + Math.round(player.x / 180) + '_' + Math.round(player.y / 180);
   recordCheckpointSpot(bid, bname, player.x, player.y, false);
 }
@@ -7926,7 +7935,7 @@ function updateMech(e, dt, d, ang, sp, aggro) {
     e.stateT -= dt;
     e.x += e.lockX * 600 * dt; e.y += e.lockY * 600 * dt;
     if (!e.chargeHit && hyp(player.x - e.x, player.y - e.y) < e.r + player.r + 5) {
-      if (damagePlayer(14)) e.chargeHit = true;
+      if (damagePlayer((typeof v5616LegacyDmg === 'function') ? v5616LegacyDmg(e, 14) : 14)) e.chargeHit = true;
       else if (player.invT > 0 || player.dashT > 0 || player.graceT > 0 || godMode) e.chargeHit = true;
     }
     if (e.stateT <= 0) { e.state = 'recover'; e.stateT = 0.85; e.vulnMult = 1.25; addSparks(e.x, e.y, '#94a3b8', 6); }
@@ -7957,7 +7966,7 @@ function updateDrone(e, dt, d, ang, sp, aggro) {
       const base = Math.atan2(e.lockTY - e.y, e.lockTX - e.x);
       for (let s = -1; s <= 1; s++) {
         const a = base + s * 0.24;
-        addEBullet(e.x, e.y, Math.cos(a) * 300, Math.sin(a) * 300, 8, '#a855f7', 6, 3.0);
+        addEBullet(e.x, e.y, Math.cos(a) * 300, Math.sin(a) * 300, (typeof v5616LegacyDmg === 'function') ? v5616LegacyDmg(e, 8) : 8, '#a855f7', 6, 3.0);
       }
       e.state = 'recover'; e.stateT = 0.5; e.vulnMult = 1.3; e.cd = 2.4;
       sfx('tele');
@@ -8015,7 +8024,7 @@ function updateGolem(e, dt, d, ang, sp, aggro) {
       e.state = 'recover'; e.stateT = 1.2; e.vulnMult = 1.4; e.cd = 1.4;
       addSparks(e.x, e.y, '#f59e0b', 26); shake = Math.max(shake, 7);
       sfx('wave');
-      if (hyp(player.x - e.x, player.y - e.y) < slamR + player.r * 0.5) damagePlayer(e.isMini ? 26 : 20);
+      if (hyp(player.x - e.x, player.y - e.y) < slamR + player.r * 0.5) damagePlayer((typeof v5616LegacyDmg === 'function') ? v5616LegacyDmg(e, e.isMini ? 26 : 20) : (e.isMini ? 26 : 20));
       addTele({ kind: 'ring', x: e.x, y: e.y, r: slamR, dur: 0.28, col: '#f59e0b' });
     }
     return;
@@ -8051,7 +8060,7 @@ function updateCentipede(e, dt, d, ang, sp, aggro) {
     e.stateT -= dt;
     e.x += e.lockX * 480 * dt; e.y += e.lockY * 480 * dt;
     if (!e.chargeHit && hyp(player.x - e.x, player.y - e.y) < e.r + player.r + 4) {
-      if (damagePlayer(10)) e.chargeHit = true;
+      if (damagePlayer((typeof v5616LegacyDmg === 'function') ? v5616LegacyDmg(e, 10) : 10)) e.chargeHit = true;
       else if (player.invT > 0 || player.dashT > 0 || player.graceT > 0 || godMode) e.chargeHit = true;
     }
     if (e.stateT <= 0) { e.state = 'recover'; e.stateT = 0.6; e.vulnMult = 1.25; }
@@ -13111,13 +13120,9 @@ function v430RenderSub(panelTab) {
     });
     html += v430CodexHtml();
   } else if (panelTab === 'biome') {
-    const cps = saved.checkpoints || [];
     html += '<div class="p-h">⚠️ 바이옴 위험도 범례 — Tier 1 ~ Tier 6</div>' + v430TierLegendHtml();
-    html += `<div class="p-h">🚩 체크포인트 빠른 이동 (${cps.length}곳)</div>`;
-    cps.forEach((cp, idx) => {
-      const isCur = saved.checkpoint && Math.abs(saved.checkpoint.x - cp.x) < 40 && Math.abs(saved.checkpoint.y - cp.y) < 40;
-      html += `<div class="p-row"><div class="p-ico">🚩</div><div class="p-main"><div class="p-name">${esc(cp.name)}<small>${isCur ? '현재 부활 지점' : `(${cp.x}, ${cp.y})`}</small></div><div class="p-desc">터치하면 이 체크포인트로 즉시 이동합니다.</div><div class="p-acts"><button class="p-btn on" data-act="warp" data-id="${idx}">🚀 여기로 이동</button></div></div></div>`;
-    });
+    /* v5.6.16: 해금된 체크포인트만 이동 가능 · 미발견/미갱신 체크포인트는 🔒 잠금 카드(이동 버튼 비활성) */
+    html += (typeof v5616CheckpointPanelHtml === 'function') ? v5616CheckpointPanelHtml() : '';
     /* v4.2.2: 기본 서식 바이옴(I) 17곳 + 신대륙 지연 배치 서식지(0~5명) 분리 표시 */
     const _baseBiomes = INITIAL_BIOMES.filter(b => !b.v422);
     const _dynBiomes = INITIAL_BIOMES.filter(b => b.v422);
@@ -13279,7 +13284,9 @@ function onPanelClick(e) {
   if (act === 'warp') {
     const idx = parseInt(id, 10);
     const cp = (saved.checkpoints || [])[idx];
-    if (!cp) return;
+    if (!cp) { showToast('🔒 미발견 체크포인트 — 직접 방문하여 체크포인트를 갱신하세요'); return; }
+    /* v5.6.16: 코드 레벨 잠금 가드 — 해금 목록(saved.checkpoints)에 없는 체크포인트로는 절대 텔레포트 불가 */
+    if (typeof v5616WarpAllowed === 'function' && !v5616WarpAllowed(cp)) { showToast('🔒 미발견 체크포인트 — 직접 방문하여 체크포인트를 갱신하세요'); try { sfx('block'); } catch (eW0) {} return; }
     const ab = typeof findActiveBoss === 'function' ? findActiveBoss() : null;
     /* v3.2: 보스 교전 중 기지 봉인 — 기지(안전 구역 내부) 체크포인트로의 워프 차단 */
     if (typeof v3BossSealActive === 'function' && v3BossSealActive() && isInBaseSafeZone(cp.x, cp.y)) {
@@ -20738,7 +20745,10 @@ function v3NpcGate(npc) {
   const minfo = V420_METHODS[method] || V420_METHODS.item;
   /* v5.6.12: 영입 조건 퀘스트(v568QuestDef) 정합 — 아이템 납품(kind 'mat') 외에는 아이템 건네기로 합류 불가 */
   let _q5 = null, _qp5 = null, _qMode5 = false;
-  try { if (typeof v568QuestDef === 'function') { _q5 = v568QuestDef(id); if (_q5 && _q5.kind !== 'mat') { _qMode5 = true; _qp5 = (typeof v568QuestProgress === 'function') ? v568QuestProgress(_q5, (typeof v568QuestRecOf === 'function' ? v568QuestRecOf(id) : null) || { prog: 0 }) : { cur: 0, target: _q5.target || 1, done: false }; } } } catch (eQ5) { _q5 = null; _qMode5 = false; }
+  try { if (typeof v568QuestDef === 'function') { _q5 = v568QuestDef(id); if (_q5) { _qMode5 = true; _qp5 = (typeof v568QuestProgress === 'function') ? v568QuestProgress(_q5, (typeof v568QuestRecOf === 'function' ? v568QuestRecOf(id) : null) || { prog: 0 }) : { cur: 0, target: _q5.target || 1, done: false }; } } } catch (eQ5) { _q5 = null; _qMode5 = false; }
+  /* v5.6.16: 영입 퀘스트 수락 게이트 — [퀘스트 수락]을 직접 누르기 전에는 진행도 0 고정 */
+  let _qAcc5 = true;
+  try { if (_q5) { _qAcc5 = (typeof v5616QuestAccepted === 'function') ? v5616QuestAccepted(id) : !!((typeof v568QuestRecOf === 'function') ? v568QuestRecOf(id) : null); if (!_qAcc5) _qp5 = { cur: 0, target: _q5.target || 1, done: false }; } } catch (eQA5) {}
   const hbId = (npc && npc.homeBiome) || def.homeBiome || null;
   const hbTxt = hbId ? ('\n📍 서식 바이옴: ' + v420HomeBiomeName(hbId)) : '';
   if (def.free) {
@@ -20757,13 +20767,17 @@ function v3NpcGate(npc) {
   }
   const methodLine = _qMode5 ? (`\n\n📜 영입 조건 퀘스트: ${_q5.line} (${(_qp5 && _qp5.cur) || 0}/${(_qp5 && _qp5.target) || 1})${hbTxt}`) : `\n\n🤝 주 영입 방식: ${minfo.icon} ${minfo.label} — ${minfo.short}${hbTxt}`;
   const _baseItemPath = (method === 'item' || method === 'trade');   /* v4.7: 봉인·포위·대련·속박은 아이템 건네기 우회 불가 */
-  const _itemPath = _baseItemPath && !_qMode5;   /* v5.6.12: 퀘스트(kind !== 'mat')면 아이템 건네기 경로 제거 */
+  const _itemPath = _baseItemPath && (!_qMode5 || (_q5 && _q5.kind === 'mat'));   /* v5.6.16: 납품(mat) 퀘스트만 수락 후 아이템 건네기 허용 */
   const opts = [];
   if (_qMode5) {
-    /* v5.6.12: 퀘스트 단일 진실 소스 — 완료 시 '✅ 퀘스트 완료 — 영입하기', 미완료 시 '📜 퀘스트 진행 중 (cur/target)' */
-    if (method === 'seal' || method === 'rescue') {
+    /* v5.6.16: [퀘스트 수락]을 직접 눌러야만 퀘스트 활성화·진행도 카운트 시작. 수락 후에는 기존 진행/완료 버튼 */
+    if (!_qAcc5) {
+      opts.push({ label: '📜 퀘스트 수락', cls: 'prim', fn: () => { try { v5616QuestAccept(id); } catch (eQA) {} } });
+    } else if (method === 'seal' || method === 'rescue') {
       const mo = v420MethodOption(id, method, npc);
       if (mo) opts.push(mo);
+    } else if (_q5 && _q5.kind === 'mat') {
+      opts.push({ label: miss.length ? '영입 재시도' : '🎁 아이템 건네고 영입', cls: 'prim', fn: () => { v3TryRecruit(id); } });
     } else if (_qp5 && _qp5.done) {
       opts.push({ label: '✅ 퀘스트 완료 — 영입하기', cls: 'prim', fn: () => { try { v5612QuestRecruitClick(id); } catch (eQC) {} } });
     } else {
@@ -20789,12 +20803,12 @@ function v3NpcGate(npc) {
   /* v5.0.1: 카툰 먹선 대화 카드 — 핵심 대사 → 권장 레벨 배지 → 영입 방식·서식지 → 요청 아이템 칩(획득처 힌트) */
   let _bh = `<div class="v484-dlg-body v501-dlg-body"><div class="v484-lead">${esc(lines.greet || '')}</div><div class="v484-rule"></div>`;
   if (typeof v501LevelBadgeHtml === 'function') { try { _bh += v501LevelBadgeHtml((def && def.tier) || (npc && npc.tier) || (getAllyDef(id) || {}).tier || 'C', method); } catch (eLB) {} }
-  _bh += _qMode5 ? `<div class="v484-row"><span class="v484-k">영입 조건</span><span class="v484-v">${esc((_q5.icon2 || '📜') + ' ' + (_q5.short || '영입 퀘스트'))}</span></div>` : `<div class="v484-row"><span class="v484-k">영입 방식</span><span class="v484-v">${esc(minfo.label)} — ${esc(minfo.short)}</span></div>`;
+  if (!_qMode5) _bh += `<div class="v484-row"><span class="v484-k">영입 방식</span><span class="v484-v">${esc(minfo.label)} — ${esc(minfo.short)}</span></div>`;
   if (hbId) _bh += `<div class="v484-row"><span class="v484-k">서식지</span><span class="v484-v">${esc(v420HomeBiomeName(hbId))}</span></div>`;
   if (_qMode5) {
     _bh += `<div class="v501-req-row"><span class="v501-req-lab">영입 조건</span><span class="v501-chips"><span class="v501-chip ${(_qp5 && _qp5.done) ? 'ok' : 'lack'}"><span class="v501-chip-ico">${esc(_q5.icon2 || '📜')}</span>${esc(_q5.short || _q5.line || '')} <b>${(_qp5 && _qp5.cur) || 0}/${(_qp5 && _qp5.target) || 1}</b></span></span></div>`;
     _bh += `<div class="v501-src-hint">${esc(_q5.line || '')}</div>`;
-    _bh += (_qp5 && _qp5.done) ? `<div class="v484-note">✅ 퀘스트 완료 — 아래 버튼으로 영입하세요.</div>` : `<div class="v484-note">📜 퀘스트 진행 중 — 조건을 달성해야 합류합니다. (아이템 건네기로는 합류하지 않습니다)</div>`;
+    _bh += !_qAcc5 ? `<div class="v484-note">📜 아직 수락하지 않은 퀘스트 — <b>[퀘스트 수락]</b>을 누르면 진행도가 기록되기 시작합니다.</div>` : ((_qp5 && _qp5.done) ? `<div class="v484-note">✅ 퀘스트 완료 — 아래 버튼으로 영입하세요.</div>` : `<div class="v484-note">📜 퀘스트 진행 중 — 조건을 달성해야 합류합니다. (아이템 건네기로는 합류하지 않습니다)</div>`);
   } else if (_itemPath && keys.length) {
     _bh += `<div class="v501-req-row"><span class="v501-req-lab">요청 아이템</span><span class="v501-chips">${keys.map(k => { const _h = v3MatCount(k), _n = items[k]; const _ok = _h >= _n; return `<span class="v501-chip ${_ok ? 'ok' : 'lack'}"><span class="v501-chip-ico">${esc((V3_MATS[k] || {}).icon || '📦')}</span>${esc((V3_MATS[k] || {}).name || k)} <b>${_h}/${_n}</b></span>`; }).join('')}</span></div>`;
     if (typeof v501SourceHintText === 'function') { const _srch = v501SourceHintText(keys, (def && def.tier) || (npc && npc.tier) || (getAllyDef(id) || {}).tier || 'C'); if (_srch) _bh += `<div class="v501-src-hint">🧭 획득처: ${_srch}</div>`; }
@@ -25964,7 +25978,7 @@ function v56TriggerFever(auto) {
   const v = v56D(); if (!v) return false;
   V56.feverUses += 1; V56.breath = 0; V56.feverLeft = 0; V56.feverActive = 0.9; V56.slowT = Math.max(V56.slowT, 0.85);
   v.stats.fever = (v.stats.fever || 0) + 1; v56MarkDirty();
-  try { v55Cutin('🔥 파티 호흡 피버', '전원 총공격 — ' + (auto ? '자동 찬스' : '호흡 MAX!'), '#fde047', 0.95); } catch (e) {}
+  try { v56Cutin('🔥 파티 호흡 피버', '전원 총공격 — ' + (auto ? '자동 찬스' : '호흡 MAX!'), '#fde047', 0.95); } catch (e) {}
   try { sfx('phase2'); } catch (e2) {}
   try { v56BassPunch(1.2); } catch (e3) {}
   const boss = (typeof findActiveBoss === 'function') ? findActiveBoss() : null;
@@ -25996,7 +26010,9 @@ function v56FeverUi() {
     try {
       b = document.createElement('button'); b.id = 'v56-fever'; b.type = 'button'; b.setAttribute('aria-label', '파티 호흡 피버 발동');
       b.innerHTML = '🔥 호흡 피버 <small>전원 총공격</small>';
-      b.addEventListener('click', function (ev) { ev.preventDefault(); v56TriggerFever(false); });
+      b.addEventListener('click', function (ev) { ev.preventDefault(); try { ev.stopPropagation(); } catch (e0) {} v56TriggerFever(false); });
+      b.addEventListener('pointerdown', function (ev) { try { ev.stopPropagation(); } catch (e0) {} });
+      b.addEventListener('touchstart', function (ev) { try { ev.stopPropagation(); } catch (e0) {} }, { passive: true });
       document.body.appendChild(b);
     } catch (e) { return; }
   }
@@ -27070,14 +27086,14 @@ function v56AppendFacExtra() {
   let h = '';
   if (kind === 'forge') {
     const stg = v.weaponStage || 0;
-    const cost = stg === 0 ? 40 : (stg === 1 ? 80 : 140);
+    const cost = stg === 0 ? 150 : (stg === 1 ? 500 : 1400);   /* v5.6.16: 영웅 무기 진화 골드 싱크 상향 */
     h += '<div class="v56-sec"><div class="v56-sec-h">🗡️ 영웅 무기 외형 진화 <span class="v56-pill gold">' + stg + '/3 단계</span></div>';
     h += '<div class="v56-note">강화할수록 실제 무기 그림·잔상·오라가 1→2→3단계로 진화합니다. (현재 공격력 +' + (stg * 6) + '%)</div>';
     h += stg < 3 ? '<button class="v54-btn small" data-v54act="v56wpn" data-id="' + cost + '">🔨 무기 강화 🪙' + cost + ' → ' + (stg + 1) + '단계</button>' : '<span class="v56-pill gold">MAX — 각성 무기</span>';
     h += '</div>';
     h += '<div class="v56-sec"><div class="v56-sec-h">💍 동료 전용 장신구 제작 <span class="v56-pill cyan">장착 시 카드 아이콘 + 고유 효과</span></div>';
     /* v5.6.12: 장신구 가격 등급별 차등 (C 35 · B 50 · A 70 · S 100 · SS 150 · SSS 225 · EX 350) — 각 행에 [등급] 배지 + 실제 가격 */
-    h += '<div class="v56-note">등급별 차등 가격 — C 🪙35 · B 🪙50 · A 🪙70 · S 🪙100 · SS 🪙150 · SSS 🪙225 · EX 🪙350</div>';
+    h += '<div class="v56-note">등급별 차등 가격 — C 🪙105 · B 🪙150 · A 🪙240 · S 🪙390 · SS 🪙630 · SSS 🪙1050 · EX 🪙1800</div>';
     const accs = [['cloak', '🧥 망토', 0, '최대 HP +15%'], ['ring', '💍 반지', 0, '공격 피해 +10%'], ['charm', '🧿 부적', 0, '초당 HP 재생 +1%']];
     for (const id of owned) {
       const cur = (v.accessory && v.accessory[id]) || '';
@@ -27272,8 +27288,8 @@ function v56PanelAct(act, id) {
   else if (act === 'v56giveKeepsake') { const p = String(id).split(':'); v56GiveKeepsake(p[0], parseInt(p[1], 10)); }
   else if (act === 'v56miracle') {
     const fd = v.flags.fallen && v.flags.fallen[id]; if (!fd || !fd.dead) return;
-    if (s && s.recruit && (s.recruit.gold || 0) >= 120) { s.recruit.gold -= 120; delete v.flags.fallen[id]; if (s.work && s.work.injury) s.work.injury[id] = 0; V56.panelMsg = '✨ 기적 치료 — ' + fd.name + '이(가) 눈을 떴다!'; v56Toast('✨ ' + fd.name + ' 기적 회복!'); v56MarkDirty(); }
-    else V56.panelMsg = '🪙 골드가 부족합니다 (120 필요)';
+    if (s && s.recruit && (s.recruit.gold || 0) >= 600) { s.recruit.gold -= 600; delete v.flags.fallen[id]; if (s.work && s.work.injury) s.work.injury[id] = 0; V56.panelMsg = '✨ 기적 치료 — ' + fd.name + '이(가) 눈을 떴다!'; v56Toast('✨ ' + fd.name + ' 기적 회복!'); v56MarkDirty(); }
+    else V56.panelMsg = '🪙 골드가 부족합니다 (600 필요)';
   }
   v56MarkDirty();
   if (V56.panelKind && String(V54.panelFac) === V56.panelKind) v56FillPanel();
@@ -28359,9 +28375,9 @@ function v56OpenMerchant() {
   const line = m.phase === 'night' ? '“오늘 밤엔 별이 비싸게 팔리네. 무엇을 사겠나?”' : '“햇빛이 좋군. 오늘만큼은 싸게 넘기지.”';
   const buy = function (cost, fn) { if (!s || !s.recruit) return; if ((s.recruit.gold || 0) < cost) { v56Toast('🪙 골드 부족 (' + (s.recruit.gold || 0) + '/' + cost + ')'); return; } s.recruit.gold -= cost; fn(); v56MarkDirty(); };
   queueDialog({ title: '🧙 떠돌이 상인 — ' + (m.phase === 'night' ? '별빛 노점' : '햇살 노점'), body: line + '\n\n(보유 🪙 ' + gold + ')', options: [
-    { label: '🍬 희귀 취향 선물 (사탕) — 🪙25', cls: 'prim', fn: function () { buy(25, function () { v.items.candy += 1; v56Toast('🍬 사탕 +1 — 동료 취향 선물!'); }); } },
-    { label: '🕯 비밀 지하실 단서 힌트 — 🪙50', cls: 'perk', fn: function () { buy(50, function () { v56Toast('🕯 상인: “성벽 틈 · 대강당 책장 · 정원 구석… 그 세 곳에 빛이 남아 있지.”'); v.flags.basementHint = 1; }); } },
-    { label: '❤️ 특제 회복 물약 (+30% HP) — 🪙20', fn: function () { buy(20, function () { try { player.hp = Math.min(player.maxHp, player.hp + Math.round(player.maxHp * 0.3)); } catch (e) {} v56Toast('❤️ 체력 +30% 회복!'); }); } },
+    { label: '🍬 희귀 취향 선물 (사탕) — 🪙40', cls: 'prim', fn: function () { buy(40, function () { v.items.candy += 1; v56Toast('🍬 사탕 +1 — 동료 취향 선물!'); }); } },
+    { label: '🕯 비밀 지하실 단서 힌트 — 🪙80', cls: 'perk', fn: function () { buy(80, function () { v56Toast('🕯 상인: “성벽 틈 · 대강당 책장 · 정원 구석… 그 세 곳에 빛이 남아 있지.”'); v.flags.basementHint = 1; }); } },
+    { label: '❤️ 특제 회복 물약 (+30% HP) — 🪙14', fn: function () { buy(14, function () { try { player.hp = Math.min(player.maxHp, player.hp + Math.round(player.maxHp * 0.3)); } catch (e) {} v56Toast('❤️ 체력 +30% 회복!'); }); } },
     { label: '그냥 지나가기', cls: 'ghost', fn: function () {} }
   ] });
 }
@@ -34585,7 +34601,7 @@ function v54RenderPanel() {
     h += '</div><button class="v54-btn" data-v54act="healall">🏥 전원 치료</button>';
   } else if (fac.id === 'forge') {
     /* v5.6.12: 등급별 차등 가격 (C×0.7 ~ EX×7) — 각 행에 등급 배지 + 실제 강화 가격 */
-    h += '<div class="v54-note">골드(🪙 ' + gold + ')로 동료 장비를 강화합니다. 장비 Lv.1당 최대체력 +8% · <b>등급별 차등 가격 (C×0.7 ~ EX×7)</b></div><div class="v54-list">';
+    h += '<div class="v54-note">골드(🪙 ' + gold + ')로 동료 장비를 강화합니다. 장비 Lv.1당 최대체력 +8% · <b>등급별 차등 가격 (C×0.7 ~ EX×12)</b></div><div class="v54-list">';
     for (const id of owned) { const g = d.gear[id] || 0; const cost = (typeof v5612GearCost === 'function') ? v5612GearCost(id, g) : (6 + g * 6); const _tr = (typeof v5612TierOf === 'function') ? v5612TierOf(id) : 'C'; h += '<div class="v54-row"><span class="v54-nm">' + v54AllyIcon(id) + ' ' + v54AllyName(id) + ' <span class="v56-pill cyan">[' + _tr + ']</span></span><span class="v54-tag">🔨 장비 Lv.' + g + '/5 · 최대HP +' + (g * 8) + '%</span>' + (g < 5 ? '<button class="v54-btn small" data-v54act="gear" data-id="' + id + '">강화 🪙' + cost + '</button>' : '<span class="v54-tag">MAX</span>') + '</div>'; }
     h += '</div>';
   } else if (fac.id === 'squad') {
@@ -42847,10 +42863,10 @@ function v568QuestEvent(kind, data) {
   var changed = false;
   for (var i = 0; i < ids.length; i++) {
     var id = ids[i], rec = q.active[id]; var def = v568QuestDef(id); if (!def || !rec) continue;
-    if (def.kind === 'kill_biome' && kind === 'kill' && data && def.bioId && data.biome === def.bioId) { rec.prog = Math.min(def.target, (rec.prog || 0) + 1); changed = true; }
+    if (def.kind === 'kill_biome' && kind === 'kill' && data && (!def.bioId || data.biome === def.bioId)) { rec.prog = Math.min(def.target, (rec.prog || 0) + 1); changed = true; }
     else if (def.kind === 'night_kill' && kind === 'kill' && data && data.night) { rec.prog = Math.min(def.target, (rec.prog || 0) + 1); changed = true; }
     else if (def.kind === 'fish' && kind === 'fish') { rec.prog = Math.min(def.target, (rec.prog || 0) + 1); changed = true; }
-    else if (def.kind === 'collect' && kind === 'collect' && data && def.bioId && data.biome === def.bioId) { rec.prog = Math.min(def.target, (rec.prog || 0) + 1); changed = true; }
+    else if (def.kind === 'collect' && kind === 'collect' && data && (!def.bioId || data.biome === def.bioId)) { rec.prog = Math.min(def.target, (rec.prog || 0) + 1); changed = true; }
     if (changed && rec.prog >= def.target) { try { v56Toast('✅ 영입 퀘스트 달성 — ' + def.icon2 + ' ' + def.name + ' · ' + def.line + ' → 말을 걸어 합류!'); } catch (e0) {} }
   }
   if (changed) { try { markDirty(); } catch (e1) {} try { v568QuestWidgetTick(true); } catch (e2) {} }
@@ -42866,7 +42882,8 @@ function v568QuestDone(id) {
 function v568QuestRecruit(id) {
   var def = v568QuestDef(id); if (!def) return false;
   if ((saved.allies || []).indexOf(id) >= 0) return false;
-  var rec = v568QuestRecOf(id); if (!rec) { v568QuestActivate(id, false); rec = v568QuestRecOf(id); }
+  var rec = v568QuestRecOf(id);
+  if (!rec) { try { v56Toast('📜 ' + def.name + ' — 대화에서 [퀘스트 수락]을 먼저 눌러 주세요!'); } catch (eN) {} return false; }
   var p = v568QuestProgress(def, rec);
   var npc = getAllyDef(id) || { name: def.name };
   if (!p.done) { try { v56Toast('📜 아직 조건 미달 — ' + def.line + ' (' + p.cur + '/' + p.target + ')'); } catch (e0) {} return false; }
@@ -42891,18 +42908,21 @@ function v568QuestWidgetTick(force) {
     var collapsed = !!q.collapsed;
     var items = [];
     for (var k = 0; k < ids.length; k++) { var def = v568QuestDef(ids[k]); if (!def) continue; var p = v568QuestProgress(def, q.active[ids[k]]); items.push({ id: ids[k], def: def, p: p }); }
-    var sig = (collapsed ? 'C' : 'O') + '|' + items.slice(0, 3).map(function (it) { return it.id + ':' + it.p.cur + '/' + it.p.target; }).join(',') + '|' + items.length;
+    /* v5.6.16: 가로 모바일(높이 ≤470)은 우측 하단 스킬 아크와 겹치지 않게 최대 2개만 표시 */
+    var qlim = 3;
+    try { if (typeof window !== 'undefined' && window.innerHeight <= 470 && !(document.documentElement && document.documentElement.classList.contains('mode-pc'))) qlim = 2; } catch (eQl) {}
+    var sig = (collapsed ? 'C' : 'O') + '|' + qlim + '|' + items.slice(0, qlim).map(function (it) { return it.id + ':' + it.p.cur + '/' + it.p.target; }).join(',') + '|' + items.length;
     if (force || sig !== V568B.qsig) {
       V568B.qsig = sig;
       var h = '<div class="q-head" id="v568-qhead"><span>📜 퀘스트 <b>' + items.length + '</b></span><span class="q-tog">' + (collapsed ? '펼치기 ▸' : '접기 ▾') + '</span></div>';
       if (!collapsed) {
         h += '<div class="q-list">';
-        for (var j = 0; j < Math.min(3, items.length); j++) {
+        for (var j = 0; j < Math.min(qlim, items.length); j++) {
           var it = items[j]; var d = it.def, p2 = it.p;
           h += '<div class="q-item' + (p2.done ? ' done' : '') + '"><div class="q-t"><b>' + d.icon2 + ' [' + v568KindTag(d.kind) + '] ' + v568Esc(d.name) + '</b><span class="q-pg">' + (p2.done ? '✅ 완료' : p2.cur + '/' + p2.target) + '</span></div>';
           h += '<div class="q-d">' + v568Esc(d.line) + (d.bioId && (d.kind === 'kill_biome' || d.kind === 'collect' || d.kind === 'elite') ? ' · <span class="q-m" data-qdist="' + v568Esc(d.bioId) + '"></span>' : '') + '</div></div>';
         }
-        if (items.length > 3) h += '<div class="q-more">…외 ' + (items.length - 3) + '개</div>';
+        if (items.length > qlim && qlim >= 3) h += '<div class="q-more">…외 ' + (items.length - qlim) + '개</div>';
         h += '</div>';
       }
       w.innerHTML = h;
@@ -42941,8 +42961,10 @@ function v568QuestWidgetTick(force) {
         + '#v568-questw .q-d{color:#cbd5e1;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}'
         + '#v568-questw .q-m{color:#7dd3fc;font-weight:800;}'
         + '#v568-questw .q-more{font-size:10px;color:#94a3b8;font-weight:800;text-align:right;padding-right:4px;}'
-        + '@media (max-height:470px){#v568-questw{top:104px;width:190px;max-width:190px;}#v568-questw .q-item{padding:4px 7px;font-size:10px;}}'
-        + 'html.nsh-rot90 #v568-questw{top:auto;bottom:96px;right:8px;}';
+        + '@media (max-height:470px){#v568-questw{top:100px;width:190px;max-width:190px;max-height:calc(100vh - 100px - 174px);overflow:hidden;}#v568-questw .q-item{padding:4px 7px;font-size:10px;}}'
+        + 'html.mode-pc #v568-questw{top:calc(env(safe-area-inset-top, 10px) + 236px);}'   /* v5.6.16: PC 우측 권능 카드(#v4-cards 172~226)와 겹침 0 */
+        + '@media (max-width:760px) and (orientation:portrait){html:not(.nsh-rot90):not(.mode-pc) #v568-questw{top:236px;}}'   /* v5.6.16: 세로 폰 우측 권능 카드(134~230) 아래로 */
+        + 'html.nsh-rot90 #v568-questw{top:100px;bottom:auto;right:8px;max-height:calc(100vh - 100px - 174px);overflow:hidden;}';
       document.head.appendChild(stEl);
     }
   } catch (eS) {}
@@ -43035,7 +43057,7 @@ function v568QuestWidgetTick(force) {
   try {
     var _gate = v3NpcGate;
     v3NpcGate = function (npc) {
-      try { var id0 = npc && npc.id; if (id0 && !v568IsFreeRecruit(id0) && (saved.allies || []).indexOf(id0) < 0) { var def0 = v568QuestDef(id0); if (def0) v568QuestActivate(id0, false); } } catch (eG) {}
+      /* v5.6.16: 대화를 여는 것만으로는 퀘스트를 등록하지 않는다 — [퀘스트 수락] 버튼에서만 v5616QuestAccept */
       return _gate.apply(this, arguments);
     };
   } catch (e7) {}
@@ -43045,13 +43067,17 @@ function v568QuestWidgetTick(force) {
       try {
         var q = v568QuestDef(id);
         if (q) {
-          if (q.kind === 'seal' || q.kind === 'rescue') { v568QuestActivate(id, false); return _mo.apply(this, arguments); }
+          /* v5.6.16: 수락 전에는 [퀘스트 수락]만 — 대화를 여는 것만으로 자동 등록 금지 */
+          if (typeof v5616QuestAccepted === 'function' && !v5616QuestAccepted(id)) {
+            return { label: '📜 퀘스트 수락', cls: 'prim', fn: function () { try { v5616QuestAccept(id); } catch (e0) {} } };
+          }
+          if (q.kind === 'seal' || q.kind === 'rescue') return _mo.apply(this, arguments);
           var rec = v568QuestRecOf(id);
           var p = v568QuestProgress(q, rec || { prog: 0 });
           if (p.done) {
             return { label: '✅ ' + q.icon2 + ' 조건 달성 — 영입 (합류)', cls: 'perk', fn: function () { v568QuestRecruit(id); } };
           }
-          return { label: q.icon2 + ' 퀘스트: ' + q.short + ' (' + p.cur + '/' + p.target + ')', cls: 'perk', fn: function () { v568QuestActivate(id, true); var n = getAllyDef(id) || npc || { name: q.name }; try { showToast('📜 영입 퀘스트 — ' + q.line + ' (' + p.cur + '/' + p.target + ') · 옆 퀘스트 창에 표시됩니다'); } catch (e) {} } };
+          return { label: '📜 퀘스트 진행 중 (' + p.cur + '/' + p.target + ')', cls: 'perk', fn: function () { try { if (typeof v5612QuestInfoClick === 'function') v5612QuestInfoClick(id); } catch (e0) {} } };
         }
       } catch (eQ) {}
       return _mo.apply(this, arguments);
@@ -43073,12 +43099,19 @@ function v568QuestWidgetTick(force) {
     v3TryRecruit = function (id) {
       try {
         var q = v568QuestDef(id);
-        if (q && q.kind !== 'mat') {
-          var rec = v568QuestRecOf(id); var p = v568QuestProgress(q, rec || { prog: 0 });
-          if (p.done) return v568QuestRecruit(id);
-          try { showToast('📜 ' + q.name + ' — 영입 조건 퀘스트: ' + q.line + ' (' + p.cur + '/' + p.target + ') — 아이템 건네기로는 합류하지 않습니다!'); } catch (e0) {}
-          try { sfx('block'); } catch (e1) {}
-          return false;
+        if (q) {
+          if (typeof v5616QuestAccepted === 'function' && !v5616QuestAccepted(id)) {
+            try { showToast('📜 ' + q.name + ' — 대화에서 [퀘스트 수락]을 먼저 눌러 주세요!'); } catch (e00) {}
+            try { sfx('block'); } catch (e01) {}
+            return false;
+          }
+          if (q.kind !== 'mat') {
+            var rec = v568QuestRecOf(id); var p = v568QuestProgress(q, rec || { prog: 0 });
+            if (p.done) return v568QuestRecruit(id);
+            try { showToast('📜 ' + q.name + ' — 영입 조건 퀘스트: ' + q.line + ' (' + p.cur + '/' + p.target + ') — 아이템 건네기로는 합류하지 않습니다!'); } catch (e0) {}
+            try { sfx('block'); } catch (e1) {}
+            return false;
+          }
         }
       } catch (e2) {}
       return _try.apply(this, arguments);
@@ -43143,8 +43176,25 @@ function v568QuestDef(id) {
   var name = npc.name || def.name || id;
   var icon = npc.icon || def.icon || '🙂';
   var bioId = npc.homeBiome || def.homeBiome || def.destTheme || null;
-  var bioName = bioId ? (typeof v420HomeBiomeName === 'function' ? v420HomeBiomeName(bioId) : bioId) : '미개척 지역';
-  var bioPlain = (typeof v420BiomePlainName === 'function' ? v420BiomePlainName(bioName) : bioName);
+  /* v5.6.16: 서식 바이옴이 비어 있는 동적 AI NPC(ai_*) 등은 실제 위치의 바이옴으로 해석 — 리터럴 '지역' 플레이스홀더 금지 */
+  if (!bioId) {
+    try {
+      var _ax = null, _ay = null;
+      if (def.anchor && isFinite(def.anchor[0]) && def.anchor[0] > -90000) { _ax = def.anchor[0]; _ay = def.anchor[1]; }
+      else if (npc && typeof npc.x === 'number' && isFinite(npc.x) && npc.x > -90000) { _ax = npc.x; _ay = npc.y; }
+      if (_ax !== null && typeof biomeAt === 'function') { var _b0 = biomeAt(_ax, _ay); if (_b0 && _b0.id) bioId = _b0.id; }
+    } catch (eB0) {}
+  }
+  var bioName = bioId ? (typeof v420HomeBiomeName === 'function' ? v420HomeBiomeName(bioId) : bioId) : '';
+  if (bioId && (!bioName || bioName === '—')) {
+    try { var _bb = (typeof biomeAt === 'function') ? biomeAt((def.anchor && def.anchor[0] > -90000 ? def.anchor[0] : (npc && npc.x > -90000 ? npc.x : 1200)), (def.anchor && def.anchor[1] > -90000 ? def.anchor[1] : (npc && npc.y > -90000 ? npc.y : 1200))) : null; bioName = (_bb && _bb.name) || ''; } catch (eB1) {}
+  }
+  if (bioId && (!bioName || bioName === '—')) bioId = null;   /* 이름을 못 찾으면 지역 무관 퀘스트로 */
+  var bioPlain = bioId ? (typeof v420BiomePlainName === 'function' ? v420BiomePlainName(bioName) : bioName) : '';
+  if (bioPlain) bioPlain = String(bioPlain).replace(/^미지의\s+/, '');
+  if (bioPlain === '지역' || bioPlain === '미개척 지역' || bioPlain === '—') { bioPlain = ''; bioId = null; }
+  var _bioDot = bioId && bioPlain ? ('「' + bioPlain + '」') : '아무 지역이나';
+  var _bioAt = bioId && bioPlain ? ('「' + bioPlain + '」') : '';
   var tierIdx = ({ C: 0, B: 1, A: 2, S: 3, SS: 4, SSS: 5, EX: 6 })[tier] || 1;
   var h = v568Hash(id + '~q2~' + (bioId || '') + '~' + tier);
   var method = (typeof v420MethodOf === 'function') ? v420MethodOf(id) : (def.free ? 'free' : (def.recruitMethod || 'item'));
@@ -43154,24 +43204,30 @@ function v568QuestDef(id) {
     rankTarget = (tier === 'EX' ? 30 : 20) + (h % 10);
     target = 1;
     short = 'RANK ' + rankTarget + ' 보스 처치';
-    line = '👑 [보스 처치] RANK ' + rankTarget + ' 네임드 보스 격파 (' + bioPlain + ')';
+    line = '👑 [보스 처치] RANK ' + rankTarget + ' 네임드 보스 격파' + (bioId && bioPlain ? ' (' + bioPlain + ')' : '');
   }
-  else if (tier === 'SS' || method === 'boss_free') {
+  else if ((tier === 'SS' || method === 'boss_free') && bioId) {
     kind = 'elite'; icon2 = '👑'; target = 1;
     short = bioPlain + ' 정예 수호자 처치';
     line = '👑 [정예 수호자] 「' + bioPlain + '」 정예 수호자 처치 (RANK 10 보스급)';
   }
-  else if (method === 'seal') { kind = 'seal'; icon2 = '🔮'; short = '봉인 수정 해방'; line = '🔮 [봉인] 「' + bioPlain + '」 봉인 수정을 파괴해 해방'; }
-  else if (method === 'rescue') { kind = 'rescue'; icon2 = '🆘'; short = '포위 구출'; line = '🆘 [구출] 「' + bioPlain + '」 포위 몬스터 전부 처치 · 구출'; }
+  else if (tier === 'SS' || method === 'boss_free') {
+    /* v5.6.16: 바이옴 미상 — 정예 수호자를 띄울 수 없으니 지역 무관 처치 퀘스트로 일치시킨다 */
+    kind = 'kill_biome'; icon2 = '⚔️'; target = 6;
+    short = '아무 지역이나 적 ' + target + '마리 처치';
+    line = '⚔️ [처치] 아무 지역이나 적 ' + target + '마리 처치';
+  }
+  else if (method === 'seal') { kind = 'seal'; icon2 = '🔮'; short = '봉인 수정 해방'; line = bioId && bioPlain ? ('🔮 [봉인] 「' + bioPlain + '」 봉인 수정을 파괴해 해방') : '🔮 [봉인] 봉인 수정을 파괴해 해방'; }
+  else if (method === 'rescue') { kind = 'rescue'; icon2 = '🆘'; short = '포위 구출'; line = bioId && bioPlain ? ('🆘 [구출] 「' + bioPlain + '」 포위 몬스터 전부 처치 · 구출') : '🆘 [구출] 포위 몬스터 전부 처치 · 구출'; }
   else {
     var pool = ['kill_biome', 'night_kill', 'mat', 'gold', 'fish', 'collect'];
     kind = pool[((h >>> 4) + (h & 7)) % pool.length];
-    if (kind === 'kill_biome') { target = 4 + tierIdx + (h >>> 3) % 4; icon2 = '⚔️'; short = bioPlain + ' 적 ' + target + '마리 처치'; line = '⚔️ [처치] 「' + bioPlain + '」에서 적 ' + target + '마리 처치'; }
+    if (kind === 'kill_biome') { target = 4 + tierIdx + (h >>> 3) % 4; icon2 = '⚔️'; short = bioId && bioPlain ? (bioPlain + ' 적 ' + target + '마리 처치') : ('아무 지역이나 적 ' + target + '마리 처치'); line = bioId && bioPlain ? ('⚔️ [처치] 「' + bioPlain + '」에서 적 ' + target + '마리 처치') : ('⚔️ [처치] 아무 지역이나 적 ' + target + '마리 처치'); }
     else if (kind === 'night_kill') { target = 3 + tierIdx + (h >>> 3) % 3; icon2 = '🌙'; short = '야간 처치 ' + target; line = '🌙 [야간] 밤(NIGHT)에 적 ' + target + '마리 처치'; }
-    else if (kind === 'mat') { mat = V568_QUEST_MATS[(h >>> 5) % V568_QUEST_MATS.length]; target = 2 + ((h >>> 9) % 4) + (tierIdx >= 4 ? 1 : 0); icon2 = (V3_MATS[mat] || {}).icon || '📦'; short = (V3_MATS[mat] || {}).name + ' ' + target + '개 납품'; line = '📦 [납품] 「' + bioPlain + '」 ' + ((V3_MATS[mat] || {}).name || mat) + ' ' + target + '개 납품'; }
+    else if (kind === 'mat') { mat = V568_QUEST_MATS[(h >>> 5) % V568_QUEST_MATS.length]; target = 2 + ((h >>> 9) % 4) + (tierIdx >= 4 ? 1 : 0); icon2 = (V3_MATS[mat] || {}).icon || '📦'; short = (V3_MATS[mat] || {}).name + ' ' + target + '개 납품'; line = '📦 [납품] ' + (bioId && bioPlain ? ('「' + bioPlain + '」 ') : '') + ((V3_MATS[mat] || {}).name || mat) + ' ' + target + '개 납품'; }
     else if (kind === 'gold') { target = (V420_TRADE_GOLD[tier] || 150) + ((h >>> 3) % 3) * 20; icon2 = '🪙'; short = '골드 ' + target + ' 지불'; line = '🪙 [고용] 골드 ' + target + ' 지불 고용'; }
     else if (kind === 'fish') { target = 1 + ((h >>> 3) % 3); icon2 = '🎣'; short = '낚시 ' + target + '회 성공'; line = '🎣 [낚시] 낚시 ' + target + '회 성공'; }
-    else { kind = 'collect'; target = 3 + tierIdx + (h >>> 3) % 3; icon2 = '🧺'; short = bioPlain + ' 채집 ' + target + '회'; line = '🧺 [채집] 「' + bioPlain + '」 자원 노드 ' + target + '회 채집'; }
+    else { kind = 'collect'; target = 3 + tierIdx + (h >>> 3) % 3; icon2 = '🧺'; short = bioId && bioPlain ? (bioPlain + ' 채집 ' + target + '회') : ('아무 지역이나 채집 ' + target + '회'); line = bioId && bioPlain ? ('🧺 [채집] 「' + bioPlain + '」 자원 노드 ' + target + '회 채집') : ('🧺 [채집] 아무 지역이나 자원 노드 ' + target + '회 채집'); }
   }
   return { id: id, name: name, icon: icon, tier: tier, bioId: bioId, bioName: bioName, bioPlain: bioPlain, kind: kind, target: Math.max(1, target), mat: mat, icon2: icon2, short: short, line: line, method: method, hash: h, rankTarget: rankTarget };
 }
@@ -43256,9 +43312,12 @@ function v568EliteSpawnTick() {
       try {
         var q = v568QuestDef(id);
         if (q && q.kind === 'boss_kill') {
+          if (typeof v5616QuestAccepted === 'function' && !v5616QuestAccepted(id)) {
+            return { label: '📜 퀘스트 수락', cls: 'prim', fn: function () { try { v5616QuestAccept(id); } catch (e0) {} } };
+          }
           var rec = v568QuestRecOf(id); var p = v568QuestProgress(q, rec || { prog: 0 });
           if (p.done) return { label: '✅ ' + q.icon2 + ' 조건 달성 — 영입 (합류)', cls: 'perk', fn: function () { v568QuestRecruit(id); } };
-          return { label: q.icon2 + ' 퀘스트: ' + q.short + ' (' + p.cur + '/' + p.target + ')', cls: 'perk', fn: function () { v568QuestActivate(id, true); try { showToast('📜 영입 퀘스트 — ' + q.line + ' → RANK ' + q.rankTarget + ' 성소에서 보스를 격파하세요! (현재 최고 RANK ' + (saved.bossRank || 1) + ')'); } catch (e) {} } };
+          return { label: '📜 퀘스트 진행 중 (' + p.cur + '/' + p.target + ')', cls: 'perk', fn: function () { if (typeof v5612QuestInfoClick === 'function') v5612QuestInfoClick(id); } };
         }
       } catch (eQ) {}
       return _mo2.apply(this, arguments);
@@ -43903,11 +43962,12 @@ try {
 var V5612 = { squadBubbles: {}, panelZone: 0 };
 
 /* ── A. 등급별 가격 ─────────────────────────────────────────────── */
-var V5612_TIER_GEAR = { C: 0.7, B: 1.0, A: 1.4, S: 2.0, SS: 3.0, SSS: 4.5, EX: 7.0 };
-var V5612_TIER_ACC = { C: 35, B: 50, A: 70, S: 100, SS: 150, SSS: 225, EX: 350 };
+/* v5.6.16: 골드 경제 재조정 — 인플레이션 반영 상향 (등급 배율 C×0.7 → EX×12, 강화 기본가 40+70×g) */
+var V5612_TIER_GEAR = { C: 0.7, B: 1.0, A: 1.6, S: 2.6, SS: 4.2, SSS: 7.0, EX: 12.0 };
+var V5612_TIER_ACC = { C: 105, B: 150, A: 240, S: 390, SS: 630, SSS: 1050, EX: 1800 };
 function v5612TierOf(id) { try { var d = getAllyDef(id); return (d && d.tier) || 'C'; } catch (e) { return 'C'; } }
-function v5612GearCost(id, g) { var m = V5612_TIER_GEAR[v5612TierOf(id)]; if (!m) m = 1; return Math.max(1, Math.round((6 + (g || 0) * 6) * m)); }
-function v5612AccCost(id) { return V5612_TIER_ACC[v5612TierOf(id)] || 50; }
+function v5612GearCost(id, g) { var m = V5612_TIER_GEAR[v5612TierOf(id)]; if (!m) m = 1; return Math.max(1, Math.round((40 + (g || 0) * 70) * m)); }
+function v5612AccCost(id) { return V5612_TIER_ACC[v5612TierOf(id)] || 150; }
 
 /* ── C. 💬 말 걸기 말풍선 ───────────────────────────────────────── */
 function v5612TalkBubble(id, text) {
@@ -43938,7 +43998,7 @@ function v5612DlgMsg(text, col) {
 function v5612QuestInfoClick(id) {
   try {
     var q = (typeof v568QuestDef === 'function') ? v568QuestDef(id) : null; if (!q) return;
-    if (typeof v568QuestActivate === 'function') v568QuestActivate(id, false);
+    if (typeof v5616QuestAccepted === 'function' && !v5616QuestAccepted(id)) { v5612DlgMsg('📜 아직 수락하지 않은 퀘스트입니다 — [퀘스트 수락]을 먼저 눌러 주세요.', '#fde68a'); return; }
     var rec = (typeof v568QuestRecOf === 'function') ? v568QuestRecOf(id) : null;
     var p = (typeof v568QuestProgress === 'function') ? v568QuestProgress(q, rec || { prog: 0 }) : { cur: 0, target: q.target || 1, done: false };
     if (p.done) v5612DlgMsg('✅ ' + (q.icon2 || '📜') + ' 조건 달성 — 이제 영입할 수 있습니다!', '#86efac');
@@ -47070,7 +47130,7 @@ window.v5614HeroNapStart = function () {
 };
 
 /* ── 8) 🏥 의무실 — 유료 치유 (등급별 차등 가격 C~EX) ─────────────── */
-var V5614_HEAL_BASE = 20;                                         /* B등급 기준 20골드 */
+var V5614_HEAL_BASE = 36;                                         /* v5.6.16: B등급 기준 36골드 (C 25 ~ EX 252) */
 var V5614_TIER_MUL = { C: 0.7, B: 1.0, A: 1.4, S: 2.0, SS: 3.0, SSS: 4.5, EX: 7.0 };
 function v5614TierOf(id) { try { var d = getAllyDef(id); return (d && d.tier) || 'C'; } catch (e) { return 'C'; } }
 function v5614HealCost(id) { var t = v5614TierOf(id); var m = V5614_TIER_MUL[t] || 1; return Math.max(1, Math.round(V5614_HEAL_BASE * m)); }
@@ -47093,7 +47153,7 @@ function v5614RenderInfirmPanel() {
   var owned = (saved.allies || []).slice();
   var all = v5614HealAllCost();
   var h = '';
-  h += '<div class="v54-note">🏥 <b>의무실 — 유료 치유</b> · 부상(🩹)과 잃은 체력을 즉시 회복합니다. <b>등급별 차등 가격</b> (C 14 ~ EX 140 🪙 · 장비 제작소와 동일 등급 배율) · 보유 골드 <b>🪙 ' + gold + '</b><br><span style="opacity:.82">🛏️ 수면실 침대에서 자면 시간이 지나며 <b>무료</b>로 서서히 회복됩니다 (+4.5%/초 · 부상도 회복).</span></div>';
+  h += '<div class="v54-note">🏥 <b>의무실 — 유료 치유</b> · 부상(🩹)과 잃은 체력을 즉시 회복합니다. <b>등급별 차등 가격</b> (C 25 ~ EX 252 🪙 · 장비 제작소와 동일 등급 배율) · 보유 골드 <b>🪙 ' + gold + '</b><br><span style="opacity:.82">🛏️ 수면실 침대에서 자면 시간이 지나며 <b>무료</b>로 서서히 회복됩니다 (+4.5%/초 · 부상도 회복).</span></div>';
   h += '<div class="v54-list">';
   var any = false;
   for (var i = 0; i < owned.length; i++) {
@@ -48205,6 +48265,395 @@ V5615.api = {
 window.__V5615_STORY = v5615StoryGen;
 /* ═══ V5615-ADDON-END ═══ */
 
+
+/* ═══ V5616-ADDON-START ═══ */
+/* v5.6.16 — ① 영입 퀘스트 [수락] 게이트 ② 체크포인트 미방문 잠금 ③ 전 바이옴 전투 밸런스
+   ④ 호흡 피버 연출·겹침·이동 ⑤ 「지역」 플레이스홀더 ⑥ 골드 경제 재조정 (공통 헬퍼/후킹) */
+var V5616 = window.__V5616 = { ver: '5.6.16', feverT: 0, feverDur: 1.5, ghostT: 0, cpT: 0 };
+
+/* ── ① 영입 퀘스트 수락 상태 ─────────────────────────────── */
+function v5616QuestAccepted(id) {
+  try { var r = (typeof v568QuestRecOf === 'function') ? v568QuestRecOf(id) : null; return !!(r && r.accepted !== false); } catch (e) { return false; }
+}
+function v5616QuestAccept(id) {
+  var r = null;
+  try {
+    r = v568QuestActivate(id, true);
+    if (r) { r.accepted = true; V5616.qsig = ''; try { markDirty(); } catch (e0) {} }
+    try { v568QuestWidgetTick(true); } catch (e1) {}
+  } catch (e) {}
+  return r;
+}
+
+/* ── ② 체크포인트 미방문 잠금 ─────────────────────────────── */
+function v5616PlaceNameAt(x, y) {
+  try {
+    var b = (typeof biomeAt === 'function') ? biomeAt(x, y) : null;
+    if (b && b.id && typeof V430_BIOME_TIER !== 'undefined' && V430_BIOME_TIER[b.id]) return b.name;
+    var cx = Math.floor(x / CHUNK), cy = Math.floor(y / CHUNK);
+    if (cx >= 0 && cx <= 2 && cy >= 0 && cy <= 2 && typeof nearestInitialBiome === 'function') {
+      var nb = nearestInitialBiome(x, y);
+      if (nb && nb.biome && nb.biome.name) return nb.biome.name;   /* 시작 3×3 안에서는 '미지의 …' 유령 바이옴 대신 가장 가까운 실제 바이옴 */
+    }
+    if (b && b.name) return String(b.name).replace(/^🧭\s*/, '');
+  } catch (e) {}
+  return '모험 거점';
+}
+function v5616CheckpointSites() {
+  var out = [];
+  try {
+    for (var i = 0; i < INITIAL_BIOMES.length; i++) {
+      var b = INITIAL_BIOMES[i]; if (!b || !b.id || b.v422) continue;
+      out.push({ id: b.id, name: b.name, x: b.x, y: b.y, r: Math.min(300, Math.max(220, (b.r || 420) * 0.45)), kind: 'biome' });
+    }
+  } catch (e) {}
+  return out;
+}
+function v5616SiteUnlocked(s) {
+  var cps = (saved && saved.checkpoints) || [];
+  for (var i = 0; i < cps.length; i++) {
+    var c = cps[i]; if (!c) continue;
+    if (c.id === s.id) return true;
+    if (Math.abs(c.x - s.x) < 80 && Math.abs(c.y - s.y) < 80) return true;   /* 같은 자리 체크포인트가 이미 해금됨 */
+  }
+  return false;
+}
+function v5616CheckpointTick() {
+  try {
+    if (!gameReady || !saved || player.dead > 0) return;
+    if (V5616.cpT > 0) { V5616.cpT -= 1; return; }
+    V5616.cpT = 6;
+    if (typeof v54InHub === 'function' && v54InHub()) return;
+    if (typeof v3InExpedition === 'function' && v3InExpedition()) return;
+    if (typeof v423InDuel === 'function' && v423InDuel()) return;
+    if (typeof v53InArena === 'function' && v53InArena()) return;
+    var ab = (typeof findActiveBoss === 'function') ? findActiveBoss() : null;
+    if (ab && hyp(player.x - ab.x, player.y - ab.y) < 280) return;
+    var sites = v5616CheckpointSites();
+    for (var i = 0; i < sites.length; i++) {
+      var s = sites[i]; if (v5616SiteUnlocked(s)) continue;
+      if (Math.hypot(player.x - s.x, player.y - s.y) <= s.r) {
+        recordCheckpointSpot(s.id, s.name, s.x, s.y, false);
+        try { if (typeof v56Toast === 'function') v56Toast('🚩 체크포인트 갱신 — ' + s.name + ' · 빠른 이동 해금!'); } catch (e1) {}
+        break;
+      }
+    }
+  } catch (e) {}
+}
+function v5616WarpAllowed(cp) {
+  if (!cp || typeof cp.x !== 'number' || typeof cp.y !== 'number' || !isFinite(cp.x) || !isFinite(cp.y)) return false;
+  var list = (saved && saved.checkpoints) || [];
+  for (var i = 0; i < list.length; i++) {
+    var c = list[i];
+    if (c && c.id === cp.id && Math.abs(c.x - cp.x) < 2 && Math.abs(c.y - cp.y) < 2) return true;
+  }
+  return false;
+}
+function v5616MigrateCheckpoints() {
+  try {
+    if (!saved) return;
+    if (!Array.isArray(saved.checkpoints)) saved.checkpoints = [];
+    var out = [], vb = saved.visitedBiomes || [], conts = {};
+    (saved.continents || []).forEach(function (c) { if (c && c.key) conts[c.key] = 1; });
+    var cur = saved.checkpoint;
+    function dup(x, y) { for (var k = 0; k < out.length; k++) if (Math.abs(out[k].x - x) < 80 && Math.abs(out[k].y - y) < 80) return out[k]; return null; }
+    for (var i = 0; i < saved.checkpoints.length; i++) {
+      var c = saved.checkpoints[i]; if (!c || typeof c.x !== 'number' || typeof c.y !== 'number') continue;
+      var id = String(c.id || ''), keep = false;
+      if (id === 'arc') keep = true;
+      else if (cur && Math.abs(cur.x - c.x) < 40 && Math.abs(cur.y - c.y) < 40) keep = true;   /* 현재 부활 지점은 항상 보존 */
+      else if (/^f-?\d+:-?\d+$/.test(id)) keep = !!(conts[id] || vb.indexOf(id) >= 0) && !(Math.abs(c.x - 1200) < 320 && Math.abs(c.y - 1200) < 320);
+      else if (typeof V430_BIOME_TIER !== 'undefined' && V430_BIOME_TIER[id]) keep = vb.indexOf(id) >= 0;   /* 실제 방문한 바이옴만 */
+      else keep = true;   /* 수동 저장(spot) 체크포인트는 보존 */
+      if (!keep) continue;
+      if (dup(c.x, c.y)) continue;   /* 좌표 중복(예: 1200,1200 아크 푸른 초원 ↔ 미지의 잿빛 황원) 정리 */
+      out.push({ id: c.id, name: c.name, x: Math.round(c.x), y: Math.round(c.y) });
+    }
+    if (cur && typeof cur.x === 'number' && typeof cur.y === 'number' && !dup(cur.x, cur.y)) {
+      out.unshift({ id: 'respawn', name: cur.name || '현재 부활 지점', x: Math.round(cur.x), y: Math.round(cur.y) });
+    }
+    if (!out.length) out.push({ id: 'arc', name: '🌿 아크 푸른 초원', x: 1200, y: 1200 });
+    if (out.length > 30) out = out.slice(out.length - 30);
+    saved.checkpoints = out;
+  } catch (e) {}
+}
+function v5616CheckpointPanelHtml() {
+  var cps = (saved && saved.checkpoints) || [];
+  var sites = v5616CheckpointSites();
+  var locked = [], unlockedBiome = 0;
+  for (var i = 0; i < sites.length; i++) {
+    var s = sites[i];
+    var unlocked = false;
+    for (var k = 0; k < cps.length; k++) { var c = cps[k]; if (c && (c.id === s.id || (Math.abs(c.x - s.x) < 80 && Math.abs(c.y - s.y) < 80))) { unlocked = true; break; } }
+    if (unlocked) unlockedBiome += 1; else locked.push(s);
+  }
+  var extra = 0;
+  for (var j = 0; j < cps.length; j++) {
+    var cc = cps[j], isSite = false;
+    for (var q = 0; q < sites.length; q++) if (sites[q].id === cc.id || (Math.abs(cc.x - sites[q].x) < 80 && Math.abs(cc.y - sites[q].y) < 80)) { isSite = true; break; }
+    if (!isSite) extra += 1;
+  }
+  var total = sites.length + extra;
+  var vb = (saved && saved.visitedBiomes) || [];
+  var escFn = (typeof esc === 'function') ? esc : function (t) { return String(t == null ? '' : t); };
+  var h = '<div class="p-h">🚩 체크포인트 빠른 이동 (해금 ' + cps.length + ' / ' + total + '곳)</div>';
+  h += '<div class="p-note">🔒 미발견 체크포인트는 직접 그 자리(바이옴 중심부)에 다가가 갱신해야 열립니다. 갱신하면 현재 부활 지점이 되고 [🚀 여기로 이동]이 열립니다. ([C] 체크포인트 저장도 갱신)</div>';
+  cps.forEach(function (cp, idx) {
+    var isCur = saved.checkpoint && Math.abs(saved.checkpoint.x - cp.x) < 40 && Math.abs(saved.checkpoint.y - cp.y) < 40;
+    h += '<div class="p-row"><div class="p-ico">🚩</div><div class="p-main"><div class="p-name">' + escFn(cp.name) + '<small>' + (isCur ? '현재 부활 지점' : ('(' + cp.x + ', ' + cp.y + ')')) + '</small></div><div class="p-desc">터치하면 이 체크포인트로 즉시 이동합니다.</div><div class="p-acts"><button class="p-btn on" data-act="warp" data-id="' + idx + '">🚀 여기로 이동</button></div></div></div>';
+  });
+  locked.forEach(function (s) {
+    var vis = vb.indexOf(s.id) >= 0;
+    h += '<div class="p-row locked v5616-cp-locked"><div class="p-ico">🔒</div><div class="p-main"><div class="p-name">' + (vis ? escFn(s.name) : '???') + '<small>🔒 ' + (vis ? '미갱신' : '미발견') + '</small></div><div class="p-desc">직접 방문하여 체크포인트를 갱신하세요.</div><div class="p-acts"><button class="p-btn v5616-cp-lockbtn" type="button" disabled aria-disabled="true" style="opacity:.4;filter:grayscale(1);cursor:not-allowed;pointer-events:none">🔒 여기로 이동</button></div></div></div>';
+  });
+  return h;
+}
+
+/* ── ③ 전 바이옴 전투 밸런스 (레벨 격차 벽 + recLv 기준 HP/ATK) ── */
+function v5616RecLvOfTier(tier) { var ts = (typeof V430_TIER_SCALE !== 'undefined') ? V430_TIER_SCALE[tier] : null; return (ts && ts.lv) ? ts.lv[0] : 1; }
+/* 기대 화력(전형적 성장: 레벨업 특성으로 공격력·치명타·연사·확산이 함께 오름) */
+function v5616PlayerDpsTyp(lv) { lv = Math.max(1, lv || 1); return (38 + 6 * lv) / 0.16 * 1.12 * (1 + 0.085 * (lv - 1)); }
+var V5616_TTK = [null, 2.5, 2.8, 3.1, 3.5, 3.9, 4.4];   /* 동레벨 일반 몹 목표 TTK(초) — Tier 1~6 */
+function v5616HpBudget(tier) { return v5616PlayerDpsTyp(v5616RecLvOfTier(tier)) * (V5616_TTK[tier] || 3); }
+function v5616AtkBase(tier) { return 5 * v5616RecLvOfTier(tier) + 15; }   /* 동레벨 일반 몹 1타 = 기준 HP(25L+75)의 20% → 5대 사망 */
+function v5616GapDealt(tier, lv) {
+  var rec = v5616RecLvOfTier(tier); if (!rec || (lv || 1) >= rec) return 1;
+  var gap = rec - (lv || 1);
+  return 1 / Math.pow(1 + 0.18 * gap, 1.8);
+}
+function v5616GapTaken(tier, lv) {
+  var rec = v5616RecLvOfTier(tier); if (!rec || (lv || 1) >= rec) return 1;
+  var gap = rec - (lv || 1);
+  return Math.pow(1 + 0.07 * gap, 2);
+}
+function v5616LegacyDmg(e, base) {
+  try {
+    if (!e || e.isBoss || e.isDuelTarget || e.sealFor || e.rescueFor || e.isEliteGuardian) return base;
+    var tier = e.v5616Tier; if (!tier) return base;
+    var rec = v5616RecLvOfTier(tier);
+    var scaled = base * (5 * rec + 15) / 20 * v5616GapTaken(tier, (saved && saved.lv) || 1);
+    return Math.max(1, Math.round(scaled));
+  } catch (ex) { return base; }
+}
+/* v430ScaledStats: HP는 '플레이어 레벨'이 아니라 '바이옴 권장 레벨(recLv)' 기준 — 저레벨이 고레벨 바이옴에서 약해지지 않게 */
+function v5616ScaledStats(m, tier, lv) {
+  var tr = (tier === undefined) ? m.tier : tier;
+  var rs = V430_RARITY[m.rarity];
+  var L = (lv === undefined) ? ((saved && saved.lv) || 1) : lv;
+  var hp = Math.max(1, Math.round((m.hp / 120) * v5616HpBudget(tr) * rs.hp));
+  return {
+    hp: hp,
+    dmg: Math.round(v5616AtkBase(tr) * (m.dmg / 9) * rs.dmg * 10) / 10,
+    xp: v450XpForMonster(m, tr, L),
+    gold: Math.round(m.gold * (V430_TIER_SCALE[tr] || V430_TIER_SCALE[1]).reward * rs.drop),
+    itemChance: Math.min(0.95, m.item * (V430_TIER_SCALE[tr] || V430_TIER_SCALE[1]).reward * rs.drop)
+  };
+}
+function v5616CreateMonsterEnemy(monId, x, y, chunkKey) {
+  var m = V430_MONSTER_BY_ID[monId];
+  if (!m) return null;
+  var tier = m.tier;
+  var ts = V430_TIER_SCALE[tier];
+  var rs = V430_RARITY[m.rarity];
+  var st = v430ScaledStats(m, tier, (saved && saved.lv) || 1);
+  var e = {
+    kind: 'v430', monId: monId, mon: m, arch: m.arch, tier: tier, rarity: m.rarity, rarityKo: rs.ko,
+    name: m.name, col: m.col, r: m.r, sp: Math.round(m.sp * (1 + Math.min(0.4, tier * 0.03))),
+    dmgBase: v5616AtkBase(tier), dmgMult: Math.round((m.dmg / 9) * rs.dmg * 100) / 100,
+    xpDrop: st.xp, goldDrop: st.gold, itemChance: st.itemChance,
+    hp: st.hp, maxHp: st.hp, x: x, y: y, homeX: x, homeY: y,
+    chunkKey: chunkKey || null, isBoss: false, isClone: false, isMini: false, untargetable: false,
+    state: 'chase', stateT: 0, cd: 0.7 + Math.random() * 1.1, cdBlink: 1.6 + Math.random() * 1.6,
+    faceX: 0, faceY: 1, lockX: 0, lockY: 1, lockTX: x, lockTY: y, chargeHit: false, trailT: 0.2,
+    flash: 0, blockPopT: 0, stun: 0, slowT: 0, slowPct: 0, vulnT: 0, vulnMult: 1, hitAggroT: 0,
+    encounter: null, eventId: null, removeMe: false, encountered: false, rewindT: 0,
+    splitChild: false
+  };
+  enemies.push(e);
+  return e;
+}
+function v5616Dmg(e, mult) {
+  var base = ((e && e.dmgBase) || 9) * ((e && e.dmgMult) || 1) * (mult === undefined ? 1 : mult);
+  if (e && e.monId && !e.sealFor && !e.rescueFor && !e.isDuelTarget && !e.isBoss) base *= v5616GapTaken(e.tier, (saved && saved.lv) || 1);
+  return Math.max(1, Math.round(base));
+}
+(function v5616BalanceInstall() {
+  try {
+    v430ScaledStats = v5616ScaledStats;
+    v430CreateMonsterEnemy = v5616CreateMonsterEnemy;
+    v430Dmg = v5616Dmg;
+  } catch (e0) {}
+  try {
+    var _ce = createEnemy;
+    createEnemy = function (kind, x, y, chunkKey, allowSafeZone, monId) {
+      var e = _ce.apply(this, arguments);
+      try {
+        if (e && !monId && !e.isBoss && !e.isDuelTarget && !e.sealFor && !e.rescueFor && !e.isEliteGuardian) {
+          var b = (typeof biomeAt === 'function') ? biomeAt(x, y) : null;
+          if (b && b.id && !b.isFrontier && typeof v430TierOfBiomeInfo === 'function') {
+            var tier = v430TierOfBiomeInfo(b);
+            var tb = (typeof E_BY_KIND !== 'undefined' && E_BY_KIND[kind]) ? E_BY_KIND[kind] : null;
+            if (tb) { var hp = Math.max(1, Math.round(v5616HpBudget(tier) * (tb.hp / 300))); e.maxHp = hp; e.hp = hp; e.v5616Tier = tier; }
+          }
+        }
+      } catch (ex) {}
+      return e;
+    };
+  } catch (e1) {}
+  try {
+    var _de = damageEnemy;
+    damageEnemy = function (e, dmg, isCrit, src, sx, sy) {
+      try {
+        var tier = (e && e.monId) ? e.tier : (e && e.v5616Tier);
+        if (tier && e && !e.isBoss && !e.isDuelTarget && !e.sealFor && !e.rescueFor && !e.isEliteGuardian) {
+          var f = v5616GapDealt(tier, (saved && saved.lv) || 1);
+          if (f < 1) dmg = Math.max(1, Math.round(dmg * f));
+        }
+      } catch (ex) {}
+      return _de.call(this, e, dmg, isCrit, src, sx, sy);
+    };
+  } catch (e2) {}
+  try {
+    /* 데미지가 거의 안 박히는 저레벨 → 고레벨 바이옴: '레벨 차' 안내 팝(과하지 않게 1.2초 간격) */
+    var _de2 = damageEnemy;
+    damageEnemy = function (e, dmg, isCrit, src, sx, sy) {
+      try {
+        var tier = (e && e.monId) ? e.tier : (e && e.v5616Tier);
+        if (tier && e && !e.isBoss && !e.isDuelTarget && !e.sealFor && !e.rescueFor) {
+          var rec = v5616RecLvOfTier(tier), lv = (saved && saved.lv) || 1;
+          if (rec - lv >= 6 && simTime - (V5616.gapPopAt || -99) > 1.4) {
+            V5616.gapPopAt = simTime;
+            addPop(e.x, e.y - (e.r || 16) - 12, '🛡️ 레벨 차 — 권장 Lv.' + rec, '#94a3b8', 11);
+          }
+        }
+      } catch (ex) {}
+      return _de2.apply(this, arguments);
+    };
+  } catch (e3) {}
+})();
+
+/* ── ④ 호흡 피버: 버튼 겹침 제거 + 플레이어 이동 원인 차단 + 연출 강화 ── */
+(function v5616FeverInstall() {
+  try {
+    if (!document.getElementById('v5616-style')) {
+      var st = document.createElement('style'); st.id = 'v5616-style';
+      st.textContent = ''
+        + '#v56-fever{z-index:28 !important;touch-action:none;}'
+        + 'html.mode-pc #v56-fever{bottom:calc(env(safe-area-inset-bottom, 0px) + 104px) !important;}'   /* PC 하단 스킬바(hotbar) 위로 14px 여백 */
+        + '@media (max-width:520px) and (orientation:portrait){html:not(.nsh-rot90) #v56-fever{bottom:calc(env(safe-area-inset-bottom, 0px) + 190px) !important;}}'   /* 세로 폰: 우하단 스킬 아크 위로 */
+        + '#v5616-fever-vig{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:0;transition:opacity .3s ease;background:radial-gradient(ellipse at center, rgba(255,240,150,0) 40%, rgba(253,224,71,.26) 72%, rgba(244,63,94,.44) 100%);}'
+        + '#v5616-fever-vig.on{opacity:1;transition:opacity .05s linear;}';
+      document.head.appendChild(st);
+    }
+  } catch (eS) {}
+  try {
+    var _trig = v56TriggerFever;
+    v56TriggerFever = function (auto) {
+      var r = _trig.apply(this, arguments);
+      if (r) {
+        V5616.feverT = V5616.feverDur;
+        try { hitStopT = Math.max(hitStopT || 0, 4 / 60); } catch (e0) {}
+        try { shake = Math.max(shake, 8); } catch (e1) {}
+        try {
+          v55Fx(player.x, player.y, { ring: 232, r0: 24, thick: 10, col: '#fde047', dur: 0.52, lines: 20, lr0: 30, lr1: 320, ldur: 0.36, crack: true, crackR: 120, dust: 18, dustCol: '#fef08a', flash: 14, shake: 8 });
+        } catch (e2) {}
+        try {
+          var vg = document.getElementById('v5616-fever-vig');
+          if (!vg) { vg = document.createElement('div'); vg.id = 'v5616-fever-vig'; vg.setAttribute('aria-hidden', 'true'); document.body.appendChild(vg); }
+          vg.classList.add('on');
+          setTimeout(function () { try { vg.classList.remove('on'); } catch (e3) {} }, 240);
+        } catch (e4) {}
+      }
+      return r;
+    };
+  } catch (e5) {}
+  try {
+    var _post = v56PostStep;
+    v56PostStep = function (dt) {
+      var r = _post.apply(this, arguments);
+      try {
+        if (V5616.feverT > 0) {
+          V5616.feverT -= (dt || 0);
+          V5616.ghostT -= (dt || 0);
+          if (V5616.ghostT <= 0 && typeof V55_GHOSTS !== 'undefined') {
+            V5616.ghostT = 0.07;
+            if (V55_GHOSTS.length > 7) V55_GHOSTS.shift();
+            V55_GHOSTS.push({ x: player.x, y: player.y, f: (player.faceX >= 0 ? 1 : -1), life: 0.34, maxLife: 0.34 });
+          }
+        }
+      } catch (e0) {}
+      return r;
+    };
+  } catch (e6) {}
+  try {
+    var _drawFx = v55DrawFx;
+    v55DrawFx = function () {
+      _drawFx.apply(this, arguments);
+      try { if (V5616.feverT > 0) v5616DrawFeverAura(); } catch (e0) {}
+    };
+  } catch (e7) {}
+  try {
+    var _hit = v55OnPlayerBulletHit;
+    v55OnPlayerBulletHit = function (e, b, isCrit) {
+      var r = _hit.apply(this, arguments);
+      try {
+        if (V5616.feverT > 0 && e) {
+          shake = Math.max(shake, isCrit ? 4.2 : 2.4);
+          if (Math.random() < 0.35) addSparks(e.x, e.y, '#fef08a', 3);
+        }
+      } catch (e0) {}
+      return r;
+    };
+  } catch (e8) {}
+})();
+function v5616DrawFeverAura() {
+  try {
+    var px = player.x, py = player.y;
+    var k = Math.max(0, Math.min(1, V5616.feverT / V5616.feverDur));
+    var t = (typeof simTime === 'number') ? simTime : 0;
+    ctx.save();
+    var R = 58 + Math.sin(t * 9) * 3;
+    ctx.lineCap = 'round';
+    /* 발밑 마법진 (먹선 + 금빛 이중 링) */
+    ctx.globalAlpha = 0.55 + 0.35 * k;
+    ctx.strokeStyle = 'rgba(11,13,20,.85)'; ctx.lineWidth = 9; ctx.beginPath(); ctx.arc(px, py + 6, R, 0, TAU); ctx.stroke();
+    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 4.2; ctx.beginPath(); ctx.arc(px, py + 6, R, 0, TAU); ctx.stroke();
+    ctx.save(); ctx.translate(px, py + 6); ctx.rotate(t * 2.2);
+    ctx.strokeStyle = 'rgba(11,13,20,.9)'; ctx.lineWidth = 5;
+    for (var i = 0; i < 12; i++) { var a = i / 12 * TAU; ctx.beginPath(); ctx.moveTo(Math.cos(a) * (R - 9), Math.sin(a) * (R - 9)); ctx.lineTo(Math.cos(a) * (R - 2), Math.sin(a) * (R - 2)); ctx.stroke(); }
+    ctx.strokeStyle = '#fff7cc'; ctx.lineWidth = 2.2;
+    for (var j = 0; j < 12; j++) { var a2 = j / 12 * TAU; ctx.beginPath(); ctx.moveTo(Math.cos(a2) * (R - 9), Math.sin(a2) * (R - 9)); ctx.lineTo(Math.cos(a2) * (R - 2), Math.sin(a2) * (R - 2)); ctx.stroke(); }
+    ctx.restore();
+    ctx.globalAlpha = 0.4 + 0.3 * k; ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.arc(px, py + 6, R * 0.66, t * -3, t * -3 + Math.PI * 1.25); ctx.stroke();
+    ctx.beginPath(); ctx.arc(px, py + 6, R * 0.66, t * -3 + Math.PI, t * -3 + Math.PI * 2.25); ctx.stroke();
+    /* 불씨 파티클 */
+    for (var p = 0; p < 10; p++) {
+      var ph = (t * (1.6 + (p % 3) * 0.35) + p * 0.37) % 1;
+      var ang = p * 2.39996 + t * 0.9;
+      var rr = 20 + (p % 5) * 9 + (1 - ph) * 6;
+      var ex = px + Math.cos(ang) * rr * 0.9 + Math.sin(t * 5 + p) * 3;
+      var ey = py - 6 - ph * 62;
+      ctx.globalAlpha = (1 - ph) * (0.55 + 0.4 * k); ctx.fillStyle = (p % 3 === 0) ? '#fff7cc' : '#fb923c';
+      ctx.beginPath(); ctx.arc(ex, ey, 2.3 + (1 - ph) * 1.8, 0, TAU); ctx.fill();
+    }
+    /* 어깨 호흡 오라 아크 */
+    ctx.globalAlpha = 0.5 + 0.4 * k; ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(px, py - 24, 30 + Math.sin(t * 10) * 2, t * 4.5, t * 4.5 + 0.9); ctx.stroke();
+    ctx.beginPath(); ctx.arc(px, py - 24, 30 + Math.sin(t * 10) * 2, t * 4.5 + Math.PI, t * 4.5 + Math.PI + 0.9); ctx.stroke();
+    ctx.restore();
+  } catch (e) {}
+}
+
+/* ── 초기화 후훅: 체크포인트 마이그레이션 ─────────────────── */
+(function v5616InitInstall() {
+  try {
+    var _init = initGame;
+    initGame = function () { var r = _init.apply(this, arguments); try { v5616MigrateCheckpoints(); } catch (e0) {} return r; };
+  } catch (e1) {}
+})();
+try { window.__V5616 = V5616; } catch (e2) {}
+/* ═══ V5616-ADDON-END ═══ */
 
 initGame();
 </script>
